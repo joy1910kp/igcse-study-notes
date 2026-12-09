@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>/* GitHub Pages: downloads without Claude */
+if(typeof window.claude==='undefined'){window.claude={use:function(n){return Promise.resolve(n==='downloads'?{save:function(o){return new Promise(function(res){var u=URL.createObjectURL(o.data instanceof Blob?o.data:new Blob([o.data]));var a=document.createElement('a');a.href=u;a.download=o.filename||'file';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},4000);res();});}}:null);}};}
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P9 Space physics · Learn &amp; Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{
+  --leaf:#2f8f4e; --leaf-d:#1f6b38; --leaf-l:#e6f4ea; --sun:#f5b301; --sun-l:#fff6d9;
+  --sky:#2a7ab8; --sky-l:#e5f1fa; --rose:#c94a4a; --rose-l:#fbe9e9; --amber:#d48a00; --amber-l:#fff1d6;
+  --ink:#1d2a22; --muted:#5d6b62; --line:#d8e2db; --bg:#f6faf7; --card:#fff; --purple:#6b4fa0; --purple-l:#f0ebf8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Nunito,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:17px;line-height:1.6}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.top{max-width:960px;margin:0 auto;padding:10px 14px 6px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:18px;color:var(--leaf-d);white-space:nowrap}
+.brand span{color:var(--sun)}
+.prog{flex:1;min-width:200px}
+.prog .bar{height:10px;background:#e9efe9;border-radius:99px;overflow:hidden;position:relative}
+.prog .fill{position:absolute;left:0;top:0;bottom:0;background:#9fd3ae;border-radius:99px;transition:width .3s}
+.prog .fill2{position:absolute;left:0;top:0;bottom:0;background:var(--leaf);border-radius:99px;transition:width .3s}
+.prog .lbl{font-size:13px;color:var(--muted);margin-top:2px}
+nav.tabs{max-width:960px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:4px 14px 10px;scrollbar-width:thin}
+nav.tabs button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:14px;font-weight:700;padding:6px 12px;border-radius:99px;cursor:pointer}
+nav.tabs button:hover{border-color:var(--leaf)}
+nav.tabs button.on{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+nav.tabs button.done{box-shadow:inset 0 -3px 0 #9fd3ae}
+main{max-width:860px;margin:0 auto;padding:18px 14px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px;box-shadow:0 2px 10px rgba(0,0,0,.03)}
+.tag{display:inline-block;background:var(--leaf-l);color:var(--leaf-d);font-weight:800;font-size:13px;padding:3px 10px;border-radius:99px;letter-spacing:.2px}
+h1{font-size:28px;line-height:1.25;margin:8px 0 14px}
+h2{font-size:21px;margin:26px 0 8px;color:var(--leaf-d)}
+h3{font-size:18px;margin:18px 0 6px}
+p{margin:8px 0}
+ul,ol{margin:6px 0 10px;padding-left:24px}
+li{margin:3px 0}
+.box{border-radius:14px;padding:12px 16px;margin:14px 0;border:1px solid}
+.box > :first-child{margin-top:0}.box > :last-child{margin-bottom:0}
+.box .bh{font-weight:800;display:block;margin-bottom:4px}
+.real{background:var(--sky-l);border-color:#bcd9ef}
+.real .bh{color:var(--sky)}
+.key{background:var(--sun-l);border-color:#f1d77d}
+.key .bh{color:#8a6400}
+.tip{background:var(--leaf-l);border-color:#b9dfc4}
+.tip .bh{color:var(--leaf-d)}
+.worked{background:var(--purple-l);border-color:#d5c9ea}
+.worked .bh{color:var(--purple)}
+.eq{font-size:18px;text-align:center;padding:8px 4px;font-weight:700;line-height:1.3}
+.arrow{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 6px;font-size:12px;font-weight:600;color:var(--muted);line-height:1.1}
+.arrow b{font-size:22px;color:var(--ink);line-height:.9}
+details.deep{border:1px dashed #9db8a6;border-radius:14px;padding:10px 16px;margin:16px 0;background:#fbfdfb}
+details.deep summary{cursor:pointer;font-weight:800;color:var(--leaf-d)}
+details.deep[open] summary{margin-bottom:6px}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15.5px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef5f0}
+.tablewrap{overflow-x:auto}
+.quiz{margin-top:26px;border-top:2px solid var(--line);padding-top:8px}
+.q{margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fcfdfc}
+.q .qt{font-weight:700;margin-bottom:8px}
+.opts{display:grid;gap:7px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:16px;background:#fff;border:2px solid var(--line);border-radius:11px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+.opt:hover:not([disabled]){border-color:var(--leaf)}
+.opt[disabled]{cursor:default}
+.opt.right{background:#e3f5e8;border-color:var(--leaf);font-weight:700}
+.opt.wrong{background:var(--rose-l);border-color:var(--rose)}
+.ex{margin-top:9px;padding:9px 12px;border-radius:10px;font-size:15.5px}
+.ex.ok{background:#e3f5e8}.ex.no{background:var(--rose-l)}
+.score{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--sun-l);font-weight:800;font-size:17px}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
+.btn{font:inherit;font-weight:800;font-size:15px;border:none;border-radius:11px;padding:10px 16px;cursor:pointer;background:var(--leaf);color:#fff}
+.btn:hover{background:var(--leaf-d)}
+.btn.ghost{background:#fff;color:var(--leaf-d);border:2px solid var(--leaf)}
+.btn.small{padding:6px 11px;font-size:14px}
+.btn.red{background:var(--rose)}
+.btn[disabled]{opacity:.5;cursor:default}
+a.lk,button.lk{color:var(--sky);font-weight:700;text-decoration:none;cursor:pointer;background:none;border:none;font:inherit;font-weight:700;padding:0}
+a.lk:hover,button.lk:hover{text-decoration:underline}
+.road{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:12px 0}
+.road .st{flex:1 1 120px;background:var(--leaf-l);border:1px solid #b9dfc4;border-radius:12px;padding:8px 10px;font-size:14.5px}
+.road .st b{display:block;color:var(--leaf-d);font-size:13px}
+.road .ar{align-self:center;font-size:22px;color:var(--leaf);font-weight:800}
+.leafdia{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:12px 0;font-size:14.5px}
+.leafdia div{padding:6px 12px;display:flex;justify-content:space-between;gap:10px}
+.leafdia div span:last-child{color:#33463a;text-align:right}
+.l-cut{background:#fff9d9}.l-ue{background:#eef3ff}.l-pal{background:#c9ebcf;min-height:70px;align-items:center}
+.l-spo{background:#e3f6e6;min-height:70px;align-items:center;background-image:radial-gradient(circle,#fff 18%,transparent 19%);background-size:28px 28px}
+.l-vb{background:#f7e2cf}.l-le{background:#eef3ff}
+.pq{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:#fcfdfc}
+.pq .pl{font-weight:700}
+.pq .ans{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:#f2f8f3;border-left:4px solid var(--leaf)}
+.pq.open .ans{display:block}
+.ck{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;background:#fff}
+.ck .cb{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ck .cb button{font:inherit;font-size:13.5px;font-weight:700;border-radius:9px;padding:6px 9px;cursor:pointer;border:2px solid}
+.c0{border-color:var(--rose)!important;color:var(--rose);background:#fff}.c0.on{background:var(--rose);color:#fff}
+.c1{border-color:var(--amber)!important;color:var(--amber);background:#fff}.c1.on{background:var(--amber);color:#fff}
+.c2{border-color:var(--leaf)!important;color:var(--leaf);background:#fff}.c2.on{background:var(--leaf);color:#fff}
+.ck .rv{grid-column:1/-1;font-size:14.5px}
+@media (max-width:620px){.ck{grid-template-columns:1fr}.ck .cb{justify-content:flex-start}h1{font-size:24px}.card{padding:16px 14px}}
+.sec{margin:26px 0 8px;padding:10px 14px;border-radius:12px;background:var(--leaf-l)}
+.sec h2{margin:0}
+.sec p{margin:4px 0 0;font-size:15px;color:var(--muted)}
+.fq{margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.fq .qt{font-weight:700;margin-bottom:8px}
+.fq input[type=text],.fq textarea,.fq select{font:inherit;font-size:16px;border:2px solid var(--line);border-radius:9px;padding:6px 9px;background:#fff;color:var(--ink)}
+.fq input[type=text]{width:160px}
+.fq input.wide{width:260px;max-width:100%}
+.fq textarea{width:100%;min-height:70px}
+.fq select{max-width:100%}
+.fq .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.fq .res{margin-top:9px;padding:9px 12px;border-radius:10px;font-size:15.5px}
+.fq .res.ok{background:#e3f5e8}.fq .res.no{background:var(--rose-l)}.fq .res.mod{background:var(--sun-l)}
+.mk{float:right;font-size:13px;font-weight:800;color:var(--muted)}
+.fscore{position:sticky;top:96px;z-index:5;background:var(--sun-l);border:1px solid #f1d77d;border-radius:12px;padding:8px 14px;font-weight:800;margin-bottom:10px}
+.ok-t{color:var(--leaf-d);font-weight:800}.no-t{color:var(--rose);font-weight:800}
+.eqline{font-size:17px;font-weight:700;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.muted{color:var(--muted)}
+.center{text-align:center}
+.big{font-size:40px}
+.hint{font-size:14px;color:var(--muted)}
+.sumf td:nth-child(2){font-weight:700}
+.sumf .re{display:block;font-weight:600;color:var(--muted);font-size:14.5px;margin-top:2px}
+.sumf.hideq .sq{filter:blur(6px);cursor:pointer;user-select:none}
+.sumf.hideq .sq.show{filter:none}
+.sumg ul{margin:4px 0 0}.sumg li{margin:5px 0}
+.sumg .lk{font-size:13.5px;white-space:nowrap}
+.sumtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 4px}
+.home{background:#fff3e8;border-color:#f3cfa8}.home .bh{color:#a85a12}
+.warn{background:var(--rose-l);border-color:#efc2c2}.warn .bh{color:var(--rose)}
+.exp{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:18px 0;background:#fcfdfc;scroll-margin-top:110px}
+.exp h2{margin-top:10px}.exp h3{font-size:16.5px;color:var(--leaf-d)}
+.safe{background:#fff8ef;border-left:4px solid var(--amber);padding:8px 12px;border-radius:8px;font-size:15.5px}
+.book{background:#f3effa;border-color:#d5c9ea}.book .bh{color:var(--purple)}.book ul{margin-bottom:0}
+.pgtag{display:inline-block;font-size:12.5px;font-weight:700;color:var(--purple);background:#f3effa;border-radius:99px;padding:1px 8px;margin-left:4px}
+.figrow{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:10px 0}.figrow figure{flex:1 1 220px;margin:0;text-align:center;max-width:340px}.figrow figcaption{font-size:14px;font-weight:700;color:var(--muted);margin-top:-4px}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.15}
+.frac span:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+.frac span:last-child{padding:0 4px}
+@media (max-width:620px){.brand{white-space:normal;font-size:16px}}
+.stgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:12px 0}.stc{border:2px solid var(--c);border-radius:12px;padding:10px 12px;background:#fff}.stc b{display:block;color:var(--c);font-size:15px}.stc span{font-size:14px;color:#444}.sti{font-size:26px}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand">🔭 P9 Space physics <span>·</span> Learn &amp; Quiz</div>
+    <div class="prog">
+      <div class="bar"><div class="fill" id="pAns"></div><div class="fill2" id="pOk"></div></div>
+      <div class="lbl" id="pLbl">0 answered · 0 correct</div>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+</header>
+<main id="main"></main>
+<footer style="max-width:860px;margin:0 auto;padding:0 14px 40px;font-size:13px;line-height:1.5;color:#5d6b62;text-align:center">Personal study notes written to accompany the Cambridge IGCSE™ Combined and Co-ordinated Sciences coursebook. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment. Explanations, quizzes and diagrams are original; textbook figures and questions are referred to by number, not reproduced. Use alongside your own copy of the textbook.</footer>
+
+<script>
+/* =========================================================
+   Storage (safe)
+   ========================================================= */
+var KEY = 'p9-space-v1';
+var S = {q:{}, mist:{}, c:{}, f:{}, h:{}};
+function load(){ try{ var t = localStorage.getItem(KEY); if(t){ var o = JSON.parse(t); S.q=o.q||{}; S.mist=o.mist||{}; S.c=o.c||{}; S.f=o.f||{}; S.h=o.h||{}; } }catch(e){} }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+load();
+
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+/* Helpers for content */
+function real(t){ return '<div class="box real"><span class="bh">🌍 In real life</span>'+t+'</div>'; }
+function key(h,t){ return '<div class="box key"><span class="bh">🔑 '+h+'</span>'+t+'</div>'; }
+function tip(t){ return '<div class="box tip"><span class="bh">💡 Tip</span>'+t+'</div>'; }
+function worked(h,t){ return '<div class="box worked"><span class="bh">✏️ Worked example: '+h+'</span>'+t+'</div>'; }
+function deep(t){ return '<details class="deep"><summary>📘 Deeper notes</summary>'+t+'</details>'; }
+function L(n,txt){ return '<a class="lk" href="#lesson-'+n+'">'+(txt||('lesson '+n))+' →</a>'; }
+
+/* =========================================================
+   LESSONS
+   ========================================================= */
+/* Physics helpers */
+function fm(word, sym){ return '<div class="eq">'+word+(sym?'<br><span style="font-weight:600;color:var(--muted)">'+sym+'</span>':'')+'</div>'; }
+function units(t){ return '<p class="center hint" style="margin-top:0">'+t+'</p>'; }
+
+/* ---- shared drawing helpers ---- */
+var SVGF = 'font-family="Nunito,Arial,sans-serif"';
+function arrowHead(x,y,ang,col,sz){ sz=sz||8; var a=ang*Math.PI/180, c=Math.cos(a), s=Math.sin(a);
+  function P(px,py){ return (x+px*c-py*s).toFixed(1)+','+(y+px*s+py*c).toFixed(1); }
+  return '<polygon points="'+P(sz,0)+' '+P(-sz*0.7,-sz*0.7)+' '+P(-sz*0.7,sz*0.7)+'" fill="'+col+'"/>'; }
+function svgO(w,h,max,label){ return '<svg viewBox="0 0 '+w+' '+h+'" width="100%" style="max-width:'+max+'px;display:block;margin:10px auto" role="img" aria-label="'+label+'"><g '+SVGF+' font-size="13" fill="#333">'; }
+var SVGC='</g></svg>';
+function Tx(x,y,t,o){ o=o||{}; return '<text x="'+x+'" y="'+y+'"'+(o.a?' text-anchor="'+o.a+'"':'')+(o.w?' font-weight="'+o.w+'"':'')+(o.f?' fill="'+o.f+'"':'')+(o.s?' font-size="'+o.s+'"':'')+'>'+t+'</text>'; }
+function arw(x1,y1,x2,y2,col,w,dash){ w=w||2.4; var a=Math.atan2(y2-y1,x2-x1), sz=w*3.2, d=a*180/Math.PI;
+  var ex=x2-Math.cos(a)*sz*0.9, ey=y2-Math.sin(a)*sz*0.9;
+  return '<line x1="'+x1+'" y1="'+y1+'" x2="'+ex.toFixed(1)+'" y2="'+ey.toFixed(1)+'" stroke="'+col+'" stroke-width="'+w+'"'+(dash?' stroke-dasharray="5 4"':'')+'/>'+arrowHead(x2-Math.cos(a)*sz,y2-Math.sin(a)*sz,d,col,sz); }
+function dotC(x,y,r,col){ return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#fff" stroke="'+col+'" stroke-width="2.4"/><circle cx="'+x+'" cy="'+y+'" r="'+(r/3.2)+'" fill="'+col+'"/>'; }
+function crossC(x,y,r,col){ var k=r*0.55; return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#fff" stroke="'+col+'" stroke-width="2.4"/><path d="M '+(x-k)+' '+(y-k)+' L '+(x+k)+' '+(y+k)+' M '+(x+k)+' '+(y-k)+' L '+(x-k)+' '+(y+k)+'" stroke="'+col+'" stroke-width="2.4"/>'; }
+function pole(x,y,w,h,lab){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6" fill="'+(lab==='N'?'#c94a4a':'#2a7ab8')+'"/>'+Tx(x+w/2,y+h/2+9,lab,{a:'middle',w:800,f:'#fff',s:26}); }
+function figrow(items){ return '<div class="figrow">'+items.map(function(it){ return '<figure>'+it[0]+'<figcaption>'+it[1]+'</figcaption></figure>'; }).join('')+'</div>'; }
+var CR='#c94a4a', CG='#2f8f4e', CB='#2a7ab8', CP='#6b4fa0', CW='#b8732f';
+
+/* ================= P9 explanatory figures (own drawings) ================= */
+function dimH(x1,x2,y,t,col){ return arw((x1+x2)/2,y,x1,y,col,1.6)+arw((x1+x2)/2,y,x2,y,col,1.6)+Tx((x1+x2)/2,y-6,t,{a:'middle',s:12,w:800,f:col}); }
+var F_SOLAR = (function(){
+  var p=[['Mercury',4,'#9e9e9e'],['Venus',7,'#ffcc80'],['Earth',7,'#42a5f5'],['Mars',5,'#e57373'],['Jupiter',20,'#d7a86e'],['Saturn',17,'#e6c88c'],['Uranus',11,'#80deea'],['Neptune',11,'#5c6bc0']];
+  var s=svgO(480,190,480,'The Sun and the eight planets in order outwards: Mercury, Venus, Earth, Mars, then the asteroid belt, then Jupiter, Saturn, Uranus, Neptune. Sizes and distances not to scale.');
+  s+='<circle cx="-30" cy="90" r="80" fill="#fdd835"/>'+Tx(16,96,'Sun',{a:'middle',s:13,w:900});
+  var x=70; p.forEach(function(q,i){ if(i===4){ for(var k=0;k<18;k++) s+='<circle cx="'+(170+(k%3)*6)+'" cy="'+(40+k*6)+'" r="1.6" fill="#8d6e63"/>'; s+=Tx(176,160,'asteroid',{a:'middle',s:9.5,w:800})+Tx(176,171,'belt',{a:'middle',s:9.5,w:800}); x=210; }
+    s+='<circle cx="'+x+'" cy="90" r="'+q[1]+'" fill="'+q[2]+'"/>'+(q[0]==='Saturn'?'<ellipse cx="'+x+'" cy="90" rx="28" ry="6" fill="none" stroke="#bfa36a" stroke-width="2"/>':'')+Tx(x,i%2?136:52,q[0],{a:'middle',s:11,w:800}); x+= i<4?26:(q[1]*2+30); });
+  s+=Tx(240,184,'inner rocky planets · outer giant planets (not to scale)',{a:'middle',s:11,w:800,f:'#5d6b62'});
+  return s+SVGC;
+})();
+var F_SUNSPEC = (function(){
+  var s=svgO(440,150,440,'The Sun gives out about 50% infrared, 40% visible light and 10% ultraviolet. It is about 75% hydrogen and 24% helium.');
+  var segs=[['infrared ≈ 50%',50,'#e57373'],['visible ≈ 40%',40,'url(#vis9)'],['UV ≈ 10%',10,'#9575cd']], x=20;
+  s+='<defs><linearGradient id="vis9"><stop offset="0" stop-color="#e53935"/><stop offset=".33" stop-color="#fdd835"/><stop offset=".66" stop-color="#43a047"/><stop offset="1" stop-color="#8e24aa"/></linearGradient></defs>';
+  segs.forEach(function(g){ var w=g[1]*4; s+='<rect x="'+x+'" y="30" width="'+w+'" height="36" fill="'+g[2]+'"/>'+Tx(x+w/2,86,g[0],{a:'middle',s:11,w:800}); x+=w; });
+  s+=Tx(220,20,'What the Sun gives out',{a:'middle',s:12,w:900});
+  s+=Tx(220,120,'Made of: hydrogen ≈ 75% · helium ≈ 24% · other ≈ 1%',{a:'middle',s:12,w:800,f:'#1f6b38'});
+  s+=Tx(220,140,'core ≈ 15 000 000 K · surface ≈ 5800 K',{a:'middle',s:11,w:800});
+  return s+SVGC;
+})();
+var F_LY = (function(){
+  var s=svgO(460,170,460,'Light travel times: from the Sun to Earth about 8 minutes; to Proxima Centauri, the next nearest star, about 4.2 years; across the Milky Way about 100 000 years.');
+  [['Sun → Earth','≈ 8 minutes',50],['Sun → Neptune','≈ 4 hours',100],['to Proxima Centauri','≈ 4.2 years',170],['across the Milky Way','≈ 100 000 years',190]].forEach(function(r,i){ var y=24+i*34; s+=Tx(140,y+5,r[0],{a:'end',s:12,w:800})+arw(150,y,150+r[2],y,'#f9a825',3)+Tx(156+r[2],y+5,r[1],{s:12,w:800}); });
+  s+=Tx(230,164,'1 light-year = 9.5 × 10¹⁵ m (a DISTANCE, not a time)',{a:'middle',s:12,w:900,f:'#1f6b38'});
+  return s+SVGC;
+})();
+var F_ORBIT = (function(){
+  var s=svgO(440,240,440,'A planet in a circular orbit of radius r around the Sun. Gravity pulls it towards the Sun; it moves round the circumference 2πr in one orbital period T, so v = 2πr ÷ T.');
+  s+='<circle cx="160" cy="120" r="95" fill="none" stroke="#999" stroke-dasharray="5 4"/><circle cx="160" cy="120" r="22" fill="#fdd835"/>'+Tx(160,125,'Sun',{a:'middle',s:11,w:900});
+  s+='<line x1="160" y1="120" x2="255" y2="120" stroke="#555"/>'+Tx(208,112,'r',{a:'middle',s:14,w:900});
+  s+='<circle cx="255" cy="120" r="9" fill="#42a5f5"/>'+arw(255,120,255,60,CG,2.4)+Tx(262,72,'v',{s:14,w:900,f:CG})+arw(246,120,200,120,CR,2.4)+Tx(222,140,'gravity',{a:'middle',s:11,w:800,f:CR});
+  s+=Tx(340,100,'v = 2πr ÷ T',{a:'middle',s:16,w:900,f:'#1f6b38'})+Tx(340,124,'distance = circumference',{a:'middle',s:11,w:800})+Tx(340,140,'time = one orbit (period T)',{a:'middle',s:11,w:800});
+  return s+SVGC;
+})();
+var F_SPEEDS = (function(){
+  var d=[['Mercury',47.9],['Venus',35.0],['Earth',29.8],['Mars',24.1],['Jupiter',13.1],['Saturn',9.7],['Uranus',6.8],['Neptune',5.4]];
+  var s=svgO(440,250,440,'Average orbital speed falls with distance from the Sun: Mercury 47.9 km/s, Venus 35.0, Earth 29.8, Mars 24.1, Jupiter 13.1, Saturn 9.7, Uranus 6.8, Neptune 5.4.');
+  d.forEach(function(r,i){ var y=14+i*27; s+=Tx(80,y+15,r[0],{a:'end',s:12,w:800})+'<rect x="90" y="'+y+'" width="'+(r[1]*6)+'" height="20" rx="4" fill="#64b5f6"/>'+Tx(96+r[1]*6,y+15,r[1]+' km/s',{s:11,w:800}); });
+  s+=Tx(220,244,'further from the Sun → weaker gravity → slower orbit',{a:'middle',s:12,w:800,f:'#1f6b38'});
+  return s+SVGC;
+})();
+var F_LIFE = (function(){
+  function box(x,y,w,t,c){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="40" rx="10" fill="'+c+'" stroke="#999"/>'+Tx(x+w/2,y+25,t,{a:'middle',s:10,w:900}); }
+  var s=svgO(480,250,480,'Life cycle of stars: a molecular cloud collapses into a protostar, then a stable main-sequence star. Stars under about 8 solar masses become red giants, then white dwarfs with a planetary nebula. Bigger stars become red supergiants, explode as supernovae, then leave a neutron star or, if very massive, a black hole.');
+  s+=box(4,105,84,'gas & dust cloud','#eceff1')+box(104,105,72,'protostar','#ffe0b2')+box(192,105,82,'stable star','#fff59d');
+  s+=arw(88,125,102,125,'#555',2)+arw(176,125,190,125,'#555',2);
+  s+=arw(274,115,296,62,'#555',2)+arw(274,135,296,188,'#555',2)+Tx(270,84,'< 8 Suns',{a:'end',s:10.5,w:800})+Tx(270,176,'> 8 Suns',{a:'end',s:10.5,w:800});
+  s+=box(298,40,76,'red giant','#ffab91')+arw(374,60,388,60,'#555',2)+box(390,22,86,'white dwarf','#e3f2fd')+box(390,64,86,'planetary nebula','#e1bee7');
+  s+=box(298,168,82,'red supergiant','#ef9a9a')+arw(380,188,392,188,'#555',2)+box(394,168,82,'supernova','#ffcc80')+arw(420,208,410,214,'#555',1.6)+arw(410,200,370,214,'#555',1.6)+'<rect x="300" y="214" width="84" height="32" rx="10" fill="#cfd8dc" stroke="#999"/>'+Tx(342,234,'neutron star',{a:'middle',s:11,w:900})+'<rect x="392" y="214" width="84" height="32" rx="10" fill="#263238" stroke="#999"/>'+Tx(434,234,'black hole',{a:'middle',s:11,w:900,f:'#fff'});
+  s+=Tx(240,16,'the Sun will follow the top row',{a:'middle',s:11,w:800,f:'#1f6b38'});
+  return s+SVGC;
+})();
+var F_GALAXY = (function(){
+  var s=svgO(400,240,400,'The Milky Way is a spiral galaxy about 100 000 light-years across, with a central bulge and spiral arms. Our Solar System is about two-thirds of the way out along one arm, about 30 000 light-years from the centre.');
+  var cx=200, cy=120; s+='<ellipse cx="'+cx+'" cy="'+cy+'" rx="24" ry="18" fill="#fff59d"/>';
+  for(var arm=0;arm<2;arm++){ var p=''; for(var t=0;t<=3.2;t+=0.1){ var r=20+t*30, a=t+arm*Math.PI; p+=(t===0?'M ':' L ')+(cx+r*Math.cos(a)).toFixed(1)+' '+(cy+r*Math.sin(a)*0.75).toFixed(1); } s+='<path d="'+p+'" fill="none" stroke="#90caf9" stroke-width="14" stroke-linecap="round" opacity=".7"/>'; }
+  var a=2.4, r=20+2.4*30; var sx=cx+r*Math.cos(a), sy=cy+r*Math.sin(a)*0.75; s+='<circle cx="'+sx.toFixed(1)+'" cy="'+sy.toFixed(1)+'" r="5" fill="'+CR+'"/>'+Tx(sx-10,sy+20,'Solar System',{a:'middle',s:11,w:900,f:CR});
+  s+=dimH(30,370,226,'about 100 000 light-years','#555');
+  return s+SVGC;
+})();
+var F_REDSHIFT = (function(){
+  var s=svgO(440,150,440,'Red-shift: light from distant galaxies has longer wavelengths (lower frequency) than expected, shifted towards the red end. The further the galaxy, the bigger the shift, so the Universe is expanding.');
+  s+='<defs><linearGradient id="sp9"><stop offset="0" stop-color="#8e24aa"/><stop offset=".33" stop-color="#1e88e5"/><stop offset=".55" stop-color="#43a047"/><stop offset=".75" stop-color="#fdd835"/><stop offset="1" stop-color="#e53935"/></linearGradient></defs>';
+  s+='<rect x="40" y="30" width="360" height="26" fill="url(#sp9)"/><rect x="40" y="82" width="360" height="26" fill="url(#sp9)"/>';
+  [130,210,300].forEach(function(x){ s+='<line x1="'+x+'" y1="30" x2="'+x+'" y2="56" stroke="#111" stroke-width="3"/><line x1="'+(x+40)+'" y1="82" x2="'+(x+40)+'" y2="108" stroke="#111" stroke-width="3"/>'; });
+  s+=Tx(36,48,'lab',{a:'end',s:11,w:800})+Tx(36,100,'galaxy',{a:'end',s:11,w:800})+arw(240,124,300,124,CR,2.2)+Tx(220,140,'lines shifted towards red = moving away',{a:'middle',s:11,w:800,f:CR});
+  return s+SVGC;
+})();
+var F_GEO = (function(){
+  var s=svgO(280,280,260,'An old model of the Solar System with the Earth at the centre and the Moon, Mercury, Venus, Sun, Mars, Jupiter and Saturn on circles around it.');
+  var names=['Moon','Mercury','Venus','Sun','Mars','Jupiter','Saturn'];
+  names.forEach(function(n,i){ var r=28+i*17; s+='<circle cx="140" cy="140" r="'+r+'" fill="none" stroke="#bbb"/>'; var a=-0.6-i*0.7; s+='<circle cx="'+(140+r*Math.cos(a)).toFixed(1)+'" cy="'+(140+r*Math.sin(a)).toFixed(1)+'" r="'+(n==='Sun'?8:4)+'" fill="'+(n==='Sun'?'#fdd835':'#90a4ae')+'"/>'+Tx((140+r*Math.cos(a)).toFixed(1),(140+r*Math.sin(a)-8).toFixed(1),n,{a:'middle',s:9.5,w:800}); });
+  s+='<circle cx="140" cy="140" r="12" fill="#42a5f5"/>'+Tx(140,144,'Earth',{a:'middle',s:9,w:900,f:'#fff'});
+  return s+SVGC;
+})();
+
+/* =========================================================
+   LESSONS (P9 Space physics)
+   ========================================================= */
+var LESSONS = [
+/* ---------- 1 ---------- */
+{ code:'P9.01', title:'The Solar System',
+  html:
+  real('<p>India’s Chandrayaan-3 landed near the Moon’s south pole in 2023, and Mangalyaan reached Mars orbit in 2014 on its first attempt. To plan journeys like these, scientists need to know exactly what is in our Solar System and how it moves.</p>')+
+  '<p>The <b>Solar System</b> is the Sun (our star) and everything that orbits it:</p>'+
+  F_SOLAR+
+  '<ul><li><b>Eight planets</b>, in order from the Sun: <b>M</b>ercury, <b>V</b>enus, <b>E</b>arth, <b>M</b>ars, <b>J</b>upiter, <b>S</b>aturn, <b>U</b>ranus, <b>N</b>eptune. (Memory aid: <i>My Very Educated Mother Just Served Us Noodles</i>.) The four inner planets are small and rocky; the four outer ones are giants made mostly of gas and ice.</li><li><b>Minor (dwarf) planets</b> such as Pluto and Eris.</li><li><b>Moons</b> orbiting planets and dwarf planets.</li><li>Millions of <b>asteroids</b>: rocky objects smaller than planets, mostly in the <b>asteroid belt</b> between Mars and Jupiter.</li><li><b>Comets</b>: lumps of ice and dust on long, stretched-out orbits.</li></ul>'+
+  key('What makes a planet?','<p>A planet must: (1) <b>orbit the Sun</b>; (2) have enough mass for gravity to pull it into a <b>sphere</b>; (3) have <b>cleared</b> other similar-sized objects from near its orbit. Pluto fails rule 3, so since 2006 it has been a <b>dwarf planet</b>.</p>')+
+  tip('<p>Learn the order with the memory sentence, and remember the asteroid belt sits between <b>Mars</b> and <b>Jupiter</b>.</p>')+
+  deep('<ul><li>A large asteroid hitting the Earth about 66 million years ago is thought to have wiped out the dinosaurs, throwing up enough dust to block sunlight for over a year.</li></ul>'),
+  quiz:[
+   {q:'How many planets are in the Solar System?', o:['7','8','9','10'], a:1, e:'Eight; Pluto is now a dwarf planet.'},
+   {q:'Where is the asteroid belt?', o:['Between Earth and Mars','Between Mars and Jupiter','Beyond Neptune','Around the Sun’s surface'], a:1, e:'Between Mars and Jupiter.'},
+   {q:'Why is Pluto not a full planet?', o:['It doesn’t orbit the Sun','It isn’t round','It hasn’t cleared its orbit of similar-sized objects','It is too hot'], a:2, e:'Eris and other objects share its region.'},
+   {q:'Which planet is furthest from the Sun?', o:['Uranus','Saturn','Neptune','Jupiter'], a:2, e:'Neptune.'}
+  ]},
+/* ---------- 2 ---------- */
+{ code:'P9.02', title:'The Sun as a star',
+  html:
+  real('<p>India’s Aditya-L1 spacecraft, launched in 2023, sits 1.5 million km from Earth to study the Sun non-stop. The Sun looks huge only because it’s close: among the stars, it is an ordinary, medium-sized star.</p>')+
+  F_SUNSPEC+
+  '<ul><li>The Sun is about <b>75% hydrogen</b> and <b>24% helium</b>, plus about 1% other elements.</li><li>It gives out mostly <b>infrared</b> (about 50%), <b>visible light</b> (about 40%) and <b>ultraviolet</b> (about 10%). The ozone layer absorbs most of the harmful UV.</li><li>It contains more than <b>99.8%</b> of all the mass in the Solar System, so its <b>gravitational field</b> is by far the strongest.</li><li>Earth is about 150 million km away, in the <b>habitable zone</b>, where water can be liquid.</li></ul>'+
+  key('What powers the Sun?','<p>Stable stars like the Sun are powered by <b>nuclear fusion</b> (thermonuclear fusion) of <b>hydrogen into helium</b> in the core. It is so hot inside (about 15 million K) that matter is a <b>plasma</b> of ions and electrons.</p>')+
+  tip('<p>The Sun is <b>not burning</b> like a fire: there’s no oxygen. Always say “nuclear fusion of hydrogen”.</p>'),
+  quiz:[
+   {q:'What two elements is the Sun mainly made of?', o:['Oxygen and carbon','Hydrogen and helium','Iron and nickel','Nitrogen and oxygen'], a:1, e:'About 75% hydrogen, 24% helium.'},
+   {q:'What process makes the Sun shine?', o:['Burning gas','Nuclear fission','Nuclear fusion of hydrogen','Chemical reactions'], a:2, e:'Thermonuclear fusion.'},
+   {q:'Which radiation does the Sun give out most of?', o:['X-rays','Infrared','Radio waves','Gamma rays'], a:1, e:'About half is infrared.'},
+   {q:'Why does the Sun have the strongest gravitational field in the Solar System?', o:['It is the hottest','It has by far the most mass','It is in the middle','It spins fastest'], a:1, e:'Gravity depends on mass.'}
+  ]},
+/* ---------- 3 ---------- */
+{ code:'P9.02', title:'Distances in space',
+  html:
+  real('<p>When you look at a star at night, you are seeing light that left it years ago. If a star 100 light-years away exploded today, nobody on Earth would see it for another 100 years.</p>')+
+  key('Light-year','<p>A <b>light-year</b> is the <b>distance</b> light travels through space in <b>one year</b> (not a time!).</p>'+fm('1 light-year = 3 × 10⁸ m/s × 365.25 × 24 × 3600 s ≈ 9.5 × 10¹⁵ m'))+
+  F_LY+
+  worked('light from the Sun to Mars','<p>Mars is 228 million km (2.28 × 10¹¹ m) from the Sun. How long does sunlight take to get there?</p><p>t = d ÷ v = 2.28 × 10¹¹ ÷ 3 × 10⁸ = <b>760 s</b> (about 12.7 minutes)</p>')+
+  worked('how far is the Sun?','<p>Sunlight takes 8 minutes (480 s) to reach Earth.</p><p>d = v × t = 3 × 10⁸ × 480 = 1.44 × 10¹¹ m ≈ <b>150 million km</b></p>')+
+  '<p>Scales in space: <b>galaxies</b> are much further apart than <b>stars</b>, and stars are much further apart than the <b>planets</b> around them. The next nearest star, Proxima Centauri, is about 4.2 light-years away: thousands of times further than Pluto.</p>'+
+  tip('<p>Use speed = distance ÷ time, with the speed of light 3 × 10⁸ m/s. Change km to m (× 1000) first.</p>'),
+  quiz:[
+   {q:'What is a light-year?', o:['A unit of time','The distance light travels in one year','The age of a star','The time for Earth to orbit the Sun'], a:1, e:'It’s a distance.'},
+   {q:'How long does sunlight take to reach Earth?', o:['8 seconds','8 minutes','8 hours','8 days'], a:1, e:'About 8 minutes 20 seconds.'},
+   {q:'Jupiter is 7.8 × 10¹¹ m from the Sun. How long does sunlight take to reach it?', o:['26 s','260 s','2600 s','26 000 s'], a:2, e:'7.8 × 10¹¹ ÷ 3 × 10⁸ = 2600 s (about 43 minutes).'},
+   {q:'Which list is in order of increasing distance?', o:['planets to Sun, stars apart, galaxies apart','galaxies, stars, planets','stars, planets, galaxies','all similar'], a:0, e:'Galaxies are separated by the biggest distances.'}
+  ]},
+/* ---------- 4 ---------- */
+{ code:'P9.02', title:'Gravity and orbital speed',
+  html:
+  real('<p>Mercury rushes round the Sun in just 88 days at nearly 48 km/s. Neptune crawls along at about 5 km/s and takes 165 years. The difference is gravity: it gets weaker further from the Sun.</p>')+
+  '<p>All the planets, dwarf planets, asteroids and comets are held in their orbits by the <b>gravitational attraction of the Sun</b>.</p>'+
+  F_ORBIT+
+  key('Orbital speed',fm('average orbital speed = 2π × average orbital radius ÷ orbital period','v = 2πr ÷ T')+units('r = average distance from the Sun; T = time for one orbit; give v in km/s or m/s'))+
+  worked('Jupiter’s orbital speed','<p>Jupiter: r = 778 million km = 7.78 × 10⁸ km; T = 12 years</p><p>T in seconds = 12 × 365.25 × 24 × 3600 = 3.79 × 10⁸ s</p><p>v = 2πr ÷ T = 2 × 3.14 × 7.78 × 10⁸ ÷ 3.79 × 10⁸ = <b>12.9 km/s</b></p><p class="hint">The table below gives 13.1 km/s because Jupiter’s period is really 11.9 years, not exactly 12.</p>')+
+  F_SPEEDS+
+  '<p>Like magnetism and static electricity, gravity gets <b>weaker with distance</b>. So planets further from the Sun feel a weaker pull and move more <b>slowly</b>, as well as having further to go, so their years are much longer.</p>'+
+  tip('<p>Change the period into <b>seconds</b>, and keep r in km if you want the answer in km/s.</p>'),
+  quiz:[
+   {q:'What keeps the planets in orbit around the Sun?', o:['Magnetism','Air resistance','The Sun’s gravity','Friction'], a:2, e:'Gravitational attraction.'},
+   {q:'Which is the equation for orbital speed?', o:['v = πr ÷ T','v = 2πr ÷ T','v = r ÷ 2πT','v = 2πT ÷ r'], a:1, e:'Distance (circumference) ÷ time.'},
+   {q:'Which planet has the highest orbital speed?', o:['Mercury','Earth','Jupiter','Neptune'], a:0, e:'Closest to the Sun, strongest pull.'},
+   {q:'As distance from the Sun increases, orbital speed…', o:['increases','decreases','stays the same','becomes zero'], a:1, e:'Weaker gravity, slower orbit.'}
+  ]},
+/* ---------- 5 ---------- */
+{ code:'P9.03', title:'The life cycle of stars',
+  html:
+  real('<p>In 1054, astronomers in China recorded a “guest star” so bright it could be seen in daylight for weeks. It was a supernova; today we see the glowing Crab Nebula where it exploded, with a neutron star spinning at its centre.</p>')+
+  F_LIFE+
+  '<h2>Birth</h2><ol><li>Stars form in huge clouds of gas and dust (<b>molecular clouds</b> or nebulae).</li><li><b>Gravity</b> pulls the gas together. Gravitational potential energy → kinetic energy → thermal energy, so it heats up, forming a hot, spinning <b>protostar</b>.</li><li>When the core is hot enough, <b>nuclear fusion</b> starts. The outward push from the fusion energy <b>balances</b> the inward pull of gravity: a <b>stable star</b> (main sequence). The Sun is about 4.6 billion years old, about halfway through this stage.</li></ol>'+
+  '<h2>Death: it depends on mass</h2>'+
+  '<div class="tablewrap"><table><tr><th>Stars like the Sun (less than about 8 solar masses)</th><th>Massive stars (more than about 8 solar masses)</th></tr><tr><td>hydrogen runs out → swells into a <b>red giant</b></td><td>swells into a <b>red supergiant</b></td></tr><tr><td>outer layers drift away as a <b>planetary nebula</b>; the hot core is left as a <b>white dwarf</b></td><td>explodes as a <b>supernova</b></td></tr><tr><td></td><td>the core becomes a <b>neutron star</b>, or if very massive, a <b>black hole</b></td></tr></table></div>'+
+  key('Cosmic recycling','<p>A supernova throws its material into space as a <b>nebula</b>, which can form new stars and planets. The heaviest elements are made only in supernovae, so some atoms in your body were made in a star that exploded long ago.</p>')+
+  tip('<p>Learn the two paths as two chains: <b>red giant → white dwarf</b> (small); <b>red supergiant → supernova → neutron star / black hole</b> (big).</p>'),
+  quiz:[
+   {q:'What causes a protostar to heat up?', o:['Burning','Gravity pulling gas together, turning GPE into thermal energy','Radioactive decay','Light from other stars'], a:1, e:'Collapse releases energy.'},
+   {q:'What will the Sun become after its red giant stage?', o:['Black hole','Neutron star','White dwarf','Supernova'], a:2, e:'A small star ends as a white dwarf (with a planetary nebula).'},
+   {q:'What makes a star stable?', o:['It stops fusion','Outward force from fusion balances gravity','It has no gravity','It is very cold'], a:1, e:'Forces in balance.'},
+   {q:'A very massive star explodes. What is this called?', o:['Red giant','Planetary nebula','Supernova','Protostar'], a:2, e:'It may leave a neutron star or black hole.'}
+  ]},
+/* ---------- 6 ---------- */
+{ code:'P9.04', title:'Galaxies and the Big Bang',
+  html:
+  real('<p>From a dark place away from city lights, like the hills of Coorg or the Rann of Kutch, you can see the Milky Way as a faint glowing band across the sky. That band is the light of billions of distant stars in our own galaxy, seen edge-on.</p>')+
+  '<p><b>Gravity</b> pulls stars together into huge groups called <b>galaxies</b>. Our Sun is one of about 200 billion stars in the <b>Milky Way</b>, a <b>spiral galaxy</b> about <b>100 000 light-years</b> across.</p>'+
+  F_GALAXY+
+  '<p>The Milky Way is just one of <b>billions of galaxies</b> in the Universe. Andromeda is the nearest large spiral galaxy.</p>'+
+  '<h2>Red-shift and the expanding Universe</h2>'+
+  F_REDSHIFT+
+  '<p>An ambulance siren sounds lower in pitch as it drives away. Light from distant galaxies is shifted the same way, to <b>longer wavelengths</b> (towards red): this is <b>red-shift</b>. It shows the galaxies are <b>moving away</b> from us, and the <b>furthest</b> galaxies are moving away <b>fastest</b>.</p>'+
+  key('The Big Bang Theory','<ul><li>All the matter of the Universe was once squeezed into a single point of extremely high <b>density and temperature</b>.</li><li>It <b>expanded rapidly</b> from that point and is <b>still expanding</b>.</li><li>The Universe is about <b>13.8 billion years</b> old.</li></ul><p>Evidence: <b>red-shift</b> of galaxies, and the <b>cosmic microwave background radiation</b> left over from the early Universe (discovered in 1964).</p>')+
+  tip('<p>Galaxies are moving away from <b>each other</b>, not just from us: space itself is stretching, like dots drawn on a balloon being blown up.</p>'),
+  quiz:[
+   {q:'What is a galaxy?', o:['A planet with moons','A huge group of stars held together by gravity','A cloud of gas','A type of comet'], a:1, e:'Billions of stars bound by gravity.'},
+   {q:'What is the name of our galaxy?', o:['Andromeda','The Milky Way','The Crab Nebula','Proxima'], a:1, e:'The Milky Way, a spiral galaxy.'},
+   {q:'What does the red-shift of distant galaxies tell us?', o:['They are getting hotter','They are moving away from us','They are made of iron','They are moving closer'], a:1, e:'Evidence of an expanding Universe.'},
+   {q:'About how old is the Universe?', o:['4.6 billion years','13.8 billion years','100 000 years','4.2 light-years'], a:1, e:'About 13.8 billion years.'}
+  ]}
+];
+
+var INTRO_QUIZ = [
+  {q:'What is the Sun?', o:['A planet','A star','A galaxy','A comet'], a:1, e:'Our nearest star.'},
+  {q:'What is a light-year a unit of?', o:['Time','Distance','Brightness','Speed'], a:1, e:'Distance light travels in a year.'},
+  {q:'What holds the planets in their orbits?', o:['Magnetism','Gravity','Electric charge','Air'], a:1, e:'The Sun’s gravity.'}
+];
+
+var QB = {}; var QB_ORDER = [];
+function reg(prefix, arr, lesson){ arr.forEach(function(it,i){ var id = prefix+'-'+i; it.id=id; it.lesson=lesson; QB[id]=it; QB_ORDER.push(id); }); }
+reg('intro', INTRO_QUIZ, 0);
+LESSONS.forEach(function(l,i){ reg('L'+(i+1), l.quiz, i+1); });
+
+/* ================= P9: chapter settings ================= */
+var CH = { pq:'751' };
+var BOOK = {
+ 1:[['P9.01',742,'the Sun and the eight planets (Science in context: what makes a planet?)'],['P9.02',743,'the Solar System with a visiting comet'],['P9.03',743,'an asteroid impact']],
+ 2:[['','743–744','the Sun: what it is made of, the radiation it gives out and what powers it']],
+ 3:[['','744','light-years and light travel times']],
+ 4:[['P9.04',745,'a circular orbit and its radius'],['','745','Worked example P9.01: orbital speed of the Earth'],['','745','Table P9.01: orbital radius, period and speed of each planet']],
+ 5:[['P9.05',746,'the life cycles of stars of different masses'],['P9.06',747,'a planetary nebula with a white dwarf'],['P9.07',747,'the Crab Nebula, left by a supernova']],
+ 6:[['P9.08',748,'a sketch of the Milky Way and where the Solar System is'],['P9.09',748,'the Andromeda Galaxy'],['P9.10',749,'the radio telescope that detected the microwave background']]
+};
+var PQ_PAGE = {1:751,2:751,3:751,4:751,5:751,6:751};
+
+var SHOP = [
+ {i:'A ball of string (about 30 m) or a measuring tape, and coloured paper', w:'Lesson 1', s:'Stationery or hardware shop'},
+ {i:'An old CD or DVD', w:'Lesson 2', s:'At home'},
+ {i:'A TV or AC remote control and a phone camera', w:'Lesson 2', s:'At home'},
+ {i:'A calculator and a notebook', w:'Lessons 3, 4', s:'At home'},
+ {i:'A marble and a large round bowl (a salad bowl or kadai, cold)', w:'Lesson 4', s:'At home'},
+ {i:'Index cards or chart paper and coloured pens', w:'Lesson 5', s:'Stationery shop'},
+ {i:'A round balloon and a marker pen', w:'Lesson 6', s:'Stationery or party shop'}
+];
+var HOME = [
+ {l:1, t:'Walk the Solar System', time:'30 min',
+  need:['About 30 m of string or a measuring tape','Coloured paper labels','A long corridor, terrace or park'],
+  steps:['Use the scale 1 m = 150 million km (so Earth is 1 m from the Sun).','Mark the Sun at one end. Then mark: Mercury 0.4 m, Venus 0.7 m, Earth 1 m, Mars 1.5 m, Jupiter 5.2 m, Saturn 9.5 m, Uranus 19 m, Neptune 30 m.','Put a sprinkle of paper bits between Mars and Jupiter for the asteroid belt.','Walk from the Sun to Neptune. Where are most of the planets bunched up?'],
+  see:'The four inner planets fit in the first 1.5 m; the giants are spread out over 30 m. On this scale the nearest star would be about 270 km away, roughly Bengaluru to Chennai!',
+  idea:'The order and spacing of the planets (Lesson 1).',
+  safe:'Do this indoors or in a safe park, away from roads.'},
+ {l:2, t:'Splitting light and seeing infrared', time:'15 min',
+  need:['An old CD or DVD','A torch or a white LED lamp','A TV or AC remote','A phone camera'],
+  steps:['Shine the torch onto the shiny side of the CD and tilt it until you see a rainbow on a wall: white light is made of many colours.','Point the remote at your phone camera (front cameras often work best) and press a button. Watch the screen.','Look at the remote with your eyes only: can you see anything?','Write down which part of the Sun’s output each test shows.'],
+  see:'The CD makes a rainbow (visible light). The phone camera shows the remote’s bulb flashing, but your eyes can’t see it: that’s infrared.',
+  idea:'The Sun gives out visible light, infrared and UV (Lesson 2).',
+  safe:'<b>Never</b> look at the Sun, even with a CD, sunglasses or a camera. Use a torch instead.'},
+ {l:3, t:'Light-minutes strip', time:'20 min',
+  need:['A calculator','A long strip of paper','A ruler'],
+  steps:['Use the orbital radii in your book’s Table P9.01 (page 745).','For each planet work out time = distance ÷ speed of light. Change million km to m first (× 10⁹), and use 3 × 10⁸ m/s.','Change each answer into minutes.','Draw a timeline strip from 0 to 250 minutes and mark when sunlight reaches each planet.'],
+  see:'About 3 min for Mercury, 8 min for Earth, 43 min for Jupiter and about 4 hours for Neptune.',
+  idea:'Light travel times and the light-year (Lesson 3).',
+  safe:'No hazards.'},
+ {l:4, t:'Marble orbits in a bowl', time:'15 min',
+  need:['A marble','A large round bowl (cold, on the floor or a table)'],
+  steps:['Flick the marble so it rolls round and round near the rim of the bowl.','Count how many laps it does in 5 seconds.','Now try to make it roll round lower down, near the bottom. Count again.','Compare: where is it faster, and where does each lap take less time?'],
+  see:'Near the bottom (like planets close to the Sun) the marble goes round faster and each lap is shorter. Near the rim it is slower.',
+  idea:'Planets closer to the Sun move faster and have shorter years (Lesson 4). (The bowl is only a model: in space nothing rolls.)',
+  safe:'Pick up the marble afterwards so no one slips on it; keep it away from small children.'},
+ {l:5, t:'Star life-cycle cards', time:'20 min',
+  need:['Index cards or chart paper','Coloured pens'],
+  steps:['Make one card for each stage: gas and dust cloud, protostar, stable star, red giant, white dwarf, planetary nebula, red supergiant, supernova, neutron star, black hole.','On the back of each, write one fact (what happens, which force or energy change).','Shuffle them and lay out the two paths: a star like the Sun, and a star more than 8 times its mass.','Time yourself and try to beat your time.'],
+  see:'Two chains that start the same way and split after the stable-star stage.',
+  idea:'The life cycle of stars depends on mass (Lesson 5).',
+  safe:'No hazards.'},
+ {l:6, t:'Balloon Universe', time:'15 min',
+  need:['A round balloon','A marker pen','A piece of string and a ruler'],
+  steps:['Blow the balloon up a little. Draw 5 dots on it and label them A to E (galaxies).','Use the string to measure the distance from A to each other dot. Write them down.','Blow the balloon up more and measure again.','Which dots moved away from A the most?'],
+  see:'Every dot moves away from every other dot. The dots that were furthest from A moved away the most, just like distant galaxies with the biggest red-shift.',
+  idea:'The expanding Universe and red-shift (Lesson 6).',
+  safe:'Don’t over-inflate the balloon. Keep broken balloon pieces away from small children (choking risk).'}
+];
+var HOME_SAFETY = '<ul><li><b>Never look at the Sun</b>, directly or through anything (sunglasses, a CD, binoculars, a phone camera). It can damage your eyes permanently.</li><li>Do the string model away from roads and stairs.</li><li>Keep marbles and balloon pieces away from small children.</li></ul>';
+
+/* =========================================================
+   PRACTICE QUESTIONS (own-words labels and answers)
+   ========================================================= */
+var PQ_IN = [];
+var PQ_END = [
+ {n:'Q1', l:'Pick the force that keeps the planets in orbit round the Sun (multiple choice).', m:1, a:'<p><b>D: gravity.</b></p>', r:[4]},
+ {n:'Q2', l:'Pick why stars give out energy (multiple choice).', m:1, a:'<p><b>B: nuclear fusion is taking place inside the star.</b> Stars are not burning: there is no oxygen.</p>', r:[2]},
+ {n:'Q3a', l:'State the quantity measured in light-years.', m:1, a:'<p><b>Distance.</b></p>', r:[3]},
+ {n:'Q3b', l:'Define a light-year.', m:1, a:'<p>The <b>distance</b> travelled by light (in a vacuum) in <b>one year</b> (≈ 9.5 × 10¹⁵ m).</p>', r:[3]},
+ {n:'Q3c', l:'Explain why the light-year suits space physics.', m:1, a:'<p>Distances in space are <b>so huge</b> that metres or kilometres give enormous, awkward numbers; light-years keep the numbers small and easy to compare.</p>', r:[3]},
+ {n:'Q4a–b', f:F_GEO, l:'Give one difference and one similarity between an old Earth-centred model and what we know now.', m:2, a:'<p>a (difference, any one): the <b>Earth is at the centre</b>, not the Sun ✔; the Sun is shown orbiting the Earth; Uranus and Neptune are missing.</p><p>b (similarity, any one): the planets move in (roughly circular) <b>orbits</b> ✔; the Moon orbits the Earth; Mercury and Venus are shown closer in than Mars, Jupiter and Saturn.</p><p class="hint">The sketch above is my own version of the kind of model in the book.</p>', r:[1]},
+ {n:'Q4c', l:'Calculate how long light takes to go from the Sun to Mars.', m:3, a:'<p>d = 228 million km = 2.28 × 10¹¹ m ✔</p><p>t = d ÷ v = 2.28 × 10¹¹ ÷ 3 × 10⁸ ✔</p><p>t = <b>760 s</b> (about 12.7 minutes) ✔</p>', r:[3]},
+ {n:'Q5', l:'Name a large group of stars, the force holding it together, and the group that includes our Solar System.', m:3, a:'<p>a: a <b>galaxy</b> ✔</p><p>b: <b>gravity</b> ✔</p><p>c: the <b>Milky Way</b> ✔</p>', r:[6]},
+ {n:'Q6', l:'Describe the life cycle of the Sun from its formation until it runs out of fuel.', m:4, a:'<ul><li>Formed from a cloud of <b>gas and dust</b> (molecular cloud / nebula) ✔</li><li><b>Gravity</b> pulled the gas together; it heated up to form a <b>protostar</b> ✔</li><li>When hot enough, <b>nuclear fusion</b> of hydrogen into helium began ✔</li><li>It became a <b>stable star</b>: outward force from fusion balances inward gravity; it stays like this until the hydrogen runs out ✔</li></ul><p class="hint">For extra detail: afterwards it will swell into a red giant, then leave a white dwarf and a planetary nebula.</p>', r:[5]}
+];
+
+/* =========================================================
+   CHECKLIST (reworded)
+   ========================================================= */
+var CHECK = [
+ {t:'I can name the different types of object that orbit the Sun.', r:[1]},
+ {t:'I can work out how long light takes to travel from the Sun to a planet.', r:[3]},
+ {t:'I can name the force that keeps the planets in orbit.', r:[4]},
+ {t:'I can use v = 2πr ÷ T to calculate orbital speed.', r:[4]},
+ {t:'I can explain why the Sun has the strongest gravitational field in the Solar System.', r:[2]},
+ {t:'I can say what the Sun is made of.', r:[2]},
+ {t:'I can name the parts of the electromagnetic spectrum the Sun gives out.', r:[2]},
+ {t:'I can say what powers a stable star.', r:[2]},
+ {t:'I can say what a light-year is.', r:[3]},
+ {t:'I can describe how a protostar forms and becomes a stable star.', r:[5]},
+ {t:'I can describe the life cycle of a star like the Sun, naming each stage.', r:[5]},
+ {t:'I can describe the life cycle of a star more than 8 times the Sun’s mass, naming each stage.', r:[5]},
+ {t:'I can explain how supernovae help to form new stars.', r:[5]},
+ {t:'I can describe the Milky Way galaxy.', r:[6]},
+ {t:'I can state three things the Big Bang Theory tells us about the Universe.', r:[6]}
+];
+
+/* =========================================================
+   FINAL REVIEW
+   ========================================================= */
+var FINAL = [
+ { s:'A', title:'A. Multiple choice', ins:'Click the best answer. 1 mark each.', items:[
+   {id:'A1', t:'mcq', q:'Which planet is closest to the Sun?', o:['Venus','Mercury','Earth','Mars'], a:1, e:'Mercury.'},
+   {id:'A2', t:'mcq', q:'Which of these is a dwarf planet?', o:['Mars','Neptune','Eris','The Moon'], a:2, e:'Eris and Pluto are dwarf planets.'},
+   {id:'A3', t:'mcq', q:'Where does the Sun get its energy?', o:['Burning hydrogen with oxygen','Fusion of hydrogen nuclei into helium','Splitting uranium','Gravity alone'], a:1, e:'Thermonuclear fusion in the core.'},
+   {id:'A4', t:'mcq', q:'About what fraction of the Sun’s output is visible light?', o:['10%','25%','40%','90%'], a:2, e:'About 40%; about 50% is infrared, 10% UV.'},
+   {id:'A5', t:'mcq', q:'1 light-year is about…', o:['9.5 × 10¹⁵ m','3 × 10⁸ m','365 days','1.5 × 10¹¹ m'], a:0, e:'Distance light travels in a year.'},
+   {id:'A6', t:'mcq', q:'A star 30 times the mass of the Sun will probably end as…', o:['a white dwarf','a red giant','a black hole','a planetary nebula'], a:2, e:'Very massive stars: supernova, then a black hole.'},
+   {id:'A7', t:'mcq', q:'Which is evidence for the Big Bang?', o:['The asteroid belt','Red-shift of distant galaxies','Sunspots','The Moon’s phases'], a:1, e:'Also the cosmic microwave background.'},
+   {id:'A8', t:'mcq', q:'What shape is the Milky Way?', o:['A sphere','A spiral','A ring','A cube'], a:1, e:'A spiral galaxy with a central bulge.'}
+ ]},
+ { s:'B', title:'B. Key words and processes', ins:'Type the missing words, or match. 1 mark each (every part must be right).', items:[
+   {id:'B1', t:'blanks', q:'Complete the definition.', parts:['A light-year is the ',' that light travels in one ','.'], ans:[['distance'],['year']], show:'A light-year is the distance that light travels in one year.'},
+   {id:'B2', t:'blanks', q:'Complete the sentence about a stable star.', parts:['A star is stable when the outward force from ',' balances the inward pull of ','.'], ans:[['fusion','nuclear fusion'],['gravity']], show:'A star is stable when the outward force from fusion balances the inward pull of gravity.'},
+   {id:'B3', t:'match', q:'Match each object to its description.', left:['Asteroid','Comet','Moon','Galaxy'], right:['a rocky object smaller than a planet','a lump of ice and dust on a long orbit','a natural object orbiting a planet','billions of stars held together by gravity'], correct:[0,1,2,3]},
+   {id:'B4', t:'order', q:'Put the life of a star like the Sun in order (1 = first).', items:['Red giant','Protostar','White dwarf','Stable star','Gas and dust cloud'], correct:[4,2,5,3,1]},
+   {id:'B5', t:'order', q:'Order these by orbital speed, fastest first (1 = fastest).', items:['Jupiter','Mercury','Neptune','Earth'], correct:[3,1,4,2]}
+ ]},
+ { s:'C', title:'C. Calculations', ins:'Type a number only. Answers within 2% are accepted. 1 mark each. Speed of light = 3 × 10⁸ m/s.', items:[
+   {id:'C1', t:'num', q:'The Earth is 1.5 × 10¹¹ m from the Sun. How many seconds does sunlight take to reach us?', ans:500, unit:'s', w:'t = d ÷ v = 1.5 × 10¹¹ ÷ 3 × 10⁸ = <b>500 s</b>.'},
+   {id:'C2', t:'num', q:'Venus is 108 million km from the Sun. How long does sunlight take to reach it?', ans:360, unit:'s', w:'1.08 × 10¹¹ m ÷ 3 × 10⁸ = <b>360 s</b> (6 minutes).'},
+   {id:'C3', t:'num', q:'A moon orbits at radius 1.0 × 10⁶ km with a period of 2.0 × 10⁵ s. Find its orbital speed in km/s.', ans:31.4, unit:'km/s', w:'v = 2πr ÷ T = 2 × 3.14 × 1.0 × 10⁶ ÷ 2.0 × 10⁵ = <b>31.4 km/s</b>.'},
+   {id:'C4', t:'num', q:'Neptune: r = 4497 million km, T = 165 years (1 year = 3.16 × 10⁷ s). Find its orbital speed in km/s.', ans:5.42, unit:'km/s', w:'T = 165 × 3.16 × 10⁷ = 5.21 × 10⁹ s; v = 2π × 4.497 × 10⁹ ÷ 5.21 × 10⁹ = <b>5.4 km/s</b>.'},
+   {id:'C5', t:'num', q:'Sunlight takes 760 s to reach Mars. How far is Mars from the Sun, in millions of km?', ans:228, unit:'million km', w:'d = v × t = 3 × 10⁸ × 760 = 2.28 × 10¹¹ m = <b>228 million km</b>.'}
+ ]},
+ { s:'D', title:'D. Short answers', ins:'Type one word or term. Spelling must be close to the textbook’s. 1 mark each.', items:[
+   {id:'D1', t:'word', q:'The region of rocky objects between Mars and Jupiter.', acc:['asteroid belt','the asteroid belt','asteroids'], show:'asteroid belt'},
+   {id:'D2', t:'word', q:'The state of matter in the Sun’s hot core: ions and free electrons.', acc:['plasma'], show:'plasma'},
+   {id:'D3', t:'word', q:'A hot ball of gas forming from a collapsing cloud, before fusion starts.', acc:['protostar','a protostar'], show:'protostar'},
+   {id:'D4', t:'word', q:'The huge explosion at the end of a massive star’s life.', acc:['supernova'], show:'supernova'},
+   {id:'D5', t:'word', q:'The shift of light from distant galaxies to longer wavelengths.', acc:['red-shift','redshift','red shift'], show:'red-shift'},
+   {id:'D6', t:'word', q:'The galaxy that contains our Solar System.', acc:['milky way','the milky way'], show:'Milky Way'}
+ ]},
+ { s:'E', title:'E. Explain in one or two sentences', ins:'Write your answer, then click “Show model answer” and mark yourself honestly. 1 mark each.', items:[
+   {id:'E1', t:'explain', q:'Explain why Neptune moves more slowly in its orbit than Earth.', model:'Neptune is much further from the Sun, so the Sun’s gravitational pull on it is weaker, and it moves more slowly.', pts:['further from the Sun','weaker gravitational pull']},
+   {id:'E2', t:'explain', q:'Explain why we say some atoms in our bodies were made in stars.', model:'Heavy elements are made by fusion in stars and in supernovae; the explosion spreads them into a nebula, from which new stars and planets (like the Earth) formed.', pts:['elements made in stars/supernovae','spread into nebulae that form new stars and planets']},
+   {id:'E3', t:'explain', q:'Explain how red-shift supports the Big Bang Theory.', model:'Red-shift shows distant galaxies are moving away, and the furthest are moving fastest, so the Universe is expanding, as if it began from a single point.', pts:['galaxies moving away (further = faster)','Universe expanding from one point']}
+ ]}
+];
+var FIN_ITEMS = []; FINAL.forEach(function(sec){ sec.items.forEach(function(it){ it.sec=sec.s; FIN_ITEMS.push(it); }); });
+
+/* =========================================================
+   SUMMARY
+   ========================================================= */
+var SUMMARY = {
+ intro:'Everything to remember from the chapter on one page. Use “Hide the equations” to test yourself: cover, recall, then click to check.',
+ formulas:[
+  {n:'Orbital speed', eq:'v = 2πr ÷ T', re:'T = 2πr ÷ v &nbsp;·&nbsp; r = vT ÷ 2π', u:'r in km or m, T in s → v in km/s or m/s', r:[4]},
+  {n:'Light travel time', eq:'t = d ÷ c', re:'d = c × t', u:'c = 3 × 10⁸ m/s; d in m; t in s', r:[3]},
+  {n:'Light-year', eq:'1 ly = c × 1 year ≈ 9.5 × 10¹⁵ m', re:'a distance, not a time', u:'m', r:[3]}
+ ],
+ groups:[
+  {h:'🪐 The Solar System', items:[
+   {t:'Sun + 8 planets (Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune) + dwarf planets (Pluto, Eris) + moons + asteroids (belt between Mars and Jupiter) + comets.', r:[1]},
+   {t:'Gravity of the Sun keeps everything in orbit; it weakens with distance, so outer planets orbit more slowly.', r:[4]},
+   {t:'Sunlight reaches Earth in about 8 minutes.', r:[3]}
+  ]},
+  {h:'☀️ The Sun and stars', items:[
+   {t:'The Sun: ≈ 75% hydrogen, 24% helium; gives out ≈ 50% infrared, 40% visible, 10% UV; over 99.8% of the Solar System’s mass.', r:[2]},
+   {t:'Stable stars are powered by nuclear fusion of hydrogen into helium; fusion outward force balances gravity.', r:[2,5]},
+   {t:'Cloud → protostar (gravity, GPE → thermal) → stable star.', r:[5]},
+   {t:'Under 8 solar masses: red giant → white dwarf + planetary nebula. Over 8: red supergiant → supernova → neutron star or black hole.', r:[5]},
+   {t:'Supernovae make heavy elements and scatter them into nebulae that form new stars and planets.', r:[5]}
+  ]},
+  {h:'🌌 Galaxies and the Universe', items:[
+   {t:'Milky Way: a spiral galaxy, about 100 000 ly across; the Sun is about 30 000 ly from its centre.', r:[6]},
+   {t:'Galaxies show red-shift: they are moving away, the furthest fastest, so the Universe is expanding.', r:[6]},
+   {t:'Big Bang: the Universe began from a tiny, hot, dense point about 13.8 billion years ago and is still expanding. Evidence: red-shift and the cosmic microwave background.', r:[6]}
+  ]}
+ ],
+ words:[
+  {w:'Solar System', d:'The Sun and everything that orbits it.', r:[1]},
+  {w:'Asteroid', d:'A rocky object, smaller than a planet, orbiting the Sun.', r:[1]},
+  {w:'Comet', d:'A lump of ice and dust on a long, stretched orbit.', r:[1]},
+  {w:'Light-year', d:'The distance light travels in one year.', r:[3]},
+  {w:'Orbital period', d:'The time for one complete orbit.', r:[4]},
+  {w:'Protostar', d:'A hot, collapsing ball of gas before fusion starts.', r:[5]},
+  {w:'Supernova', d:'The explosion of a massive star.', r:[5]},
+  {w:'Galaxy', d:'Billions of stars held together by gravity.', r:[6]},
+  {w:'Red-shift', d:'Light from a receding galaxy shifted to longer wavelengths.', r:[6]}
+ ]
+};
+function pageStart(){
+  return '<span class="tag">Chapter P9 · pages 741–752</span><h1>How to use this page</h1>'+
+  '<p>Welcome! This page teaches you the whole <b>Space physics</b> chapter in <b>6 short lessons</b>. It covers the Solar System, the Sun, distances in space and light-years, orbital speed, the life cycle of stars, and galaxies and the Big Bang. Work through the tabs from left to right.</p>'+
+  '<h2>In each lesson</h2><ol><li><b>Read</b> the explanation. Key words are in <b>bold</b>.</li><li>Go through each <b>worked example</b> slowly, with a pencil. Try to cover the answer and do it yourself first.</li><li>Do the <b>quick quiz</b> at the bottom. When you get one wrong, <b>read the explanation</b>. That’s where the learning happens!</li></ol>'+
+  '<h2>The boxes you’ll see</h2>'+
+  '<div class="box real"><span class="bh">🌍 In real life</span>Where the idea shows up in everyday life.</div>'+
+  '<div class="box key"><span class="bh">🔑 Key box</span>Definitions, equations (with units) and rules to learn word for word.</div>'+
+  '<div class="box worked"><span class="bh">✏️ Worked example</span>A problem solved step by step.</div>'+
+  '<div class="box tip"><span class="bh">💡 Tip</span>How to dodge the most common mistake, or a good way to learn.</div>'+
+  '<div class="box book"><span class="bh">📖 Look in your book</span>Which figures in your textbook to look at for each lesson, with their page numbers.</div>'+
+  '<details class="deep"><summary>📘 Deeper notes</summary><p>Click to open. Extra detail and the “why” behind the rules, for when you want to go further.</p></details>'+
+  '<h2>The tabs at the end</h2><ul><li><b>Try at home</b>: one safe experiment for each lesson, using cheap, easy-to-find things, with a shopping list and safety rules.</li><li><b>Summary</b>: every formula (with units and rearranged forms), unit conversion, graph rule, key fact and key word on one page, with a “hide” button to test yourself.</li><li><b>Practice Qs</b>: answer the book’s end-of-chapter questions on paper first, then reveal a worked answer.</li><li><b>Checklist</b>: rate how confident you feel about each skill.</li><li><b>Final review</b>: a '+FIN_ITEMS.length+'-mark quiz on the whole chapter, all new questions.</li><li><b>Review my mistakes</b>: every lesson-quiz question you got wrong, ready to try again.</li></ul>'+
+  '<p>Your answers are saved in this browser, so you can stop and come back later.</p>'+
+  tip('<p>Physics is full of calculations, so use the same <b>5 steps every time</b>: (1) write down what you know, with units; (2) make the units match; (3) write the equation; (4) put the numbers in and rearrange if needed; (5) give the answer <b>with its unit</b>.</p>')+
+  key('Must-remember facts (full list in the Summary tab)', '<ul><li>Planets in order: Mercury, Venus, Earth, Mars, (asteroid belt), Jupiter, Saturn, Uranus, Neptune.</li><li>Orbital speed: <b>v = 2πr ÷ T</b>. Gravity keeps planets in orbit; further out = slower.</li><li>Light-year = <b>distance</b> light travels in a year ≈ 9.5 × 10¹⁵ m. Sunlight takes about 8 minutes to reach Earth.</li><li>Stars shine by <b>nuclear fusion</b> of hydrogen into helium.</li><li>Small star: red giant → white dwarf. Big star: red supergiant → supernova → neutron star or black hole.</li><li>Big Bang: 13.8 billion years ago; evidence = red-shift + microwave background.</li></ul>')+
+  '<div style="margin-top:18px"><button class="btn red" id="resetAll">Reset all answers</button> <span class="hint" id="resetMsg"></span></div>';
+}
+function pageIntro(){
+  return '<span class="tag">Introduction</span><h1>What is space physics, and why should I care?</h1>'+
+  real('<p>ISRO’s headquarters is right here in Bengaluru. Its missions, Chandrayaan to the Moon, Mangalyaan to Mars and Aditya-L1 to study the Sun, all depend on the physics in this chapter: how gravity holds things in orbit, how far away things are, and what the Sun and stars are made of.</p>')+
+  '<h2>The words</h2>'+
+  '<ul><li><b>Planet</b> comes from the Greek <i>planētēs</i> = wanderer: planets seem to wander against the fixed stars.</li><li><b>Galaxy</b> comes from the Greek <i>gala</i> = milk, hence the Milky Way.</li><li><b>Solar</b> comes from the Latin <i>sol</i> = Sun.</li><li><b>Nova</b> is Latin for new: a supernova looked like a bright new star.</li></ul>'+
+  key('The big question this chapter answers','<p class="center"><b>What is out there, how does it move, and where did it all come from?</b></p>')+
+  '<h2>Roadmap</h2>'+
+  '<div class="road"><div class="st"><b>Lesson 1</b>The Solar System</div><div class="ar">→</div><div class="st"><b>Lessons 2–4</b>The Sun, distances, orbits</div><div class="ar">→</div><div class="st"><b>Lesson 5</b>Life of stars</div><div class="ar">→</div><div class="st"><b>Lesson 6</b>Galaxies and the Big Bang</div></div>'+
+  '<h2>Where it’s used in real life</h2>'+
+  '<div class="tablewrap"><table><tr><th>Area</th><th>Example</th><th>Lesson</th></tr>'+
+  '<tr><td>🚀 Space missions</td><td>Mangalyaan’s route to Mars</td><td>'+L(1,'Lesson 1')+'</td></tr>'+
+  '<tr><td>☀️ Solar science</td><td>Aditya-L1 watching the Sun</td><td>'+L(2,'Lesson 2')+'</td></tr>'+
+  '<tr><td>📡 Communication</td><td>Signals to Mars take minutes: light-time delays</td><td>'+L(3,'Lesson 3')+'</td></tr>'+
+  '<tr><td>🛰️ Satellites</td><td>Orbital speed of satellites and planets</td><td>'+L(4,'Lesson 4')+'</td></tr>'+
+  '<tr><td>🔭 Astronomy</td><td>Telescopes at Hanle (Ladakh) studying stars and galaxies</td><td>'+L(6,'Lesson 6')+'</td></tr></table></div>'+
+  '<h2>Three memory hooks</h2>'+
+  '<ol><li><b>“My Very Educated Mother Just Served Us Noodles.”</b> The planets in order.</li><li><b>“A light-year is a length.”</b> Never a time.</li><li><b>“Small stars fade, big stars explode.”</b> White dwarf vs supernova.</li></ol>'+
+  tip('<p>Most calculations in this chapter use speed = distance ÷ time. Watch your units: change million km into m, and years into seconds.</p>')+
+  deep('<p><b>The big ideas the chapter rests on</b></p><ul><li><b>Gravity</b> builds and holds everything: planets, stars, galaxies.</li><li><b>Fusion</b> powers stars and makes the elements.</li><li><b>Scale</b>: space is so big that we measure it in light-years.</li><li><b>Expansion</b>: the Universe began in a Big Bang and is still growing.</li></ul>')+
+  quizHTML(INTRO_QUIZ,'Quick quiz');
+}
+
+
+function bookBox(n){
+  var b=BOOK[n]; if(!b||!b.length) return '';
+  return '<div class="box book"><span class="bh">📖 Look in your book</span><p>Open your textbook next to this lesson and look at:</p><ul>'+b.map(function(x){ return x[0] ? '<li><b>Figure '+x[0]+'</b> (page '+x[1]+'): '+x[2]+'</li>' : '<li><b>Pages '+x[1]+'</b>: '+x[2]+'</li>'; }).join('')+'</ul></div>';
+}
+
+/* =========================================================
+   PAGES / NAV
+   ========================================================= */
+/* ===== Past paper questions for this chapter ===== */
+function pagePastPapers(){
+  var L=(typeof PPQ!=='undefined'&&PPQ)?PPQ:[];
+  var h='<span class="tag">Past papers</span><h1>Past paper questions on this chapter</h1>';
+  if(!L.length) return h+'<p>None of the past papers added so far have questions on this chapter. More exam series will appear here as they are added.</p>';
+  h+='<p>These are real Cambridge 0653 questions on this chapter. Open the question paper named (e.g. <i>0653_s26_qp_41.pdf</i> for May/June 2026, <i>0653_m26_qp_42.pdf</i> for February/March 2026), find the question, try it on paper, then tap it here to see the answer. Tip: <b>right-click</b> a blue “📄 Open … question paper” link and choose <b>“Open link in split view”</b> to dock the paper beside this page in Chrome.</p>'+
+    '<div class="box tip"><span class="bh">💡 Tip</span>The full papers, a grade calculator and flashcards are on the past-paper pages: <a href="0653_m26_Past_papers_mark_and_learn.html" target="_blank" rel="noopener">February/March 2026</a> and <a href="0653_s26_Past_papers_mark_and_learn.html" target="_blank" rel="noopener">May/June 2026</a>.</div>';
+  var groups={}, order=[], last='';
+  L.forEach(function(x){ var g=x.ser+' · Paper '+x.ref.split('/')[1][0]+(x.k==='mcq'?' (multiple choice)':''); if(!groups[g]){groups[g]=[];order.push(g);} groups[g].push(x); });
+  order.forEach(function(g){
+    h+='<h2>'+g+'</h2>';
+    var codes={}; groups[g].forEach(function(x){ codes[x.qp]=x.ref.split(' ')[0]; });
+    h+='<p>'+Object.keys(codes).map(function(u){ return '<a href="https://docs.google.com/viewer?url='+encodeURIComponent(u)+'" target="_blank" rel="noopener" style="display:inline-block;margin:2px 6px 2px 0;padding:6px 12px;border-radius:10px;background:#e3f2fd;color:#0d47a1;font-weight:700;text-decoration:none">📄 Open '+codes[u]+' question paper</a>'; }).join('')+'</p>';
+    groups[g].forEach(function(x){
+      h+='<details class="ppq" style="border:1px solid #dfe6e1;border-radius:12px;padding:10px 12px;margin:8px 0;background:#fff"><summary style="cursor:pointer"><b>'+x.ref+'</b> · '+x.t+(x.m?' <span class="hint">['+x.m+' mark'+(x.m>1?'s':'')+']</span>':'')+'</summary>'+
+        '<div style="margin-top:8px;background:#e8f4ec;border-radius:10px;padding:8px 12px">'+x.a+'</div>'+(x.x?'<details style="margin-top:8px;border:1px solid #c5cae9;border-radius:10px;padding:8px 12px;background:#f5f6ff"><summary style="cursor:pointer;font-weight:700;color:#283593">📘 Why? (explanation)</summary><div style="margin-top:6px">'+x.x+'</div></details>':'')+(x.tip?'<div class="box tip" style="margin-top:8px"><span class="bh">💡 Tip</span>'+x.tip+'</div>':'')+'</details>';
+    });
+  });
+  return h+'<p class="hint">'+L.length+' question'+(L.length>1?'s':'')+' so far. Answers are summarised in plain words from Cambridge’s published mark schemes.</p>';
+}
+function ppqOpen(ev,a){ try{ var sw=screen.availWidth||1200, sh=screen.availHeight||800, w=Math.floor(sw/2); var win=window.open(a.href,'qp','popup=yes,left='+(sw-w)+',top=0,width='+w+',height='+sh); if(win){ ev.preventDefault(); try{win.focus();}catch(e){} } }catch(e){} }
+
+var PPQ=[{"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_21.pdf", "ref": "0653/21 Q40", "k": "mcq", "t": "Stars", "a": "Answer <b>D<\/b>. Stable stars are powered by <b>nuclear fusion of hydrogen into helium<\/b>. Fission splits big nuclei; it doesn’t happen in stars."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_22.pdf", "ref": "0653/22 Q40", "k": "mcq", "t": "Big Bang", "a": "Answer <b>C<\/b>. The Universe is about 13.8 <b>billion<\/b> years old, not million, so C is the incorrect statement."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_23.pdf", "ref": "0653/23 Q39", "k": "mcq", "t": "Big Bang", "a": "Answer <b>C<\/b>. The Universe began from a point of very <b>high density<\/b> and high temperature, so “low density” is the error."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_23.pdf", "ref": "0653/23 Q40", "k": "mcq", "t": "Orbital speed", "a": "Answer <b>C<\/b>. v = 2πr ÷ T = 2π × 7.8 × 10⁸ km ÷ (4300 × 24 × 3600 s) ≈ <b>13 km/s<\/b>. Quick check: further out than Earth, so it must be slower than 30 km/s."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_41.pdf", "ref": "0653/41 Q7(b)(ii)", "k": "w", "t": "Motion of a train and a rocket: Orbital speed equation", "m": 1, "a": "<b>v = 2πr ÷ T<\/b>", "tip": "", "x": "In one orbit an object travels the circumference 2πr in one period T, so average speed = distance ÷ time = 2πr ÷ T."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_42.pdf", "ref": "0653/42 Q9(b)", "k": "w", "t": "Energy resources and a solar toy car: How stars release energy", "m": 2, "a": "<b>Nuclear fusion<\/b> ✔ of <b>hydrogen into helium<\/b> ✔", "tip": "Spell it “fusion”: “fision” is marked wrong.", "x": "In a star’s core, hydrogen nuclei join (fuse) to form helium, releasing huge amounts of energy. That is fusion; fission (splitting heavy nuclei) happens in nuclear power stations, not stars."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_43.pdf", "ref": "0653/43 Q7(b)(i)", "k": "w", "t": "Waves and the Moon: Orbital speed of the Moon in km/h", "m": 2, "a": "v = 2πr ÷ T = 2π × 3.85 × 10⁵ ÷ (27.3 × 24) ✔ = <b>3690 km/h<\/b> ✔", "tip": "The answer is in km/h, so change days into hours.", "x": "The question wants km/h, so keep r in km and change the period into hours (27.3 days × 24). Then v = 2πr ÷ T."}, {"ser": "February/March 2026", "url": "0653_m26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_m26_qp_22.pdf", "ref": "0653/22 Q40", "k": "mcq", "t": "The Solar System", "a": "Answer <b>D<\/b>. The Solar System contains the Sun (a star), planets, dwarf planets, moons, asteroids and comets. A <b>white dwarf<\/b> is the leftover core of a dead star; there isn’t one in our Solar System."}, {"ser": "February/March 2026", "url": "0653_m26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_m26_qp_42.pdf", "ref": "0653/42 Q7(a)", "k": "w", "t": "Stars and planets: Which planet orbits faster, and why", "m": 2, "a": "<b>Planet J<\/b> ✔: it is <b>closer<\/b> to the star, so the gravitational force on it is <b>greater<\/b> ✔", "tip": "", "x": "Gravity gets weaker with distance. The closer planet feels a stronger pull from the star, so it must move faster to stay in orbit, and it has a shorter path too. Always give the reason in terms of the gravitational force, not just “it is closer”."}, {"ser": "February/March 2026", "url": "0653_m26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_m26_qp_42.pdf", "ref": "0653/42 Q7(b)", "k": "w", "t": "Stars and planets: Next stages for the Sun", "m": 2, "a": "<b>Red giant<\/b> ✔ → <b>white dwarf<\/b> ✔", "tip": "", "x": "The Sun is a small, low-mass star (under about 8 solar masses). When the hydrogen in its core runs out it swells into a red giant, then throws off its outer layers as a planetary nebula, leaving the hot core as a white dwarf. Only massive stars become supergiants and supernovae."}];
+/* CALC-START */
+/* ===== Calculations tab ===== */
+var CALC_KEY='calc:'+document.title, CALC_ST={};
+try{ CALC_ST=JSON.parse(localStorage.getItem(CALC_KEY)||'{}')||{}; }catch(e){ CALC_ST={}; }
+function calcSave(){ try{ localStorage.setItem(CALC_KEY,JSON.stringify(CALC_ST)); }catch(e){} }
+function calcParse(v){ v=String(v||'').trim().replace(/\s/g,'').replace(/,/g,'').replace(/[×x\*]10\^?([-−–]?\d+)/i,'e$1').replace(/[−–]/g,'-'); if(!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(v)) return NaN; return parseFloat(v); }
+function calcOk(got,ans){ if(isNaN(got)) return false; if(ans===0) return Math.abs(got)<1e-9; return Math.abs(got-ans)<=Math.abs(ans)*0.02; }
+function calcFmt(n){ if(Math.abs(n)>=1e5||(Math.abs(n)<1e-3&&n!==0)){ var e=n.toExponential(2).split('e'); return e[0]+' × 10<sup>'+(+e[1])+'</sup>'; } return String(+n.toPrecision(3)); }
+function calcPart(id){ var p=id.split('-'); return CALC[+p[0]].parts[+p[1]]; }
+function calcCheck(id){ var c=calcPart(id), el=document.getElementById('calc-in-'+id), fb=document.getElementById('calc-fb-'+id); var v=calcParse(el.value);
+  if(isNaN(v)){ fb.innerHTML='<span style="color:#c62828">Type a number first (for 3.0 × 10⁸ you can type 3e8).</span>'; return; }
+  var ok=calcOk(v,c.ans); CALC_ST[id]={v:el.value,ok:ok}; calcSave();
+  fb.innerHTML=calcFb(c,ok); calcScore(); }
+function calcFb(c,ok){ return ok?'<span style="color:#1f6b38;font-weight:700">✅ Correct: '+calcFmt(c.ans)+' '+c.u+'</span>':'<span style="color:#c62828;font-weight:700">❌ Not quite. Check your working, try the hint, then try again.</span>'; }
+function calcReset(){ CALC_ST={}; calcSave(); if(typeof show==='function') show('calc'); }
+function calcScore(){ var tot=0,mk=0,n=0; CALC.forEach(function(q,i){ q.parts.forEach(function(p,j){ tot+=p.m; var s=CALC_ST[i+'-'+j]; if(s){ n++; if(s.ok) mk+=p.m; } }); });
+  var e=document.getElementById('calc-score'); if(e) e.innerHTML='Marks: <b>'+mk+'</b> / '+tot+' · Parts answered: '+n; }
+function pageCalc(){
+  var L=(typeof CALC!=='undefined'&&CALC)?CALC:[];
+  var h='<span class="tag">Practice</span><h1>🧮 Calculation practice</h1>';
+  if(!L.length) return h+'<p>Calculation questions for this chapter are coming soon.</p>';
+  h+='<p>Exam-style calculation questions in my own words. Work each part on paper the way the exam wants: write the <b>equation</b>, put in the <b>numbers</b>, then give the <b>answer with its unit</b>. Type your final number and press <b>Check</b> (answers within 2% count). For 3.0 × 10⁸ you can type <b>3e8</b>.</p>'+
+     '<div class="box tip"><span class="bh">💡 Tip</span>🟢 Warm-up = one equation. 🟡 Exam-style = rearrange or convert units first. 🔴 Challenge = several steps. In the real exam, working earns marks even when the final answer is wrong.</div>'+
+     (function(){var t=0;L.forEach(function(q){q.parts.forEach(function(p){t+=p.m;});});var mins=Math.round(t*1.1/5)*5;return '<p id="calc-time" style="font-size:15px">⏱ <b>Estimated time for the whole set: about '+mins+' minutes</b> ('+t+' marks: about 1 minute per mark, plus time to check). Try doing it in one sitting, timed, like a real paper.</p>';})()+(typeof CALC_NOTE!=='undefined'&&CALC_NOTE?'<div class="box key"><span class="bh">📄 In past papers</span>'+CALC_NOTE+'</div>':'')+calcSelBox()+calcPdfBox()+'<p id="calc-score" style="font-size:15px"></p>';
+  var lv={1:'🟢 Warm-up',2:'🟡 Exam-style',3:'🔴 Challenge'}, cur=0;
+  L.forEach(function(q,i){
+    if(q.lv!==cur){ cur=q.lv; h+='<h2>'+lv[cur]+'</h2>'; }
+    var tm=0; q.parts.forEach(function(p){ tm+=p.m; });
+    h+='<div style="border:1px solid #dfe6e1;border-radius:12px;padding:12px 14px;margin:12px 0;background:#fff">'+
+       '<div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div style="font-weight:800;margin-bottom:4px">Question '+(i+1)+(q.t?' · '+q.t:'')+' <span class="hint">['+tm+' marks]</span></div><label style="display:flex;gap:4px;align-items:center;font-size:13.5px;font-weight:700;color:#0d47a1;white-space:nowrap;cursor:pointer"><input type="checkbox" class="calc-sel" data-i="'+i+'" '+(CALC_SEL[i]?'checked':'')+' onchange="calcSel('+i+',this.checked)"> 🖨 Print</label></div>'+(q.pp?'<div style="display:inline-block;background:#e3f2fd;color:#0d47a1;border-radius:8px;padding:3px 10px;font-size:13px;font-weight:700;margin-bottom:6px">📄 '+q.pp+'</div>':'')+
+       '<div style="margin-bottom:8px">'+q.s+'</div>';
+    q.parts.forEach(function(c,j){
+      var id=i+'-'+j, st=CALC_ST[id]||{}, lab=q.parts.length>1?'('+String.fromCharCode(97+j)+') ':'';
+      h+='<div style="border-top:1px dashed #dfe6e1;padding-top:8px;margin-top:8px">'+
+         '<div>'+lab+c.q+' <span class="hint">['+c.m+']</span></div>'+
+         '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px"><input id="calc-in-'+id+'" inputmode="decimal" autocomplete="off" value="'+String(st.v||'').replace(/"/g,'')+'" placeholder="answer" style="width:150px;font-size:16px;padding:8px 10px;border:1px solid #bbb;border-radius:8px" onkeydown="if(event.key===\'Enter\')calcCheck(\''+id+'\')"><span style="font-weight:700">'+c.u+'</span>'+
+         '<button type="button" onclick="calcCheck(\''+id+'\')" style="border:0;border-radius:10px;padding:8px 14px;font-weight:700;background:#1f6b38;color:#fff;cursor:pointer">Check</button></div>'+
+         '<div id="calc-fb-'+id+'" style="margin-top:6px">'+(st.v?calcFb(c,st.ok):'')+'</div>'+
+         '<details style="margin-top:6px"><summary style="cursor:pointer;color:#b26a00;font-weight:700">💡 Hint</summary><div style="margin-top:4px">'+c.h+'</div></details>'+
+         '<details style="margin-top:4px"><summary style="cursor:pointer;color:#283593;font-weight:700">📘 Worked solution (how to get the marks)</summary><div style="margin-top:4px;background:#f5f6ff;border-radius:8px;padding:8px 12px">'+c.w+'<div style="margin-top:6px"><b>Answer: '+calcFmt(c.ans)+' '+c.u+'</b></div></div></details></div>';
+    });
+    h+='</div>';
+  });
+  h+='<p><button type="button" onclick="if(confirmReset())calcReset()" style="border:1px solid #c62828;border-radius:10px;padding:8px 14px;font-weight:700;background:#fff;color:#c62828;cursor:pointer">Clear my answers</button></p>';
+  setTimeout(calcScore,0); setTimeout(calcDlCheck,0);
+  return h;
+}
+var CALC_ARMED=false; function confirmReset(){ if(CALC_ARMED){ CALC_ARMED=false; return true; } CALC_ARMED=true; var e=document.getElementById('calc-score'); if(e) e.innerHTML+=' · <b style="color:#c62828">Press “Clear my answers” again to confirm.</b>'; return false; }
+
+var CALC_BLOBS={};
+function calcPrefetch(){ if(typeof CALC_PDF==='undefined'||!CALC_PDF) return; ['paper','ms'].forEach(function(k){ var it=CALC_PDF[k]; if(!it||CALC_BLOBS[k]) return; try{ fetch(it.url).then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(b){ CALC_BLOBS[k]=b; }).catch(function(){}); }catch(e){} }); }
+function calcDownload(k){ var it=CALC_PDF[k], msg=document.getElementById('calc-dlmsg');
+  function fail(t){ if(msg) msg.innerHTML='<span style="color:#c62828">'+t+'</span> Downloading needs at least a free Claude account. If you have one, press <b>Sign in</b> at the top right of this page and sign in. If not, use <b>Sign in</b> to create a free account. Then come back to this tab (on a computer or in a phone browser, not the Claude app). <b>No account?</b> Use <b>📋 Copy selected questions</b> instead: it works without signing in.'; }
+  if(msg) msg.textContent='Preparing the download…';
+  var go=function(dl,blob){ dl.save({filename:it.name,data:blob}).then(function(){ if(msg) msg.textContent='✅ Saved. Open the PDF and print it (A4).'; }).catch(function(e){ var c=e&&e.code; if(c==='declined'){ if(msg) msg.textContent='Download cancelled.'; } else fail('The download didn’t work here'+(c==='host_unavailable'?' (the Claude phone app can’t save files: try a browser or a computer).':'.')); }); };
+  try{ claude.use('downloads').then(function(dl){ if(!dl){ fail('Downloading isn’t available here.'); return; }
+    if(CALC_BLOBS[k]) go(dl,CALC_BLOBS[k]); else fetch(it.url).then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(b){ CALC_BLOBS[k]=b; go(dl,b); }).catch(function(){ fail('Couldn’t load the file.'); }); });
+  }catch(e){ fail('Downloading isn’t available here.'); }
+}
+function calcPdfBox(){ if(typeof CALC_PDF==='undefined'||!CALC_PDF) return ''; setTimeout(calcPrefetch,0);
+  return '<div style="border:1px solid #90caf9;background:#e3f2fd;border-radius:12px;padding:12px 14px;margin:12px 0"><div style="font-weight:800;margin-bottom:6px">📄 Or download the full paper (all questions)</div><div style="font-size:14.5px;margin-bottom:8px">The same questions laid out like an IGCSE paper (A4, with answer lines and marks), plus a separate mark scheme. Download, print, and take it to school.</div>'+
+  '<div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" onclick="calcDownload(\'paper\')" style="border:0;border-radius:10px;padding:9px 14px;font-weight:700;background:#0d47a1;color:#fff;cursor:pointer">⬇ Question paper (PDF)</button><button type="button" onclick="calcDownload(\'ms\')" style="border:1px solid #0d47a1;border-radius:10px;padding:9px 14px;font-weight:700;background:#fff;color:#0d47a1;cursor:pointer">⬇ Mark scheme (PDF)</button></div><div id="calc-dlmsg" style="font-size:13.5px;margin-top:6px;color:#33415c"></div><div class="calc-dlnote" style="font-size:13px;color:#33415c;margin-top:8px">🔑 Downloading needs at least a free Claude account. If you have one, press <b>Sign in</b> at the top right of this page and sign in. If not, use <b>Sign in</b> to create a free account. Everything else on this page works without signing in.</div></div>'; }
+
+/* selprint */
+var CALC_NODL='<span style="color:#c62828">Downloading isn’t available here.</span> Downloading needs at least a free Claude account. If you have one, press <b>Sign in</b> at the top right of this page and sign in. If not, use <b>Sign in</b> to create a free account. Then come back to this tab (on a computer or in a phone browser, not the Claude app).';
+/* ===== Select questions and print ===== */
+var CALC_SEL={}; try{ CALC_SEL=JSON.parse(localStorage.getItem(CALC_KEY+':sel')||'{}')||{}; }catch(e){ CALC_SEL={}; }
+function calcSelSave(){ try{ localStorage.setItem(CALC_KEY+':sel',JSON.stringify(CALC_SEL)); }catch(e){} calcSelInfo(); }
+function calcSel(i,on){ if(on) CALC_SEL[i]=1; else delete CALC_SEL[i]; calcSelSave(); }
+function calcSelSet(list){ CALC_SEL={}; list.forEach(function(i){ CALC_SEL[i]=1; }); calcSelSave(); document.querySelectorAll('.calc-sel').forEach(function(c){ c.checked=!!CALC_SEL[c.getAttribute('data-i')]; }); }
+function calcSelRange(){ var a=parseInt(document.getElementById('calc-from').value,10), b=parseInt(document.getElementById('calc-to').value,10); if(!(a>=1&&b>=a)) { document.getElementById('calc-selinfo').innerHTML='<span style="color:#c62828">Enter a range like 1 to 5.</span>'; return; } var l=[]; for(var i=a;i<=Math.min(b,CALC.length);i++) l.push(i-1); calcSelSet(l); }
+function calcSelList(){ return CALC.map(function(q,i){return i;}).filter(function(i){ return CALC_SEL[i]; }); }
+function calcMarks(list){ var t=0; list.forEach(function(i){ CALC[i].parts.forEach(function(p){ t+=p.m; }); }); return t; }
+function calcMins(t){ return Math.max(5,Math.round(t*1.1/5)*5); }
+function calcSelInfo(){ var e=document.getElementById('calc-selinfo'); if(!e) return; var l=calcSelList(), t=calcMarks(l);
+  e.innerHTML=l.length?('Selected: <b>'+l.length+'</b> question'+(l.length>1?'s':'')+' (Q'+l.map(function(i){return i+1;}).join(', Q')+') · <b>'+t+' marks</b> · about <b>'+calcMins(t)+' minutes</b>'):'No questions selected yet. Tick the 🖨 box on any question, or use the quick buttons.'; }
+function calcEsc(t){ return String(t); }
+function calcPaperHTML(list,withMs){
+  var t=calcMarks(list), title=(document.title||'').replace(/ · Learn.*$/,'').replace(/ – Learn.*$/,'');
+  var css='.pp{font-family:Arial,Helvetica,sans-serif;font-size:11pt;color:#000;line-height:1.45;width:170mm;background:#fff}.pp .xp-bar{border-top:3px solid #000;border-bottom:1px solid #000;padding:6px 0;margin-bottom:14px;display:flex;justify-content:space-between;font-weight:bold}.pp h1{font-size:20pt;margin:20px 0 4px}.pp .xp-boxes{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin:18px 0}.pp .xp-boxes div{border:1px solid #000;height:30px;padding:3px 6px;font-size:9pt}.pp .xp-ins{border:1px solid #000;padding:8px 14px;margin-top:14px}.pp .xp-ins b.xp-h{display:block;margin:4px 0;text-transform:uppercase;font-size:10pt}.pp ul{margin:0 0 6px 18px;padding:0}.pp .xp-q{margin:0 0 4px}.pp .xp-qn{font-weight:bold;float:left;width:26px}.pp .xp-stem{margin-left:28px;margin-bottom:8px}.pp .xp-part{margin-left:28px;margin-bottom:4px}.pp .xp-pl{font-weight:bold;display:inline-block;width:28px}.pp .xp-work{height:70px}.pp .xp-ansl{text-align:right;margin:2px 0 12px}.pp .xp-dots{display:inline-block;border-bottom:1px dotted #000;width:140px;margin:0 4px}.pp table{border-collapse:collapse;width:100%;font-size:10pt;margin-top:-1px}.pp th,.pp td{border:1px solid #000;padding:5px 7px;vertical-align:top;text-align:left}.pp th{background:#eee}.pp .xp-disc{font-size:8pt;color:#444}.pp .xp-brk{page-break-before:always;break-before:page}.pp .xp-avoid{page-break-inside:avoid;break-inside:avoid}';
+  var h='<style>'+css+'</style><div class="pp"><div class="xp-blk"><div class="xp-bar"><span>Combined Science (0653-style practice)</span><span>Grade 9</span></div><h1>'+title+'</h1><div>Calculation practice paper</div>'+
+  '<div class="xp-boxes"><div>CANDIDATE NAME</div><div>CLASS / SECTION</div><div>DATE</div><div>SCHOOL</div></div>'+
+  '<p><b>Estimated time: '+calcMins(t)+' minutes</b> (about 1 minute per mark, plus time to check)</p>'+
+  '<div class="xp-ins"><b class="xp-h">Instructions</b><ul><li>Answer <b>all</b> questions. Use a black or dark blue pen.</li><li>Write your answer to each question in the space provided.</li><li>Show all your working. Marks are given for working even if the final answer is wrong.</li><li>Give units with your answers. You may use a calculator. g = 9.8 N/kg.</li></ul><b class="xp-h">Information</b><ul><li>The total mark for this paper is <b>'+t+'</b>.</li><li>The number of marks for each question or part question is shown in brackets [ ].</li></ul></div>'+
+  '<p class="xp-disc">Practice paper in the style of Cambridge IGCSE Combined Science. Not an official Cambridge paper.</p></div>';
+  list.forEach(function(i,n){ var q=CALC[i];
+    h+='<div class="xp-q"><div class="xp-blk" data-keep="1"><span class="xp-qn">'+(n+1)+'</span><div class="xp-stem">'+q.s+'</div></div>';
+    q.parts.forEach(function(p,j){ var lab=q.parts.length>1?'('+String.fromCharCode(97+j)+')':'';
+      h+='<div class="xp-part xp-blk"><span class="xp-pl">'+lab+'</span>'+p.q+'<div class="xp-work"></div><div class="xp-ansl">answer = <span class="xp-dots"></span> '+p.u+' &nbsp;<b>['+p.m+']</b></div></div>'; });
+    h+='</div>'; });
+  h+='<p class="xp-blk" style="text-align:center;font-weight:bold;padding-top:6px">END OF PAPER · Total: '+t+' marks</p>';
+  if(withMs){ h+='<div class="xp-blk" data-brk="1"><div class="xp-bar"><span>Mark scheme</span><span>Total '+t+'</span></div></div>';
+    list.forEach(function(i,n){ var q=CALC[i]; q.parts.forEach(function(p,j){ var lab=(n+1)+(q.parts.length>1?'('+String.fromCharCode(97+j)+')':'');
+      h+='<table class="xp-blk"><tr><td style="width:12%"><b>'+lab+'</b></td><td>'+p.w+'<br><b>Answer: '+calcFmt(p.ans)+' '+p.u+'</b></td><td style="width:10%">'+p.m+' mark'+(p.m>1?'s':'')+'</td></tr></table>'; }); });
+    h+='<p class="xp-blk xp-disc">✔ = one mark. Allow answers within 2%. Give marks for correct working carried forward from an earlier wrong answer.</p>'; }
+  return h+'</div>';
+}
+function calcLoadScript(src,ok){ var sc=document.createElement('script'); sc.src=src; sc.onload=function(){ok(true);}; sc.onerror=function(){ok(false);}; document.head.appendChild(sc); }
+function calcLoadLib(cb){ var need=[]; if(!window.html2canvas) need.push('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'); if(!(window.jspdf&&window.jspdf.jsPDF)) need.push('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+  var left=need.length, bad=false; if(!left) return cb(); need.forEach(function(u){ calcLoadScript(u,function(ok){ if(!ok) bad=true; if(--left===0) cb(bad?'lib':null); }); }); }
+function calcMakePdf(){
+  var l=calcSelList(), msg=document.getElementById('calc-pmsg'); if(!l.length){ msg.innerHTML='<span style="color:#c62828">Select at least one question first.</span>'; return; }
+  var ms=document.getElementById('calc-withms').checked;
+  msg.textContent='Making your PDF… (this takes a few seconds)';
+  var dlp; try{ dlp=claude.use('downloads'); }catch(e){ dlp=Promise.resolve(null); }
+  dlp.then(function(dl0){ if(!dl0){ dlp=Promise.resolve(null); } else dlp=Promise.resolve(dl0);
+  if(!dl0){ dlp.then(function(){}); }
+  if(!dl0){ msg.innerHTML=CALC_NODL; return; }
+  calcLoadLib(function(err){
+    if(err){ msg.innerHTML='<span style="color:#c62828">Couldn’t load the PDF maker. Check the internet connection and try again.</span>'; return; }
+    var box=document.createElement('div'); box.style.cssText='position:absolute;left:0;top:0;width:642px;background:#fff;z-index:-5;pointer-events:none'; box.innerHTML=calcPaperHTML(l,ms); document.body.appendChild(box);
+    var el=box.querySelector('.pp'); el.style.width='642px';
+    var title=(document.title||'Paper').split(' ')[0];
+    var rg=[],a0=null,pv=null; l.forEach(function(i){ var n=i+1; if(a0===null){a0=n;pv=n;} else if(n===pv+1){pv=n;} else { rg.push(a0===pv?''+a0:a0+'-'+pv); a0=n;pv=n; } }); rg.push(a0===pv?''+a0:a0+'-'+pv);
+    var name=title+'_Calculations_'+(l.length===CALC.length?'All':'Q'+rg.join('_'))+'.pdf';
+    setTimeout(function(){
+    var elW=el.offsetWidth, elH=el.offsetHeight, top0=el.getBoundingClientRect().top, blks=[].slice.call(el.querySelectorAll('.xp-blk')).map(function(b){ var r=b.getBoundingClientRect(); return {t:r.top-top0,b:r.bottom-top0,brk:b.getAttribute('data-brk'),keep:b.getAttribute('data-keep')}; });
+    window.html2canvas(el,{scale:2,backgroundColor:'#ffffff',windowWidth:900,scrollX:0,scrollY:-window.scrollY}).then(function(cv){
+      document.body.removeChild(box);
+      var JS=window.jspdf.jsPDF, pdf=new JS({unit:'mm',format:'a4',orientation:'portrait'});
+      var mL=20,mT=14,cw=170,ch=264, k=cv.width/elW, pxPerMm=cv.width/cw, pageH=ch*pxPerMm/k;
+      var pages=[], start=0;
+      blks.forEach(function(b,ix){ var nxt=blks[ix+1];
+        var end=b.b; if(b.keep&&nxt) end=nxt.b;
+        if(b.brk&&b.t>start+1){ pages.push([start,b.t]); start=b.t; }
+        else if(end-start>pageH&&b.t>start+1){ pages.push([start,b.t]); start=b.t; } });
+      pages.push([start,elH]);
+      pages.forEach(function(pg,pi){ var y0=Math.floor(pg[0]*k), y1=Math.min(cv.height,Math.ceil(pg[1]*k)), hgt=Math.max(1,y1-y0);
+        var c2=document.createElement('canvas'); c2.width=cv.width; c2.height=hgt; var cx=c2.getContext('2d'); cx.fillStyle='#fff'; cx.fillRect(0,0,c2.width,hgt); cx.drawImage(cv,0,y0,cv.width,hgt,0,0,cv.width,hgt);
+        if(pi>0) pdf.addPage(); pdf.addImage(c2.toDataURL('image/jpeg',0.92),'JPEG',mL,mT,cw,hgt/pxPerMm);
+        pdf.setFontSize(8); pdf.setTextColor(90); pdf.text('Page '+(pi+1)+' of '+pages.length+' · '+title+' calculation practice',105,290,{align:'center'}); });
+      var blob=pdf.output('blob');
+      dlp.then(function(dl){ if(!dl){ msg.innerHTML='<span style="color:#c62828">Downloading isn’t available here.</span> Downloading needs at least a free Claude account. If you have one, press <b>Sign in</b> at the top right of this page and sign in. If not, use <b>Sign in</b> to create a free account. Then come back to this tab (on a computer or in a phone browser, not the Claude app).'; return; }
+        dl.save({filename:name,data:blob}).then(function(){ msg.textContent='✅ Saved: '+name+' ('+pages.length+' pages). Open it and print on A4.'; }).catch(function(e){ var c=e&&e.code; msg.textContent=c==='declined'?'Download cancelled.':(c==='host_unavailable'?'The Claude phone app can’t save files. Open this page in a browser or on a computer.':'The download didn’t work here. Try again in a browser on a computer.'); }); });
+    }).catch(function(e){ try{document.body.removeChild(box);}catch(x){} console.log('PDFERR',e&&e.message,e&&e.stack); msg.innerHTML='<span style="color:#c62828">Something went wrong making the PDF. Try again.</span>'; });
+    },50);
+  });
+  });
+}
+function calcSelBox(){
+  var n=CALC.length, quick='';
+  for(var a=0;a<n;a+=5){ var b=Math.min(n,a+5); quick+='<button type="button" onclick="calcSelSet(['+Array.from({length:b-a},function(_,k){return a+k;}).join(',')+'])" style="border:1px solid #0d47a1;border-radius:10px;padding:6px 10px;font-weight:700;background:#fff;color:#0d47a1;cursor:pointer">Q'+(a+1)+'–Q'+b+'</button>'; }
+  setTimeout(calcSelInfo,0);
+  return '<div style="border:1px solid #90caf9;background:#e3f2fd;border-radius:12px;padding:12px 14px;margin:12px 0"><div style="font-weight:800;margin-bottom:6px">🖨 Make your own printable paper</div>'+
+   '<div style="font-size:14.5px;margin-bottom:8px">Choose the questions for today: tick the <b>🖨 Print</b> box on any question below, or use these quick buttons. Then make a PDF laid out like an IGCSE paper.</div>'+
+   '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px">'+quick+'<button type="button" onclick="calcSelSet(CALC.map(function(q,i){return i;}))" style="border:1px solid #0d47a1;border-radius:10px;padding:6px 10px;font-weight:700;background:#fff;color:#0d47a1;cursor:pointer">All</button><button type="button" onclick="calcSelSet([])" style="border:1px solid #888;border-radius:10px;padding:6px 10px;font-weight:700;background:#fff;color:#555;cursor:pointer">Clear</button></div>'+
+   '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;font-size:14.5px">Or questions <input id="calc-from" type="number" min="1" max="'+n+'" value="1" style="width:60px;font-size:16px;padding:4px 6px;border:1px solid #bbb;border-radius:8px"> to <input id="calc-to" type="number" min="1" max="'+n+'" value="'+Math.min(5,n)+'" style="width:60px;font-size:16px;padding:4px 6px;border:1px solid #bbb;border-radius:8px"> <button type="button" onclick="calcSelRange()" style="border:1px solid #0d47a1;border-radius:10px;padding:6px 10px;font-weight:700;background:#fff;color:#0d47a1;cursor:pointer">Select</button></div>'+
+   '<div id="calc-selinfo" style="font-size:14.5px;margin-bottom:8px"></div>'+
+   '<label style="display:flex;gap:6px;align-items:center;font-size:14.5px;margin-bottom:8px;cursor:pointer"><input type="checkbox" id="calc-withms"> Add the mark scheme at the end (on a new page)</label>'+
+   '<div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" onclick="calcMakePdf()" style="border:0;border-radius:10px;padding:9px 14px;font-weight:700;background:#0d47a1;color:#fff;cursor:pointer">🖨 Make PDF of selected questions</button><button type="button" onclick="calcCopy()" style="border:1px solid #0d47a1;border-radius:10px;padding:9px 14px;font-weight:700;background:#fff;color:#0d47a1;cursor:pointer">📋 Copy selected questions</button></div>'+
+   '<div style="font-size:13.5px;margin-top:6px;color:#33415c">📋 <b>Copy</b> works for everyone, with no sign-in: paste into Google Docs or Word, then print.</div><div id="calc-cmsg" style="font-size:13.5px;margin-top:6px;color:#33415c"></div><div id="calc-pmsg" style="font-size:13.5px;margin-top:6px;color:#33415c"></div><div class="calc-dlnote" style="font-size:13px;color:#33415c;margin-top:8px">🔑 Downloading needs at least a free Claude account. If you have one, press <b>Sign in</b> at the top right of this page and sign in. If not, use <b>Sign in</b> to create a free account. Everything else on this page works without signing in.</div></div>';
+}
+
+var CALC_DLOK=null;
+function calcDlCheck(){ function apply(){ if(CALC_DLOK) document.querySelectorAll('.calc-dlnote').forEach(function(e){ e.style.display='none'; }); }
+  if(CALC_DLOK!==null){ apply(); return; } try{ claude.use('downloads').then(function(dl){ CALC_DLOK=!!dl; apply(); }); }catch(e){ CALC_DLOK=false; } }
+
+/* ===== Copy selected questions (works without signing in) ===== */
+function calcSupSub(t){ var sup={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻','−':'⁻','+':'⁺'}, sub={'0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉'};
+  return t.replace(/<sup>(.*?)<\/sup>/g,function(m,a){ return a.split('').map(function(c){return sup[c]||c;}).join(''); })
+          .replace(/<sub>(.*?)<\/sub>/g,function(m,a){ return /^[0-9]+$/.test(a)?a.split('').map(function(c){return sub[c]||c;}).join(''):'('+a+')'; }); }
+function calcPlain(h){ var d=document.createElement('div'); d.innerHTML=calcSupSub(String(h)).replace(/<br\s*\/?>/g,'\n').replace(/<\/(li|p|div|tr)>/g,'\n'); return (d.textContent||'').replace(/\n{3,}/g,'\n\n').trim(); }
+function calcCopyContent(list,withMs){
+  var t=calcMarks(list), title=(document.title||'').replace(/ · Learn.*$/,'').replace(/ – Learn.*$/,'');
+  var H='<h2 style="font-family:Arial">'+title+' · Calculation practice paper</h2>'+
+    '<p style="font-family:Arial">Name: ______________________ &nbsp; Class: __________ &nbsp; Date: __________</p>'+
+    '<p style="font-family:Arial"><b>Estimated time: '+calcMins(t)+' minutes</b> · <b>Total: '+t+' marks</b></p>'+
+    '<p style="font-family:Arial"><b>INSTRUCTIONS</b><br>Answer all questions. Show all your working: marks are given for working even if the final answer is wrong. Give units with your answers. You may use a calculator. g = 9.8 N/kg. The marks for each part are shown in brackets [ ].</p>';
+  var T=title+' · Calculation practice paper\nName: ____________  Class: ______  Date: ______\nEstimated time: '+calcMins(t)+' minutes · Total: '+t+' marks\n\nINSTRUCTIONS: Answer all questions. Show all your working. Give units with your answers. You may use a calculator. g = 9.8 N/kg. Marks for each part are in brackets [ ].\n';
+  list.forEach(function(i,n){ var q=CALC[i];
+    H+='<p style="font-family:Arial;margin-top:18px"><b>'+(n+1)+'.</b> '+q.s+'</p>'; T+='\n'+(n+1)+'. '+calcPlain(q.s)+'\n';
+    q.parts.forEach(function(p,j){ var lab=q.parts.length>1?'('+String.fromCharCode(97+j)+') ':'';
+      H+='<p style="font-family:Arial;margin-left:24px">'+lab+p.q+'</p><p style="font-family:Arial">&nbsp;</p><p style="font-family:Arial">&nbsp;</p><p style="font-family:Arial;text-align:right">answer = ..................................... '+p.u+' &nbsp;<b>['+p.m+']</b></p>';
+      T+='   '+lab+calcPlain(p.q)+'\n\n\n   answer = ............................ '+p.u+'  ['+p.m+']\n'; }); });
+  H+='<p style="font-family:Arial;text-align:center"><b>END OF PAPER · Total: '+t+' marks</b></p>'; T+='\nEND OF PAPER · Total: '+t+' marks\n';
+  if(withMs){ H+='<br><h3 style="font-family:Arial">Mark scheme</h3>'; T+='\n\nMARK SCHEME\n';
+    list.forEach(function(i,n){ var q=CALC[i]; q.parts.forEach(function(p,j){ var lab=(n+1)+(q.parts.length>1?'('+String.fromCharCode(97+j)+')':'');
+      H+='<p style="font-family:Arial"><b>'+lab+'</b> ['+p.m+'] '+p.w+'<br><b>Answer: '+calcFmt(p.ans)+' '+p.u+'</b></p>';
+      T+=lab+' ['+p.m+']  '+calcPlain(p.w).replace(/\n/g,' ')+'  Answer: '+calcPlain(calcFmt(p.ans))+' '+p.u+'\n'; }); }); }
+  return {html:H,text:T};
+}
+function calcCopy(){
+  var l=calcSelList(), msg=document.getElementById('calc-cmsg'); if(!l.length){ msg.innerHTML='<span style="color:#c62828">Select at least one question first.</span>'; return; }
+  var c=calcCopyContent(l,document.getElementById('calc-withms').checked);
+  var ok=function(){ msg.innerHTML='✅ Copied '+l.length+' question'+(l.length>1?'s':'')+'. Now open <b>Google Docs</b> or <b>Word</b>, paste (<b>Ctrl + V</b>), and print.'; };
+  var manual=function(){ msg.innerHTML='Your browser didn’t allow automatic copying. Click in the box below, press <b>Ctrl + A</b> then <b>Ctrl + C</b>, and paste into Google Docs or Word.<textarea id="calc-ctext" readonly style="width:100%;height:160px;margin-top:6px;font-size:13px;border:1px solid #bbb;border-radius:8px;padding:6px"></textarea>'; var ta=document.getElementById('calc-ctext'); ta.value=c.text; ta.focus(); ta.select(); };
+  try{
+    if(navigator.clipboard&&window.ClipboardItem){
+      navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([c.html],{type:'text/html'}),'text/plain':new Blob([c.text],{type:'text/plain'})})]).then(ok).catch(function(){
+        navigator.clipboard.writeText(c.text).then(ok).catch(manual); });
+    } else if(navigator.clipboard){ navigator.clipboard.writeText(c.text).then(ok).catch(manual); }
+    else manual();
+  }catch(e){ manual(); }
+}
+
+var CALC=[{"lv":1,"t":"Light from the Sun","s":"Light travels at 3.0 × 10⁸ m/s. The Sun is 1.5 × 10¹¹ m from the Earth.","parts":[{"q":"Calculate the time light takes to reach the Earth.","u":"s","m":2,"h":"time = distance ÷ speed.","w":"t = 1.5 × 10¹¹ ÷ 3.0 × 10⁸ ✔ = <b>500 s<\/b> ✔ (about 8 minutes)","ans":500}]},{"lv":1,"t":"Moonlight","s":"The Moon is 3.84 × 10⁸ m from the Earth. Light travels at 3.0 × 10⁸ m/s.","parts":[{"q":"Calculate the time for light from the Moon to reach the Earth.","u":"s","m":2,"h":"t = d ÷ v.","w":"t = 3.84 × 10⁸ ÷ 3.0 × 10⁸ ✔ = <b>1.28 s<\/b> ✔","ans":1.28}]},{"lv":1,"t":"A light-year","s":"Light travels at 3.0 × 10⁸ m/s. One year is 3.15 × 10⁷ s.","parts":[{"q":"Calculate the distance of one light-year in metres.","u":"m","m":2,"h":"distance = speed × time.","w":"d = 3.0 × 10⁸ × 3.15 × 10⁷ ✔ = <b>9.5 × 10¹⁵ m<\/b> ✔","ans":9450000000000000}]},{"lv":2,"t":"Satellite period","pp":"Same style as 0653/41 May/June 2025 Q9","s":"A satellite orbits the Earth at a distance of 12 000 km from the centre of the Earth. Its orbital speed is 6.0 km/s.","parts":[{"q":"Calculate the orbital period T in seconds.","u":"s","m":3,"h":"v = 2πr ÷ T, so T = 2πr ÷ v.","w":"T = 2πr ÷ v ✔ = 2 × π × 12 000 ÷ 6.0 ✔ = <b>12 600 s<\/b> ✔ (12 570 s)","ans":12566.370614359172}]},{"lv":2,"t":"Earth around the Sun","pp":"Same style as 0653/42 May/June 2025 Q9","s":"The Earth orbits the Sun at a radius of 1.5 × 10⁸ km. The orbital period is 365 days.","parts":[{"q":"Calculate the orbital speed in km/s.","u":"km/s","m":3,"h":"Change days to seconds first: × 24 × 3600. Then v = 2πr ÷ T.","w":"T = 365 × 24 × 3600 = 3.15 × 10⁷ s ✔<br>v = 2π × 1.5 × 10⁸ ÷ 3.15 × 10⁷ ✔ = <b>30 km/s<\/b> ✔","ans":29.885774862916602}]},{"lv":2,"t":"The Moon's speed","pp":"Same style as 0653/43 May/June 2026 Q7","s":"The Moon orbits the Earth at 3.85 × 10⁵ km. Its orbital period is 27.3 days.","parts":[{"q":"Calculate the orbital speed of the Moon in km/h.","u":"km/h","m":3,"h":"Change days to hours (× 24). v = 2πr ÷ T.","w":"T = 27.3 × 24 = 655 h ✔<br>v = 2π × 3.85 × 10⁵ ÷ 655 ✔ = <b>3690 km/h<\/b> ✔","ans":3692.042648449543}]},{"lv":2,"t":"Orbit radius from speed","pp":"Same style as 0653/41 Oct/Nov 2025 Q8","s":"A satellite orbits the Earth at 7800 m/s with an orbital period of 5400 s.","parts":[{"q":"Calculate the radius of its orbit in km.","u":"km","m":3,"h":"r = vT ÷ 2π. Then divide by 1000 for km.","w":"r = vT ÷ 2π ✔ = 7800 × 5400 ÷ 2π = 6.70 × 10⁶ m ✔ = <b>6700 km<\/b> ✔","ans":6703.606203030632}]},{"lv":2,"t":"Comparing two planets","pp":"Same style as 0653/23 May/June 2026 Q40","s":"Planet X orbits the Sun at 7.8 × 10⁸ km and takes 4300 days to go round once.","parts":[{"q":"Calculate its orbital speed in km/s.","u":"km/s","m":3,"h":"Days → seconds, then v = 2πr ÷ T.","w":"T = 4300 × 86 400 = 3.72 × 10⁸ s ✔<br>v = 2π × 7.8 × 10⁸ ÷ 3.72 × 10⁸ ✔ = <b>13 km/s<\/b> ✔","ans":13.191442020887376}]},{"lv":3,"t":"Distance to a star","s":"Light from the star Proxima Centauri takes 4.2 years to reach the Earth. One light-year is 9.5 × 10¹⁵ m.","parts":[{"q":"Calculate the distance to the star in metres.","u":"m","m":2,"h":"Distance = number of light-years × one light-year.","w":"d = 4.2 × 9.5 × 10¹⁵ ✔ = <b>4.0 × 10¹⁶ m<\/b> ✔","ans":39900000000000000}]},{"lv":3,"t":"Space station","s":"A space station orbits 400 km above the Earth's surface. The Earth's radius is 6400 km. One orbit takes 92 minutes.","parts":[{"q":"Calculate the orbital speed in km/s.","u":"km/s","m":3,"h":"The orbit radius is measured from the centre: 6400 + 400. Change minutes to seconds.","w":"r = 6800 km ✔, T = 5520 s ✔<br>v = 2π × 6800 ÷ 5520 = <b>7.7 km/s<\/b> ✔","ans":7.740155813192243}]}];
+var CALC_NOTE="<b>Orbital speed v = 2πr ÷ T</b> is one of the most-asked calculations in recent 0653 papers: 0653/41 May/June 2025 Q9 (find T), 0653/42 May/June 2025 Q9 (Earth around the Sun), 0653/41 Oct/Nov 2025 Q8, 0653/43 May/June 2026 Q7 (the Moon, in km/h), and multiple choice in 0653/23 May/June 2026 Q40. Watch the units: change days or hours into the unit the question asks for <b>before</b> dividing. Questions with a blue 📄 label are written in those styles.";
+var CALC_PDF={"paper":{"url":"pdf/P9_Space_physics_Calculation_Practice_Paper.pdf","name":"P9_Space_physics_Calculation_Practice_Paper.pdf"},"ms":{"url":"pdf/P9_Space_physics_Calculation_Mark_Scheme.pdf","name":"P9_Space_physics_Calculation_Mark_Scheme.pdf"}};
+/* CALC-END */
+var PAGES = [{id:'start',label:'Start'},{id:'intro',label:'Intro'}];
+LESSONS.forEach(function(l,i){ PAGES.push({id:'lesson-'+(i+1), label:String(i+1)}); });
+PAGES.push({id:'home',label:'Try at home'},{id:'summary',label:'Summary'},{id:'practice',label:'Practice Qs'},{id:'checklist',label:'Checklist'},{id:'calc',label:'🧮 Calculations'},{id:'final',label:'Final review'},{id:'mistakes',label:'Review my mistakes'},{id:'pastpapers',label:'📝 Past paper Qs'});
+var cur = 'start';
+
+function renderTabs(){
+  var h=''; PAGES.forEach(function(p){
+    var done=false;
+    if(p.id.indexOf('lesson-')===0){ var n=+p.id.split('-')[1]; done = LESSONS[n-1].quiz.every(function(q){return S.q[q.id]!==undefined;}); }
+    if(p.id==='intro') done = INTRO_QUIZ.every(function(q){return S.q[q.id]!==undefined;});
+    h+='<button data-p="'+p.id+'" class="'+(p.id===cur?'on ':'')+(done?'done':'')+'" title="'+(p.id.indexOf('lesson-')===0?'Lesson '+p.label+': '+esc(LESSONS[+p.label-1].title):esc(p.label))+'">'+esc(p.label)+'</button>';
+  });
+  var t=document.getElementById('tabs'); t.innerHTML=h;
+  t.querySelectorAll('button').forEach(function(b){ b.onclick=function(){ go(b.getAttribute('data-p')); }; });
+  var on=t.querySelector('.on'); if(on && on.scrollIntoView){ try{ on.scrollIntoView({block:'nearest',inline:'center'}); }catch(e){} }
+}
+function go(id){ if(location.hash!=='#'+id){ location.hash=id; } else { show(id); } }
+function show(id){
+  if(!PAGES.some(function(p){return p.id===id;})) id='start';
+  cur=id; renderTabs();
+  var m=document.getElementById('main');
+  var html;
+  if(id==='start') html=pageStart();
+  else if(id==='intro') html=pageIntro();
+  else if(id.indexOf('lesson-')===0) html=pageLesson(+id.split('-')[1]);
+  else if(id==='home') html=pageHome();
+  else if(id==='summary') html=pageSummary();
+  else if(id==='practice') html=pagePractice();
+  else if(id==='checklist') html=pageChecklist();
+  else if(id==='final') html=pageFinal();
+  else if(id==='calc') html=pageCalc();
+  else if(id==='pastpapers') html=pagePastPapers();
+  else html=pageMistakes();
+  m.innerHTML='<div class="card">'+html+prevNext(id)+'</div>';
+  wire(id);
+  window.scrollTo(0,0);
+  if(id==='home' && pendingExp){ var t=document.getElementById('exp-'+pendingExp); pendingExp=0; if(t){ try{ t.scrollIntoView({block:'start',behavior:'instant'}); }catch(e){} } }
+  updateProgress();
+}
+var pendingExp=0;
+function prevNext(id){
+  var i=PAGES.findIndex(function(p){return p.id===id;});
+  var pv=PAGES[i-1], nx=PAGES[i+1];
+  function lab(p){ return p.id.indexOf('lesson-')===0 ? 'Lesson '+p.label : p.label; }
+  return '<div class="pn">'+(pv?'<button class="btn ghost" data-go="'+pv.id+'">← '+esc(lab(pv))+'</button>':'<span></span>')+(nx?'<button class="btn" data-go="'+nx.id+'">'+esc(lab(nx))+' →</button>':'<span></span>')+'</div>';
+}
+window.addEventListener('hashchange',function(){ show(location.hash.replace('#','')||'start'); });
+
+/* =========================================================
+   PROGRESS
+   ========================================================= */
+function updateProgress(){
+  var total=QB_ORDER.length+FIN_ITEMS.length, ans=0, ok=0;
+  QB_ORDER.forEach(function(id){ if(S.q[id]!==undefined){ ans++; if(S.q[id]===QB[id].a) ok++; } });
+  FIN_ITEMS.forEach(function(it){ var r=S.f[it.id]; if(r&&r.done){ ans++; if(r.ok) ok++; } });
+  document.getElementById('pAns').style.width=(ans/total*100)+'%';
+  document.getElementById('pOk').style.width=(ok/total*100)+'%';
+  document.getElementById('pLbl').textContent=ans+' of '+total+' questions answered · '+ok+' correct';
+}
+
+/* =========================================================
+   QUIZ RENDERING (lesson + intro)
+   ========================================================= */
+function quizHTML(items, title){
+  var h='<div class="quiz"><h2>🧠 '+(title||'Quick quiz')+'</h2><p class="hint">Click an answer. Read the explanation, especially when you get one wrong.</p>';
+  items.forEach(function(it,i){ h+='<div class="q" id="q-'+it.id+'">'+qInner(it,i)+'</div>'; });
+  h+='<div id="sc-'+items[0].id.split('-')[0]+'"></div></div>';
+  return h;
+}
+function qInner(it,i){
+  var ch=S.q[it.id], answered = ch!==undefined;
+  var h='<div class="qt">'+(i+1)+'. '+tx(it.q)+'</div><div class="opts">';
+  it.o.forEach(function(o,j){
+    var cls='opt'; if(answered){ if(j===it.a) cls+=' right'; else if(j===ch) cls+=' wrong'; }
+    h+='<button class="'+cls+'" data-q="'+it.id+'" data-o="'+j+'"'+(answered?' disabled':'')+'>'+String.fromCharCode(65+j)+'. '+tx(o)+'</button>';
+  });
+  h+='</div>';
+  if(answered){ var r=ch===it.a; h+='<div class="ex '+(r?'ok':'no')+'"><b>'+(r?'✅ Correct!':'❌ Not quite.')+'</b> '+tx(it.e)+'</div>'; }
+  return h;
+}
+function scoreHTML(items){
+  var done=items.filter(function(q){return S.q[q.id]!==undefined;}).length;
+  if(done<items.length) return '';
+  var ok=items.filter(function(q){return S.q[q.id]===q.a;}).length, n=items.length, miss=n-ok, msg;
+  if(miss===0) msg='🌟 Perfect! You got all '+n+'.';
+  else if(ok/n>=0.6) msg='👍 Good, '+ok+' out of '+n+'. Check the '+(miss===1?'one':'ones')+' you missed.';
+  else msg='🔁 '+ok+' out of '+n+'. Re-read the lesson, then try the questions again in “Review my mistakes”.';
+  return '<div class="score">'+msg+'</div>';
+}
+function wireQuiz(items){
+  var box=document.getElementById('sc-'+items[0].id.split('-')[0]);
+  function refreshScore(){ if(box) box.innerHTML=scoreHTML(items); }
+  items.forEach(function(it,i){
+    var el=document.getElementById('q-'+it.id);
+    el.querySelectorAll('.opt').forEach(function(b){ b.onclick=function(){
+      if(S.q[it.id]!==undefined) return;
+      var j=+b.getAttribute('data-o'); S.q[it.id]=j;
+      if(j!==it.a) S.mist[it.id]=1;
+      save(); el.innerHTML=qInner(it,i); refreshScore(); updateProgress(); renderTabs();
+    };});
+  });
+  refreshScore();
+}
+
+/* =========================================================
+   PAGES
+   ========================================================= */
+/* pageStart() and pageIntro() come from the chapter file */
+function pageLesson(n){
+  var l=LESSONS[n-1];
+  var ex=HOME.filter(function(x){return x.l===n;})[0];
+  var hb=ex?'<div class="box home"><span class="bh">🏠 Try it at home</span><p><b>'+esc(ex.t)+'</b> ('+esc(ex.time)+'). '+(S.h[n]?'✅ You have done this one. ':'')+'<a class="lk" href="#home" data-exp="'+n+'">See the experiment →</a></p></div>':'';
+  return '<span class="tag">Lesson '+n+' of '+LESSONS.length+' · '+l.code+'</span><h1>'+esc(l.title)+'</h1>'+l.html+bookBox(n)+hb+quizHTML(l.quiz,'Quick quiz');
+}
+function pageHome(){
+  var done=HOME.filter(function(x){return S.h[x.l];}).length;
+  var h='<span class="tag">Hands-on</span><h1>Try at home: experiments for every lesson</h1>'+
+  '<p>Seeing physics happen with your own hands makes it stick. Each experiment matches one lesson and uses cheap things that are easy to find. Read the lesson first, <b>predict</b> what will happen, then try it.</p>'+
+  '<div class="score">🏠 Done '+done+' of '+HOME.length+' experiments</div>'+
+  '<div class="box warn"><span class="bh">⚠️ Safety first: read before you start</span>'+HOME_SAFETY+'</div>'+
+  '<h2>🛒 Shopping list</h2><p class="hint">Everything is low-cost and easy to find. The same few items are used again and again.</p>'+
+  '<div class="tablewrap"><table><tr><th>Item</th><th>Used in</th><th>Where to get it</th></tr>'+SHOP.map(function(s){return '<tr><td>'+s.i+'</td><td>'+s.w+'</td><td>'+s.s+'</td></tr>';}).join('')+'</table></div>'+
+  tip('<p>Keep a small notebook: for each experiment write your <b>prediction</b>, what you <b>saw</b>, and one sentence using the lesson’s key words. Photos or a short video help too.</p>');
+  HOME.forEach(function(x){
+    h+='<div class="exp" id="exp-'+x.l+'"><span class="tag">Lesson '+x.l+' · '+esc(x.time)+'</span> '+L(x.l,'Lesson '+x.l)+
+    '<h2>'+esc(x.t)+'</h2>'+
+    '<h3>🧰 What you need</h3><ul>'+x.need.map(function(n){return '<li>'+n+'</li>';}).join('')+'</ul>'+
+    '<h3>👣 Steps</h3><ol>'+x.steps.map(function(n){return '<li>'+n+'</li>';}).join('')+'</ol>'+
+    '<div class="box real"><span class="bh">👀 What you should see</span><p>'+x.see+'</p></div>'+
+    '<div class="box key"><span class="bh">🔑 The idea behind it</span><p>'+x.idea+'</p></div>'+
+    '<p class="safe"><b>⚠️ Safety:</b> '+x.safe+'</p>'+
+    '<button class="btn small '+(S.h[x.l]?'':'ghost')+'" data-hd="'+x.l+'">'+(S.h[x.l]?'✅ Done it (tap to undo)':'Mark as done ✓')+'</button></div>';
+  });
+  return h;
+}
+function revLinks(r){ return r.map(function(n){ return L(n,'Revise this: lesson '+n); }).join(' &nbsp; '); }
+function sumLinks(r){ return (r||[]).map(function(n){ return L(n,'L'+n); }).join(' '); }
+function pageSummary(){
+  var h='<span class="tag">Whole chapter</span><h1>Summary: formulas and things to remember</h1><p>'+SUMMARY.intro+'</p>';
+  if(SUMMARY.formulas.length){
+    h+='<h2>🧮 Equations</h2><div class="sumtools"><button class="btn small ghost" id="sumHide">Hide the equations</button><span class="hint" id="sumHint"></span></div>';
+    h+='<div class="tablewrap"><table class="sumf" id="sumF"><tr><th>Quantity</th><th>Equation</th><th>Symbols and units</th><th>Lesson</th></tr>';
+    SUMMARY.formulas.forEach(function(f){ h+='<tr><td>'+f.n+'</td><td class="sq">'+f.eq+(f.re?'<span class="re">'+f.re+'</span>':'')+'</td><td>'+f.u+'</td><td>'+sumLinks(f.r)+'</td></tr>'; });
+    h+='</table></div>';
+  }
+  SUMMARY.groups.forEach(function(g){
+    h+='<div class="box key sumg"><span class="bh">'+g.h+'</span><ul>'+g.items.map(function(it){ return '<li>'+it.t+' '+sumLinks(it.r)+'</li>'; }).join('')+'</ul></div>';
+  });
+  if(SUMMARY.words.length){
+    h+='<h2>📖 Key words</h2><div class="tablewrap"><table><tr><th>Word</th><th>Meaning</th><th>Lesson</th></tr>';
+    SUMMARY.words.forEach(function(w){ h+='<tr><td><b>'+w.w+'</b></td><td>'+w.d+'</td><td>'+sumLinks(w.r)+'</td></tr>'; });
+    h+='</table></div>';
+  }
+  h+=tip('<p>Cover-recall-check: click <b>Hide the equations</b>, say each equation and its units aloud, then click it to check. Then cover the rules boxes with your hand and act out each hand rule. Do this before the Final review.</p>');
+  return h;
+}
+function pagePractice(){
+  var h='<span class="tag">Practice questions</span><h1>Worked answers to the book’s questions</h1>'+
+  '<p><b>Answer each question in your book on paper first.</b> The 📖 tag shows the page it is on. Then click <b>Show answer</b> and compare. If you missed something, follow the “Revise this” link.</p>'+
+  tip('<p>The number in square brackets, like <b>[2]</b>, tells you how many marks a question is worth. That’s roughly how many separate points you need to make. A [4] question needs four clear facts, not one long sentence.</p>');
+  if(PQ_IN.length){ h+='<h2>Questions inside the chapter</h2>'; PQ_IN.forEach(function(p,i){ h+=pqHTML(p,'in'+i); }); }
+  h+='<h2>Practice questions at the end of the chapter (pages '+CH.pq+')</h2>';
+  PQ_END.forEach(function(p,i){ h+=pqHTML(p,'end'+i); });
+  return h;
+}
+function pqHTML(p,k){
+  var qn=parseInt(String(p.n).replace(/^Q/,''),10), pg=PQ_PAGE[qn];
+  return '<div class="pq" id="pq-'+k+'"><div class="pl">'+esc(p.n)+': '+esc(p.l)+(p.m?' <span class="muted">['+p.m+']</span>':'')+(pg?' <span class="pgtag">📖 book p. '+pg+'</span>':'')+'</div><div style="margin-top:6px"><button class="btn small ghost" data-pq="'+k+'">Show answer</button></div><div class="ans">'+(p.f||'')+p.a+'<p style="margin-top:8px">'+revLinks(p.r)+'</p></div></div>';
+}
+function pageChecklist(){
+  var h='<span class="tag">Self-evaluation</span><h1>Checklist: how confident am I?</h1><p>Be honest. For each skill, pick a button. Anything not yet <b>Confident</b> shows a link to the lesson to revise.</p><div id="ckSum" class="score"></div>';
+  CHECK.forEach(function(c,i){ h+='<div class="ck" id="ck-'+i+'">'+ckInner(c,i)+'</div>'; });
+  return h;
+}
+function ckInner(c,i){
+  var v=S.c[i];
+  var h='<div>'+esc(c.t)+' <span class="hint">('+c.r.map(function(n){return 'Lesson '+n;}).join(', ')+')</span></div><div class="cb">'+
+  '<button class="c0'+(v===0?' on':'')+'" data-ck="'+i+'" data-v="0">Needs more work</button>'+
+  '<button class="c1'+(v===1?' on':'')+'" data-ck="'+i+'" data-v="1">Almost there</button>'+
+  '<button class="c2'+(v===2?' on':'')+'" data-ck="'+i+'" data-v="2">Confident</button></div>';
+  if(v!==2) h+='<div class="rv">'+c.r.map(function(n){ return L(n,'Revise lesson '+n); }).join(' &nbsp; ')+'</div>';
+  return h;
+}
+function ckSummary(){ var n=CHECK.filter(function(c,i){return S.c[i]===2;}).length; return '✅ Confident in '+n+' of '+CHECK.length+' skills'+(n===CHECK.length?'. Brilliant! Try the Final review.':''); }
+
+/* ---------- Final review ---------- */
+function tx(s){ return (typeof RAWQ!=='undefined'&&RAWQ)?String(s):esc(s); }
+function norm(s){ return String(s||'').toLowerCase().replace(/[₀-₉]/g,function(d){return String('₀₁₂₃₄₅₆₇₈₉'.indexOf(d));}).replace(/[.,!;:]+$/,'').replace(/\s+/g,' ').trim(); }
+function numParse(s){ var t=String(s||'').replace(/,/g,'').replace(/\s/g,'').replace(/[^0-9.\-]/g,''); if(t===''||t==='-'||t==='.') return NaN; return parseFloat(t); }
+function pageFinal(){
+  var h='<span class="tag">Whole chapter</span><h1>Final review</h1><p>'+FIN_ITEMS.length+' marks, all new questions. Take your time and use what you learned in the lessons.</p><div class="fscore" id="fScore"></div>';
+  FINAL.forEach(function(sec){
+    h+='<div class="sec"><h2>'+tx(sec.title)+'</h2><p>'+tx(sec.ins)+'</p></div>';
+    if(sec.s==='C' && typeof GRAPHS_C!=='undefined') h+=GRAPHS_C;
+    sec.items.forEach(function(it,i){ h+='<div class="fq" id="f-'+it.id+'">'+fInner(it)+'</div>'; });
+  });
+  h+='<div id="fDone"></div>';
+  return h;
+}
+function fInner(it){
+  var r=S.f[it.id]||{}, done=!!r.done, dis=done?' disabled':'';
+  var h='<span class="mk">[1]</span><div class="qt">'+it.id+'. '+tx(it.q)+'</div>';
+  if(it.t==='mcq'){
+    h+='<div class="opts">'; it.o.forEach(function(o,j){ var c='opt'; if(done){ if(j===it.a)c+=' right'; else if(j===r.v)c+=' wrong'; } h+='<button class="'+c+'" data-fo="'+j+'"'+dis+'>'+String.fromCharCode(65+j)+'. '+tx(o)+'</button>'; }); h+='</div>';
+    if(done) h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ Correct.':'❌ Not this time.')+'</b> '+tx(it.e)+'</div>';
+  } else if(it.t==='blanks'){
+    var v=r.v||[]; h+='<div class="eqline">';
+    it.parts.forEach(function(p,j){ h+='<span>'+tx(p)+'</span>'; if(j<it.ans.length) h+='<input type="text" style="width:'+(it.w||(it.id==='B2'?70:130))+'px" data-bl="'+j+'" value="'+esc(v[j]||'')+'"'+dis+' aria-label="blank '+(j+1)+'">'; });
+    h+='</div>';
+    if(!done) h+='<div class="row"><button class="btn small" data-chk="1">Check</button></div>';
+    else h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ Correct.':'❌ Not quite.')+'</b> '+(r.ok?'':'Correct answer: <b>'+tx(it.show)+'</b>')+'</div>';
+  } else if(it.t==='order'){
+    var vv=r.v||[];
+    it.items.forEach(function(s,j){
+      h+='<div class="row"><select data-or="'+j+'"'+dis+' aria-label="position"><option value="">–</option>';
+      for(var k=1;k<=it.items.length;k++) h+='<option'+(String(vv[j])===String(k)?' selected':'')+'>'+k+'</option>';
+      h+='</select><span>'+tx(s)+'</span>'+(done&&!r.ok?' <span class="ok-t">→ '+it.correct[j]+'</span>':'')+'</div>';
+    });
+    if(!done) h+='<div class="row"><button class="btn small" data-chk="1">Check</button></div>';
+    else h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ All in the right order.':'❌ Not quite.')+'</b> '+(r.ok?'':'The correct position is shown in green after each step.')+'</div>';
+  } else if(it.t==='match'){
+    var mv=r.v||[];
+    it.left.forEach(function(s,j){
+      h+='<div class="row"><b style="min-width:150px">'+tx(s)+'</b><select data-mt="'+j+'"'+dis+'><option value="">choose…</option>';
+      var order=it.right.map(function(x,k){return k;}); order.sort(function(a,b){ return it.right[a].localeCompare(it.right[b]); });
+      order.forEach(function(k){ h+='<option value="'+k+'"'+(String(mv[j])===String(k)?' selected':'')+'>'+tx(it.right[k])+'</option>'; });
+      h+='</select>'+(done&&!r.ok&&String(mv[j])!==String(it.correct[j])?' <span class="ok-t">→ '+tx(it.right[it.correct[j]])+'</span>':'')+'</div>';
+    });
+    if(!done) h+='<div class="row"><button class="btn small" data-chk="1">Check</button></div>';
+    else h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ All matched.':'❌ Not quite.')+'</b> '+(r.ok?'':'Correct matches are shown in green.')+'</div>';
+  } else if(it.t==='num'){
+    h+='<div class="row"><input type="text" inputmode="decimal" data-num="1" value="'+esc(r.v||'')+'"'+dis+' aria-label="answer"> <span class="muted">'+esc(it.unit)+'</span>'+(!done?' <button class="btn small" data-chk="1">Check</button>':'')+'</div>';
+    if(done) h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ Correct.':'❌ Not quite. The answer is '+it.ans+'.')+'</b> Working: '+it.w+'</div>';
+  } else if(it.t==='word'){
+    h+='<div class="row"><input type="text" class="wide" data-wd="1" value="'+esc(r.v||'')+'"'+dis+' aria-label="answer">'+(!done?' <button class="btn small" data-chk="1">Check</button>':'')+'</div>';
+    if(done) h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ Correct.':'❌ Not quite.')+'</b> Answer: <b>'+tx(it.show)+'</b></div>';
+  } else if(it.t==='explain'){
+    h+='<textarea data-tx="1"'+(r.shown?' disabled':'')+' aria-label="your answer">'+esc(r.v||'')+'</textarea>';
+    if(!r.shown) h+='<div class="row"><button class="btn small" data-show="1">Show model answer</button></div>';
+    else {
+      h+='<div class="res mod"><b>Model answer:</b> '+tx(it.model)+'<br><b>Key points needed for the mark:</b><ul>'+it.pts.map(function(p){return '<li>'+tx(p)+'</li>';}).join('')+'</ul>';
+      if(!done) h+='Did your answer include these points? <button class="btn small" data-self="1">✓ Yes, 1 mark</button> <button class="btn small red" data-self="0">✗ Not yet</button>';
+      else h+=(r.ok?'<span class="ok-t">✓ You gave yourself the mark.</span>':'<span class="no-t">✗ No mark this time. Compare your answer with the key points.</span>');
+      h+='</div>';
+    }
+  }
+  return h;
+}
+function finalScoreText(){
+  var ans=0, ok=0; FIN_ITEMS.forEach(function(it){ var r=S.f[it.id]; if(r&&r.done){ans++; if(r.ok)ok++;} });
+  return {ans:ans, ok:ok, txt:'Score: '+ok+' / '+FIN_ITEMS.length+' · answered '+ans+' of '+FIN_ITEMS.length};
+}
+function finalDoneHTML(){
+  var f=finalScoreText(); if(f.ans<FIN_ITEMS.length) return '';
+  var h='<div class="score" style="background:var(--leaf-l)"><div class="center big">🎉</div><p class="center">You finished the Final review with <b>'+f.ok+' out of '+FIN_ITEMS.length+'</b>.</p><table><tr><th>Section</th><th>Marks</th></tr>';
+  FINAL.forEach(function(sec){ var o=sec.items.filter(function(it){return S.f[it.id]&&S.f[it.id].ok;}).length; h+='<tr><td>'+esc(sec.title)+'</td><td>'+o+' / '+sec.items.length+'</td></tr>'; });
+  var pc=f.ok/FIN_ITEMS.length, msg = pc>=0.85?'Outstanding! You really know this chapter.':pc>=0.65?'Great work! Look back at the sections where you dropped marks.':pc>=0.4?'Good effort. Revisit the lessons linked to the questions you missed, then try again.':'Keep going: work back through the lessons and quizzes, then come back and try again. You will improve.';
+  h+='</table><p class="center"><b>'+msg+'</b></p><p class="center"><button class="btn" id="fRestart">Start the final review again</button></p></div>';
+  return h;
+}
+function checkFinal(it, el){
+  var r=S.f[it.id]||{};
+  if(it.t==='blanks'){
+    var v=[].map.call(el.querySelectorAll('[data-bl]'),function(x){return x.value;});
+    if(v.some(function(x){return !x.trim();})) return flash(el,'Fill in every box first.');
+    r.v=v; r.ok=it.ans.every(function(acc,j){ return acc.indexOf(norm(v[j]))>=0; });
+  } else if(it.t==='order'){
+    var o=[].map.call(el.querySelectorAll('[data-or]'),function(x){return x.value;});
+    if(o.some(function(x){return !x;})) return flash(el,'Give every step a number first.');
+    r.v=o; r.ok=o.every(function(x,j){ return +x===it.correct[j]; });
+  } else if(it.t==='match'){
+    var m=[].map.call(el.querySelectorAll('[data-mt]'),function(x){return x.value;});
+    if(m.some(function(x){return x==='';})) return flash(el,'Choose a match for every row first.');
+    r.v=m; r.ok=m.every(function(x,j){ return +x===it.correct[j]; });
+  } else if(it.t==='num'){
+    var s=el.querySelector('[data-num]').value, n=numParse(s);
+    if(isNaN(n)) return flash(el,'Type a number.');
+    r.v=s; r.ok = it.ans===0 ? n===0 : Math.abs(n-it.ans) <= Math.abs(it.ans)*0.02 + 1e-9;
+  } else if(it.t==='word'){
+    var w=el.querySelector('[data-wd]').value; if(!w.trim()) return flash(el,'Type an answer first.');
+    r.v=w;
+    if(it.ion){ var nI=String(w).replace(/\s+/g,'').replace(/\((aq|l|s|g)\)/gi,'').replace(/→|=+>|=/g,'->').replace(/[−–]/g,'-').replace(/⁺/g,'+').replace(/⁻/g,'-').replace(/₂/g,'2'); r.ok=it.acc.indexOf(nI)>=0; }
+    else if(it.cs||it.contains){ var nC=String(w).replace(/\s+/g,'').replace(/[₀-₉]/g,function(c){return '0123456789'[c.charCodeAt(0)-8320];}); r.ok = it.contains ? nC.toLowerCase().indexOf(it.acc[0])>=0 : it.acc.some(function(a){ return it.cs ? nC===a : nC.toLowerCase()===a.toLowerCase(); }); }
+    else r.ok = it.acc.indexOf(norm(w))>=0;
+  }
+  r.done=true; S.f[it.id]=r; save(); el.innerHTML=fInner(it); wireF(it); finalRefresh();
+}
+function flash(el,msg){ var d=el.querySelector('.res.no.tmp'); if(!d){ d=document.createElement('div'); d.className='res no tmp'; el.appendChild(d);} d.textContent=msg; }
+function finalRefresh(){
+  var s=document.getElementById('fScore'); if(s){ s.textContent=finalScoreText().txt; var hd=document.querySelector('header'); if(hd) s.style.top=(hd.offsetHeight+6)+'px'; }
+  var d=document.getElementById('fDone'); if(d){ d.innerHTML=finalDoneHTML(); var b=document.getElementById('fRestart'); if(b) b.onclick=function(){ S.f={}; save(); show('final'); }; }
+  updateProgress();
+}
+function wireF(it){
+  var el=document.getElementById('f-'+it.id);
+  el.querySelectorAll('[data-fo]').forEach(function(b){ b.onclick=function(){ if(S.f[it.id]&&S.f[it.id].done) return; var j=+b.getAttribute('data-fo'); S.f[it.id]={v:j, ok:j===it.a, done:true}; save(); el.innerHTML=fInner(it); wireF(it); finalRefresh(); }; });
+  var c=el.querySelector('[data-chk]'); if(c) c.onclick=function(){ checkFinal(it,el); };
+  el.querySelectorAll('input[type=text]').forEach(function(inp){ inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ var b=el.querySelector('[data-chk]'); if(b) b.click(); } }); });
+  var sh=el.querySelector('[data-show]'); if(sh) sh.onclick=function(){ var r=S.f[it.id]||{}; r.v=el.querySelector('[data-tx]').value; r.shown=true; S.f[it.id]=r; save(); el.innerHTML=fInner(it); wireF(it); };
+  el.querySelectorAll('[data-self]').forEach(function(b){ b.onclick=function(){ var r=S.f[it.id]||{}; r.ok=b.getAttribute('data-self')==='1'; r.done=true; S.f[it.id]=r; save(); el.innerHTML=fInner(it); wireF(it); finalRefresh(); }; });
+  var tx=el.querySelector('[data-tx]'); if(tx && !tx.disabled) tx.addEventListener('input',function(){ var r=S.f[it.id]||{}; r.v=tx.value; S.f[it.id]=r; save(); });
+}
+
+/* ---------- Mistakes ---------- */
+function pageMistakes(){
+  var ids=QB_ORDER.filter(function(id){return S.mist[id];});
+  var h='<span class="tag">Review</span><h1>Review my mistakes</h1>';
+  if(!ids.length){
+    var any=Object.keys(S.q).length;
+    return h+'<div class="score center"><div class="big">🌟</div>'+(any?'No mistakes to review. Every question you got wrong has been cleared. Well done!':'Nothing here yet. Questions you get wrong in the lesson quizzes will appear here so you can try them again.')+'</div>';
+  }
+  h+='<p>Here are the lesson-quiz questions you got wrong. Try each one again. A correct answer clears it from the list.</p><div id="mList">';
+  ids.forEach(function(id){ h+='<div class="q" id="m-'+id+'">'+mInner(QB[id])+'</div>'; });
+  return h+'</div>';
+}
+function mInner(it, picked){
+  var where = it.lesson===0 ? 'Intro' : 'Lesson '+it.lesson;
+  var h='<div class="hint">'+where+' · '+(it.lesson?L(it.lesson,'Revise lesson '+it.lesson):'<a class="lk" href="#intro">Revise the intro →</a>')+'</div><div class="qt">'+tx(it.q)+'</div><div class="opts">';
+  it.o.forEach(function(o,j){ var c='opt'; if(picked!==undefined){ if(j===picked) c+= (j===it.a?' right':' wrong'); } h+='<button class="'+c+'" data-m="'+j+'"'+(picked!==undefined?' disabled':'')+'>'+String.fromCharCode(65+j)+'. '+tx(o)+'</button>'; });
+  h+='</div>';
+  if(picked!==undefined){
+    if(picked===it.a) h+='<div class="ex ok"><b>✅ Cleared!</b> '+tx(it.e)+'</div>';
+    else h+='<div class="ex no"><b>❌ Not yet.</b> Have another look at the lesson, then try again.</div><div style="margin-top:8px"><button class="btn small" data-again="1">Try again</button></div>';
+  }
+  return h;
+}
+function wireMistakes(){
+  QB_ORDER.filter(function(id){return S.mist[id];}).forEach(function(id){
+    var it=QB[id], el=document.getElementById('m-'+id);
+    function bind(){
+      el.querySelectorAll('[data-m]').forEach(function(b){ b.onclick=function(){
+        var j=+b.getAttribute('data-m');
+        if(j===it.a){ delete S.mist[id]; save(); }
+        el.innerHTML=mInner(it,j); bind();
+      };});
+      var a=el.querySelector('[data-again]'); if(a) a.onclick=function(){ el.innerHTML=mInner(it); bind(); };
+    }
+    bind();
+  });
+}
+
+/* =========================================================
+   WIRING
+   ========================================================= */
+function wire(id){
+  document.querySelectorAll('[data-exp]').forEach(function(a){ a.addEventListener('click',function(){ pendingExp=+a.getAttribute('data-exp'); if(cur==='home'){ var t=document.getElementById('exp-'+pendingExp); pendingExp=0; if(t) t.scrollIntoView({behavior:'instant'}); } }); });
+  if(id==='home') document.querySelectorAll('[data-hd]').forEach(function(b){ b.onclick=function(){ var n=+b.getAttribute('data-hd'); if(S.h[n]) delete S.h[n]; else S.h[n]=1; save(); var y=window.scrollY; show('home'); window.scrollTo(0,y); }; });
+  document.querySelectorAll('[data-go]').forEach(function(b){ b.onclick=function(){ go(b.getAttribute('data-go')); }; });
+  if(id==='start'){
+    var b=document.getElementById('resetAll'), armed=false;
+    b.onclick=function(){
+      if(!armed){ armed=true; b.textContent='Tap again to confirm reset'; document.getElementById('resetMsg').textContent='This clears every quiz answer, checklist rating, final review answer and Try at home tick.'; return; }
+      S={q:{},mist:{},c:{},f:{},h:{}}; save(); armed=false; b.textContent='Reset all answers'; document.getElementById('resetMsg').textContent='✔ All answers cleared.'; updateProgress(); renderTabs();
+    };
+  }
+  if(id==='intro') wireQuiz(INTRO_QUIZ);
+  if(id.indexOf('lesson-')===0) wireQuiz(LESSONS[+id.split('-')[1]-1].quiz);
+  if(typeof CH.wire==='function') CH.wire(id);
+  if(id==='summary'){
+    var sb=document.getElementById('sumHide'), tb=document.getElementById('sumF');
+    if(sb&&tb){
+      sb.onclick=function(){ var on=tb.classList.toggle('hideq'); tb.querySelectorAll('.sq').forEach(function(c){ c.classList.remove('show'); }); sb.textContent=on?'Show all equations':'Hide the equations'; document.getElementById('sumHint').textContent=on?'Click an equation to reveal it.':''; };
+      tb.querySelectorAll('.sq').forEach(function(c){ c.onclick=function(){ if(tb.classList.contains('hideq')) c.classList.toggle('show'); }; });
+    }
+  }
+  if(id==='practice') document.querySelectorAll('[data-pq]').forEach(function(b){ b.onclick=function(){ var p=document.getElementById('pq-'+b.getAttribute('data-pq')); var o=p.classList.toggle('open'); b.textContent=o?'Hide answer':'Show answer'; }; });
+  if(id==='checklist'){
+    document.getElementById('ckSum').textContent=ckSummary();
+    function bindCk(){ document.querySelectorAll('[data-ck]').forEach(function(b){ b.onclick=function(){ var i=+b.getAttribute('data-ck'); S.c[i]=+b.getAttribute('data-v'); save(); document.getElementById('ck-'+i).innerHTML=ckInner(CHECK[i],i); document.getElementById('ckSum').textContent=ckSummary(); bindCk(); }; }); }
+    bindCk();
+  }
+  if(id==='final'){ FIN_ITEMS.forEach(wireF); finalRefresh(); }
+  if(id==='mistakes') wireMistakes();
+}
+
+show((location.hash||'#start').replace('#',''));
+</script>
+</body>
+</html>

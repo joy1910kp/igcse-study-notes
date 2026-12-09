@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>/* GitHub Pages: downloads without Claude */
+if(typeof window.claude==='undefined'){window.claude={use:function(n){return Promise.resolve(n==='downloads'?{save:function(o){return new Promise(function(res){var u=URL.createObjectURL(o.data instanceof Blob?o.data:new Blob([o.data]));var a=document.createElement('a');a.href=u;a.download=o.filename||'file';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},4000);res();});}}:null);}};}
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P2 Energy, work and power · Learn &amp; Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{
+  --leaf:#2f8f4e; --leaf-d:#1f6b38; --leaf-l:#e6f4ea; --sun:#f5b301; --sun-l:#fff6d9;
+  --sky:#2a7ab8; --sky-l:#e5f1fa; --rose:#c94a4a; --rose-l:#fbe9e9; --amber:#d48a00; --amber-l:#fff1d6;
+  --ink:#1d2a22; --muted:#5d6b62; --line:#d8e2db; --bg:#f6faf7; --card:#fff; --purple:#6b4fa0; --purple-l:#f0ebf8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Nunito,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:17px;line-height:1.6}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.top{max-width:960px;margin:0 auto;padding:10px 14px 6px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:18px;color:var(--leaf-d);white-space:nowrap}
+.brand span{color:var(--sun)}
+.prog{flex:1;min-width:200px}
+.prog .bar{height:10px;background:#e9efe9;border-radius:99px;overflow:hidden;position:relative}
+.prog .fill{position:absolute;left:0;top:0;bottom:0;background:#9fd3ae;border-radius:99px;transition:width .3s}
+.prog .fill2{position:absolute;left:0;top:0;bottom:0;background:var(--leaf);border-radius:99px;transition:width .3s}
+.prog .lbl{font-size:13px;color:var(--muted);margin-top:2px}
+nav.tabs{max-width:960px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:4px 14px 10px;scrollbar-width:thin}
+nav.tabs button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:14px;font-weight:700;padding:6px 12px;border-radius:99px;cursor:pointer}
+nav.tabs button:hover{border-color:var(--leaf)}
+nav.tabs button.on{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+nav.tabs button.done{box-shadow:inset 0 -3px 0 #9fd3ae}
+main{max-width:860px;margin:0 auto;padding:18px 14px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px;box-shadow:0 2px 10px rgba(0,0,0,.03)}
+.tag{display:inline-block;background:var(--leaf-l);color:var(--leaf-d);font-weight:800;font-size:13px;padding:3px 10px;border-radius:99px;letter-spacing:.2px}
+h1{font-size:28px;line-height:1.25;margin:8px 0 14px}
+h2{font-size:21px;margin:26px 0 8px;color:var(--leaf-d)}
+h3{font-size:18px;margin:18px 0 6px}
+p{margin:8px 0}
+ul,ol{margin:6px 0 10px;padding-left:24px}
+li{margin:3px 0}
+.box{border-radius:14px;padding:12px 16px;margin:14px 0;border:1px solid}
+.box > :first-child{margin-top:0}.box > :last-child{margin-bottom:0}
+.box .bh{font-weight:800;display:block;margin-bottom:4px}
+.real{background:var(--sky-l);border-color:#bcd9ef}
+.real .bh{color:var(--sky)}
+.key{background:var(--sun-l);border-color:#f1d77d}
+.key .bh{color:#8a6400}
+.tip{background:var(--leaf-l);border-color:#b9dfc4}
+.tip .bh{color:var(--leaf-d)}
+.worked{background:var(--purple-l);border-color:#d5c9ea}
+.worked .bh{color:var(--purple)}
+.eq{font-size:18px;text-align:center;padding:8px 4px;font-weight:700;line-height:1.3}
+.arrow{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 6px;font-size:12px;font-weight:600;color:var(--muted);line-height:1.1}
+.arrow b{font-size:22px;color:var(--ink);line-height:.9}
+details.deep{border:1px dashed #9db8a6;border-radius:14px;padding:10px 16px;margin:16px 0;background:#fbfdfb}
+details.deep summary{cursor:pointer;font-weight:800;color:var(--leaf-d)}
+details.deep[open] summary{margin-bottom:6px}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15.5px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef5f0}
+.tablewrap{overflow-x:auto}
+.quiz{margin-top:26px;border-top:2px solid var(--line);padding-top:8px}
+.q{margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fcfdfc}
+.q .qt{font-weight:700;margin-bottom:8px}
+.opts{display:grid;gap:7px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:16px;background:#fff;border:2px solid var(--line);border-radius:11px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+.opt:hover:not([disabled]){border-color:var(--leaf)}
+.opt[disabled]{cursor:default}
+.opt.right{background:#e3f5e8;border-color:var(--leaf);font-weight:700}
+.opt.wrong{background:var(--rose-l);border-color:var(--rose)}
+.ex{margin-top:9px;padding:9px 12px;border-radius:10px;font-size:15.5px}
+.ex.ok{background:#e3f5e8}.ex.no{background:var(--rose-l)}
+.score{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--sun-l);font-weight:800;font-size:17px}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
+.btn{font:inherit;font-weight:800;font-size:15px;border:none;border-radius:11px;padding:10px 16px;cursor:pointer;background:var(--leaf);color:#fff}
+.btn:hover{background:var(--leaf-d)}
+.btn.ghost{background:#fff;color:var(--leaf-d);border:2px solid var(--leaf)}
+.btn.small{padding:6px 11px;font-size:14px}
+.btn.red{background:var(--rose)}
+.btn[disabled]{opacity:.5;cursor:default}
+a.lk,button.lk{color:var(--sky);font-weight:700;text-decoration:none;cursor:pointer;background:none;border:none;font:inherit;font-weight:700;padding:0}
+a.lk:hover,button.lk:hover{text-decoration:underline}
+.road{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:12px 0}
+.road .st{flex:1 1 120px;background:var(--leaf-l);border:1px solid #b9dfc4;border-radius:12px;padding:8px 10px;font-size:14.5px}
+.road .st b{display:block;color:var(--leaf-d);font-size:13px}
+.road .ar{align-self:center;font-size:22px;color:var(--leaf);font-weight:800}
+.leafdia{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:12px 0;font-size:14.5px}
+.leafdia div{padding:6px 12px;display:flex;justify-content:space-between;gap:10px}
+.leafdia div span:last-child{color:#33463a;text-align:right}
+.l-cut{background:#fff9d9}.l-ue{background:#eef3ff}.l-pal{background:#c9ebcf;min-height:70px;align-items:center}
+.l-spo{background:#e3f6e6;min-height:70px;align-items:center;background-image:radial-gradient(circle,#fff 18%,transparent 19%);background-size:28px 28px}
+.l-vb{background:#f7e2cf}.l-le{background:#eef3ff}
+.pq{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:#fcfdfc}
+.pq .pl{font-weight:700}
+.pq .ans{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:#f2f8f3;border-left:4px solid var(--leaf)}
+.pq.open .ans{display:block}
+.ck{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;background:#fff}
+.ck .cb{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ck .cb button{font:inherit;font-size:13.5px;font-weight:700;border-radius:9px;padding:6px 9px;cursor:pointer;border:2px solid}
+.c0{border-color:var(--rose)!important;color:var(--rose);background:#fff}.c0.on{background:var(--rose);color:#fff}
+.c1{border-color:var(--amber)!important;color:var(--amber);background:#fff}.c1.on{background:var(--amber);color:#fff}
+.c2{border-color:var(--leaf)!important;color:var(--leaf);background:#fff}.c2.on{background:var(--leaf);color:#fff}
+.ck .rv{grid-column:1/-1;font-size:14.5px}
+@media (max-width:620px){.ck{grid-template-columns:1fr}.ck .cb{justify-content:flex-start}h1{font-size:24px}.card{padding:16px 14px}}
+.sec{margin:26px 0 8px;padding:10px 14px;border-radius:12px;background:var(--leaf-l)}
+.sec h2{margin:0}
+.sec p{margin:4px 0 0;font-size:15px;color:var(--muted)}
+.fq{margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.fq .qt{font-weight:700;margin-bottom:8px}
+.fq input[type=text],.fq textarea,.fq select{font:inherit;font-size:16px;border:2px solid var(--line);border-radius:9px;padding:6px 9px;background:#fff;color:var(--ink)}
+.fq input[type=text]{width:160px}
+.fq input.wide{width:260px;max-width:100%}
+.fq textarea{width:100%;min-height:70px}
+.fq select{max-width:100%}
+.fq .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.fq .res{margin-top:9px;padding:9px 12px;border-radius:10px;font-size:15.5px}
+.fq .res.ok{background:#e3f5e8}.fq .res.no{background:var(--rose-l)}.fq .res.mod{background:var(--sun-l)}
+.mk{float:right;font-size:13px;font-weight:800;color:var(--muted)}
+.fscore{position:sticky;top:96px;z-index:5;background:var(--sun-l);border:1px solid #f1d77d;border-radius:12px;padding:8px 14px;font-weight:800;margin-bottom:10px}
+.ok-t{color:var(--leaf-d);font-weight:800}.no-t{color:var(--rose);font-weight:800}
+.eqline{font-size:17px;font-weight:700;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.muted{color:var(--muted)}
+.center{text-align:center}
+.big{font-size:40px}
+.hint{font-size:14px;color:var(--muted)}
+.sumf td:nth-child(2){font-weight:700}
+.sumf .re{display:block;font-weight:600;color:var(--muted);font-size:14.5px;margin-top:2px}
+.sumf.hideq .sq{filter:blur(6px);cursor:pointer;user-select:none}
+.sumf.hideq .sq.show{filter:none}
+.sumg ul{margin:4px 0 0}.sumg li{margin:5px 0}
+.sumg .lk{font-size:13.5px;white-space:nowrap}
+.sumtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 4px}
+.home{background:#fff3e8;border-color:#f3cfa8}.home .bh{color:#a85a12}
+.warn{background:var(--rose-l);border-color:#efc2c2}.warn .bh{color:var(--rose)}
+.exp{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:18px 0;background:#fcfdfc;scroll-margin-top:110px}
+.exp h2{margin-top:10px}.exp h3{font-size:16.5px;color:var(--leaf-d)}
+.safe{background:#fff8ef;border-left:4px solid var(--amber);padding:8px 12px;border-radius:8px;font-size:15.5px}
+.book{background:#f3effa;border-color:#d5c9ea}.book .bh{color:var(--purple)}.book ul{margin-bottom:0}
+.pgtag{display:inline-block;font-size:12.5px;font-weight:700;color:var(--purple);background:#f3effa;border-radius:99px;padding:1px 8px;margin-left:4px}
+.figrow{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:10px 0}.figrow figure{flex:1 1 220px;margin:0;text-align:center;max-width:340px}.figrow figcaption{font-size:14px;font-weight:700;color:var(--muted);margin-top:-4px}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.15}
+.frac span:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+.frac span:last-child{padding:0 4px}
+@media (max-width:620px){.brand{white-space:normal;font-size:16px}}
+.stgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:12px 0}.stc{border:2px solid var(--c);border-radius:12px;padding:10px 12px;background:#fff}.stc b{display:block;color:var(--c);font-size:15px}.stc span{font-size:14px;color:#444}.sti{font-size:26px}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand">⚡ P2 Energy, work and power <span>·</span> Learn &amp; Quiz</div>
+    <div class="prog">
+      <div class="bar"><div class="fill" id="pAns"></div><div class="fill2" id="pOk"></div></div>
+      <div class="lbl" id="pLbl">0 answered · 0 correct</div>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+</header>
+<main id="main"></main>
+<footer style="max-width:860px;margin:0 auto;padding:0 14px 40px;font-size:13px;line-height:1.5;color:#5d6b62;text-align:center">Personal study notes written to accompany the Cambridge IGCSE™ Combined and Co-ordinated Sciences coursebook. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment. Explanations, quizzes and diagrams are original; textbook figures and questions are referred to by number, not reproduced. Use alongside your own copy of the textbook.</footer>
+
+<script>
+/* =========================================================
+   Storage (safe)
+   ========================================================= */
+var KEY = 'p2-energy-v1';
+var S = {q:{}, mist:{}, c:{}, f:{}, h:{}};
+function load(){ try{ var t = localStorage.getItem(KEY); if(t){ var o = JSON.parse(t); S.q=o.q||{}; S.mist=o.mist||{}; S.c=o.c||{}; S.f=o.f||{}; S.h=o.h||{}; } }catch(e){} }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+load();
+
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+/* Helpers for content */
+function real(t){ return '<div class="box real"><span class="bh">🌍 In real life</span>'+t+'</div>'; }
+function key(h,t){ return '<div class="box key"><span class="bh">🔑 '+h+'</span>'+t+'</div>'; }
+function tip(t){ return '<div class="box tip"><span class="bh">💡 Tip</span>'+t+'</div>'; }
+function worked(h,t){ return '<div class="box worked"><span class="bh">✏️ Worked example: '+h+'</span>'+t+'</div>'; }
+function deep(t){ return '<details class="deep"><summary>📘 Deeper notes</summary>'+t+'</details>'; }
+function L(n,txt){ return '<a class="lk" href="#lesson-'+n+'">'+(txt||('lesson '+n))+' →</a>'; }
+
+/* =========================================================
+   LESSONS
+   ========================================================= */
+/* Physics helpers */
+function fm(word, sym){ return '<div class="eq">'+word+(sym?'<br><span style="font-weight:600;color:var(--muted)">'+sym+'</span>':'')+'</div>'; }
+function units(t){ return '<p class="center hint" style="margin-top:0">'+t+'</p>'; }
+
+/* ---- shared drawing helpers ---- */
+var SVGF = 'font-family="Nunito,Arial,sans-serif"';
+function arrowHead(x,y,ang,col,sz){ sz=sz||8; var a=ang*Math.PI/180, c=Math.cos(a), s=Math.sin(a);
+  function P(px,py){ return (x+px*c-py*s).toFixed(1)+','+(y+px*s+py*c).toFixed(1); }
+  return '<polygon points="'+P(sz,0)+' '+P(-sz*0.7,-sz*0.7)+' '+P(-sz*0.7,sz*0.7)+'" fill="'+col+'"/>'; }
+function svgO(w,h,max,label){ return '<svg viewBox="0 0 '+w+' '+h+'" width="100%" style="max-width:'+max+'px;display:block;margin:10px auto" role="img" aria-label="'+label+'"><g '+SVGF+' font-size="13" fill="#333">'; }
+var SVGC='</g></svg>';
+function Tx(x,y,t,o){ o=o||{}; return '<text x="'+x+'" y="'+y+'"'+(o.a?' text-anchor="'+o.a+'"':'')+(o.w?' font-weight="'+o.w+'"':'')+(o.f?' fill="'+o.f+'"':'')+(o.s?' font-size="'+o.s+'"':'')+'>'+t+'</text>'; }
+function arw(x1,y1,x2,y2,col,w,dash){ w=w||2.4; var a=Math.atan2(y2-y1,x2-x1), sz=w*3.2, d=a*180/Math.PI;
+  var ex=x2-Math.cos(a)*sz*0.9, ey=y2-Math.sin(a)*sz*0.9;
+  return '<line x1="'+x1+'" y1="'+y1+'" x2="'+ex.toFixed(1)+'" y2="'+ey.toFixed(1)+'" stroke="'+col+'" stroke-width="'+w+'"'+(dash?' stroke-dasharray="5 4"':'')+'/>'+arrowHead(x2-Math.cos(a)*sz,y2-Math.sin(a)*sz,d,col,sz); }
+function dotC(x,y,r,col){ return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#fff" stroke="'+col+'" stroke-width="2.4"/><circle cx="'+x+'" cy="'+y+'" r="'+(r/3.2)+'" fill="'+col+'"/>'; }
+function crossC(x,y,r,col){ var k=r*0.55; return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#fff" stroke="'+col+'" stroke-width="2.4"/><path d="M '+(x-k)+' '+(y-k)+' L '+(x+k)+' '+(y+k)+' M '+(x+k)+' '+(y-k)+' L '+(x-k)+' '+(y+k)+'" stroke="'+col+'" stroke-width="2.4"/>'; }
+function pole(x,y,w,h,lab){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6" fill="'+(lab==='N'?'#c94a4a':'#2a7ab8')+'"/>'+Tx(x+w/2,y+h/2+9,lab,{a:'middle',w:800,f:'#fff',s:26}); }
+function figrow(items){ return '<div class="figrow">'+items.map(function(it){ return '<figure>'+it[0]+'<figcaption>'+it[1]+'</figcaption></figure>'; }).join('')+'</div>'; }
+var CR='#c94a4a', CG='#2f8f4e', CB='#2a7ab8', CP='#6b4fa0', CW='#b8732f';
+
+
+/* ================= P2 explanatory figures (own drawings) ================= */
+/* L1: energy stores */
+function storeCard(icon,name,eg,col){ return '<div class="stc" style="--c:'+col+'"><div class="sti">'+icon+'</div><b>'+name+'</b><span>'+eg+'</span></div>'; }
+var F_STORES = '<div class="stgrid">'+
+ storeCard('🏏','Kinetic','anything moving: a cricket ball, an auto-rickshaw','#2a7ab8')+
+ storeCard('⛰️','Gravitational potential','anything raised up: a diver on a board, water behind a dam','#6b4fa0')+
+ storeCard('🍛','Chemical','food, fuels (LPG, petrol), batteries','#d48a00')+
+ storeCard('🏹','Elastic (strain)','stretched or squashed things: a catapult, a stretched rubber band','#2f8f4e')+
+ storeCard('⚡','Electrostatic','charges pulling or pushing: a thundercloud','#c94a4a')+
+ storeCard('♨️','Internal (thermal)','hot things: a cup of chai, your body','#e07b39')+
+ storeCard('☢️','Nuclear','inside atoms’ nuclei: uranium fuel, the Sun','#5d6b62')+
+'</div>';
+/* L2: catapult fired upwards in 3 steps */
+function barPanel(title,vals,lab){
+  var s=svgO(210,190,220,lab), names=['elastic','kinetic','grav. PE'], cols=['#2f8f4e','#2a7ab8','#6b4fa0'];
+  vals.forEach(function(v,i){ var x=30+i*60, h=v*1.3; s+='<rect x="'+x+'" y="'+(140-h)+'" width="40" height="'+h+'" rx="4" fill="'+cols[i]+'"/>'+Tx(x+20,158,names[i],{a:'middle',s:11,w:700}); });
+  s+='<line x1="20" y1="140" x2="200" y2="140" stroke="#333"/>'+Tx(105,20,title,{a:'middle',w:800,s:12});
+  s+=Tx(105,180,'total stays the same',{a:'middle',s:11,f:'#1f6b38'});
+  return s+SVGC;
+}
+var F_CATAPULT = figrow([[barPanel('1. Catapult stretched',[90,0,0],'Before: all the energy is in the elastic store.'),'Before: elastic store full'],[barPanel('2. Ball flying up',[0,50,40],'Rising: kinetic store falls, gravitational store grows.'),'Rising: kinetic → gravitational'],[barPanel('3. Ball at the top',[0,0,90],'At the top: the ball stops; the energy is all in the gravitational store.'),'Top: stops; all gravitational']]);
+/* L3: energy flow diagram for a scooter */
+var F_SANKEY = (function(){
+  var s=svgO(480,304,480,'Energy flow diagram for a scooter going up a slope: 2000 J of chemical energy from the fuel each second; 600 J goes to kinetic, 400 J to gravitational potential and 1000 J is transferred away by heating.');
+  s+='<rect x="20" y="40" width="130" height="180" fill="#d48a00"/>'+Tx(85,32,'fuel: 2000 J in',{a:'middle',w:800});
+  s+='<path d="M 150 40 H 300 V 94 H 150 Z" fill="#2a7ab8"/>'+Tx(308,72,'kinetic: 600 J',{w:800,f:'#2a7ab8'});
+  s+='<path d="M 150 94 H 270 V 130 H 150 Z" fill="#6b4fa0"/>'+Tx(278,117,'grav. PE: 400 J',{w:800,f:'#6b4fa0'});
+  s+='<path d="M 150 130 L 200 130 Q 290 130 290 220 L 290 256 L 200 256 L 200 220 L 150 220 Z" fill="#e07b39"/>'+arrowHead(245,264,90,'#e07b39',16);
+  s+=Tx(245,298,'heating the surroundings: 1000 J (wasted)',{a:'middle',w:800,f:'#c0602a',s:12});
+  s+=Tx(240,16,'useful (blue + purple) + wasted (orange) = 2000 J',{a:'middle',w:800,f:'#1f6b38',s:12});
+  return s+SVGC;
+})();
+/* L4: efficiency bars and two lamps */
+var F_EFFBARS = (function(){
+  var d=[['electric heater',100],['large electric motor',90],['washing machine motor',70],['gas-fired power station',50],['diesel engine',40],['petrol car engine',30],['steam locomotive',10]];
+  var s=svgO(460,250,460,'Typical efficiencies: electric heater 100%, large electric motor 90%, washing machine motor 70%, gas-fired power station 50%, diesel engine 40%, petrol car engine 30%, steam locomotive 10%.');
+  d.forEach(function(r,i){ var y=14+i*32; s+=Tx(170,y+17,r[0],{a:'end',s:12,w:700})+'<rect x="180" y="'+y+'" width="250" height="22" rx="4" fill="#eef2f4"/><rect x="180" y="'+y+'" width="'+(2.5*r[1])+'" height="22" rx="4" fill="#2f8f4e"/>'+Tx(186+2.5*r[1]-(r[1]>20?40:-4),y+16,r[1]+'%',{w:800,s:12,f:r[1]>20?'#fff':'#333'}); });
+  return s+SVGC;
+})();
+function lampBar(useful,lab){
+  var s=svgO(230,150,240,lab);
+  s+='<rect x="20" y="50" width="190" height="34" rx="6" fill="#e07b39"/><rect x="20" y="50" width="'+(1.9*useful)+'" height="34" rx="6" fill="#f5c518"/>';
+  s+=Tx(115,40,'100 J of electrical energy in',{a:'middle',w:800,s:12})+Tx(24,112,'light: '+useful+' J',{w:800,f:'#a87b00',s:12})+Tx(206,112,'heat: '+(100-useful)+' J',{a:'end',w:800,f:'#c0602a',s:12})+Tx(115,138,'efficiency = '+useful/100,{a:'middle',w:800,f:'#1f6b38',s:12});
+  return s+SVGC;
+}
+var F_LAMPS = figrow([[lampBar(10,'Old filament lamp: 10 J of light, 90 J of heat from every 100 J.'),'Old filament lamp: mostly heat'],[lampBar(80,'LED lamp: 80 J of light, 20 J of heat from every 100 J.'),'LED lamp: mostly light']]);
+/* L5: lifting a box higher */
+var F_GPE = (function(){
+  var s=svgO(440,230,440,'A 50 N box lifted to three shelves: 1 m gives 50 J, 2 m gives 100 J and 3 m gives 150 J of gravitational potential energy.');
+  s+='<line x1="30" y1="210" x2="420" y2="210" stroke="#555" stroke-width="2"/>';
+  [1,2,3].forEach(function(h,i){ var x=80+i*120, y=210-h*55; s+='<line x1="'+(x-36)+'" y1="'+y+'" x2="'+(x+36)+'" y2="'+y+'" stroke="#a8714a" stroke-width="5"/>';
+    s+='<rect x="'+(x-18)+'" y="'+(y-30)+'" width="36" height="30" rx="3" fill="#d9a066" stroke="#8a5a2b"/>'+Tx(x,y-11,'50 N',{a:'middle',s:10,w:800});
+    s+='<line x1="'+(x+46)+'" y1="210" x2="'+(x+46)+'" y2="'+y+'" stroke="#888" stroke-dasharray="4 3"/>'+Tx(x+50,(210+y)/2+4,h+' m',{s:12,w:700});
+    s+=Tx(x,228,'ΔEp = '+(50*h)+' J',{a:'middle',w:800,f:'#6b4fa0',s:12}); });
+  return s+SVGC;
+})();
+/* L6: KE against speed */
+var F_KE = (function(){
+  var s=svgO(420,260,420,'Kinetic energy of a 1000 kg car: 50 kJ at 10 m/s, 200 kJ at 20 m/s, 450 kJ at 30 m/s. Doubling the speed gives four times the kinetic energy.');
+  var L=60,T=16,W=320,H=190; function X(v){return L+v/30*W;} function Y(e){return T+H-e/500*H;}
+  for(var v=0;v<=30;v+=10){ s+='<line x1="'+X(v)+'" y1="'+T+'" x2="'+X(v)+'" y2="'+(T+H)+'" stroke="#e2ebe5"/>'+Tx(X(v),T+H+15,String(v),{a:'middle',s:11}); }
+  for(var e=0;e<=500;e+=100){ s+='<line x1="'+L+'" y1="'+Y(e)+'" x2="'+(L+W)+'" y2="'+Y(e)+'" stroke="#e2ebe5"/>'+Tx(L-6,Y(e)+4,String(e),{a:'end',s:11}); }
+  var pts=[]; for(var u=0;u<=30;u+=1) pts.push(X(u).toFixed(1)+','+Y(0.5*1000*u*u/1000).toFixed(1));
+  s+='<polyline fill="none" stroke="'+CR+'" stroke-width="2.6" points="'+pts.join(' ')+'"/>';
+  [[10,50],[20,200],[30,450]].forEach(function(p){ s+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="4" fill="#1d2a22"/>'+Tx(X(p[0])-8,Y(p[1])-8,p[1]+' kJ',{a:'end',w:800,s:12}); });
+  s+=Tx(L+W/2,T+H+34,'Speed / m/s',{a:'middle',w:800,s:12})+'<text x="16" y="'+(T+H/2)+'" text-anchor="middle" font-weight="800" font-size="12" transform="rotate(-90 16 '+(T+H/2)+')">Kinetic energy / kJ</text>';
+  return s+SVGC;
+})();
+/* L7: renewable vs non-renewable, world energy use */
+var F_RENEW = (function(){
+  var s=svgO(470,230,470,'Renewable resources: solar, wind, waves, hydroelectric, biofuels, geothermal, tidal. Non-renewable: coal, oil, natural gas, nuclear fuel (uranium).');
+  s+='<rect x="10" y="10" width="290" height="210" rx="12" fill="#e6f4ea" stroke="#9fd3ae"/><rect x="315" y="10" width="145" height="210" rx="12" fill="#fbe9e9" stroke="#efc2c2"/>';
+  s+=Tx(155,34,'RENEWABLE (replaced naturally)',{a:'middle',w:900,f:'#1f6b38',s:12})+Tx(387,34,'NON-RENEWABLE',{a:'middle',w:900,f:CR,s:12});
+  var r=['☀️ solar','🌬️ wind','🌊 waves','💧 hydroelectric','🪵 biofuels','🌋 geothermal','🌕 tidal'], n=['⚫ coal','🛢️ oil','🔥 natural gas','☢️ nuclear (uranium)'];
+  r.forEach(function(t,i){ s+=Tx(i<4?30:165,64+(i%4)*36,t,{w:700,s:13}); });
+  n.forEach(function(t,i){ s+=Tx(330,64+i*36,t,{w:700,s:13}); });
+  return s+SVGC;
+})();
+var F_WORLD = (function(){
+  var d=[['oil',34,'#5d4037'],['coal',27,'#333'],['natural gas',24,'#e07b39'],['hydro',7,'#2a7ab8'],['nuclear',4,'#6b4fa0'],['other renewables',4,'#2f8f4e']];
+  var s=svgO(460,146,460,'World energy use by resource in 2018: oil 34%, coal 27%, natural gas 24%, hydro 7%, nuclear 4%, other renewables 4%. About 85% comes from fossil fuels.'), x=20;
+  d.forEach(function(r){ var w=r[1]*4.2; s+='<rect x="'+x+'" y="30" width="'+(w-1)+'" height="40" fill="'+r[2]+'"/>'; if(r[1]>=7) s+=Tx(x+w/2,55,r[1]+'%',{a:'middle',w:800,f:'#fff',s:12}); x+=w; });
+  d.forEach(function(r,i){ var lx=20+(i%3)*150, ly=84+Math.floor(i/3)*18; s+='<rect x="'+lx+'" y="'+ly+'" width="10" height="10" fill="'+r[2]+'"/>'+Tx(lx+14,ly+9,r[0]+(r[1]<7?' '+r[1]+'%':''),{s:11}); });
+  s+=Tx(230,20,'World energy use (2018): about 85% from fossil fuels',{a:'middle',w:800,s:12})+Tx(230,138,'fossil fuels = oil + coal + natural gas',{a:'middle',s:11,f:'#5d6b62'});
+  return s+SVGC;
+})();
+/* L8: power station chain */
+function chainBox(x,t1,t2,col){ return '<rect x="'+x+'" y="40" width="78" height="56" rx="10" fill="'+col+'" stroke="#999"/>'+Tx(x+39,64,t1,{a:'middle',w:800,s:12})+Tx(x+39,82,t2,{a:'middle',s:10.5}); }
+var F_STATION = (function(){
+  var s=svgO(480,200,480,'Fuel-burning or nuclear power station: fuel heats water in a boiler to make steam; steam turns a turbine; the turbine turns a generator; a transformer sends the electricity to the grid. Wind, waves and tides turn the turbine directly, with no boiler.');
+  s+=chainBox(4,'fuel','chemical/nuclear','#fff1d6')+chainBox(100,'boiler','steam made','#fde3d3')+chainBox(196,'turbine','spins (kinetic)','#e5f1fa')+chainBox(292,'generator','electrical','#e6f4ea')+chainBox(388,'to the grid','via transformer','#f0ebf8');
+  [82,178,274,370].forEach(function(x){ s+=arw(x+1,68,x+17,68,'#555',2.2); });
+  s+=Tx(240,24,'Fuel power station (coal, gas, oil, nuclear)',{a:'middle',w:800});
+  s+='<path d="M 236 130 L 236 100" stroke="#2a7ab8" stroke-width="2.4"/>'+arrowHead(236,104,-90,'#2a7ab8',8);
+  s+='<rect x="150" y="132" width="172" height="44" rx="10" fill="#eef6fb" stroke="#2a7ab8"/>'+Tx(236,152,'wind, waves, tides, hydro:',{a:'middle',w:800,s:12,f:'#2a7ab8'})+Tx(236,168,'turn the turbine directly, no boiler',{a:'middle',s:11});
+  return s+SVGC;
+})();
+/* L9: where energy comes from */
+var F_SUNTREE = (function(){
+  var s=svgO(480,270,480,'Most energy resources trace back to the Sun: light for solar cells; photosynthesis for biofuels and, long ago, fossil fuels; heating of the air for wind and so waves; evaporation and rain for hydroelectric power. Three exceptions do not: geothermal and nuclear (radioactive materials in the Earth) and tidal (mostly the Moon).');
+  s+='<circle cx="240" cy="40" r="26" fill="#f5c518"/>'+Tx(240,45,'SUN',{a:'middle',w:900,s:12});
+  s+=Tx(240,82,'nuclear fusion: hydrogen nuclei join to make helium',{a:'middle',s:11,f:'#8a6400',w:700});
+  var leaves=[[60,'solar cells','light'],[180,'biofuels, fossil fuels','plants grow'],[300,'wind, waves','air heated'],[420,'hydroelectric','rain, rivers']];
+  leaves.forEach(function(l){ s+=arw(240,92,l[0],148,'#d4a000',2)+'<rect x="'+(l[0]-56)+'" y="152" width="112" height="44" rx="10" fill="#fff6d9" stroke="#f1d77d"/>'+Tx(l[0],171,l[1],{a:'middle',w:800,s:11.5})+Tx(l[0],187,l[2],{a:'middle',s:10.5}); });
+  s+='<rect x="60" y="212" width="360" height="50" rx="10" fill="#f0ebf8" stroke="#d5c9ea"/>'+Tx(240,232,'NOT from the Sun:',{a:'middle',w:900,f:'#6b4fa0',s:12})+Tx(240,252,'geothermal · nuclear · tidal (mostly the Moon)',{a:'middle',w:800,s:12});
+  return s+SVGC;
+})();
+var F_FUSION = (function(){
+  function nuc(x,y,r,col){ return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+col+'" stroke="#333"/>'; }
+  var a=svgO(220,150,230,'Nuclear fusion: two small nuclei join to make a bigger one, releasing energy.');
+  a+=nuc(30,70,10,'#f5c518')+nuc(70,70,10,'#f5c518')+arw(90,70,130,70,'#555',2.2)+nuc(150,70,15,'#e0a800')+Tx(194,75,'+ energy',{a:'middle',s:11,w:800})+Tx(110,130,'small nuclei JOIN',{a:'middle',w:800,s:12})+SVGC;
+  var b=svgO(220,150,230,'Nuclear fission: a large nucleus splits into smaller ones, releasing energy.');
+  b+=nuc(40,70,22,'#8fb3d9')+arw(70,70,110,70,'#555',2.2)+nuc(135,50,12,'#8fb3d9')+nuc(135,92,12,'#8fb3d9')+Tx(186,75,'+ energy',{a:'middle',s:11,w:800})+Tx(110,130,'large nucleus SPLITS',{a:'middle',w:800,s:12})+SVGC;
+  return figrow([[a,'Fusion: in the Sun'],[b,'Fission: in nuclear power stations']]);
+})();
+/* L10: work done examples */
+function workPanel(kind){
+  var s;
+  if(kind==='lift'){ s=svgO(200,200,210,'Lifting: the force acts upwards and the box moves upwards, so work is done.');
+    s+='<line x1="10" y1="180" x2="190" y2="180" stroke="#555" stroke-width="2"/><rect x="80" y="60" width="44" height="36" fill="#d9a066" stroke="#8a5a2b"/><rect x="80" y="144" width="44" height="36" fill="#d9a066" opacity=".3" stroke="#8a5a2b" stroke-dasharray="4 3"/>'+arw(102,58,102,16,CP,3)+Tx(110,26,'F',{w:800,f:CP})+'<line x1="150" y1="178" x2="150" y2="96" stroke="#888" stroke-dasharray="4 3"/>'+Tx(156,140,'d',{w:800,s:14});
+  }
+  if(kind==='ramp'){ s=svgO(200,200,210,'Down a slide: gravity acts straight down, so use the vertical height h, not the length of the slide.');
+    s+='<path d="M 20 60 L 180 170" stroke="#d48a00" stroke-width="6"/><line x1="10" y1="172" x2="190" y2="172" stroke="#555" stroke-width="2"/><line x1="20" y1="60" x2="20" y2="172" stroke="'+CR+'" stroke-width="2" stroke-dasharray="4 3"/>'+Tx(26,124,'h',{w:800,f:CR,s:14});
+    s+='<circle cx="60" cy="78" r="10" fill="#f3c9a2" stroke="#a8714a"/>'+arw(60,92,60,140,CP,3)+Tx(66,130,'weight',{s:11,w:700,f:CP})+Tx(130,112,'slide length',{s:11,f:'#a86a00',w:700});
+  }
+  if(kind==='sit'){ s=svgO(200,200,210,'Sitting still: weight down and contact force up, but nothing moves, so no work is done.');
+    s+='<rect x="60" y="120" width="80" height="12" fill="#a8714a"/><rect x="66" y="132" width="8" height="46" fill="#a8714a"/><rect x="126" y="132" width="8" height="46" fill="#a8714a"/><line x1="10" y1="178" x2="190" y2="178" stroke="#555" stroke-width="2"/>';
+    s+='<circle cx="100" cy="70" r="13" fill="#f3c9a2" stroke="#a8714a"/><rect x="88" y="84" width="24" height="36" rx="6" fill="'+CB+'"/>'+arw(100,104,100,164,CP,2.6)+arw(160,166,160,108,'#1f6b38',2.6)+Tx(108,160,'mg',{w:800,f:CP,s:12})+Tx(166,130,'C',{w:800,f:'#1f6b38',s:12});
+  }
+  return s+SVGC;
+}
+var F_WORK = figrow([[workPanel('lift'),'Lifting: force and movement both upwards → work done = F × d'],[workPanel('ramp'),'Sliding down: gravity does work over the vertical height h'],[workPanel('sit'),'Sitting still: no movement → no work done']]);
+/* L11: power */
+function liftPanel(t,lab){
+  var s=svgO(210,170,220,lab);
+  s+='<rect x="20" y="120" width="170" height="10" fill="#a8714a"/><rect x="85" y="40" width="40" height="30" fill="#d9a066" stroke="#8a5a2b"/><line x1="105" y1="120" x2="105" y2="72" stroke="#888" stroke-dasharray="4 3"/>';
+  s+=Tx(115,100,'2 m',{s:12,w:700})+Tx(105,30,'200 N box',{a:'middle',s:11,w:800})+Tx(105,150,'400 J in '+t+' s',{a:'middle',w:800,s:12})+Tx(105,166,'P = 400 ÷ '+t+' = '+(400/t)+' W',{a:'middle',w:800,s:12,f:'#1f6b38'});
+  return s+SVGC;
+}
+var F_POWER = figrow([[liftPanel(8,'Slow lift: 400 J in 8 s is 50 W.'),'Slow: same work, less power'],[liftPanel(2,'Fast lift: 400 J in 2 s is 200 W.'),'Fast: same work, more power']]);
+
+/* Practice sketches */
+var F_COASTER = (function(){
+  var s=svgO(440,190,420,'Roller coaster: highest point P (50 m), dip at Q, smaller hill R, end at S.');
+  s+='<path d="M 20 170 C 100 150 150 50 195 50 C 235 50 240 133 272 136 C 292 138 300 95 320 95 C 342 95 360 166 420 170" fill="none" stroke="#555" stroke-width="3"/><line x1="10" y1="172" x2="430" y2="172" stroke="#555"/>';
+  s+=Tx(195,40,'P',{a:'middle',w:800,s:15})+Tx(272,156,'Q',{a:'middle',w:800,s:15})+Tx(320,85,'R',{a:'middle',w:800,s:15})+Tx(414,162,'S',{w:800,s:15});
+  s+='<line x1="195" y1="53" x2="195" y2="170" stroke="'+CR+'" stroke-dasharray="4 3"/>'+Tx(201,115,'50 m',{w:800,f:CR,s:12});
+  s+=Tx(110,186,'P → Q: height falls, speed rises: GPE → kinetic',{s:11,w:700,f:'#1f6b38'});
+  return s+SVGC;
+})();
+var F_PEND = (function(){
+  var s=svgO(430,200,400,'Ballistic pendulum: a block hangs on two strings. Before: at rest at the bottom. After being hit it swings up and rises by a height h.');
+  s+='<line x1="20" y1="20" x2="400" y2="20" stroke="#555" stroke-width="3"/>';
+  s+='<line x1="90" y1="20" x2="90" y2="140" stroke="#333"/><line x1="130" y1="20" x2="130" y2="140" stroke="#333"/><rect x="80" y="140" width="60" height="34" fill="#d9a066" stroke="#8a5a2b"/>'+Tx(110,196,'before',{a:'middle',w:800,s:12});
+  s+='<line x1="70" y1="157" x2="20" y2="157" stroke="#c94a4a" stroke-width="3"/>'+arrowHead(78,157,0,'#c94a4a',8)+Tx(22,150,'projectile',{s:11,f:'#c94a4a',w:700});
+  s+='<line x1="260" y1="20" x2="330" y2="117" stroke="#333"/><line x1="300" y1="20" x2="370" y2="117" stroke="#333"/><rect x="320" y="117" width="60" height="34" fill="#d9a066" stroke="#8a5a2b"/>';
+  s+='<rect x="250" y="140" width="60" height="34" fill="none" stroke="#8a5a2b" stroke-dasharray="4 3"/>'+Tx(320,196,'after: swings up and rises',{a:'middle',w:800,s:12});
+  s+='<line x1="400" y1="151" x2="400" y2="174" stroke="'+CR+'" stroke-width="2"/>'+Tx(408,168,'h',{w:800,f:CR,s:14})+'<line x1="300" y1="174" x2="406" y2="174" stroke="#999" stroke-dasharray="3 3"/><line x1="380" y1="151" x2="406" y2="151" stroke="#999" stroke-dasharray="3 3"/>';
+  return s+SVGC;
+})();
+
+/* =========================================================
+   LESSONS (P2 Energy, work and power)
+   ========================================================= */
+var LESSONS = [
+/* ---------- 1 ---------- */
+{ code:'P2.01', title:'Energy stores',
+  html:
+  real('<p>An auto-rickshaw climbing the flyover at Hebbal is full of energy: it is <b>moving</b>, it is getting <b>higher</b>, it has <b>fuel</b> in its tank, and its engine is <b>hot</b>. Physics gives each of these a name: an <b>energy store</b>.</p>')+
+  '<p><b>Energy</b> is hard to define in one line. It is easier to describe it: energy is the quantity that is <b>transferred whenever something changes</b>: something speeds up, heats up, rises, lights up or makes a sound.</p>'+
+  key('Unit of energy','<p>Energy is measured in <b>joules (J)</b>. 1 kJ = 1000 J; 1 MJ = 1 000 000 J.</p>')+
+  '<h2>The energy stores</h2>'+
+  F_STORES+
+  '<div class="tablewrap"><table><tr><th>Store</th><th>Clue that it is changing</th></tr>'+
+  '<tr><td><b>Kinetic</b></td><td>an object speeds up or slows down</td></tr>'+
+  '<tr><td><b>Gravitational potential</b></td><td>an object goes higher or lower</td></tr>'+
+  '<tr><td><b>Chemical</b></td><td>a chemical reaction happens (burning, digesting, a battery running down)</td></tr>'+
+  '<tr><td><b>Elastic (strain)</b></td><td>a material is stretched, squashed or bent</td></tr>'+
+  '<tr><td><b>Internal (thermal)</b></td><td>the temperature changes</td></tr>'+
+  '<tr><td><b>Nuclear</b></td><td>nuclear fission or fusion happens</td></tr>'+
+  '<tr><td><b>Electrostatic</b></td><td>charges move closer together or further apart</td></tr></table></div>'+
+  '<p>One object can have several stores at once. The auto-rickshaw on the flyover has <b>kinetic</b> (moving), <b>gravitational potential</b> (raised up), <b>chemical</b> (fuel) and <b>internal</b> (hot engine) energy.</p>'+
+  tip('<p>Use the full names in answers: “<b>gravitational potential</b> energy”, not just “potential energy”, and “<b>kinetic</b> energy”, not “movement energy”.</p>')+
+  deep('<ul><li>The stores that are just sitting there waiting to be used (gravitational, chemical, elastic, nuclear) are often called <b>potential energy</b>: energy that is available but not being used yet.</li><li>“Internal energy” is the energy of all the jiggling particles inside a material. A hotter object has particles moving faster, so more internal energy.</li></ul>'),
+  quiz:[
+   {q:'What is the name for the energy stored in a moving object?', o:['Gravitational potential energy','Kinetic energy','Elastic energy','Chemical energy'], a:1, e:'Anything moving has a store of kinetic energy.'},
+   {q:'A stretched catapult stores energy in which store?', o:['Elastic (strain)','Chemical','Kinetic','Nuclear'], a:0, e:'Stretching, squashing or bending a material changes its elastic (strain) store.'},
+   {q:'Which is a store of chemical energy?', o:['A cup of hot chai','A ball on a shelf','A packet of biscuits','A spinning top'], a:2, e:'Food and fuels are stores of chemical energy.'},
+   {q:'What is the unit of energy?', o:['watt','newton','joule','kilogram'], a:2, e:'Energy is measured in joules (J).'}
+  ]},
+/* ---------- 2 ---------- */
+{ code:'P2.01', title:'Energy transfers',
+  html:
+  real('<p>When you climb the stairs to your flat, energy is transferred from the <b>chemical store</b> in your muscles (from food) to your <b>gravitational potential</b> store. You end up higher, and a little hungrier!</p>')+
+  '<p>Energy can move from one store to another. This is an <b>energy transfer</b>. In every transfer, the <b>total amount of energy stays the same</b>: it is just moved around.</p>'+
+  '<h2>Four ways energy is transferred</h2>'+
+  '<div class="tablewrap"><table><tr><th>Way of transferring</th><th>Example</th></tr>'+
+  '<tr><td><b>Forces (mechanical work)</b></td><td>kicking a football: your foot’s force increases the ball’s kinetic store</td></tr>'+
+  '<tr><td><b>Electrical currents</b></td><td>a torch: the current carries energy from the battery’s chemical store to the bulb</td></tr>'+
+  '<tr><td><b>Heating</b></td><td>an LPG stove flame: energy goes from the gas’s chemical store to the internal store of the water in the pan</td></tr>'+
+  '<tr><td><b>Waves</b> (light, sound, infrared)</td><td>sunlight warming water in a solar water heater on a rooftop</td></tr></table></div>'+
+  '<h2>Example: a catapult fired straight up</h2>'+
+  '<p>Follow the energy step by step. The bars show how much is in each store.</p>'+
+  F_CATAPULT+
+  '<ol><li><b>Stretched catapult:</b> energy is in the <b>elastic</b> store.</li><li><b>Let go:</b> elastic → <b>kinetic</b> store of the ball.</li><li><b>Ball rising:</b> it slows down, so kinetic → <b>gravitational potential</b>.</li><li><b>At the top:</b> the ball stops for an instant. The kinetic store is empty; all the energy is gravitational.</li><li><b>Falling:</b> gravitational → kinetic again.</li></ol>'+
+  worked('describe the transfers in a torch','<p>A torch is switched on. Describe the energy transfers.</p><p><b>Step 1</b> Start store: <b>chemical</b> (battery).</p><p><b>Step 2</b> How it moves: by an <b>electrical current</b>.</p><p><b>Step 3</b> End stores: energy leaves the bulb as <b>light</b>, and the bulb’s <b>internal</b> (thermal) store increases, so it warms up and heats the surroundings.</p>')+
+  tip('<p>Write transfers as a chain with arrows: <b>chemical → (electrical current) → light + thermal</b>. Examiners like to see the start store, how it travels and where it ends up.</p>')+
+  deep('<ul><li>At a big concert, huge loudspeakers transfer energy by sound, but most of the electrical energy supplied ends up heating the speakers and the air. Only a small fraction is transferred as sound.</li><li>Energy can move between stores of the <b>same object</b>: a ball thrown up swaps kinetic for gravitational and back again.</li></ul>'),
+  quiz:[
+   {q:'A ball is thrown straight up. As it rises, which change happens?', o:['Gravitational → kinetic','Kinetic → gravitational potential','Chemical → elastic','Elastic → chemical'], a:1, e:'It slows down (kinetic falls) as it gets higher (gravitational rises).'},
+   {q:'Which way of transferring energy is used when you heat milk on a gas stove?', o:['Mechanical work','Electrical current','Heating','Sound'], a:2, e:'The flame transfers energy by heating, from the gas’s chemical store to the milk’s internal store.'},
+   {q:'When you climb stairs, energy is transferred from which store to which?', o:['Kinetic → chemical','Gravitational → chemical','Chemical → gravitational potential','Elastic → kinetic'], a:2, e:'Your muscles use chemical energy from food to raise you higher.'},
+   {q:'What happens to the total amount of energy in a transfer?', o:['It increases','It decreases','It stays the same','It becomes zero'], a:2, e:'Energy is never created or destroyed; the total stays the same.'}
+  ]},
+/* ---------- 3 ---------- */
+{ code:'P2.01', title:'Conservation of energy',
+  html:
+  real('<p>A ceiling fan gets warm after running all afternoon. That warmth is not “extra” energy: it is part of the electrical energy that went in, which ended up heating the motor instead of turning the blades.</p>')+
+  key('The principle of conservation of energy','<p class="center"><b>In any energy transfer, the total amount of energy before the transfer is the same as the total amount after it.</b></p><p class="center">Energy <b>cannot be created or destroyed</b>. It can only be transferred from one store to another.</p>')+
+  '<p>Often some of the energy ends up somewhere we did not want it. A bulb gives <b>light</b> (wanted) but also <b>heat</b> (not wanted). This is <b>wasted energy</b>. It is not destroyed: it spreads out into the surroundings, warming them slightly.</p>'+
+  '<h2>Energy flow diagrams</h2>'+
+  '<p>A flow diagram shows where every joule goes. The width of each band shows the amount. The bands coming out must add up to the band going in.</p>'+
+  F_SANKEY+
+  worked('find the missing energy','<p>A scooter going up a slope uses 2000 J of chemical energy from its fuel each second. It gains 600 J of kinetic energy and 400 J of gravitational potential energy. How much is transferred away by heating?</p><p><b>Step 1</b> Write what you know: in = 2000 J; out = 600 J + 400 J + heating.</p><p><b>Step 2</b> Use conservation: energy in = total energy out.</p><p><b>Step 3</b> 2000 = 600 + 400 + heating, so heating = 2000 − 1000 = <b>1000 J</b>.</p>')+
+  '<h2>Where does wasted energy go?</h2>'+
+  '<ul><li><b>Heat from burning fuels:</b> in a car engine or a power station, much of the chemical energy ends up heating the surroundings.</li><li><b>Friction:</b> moving parts rub and warm up. Oil (lubrication) and streamlined shapes reduce it, but it can never be removed completely.</li><li><b>Sound:</b> a noisy pressure cooker or engine. Even loud sounds carry very little energy, though.</li></ul>'+
+  tip('<p>If a question gives you all the energies but one, it is almost always a conservation question: <b>energy in = sum of all the energies out</b>.</p>')+
+  deep('<ul><li>If you measure the energy before and after a change and the numbers do not match, energy must be escaping (or entering) somewhere you have not noticed, usually as heat.</li><li>Wasted energy spreads out so thinly into the surroundings that it is very hard to use again.</li></ul>'),
+  quiz:[
+   {q:'Which statement is the principle of conservation of energy?', o:['Energy is always wasted as heat','Energy cannot be created or destroyed, only transferred','Energy is used up when a machine runs','Energy increases when something speeds up'], a:1, e:'Total energy before = total energy after a transfer.'},
+   {q:'A motor is supplied with 500 J. It gives 350 J of kinetic energy and 30 J of sound. How much energy heats the motor?', o:['120 J','150 J','380 J','880 J'], a:0, e:'500 − 350 − 30 = 120 J.'},
+   {q:'What is the main way energy is usually wasted?', o:['As light','As heat to the surroundings','As chemical energy','It disappears'], a:1, e:'Most wasted energy ends up heating the surroundings.'},
+   {q:'How can friction between moving parts be reduced?', o:['Adding weight','Making the parts rougher','Lubricating them with oil','Running the machine faster'], a:2, e:'Lubrication reduces friction, so less energy is wasted as heat.'}
+  ]},
+/* ---------- 4 ---------- */
+{ code:'P2.01', title:'Efficiency',
+  html:
+  real('<p>When people in India switched from old filament bulbs to LED bulbs, their electricity bills went down, yet the rooms were just as bright. The LED bulbs are more <b>efficient</b>: they waste much less energy as heat.</p>')+
+  '<p>A device is <b>efficient</b> if <b>most of the energy put in comes out in a useful form</b> and little is wasted.</p>'+
+  key('Efficiency equations',fm('efficiency = useful energy output ÷ total energy input')+fm('percentage efficiency = (useful energy output ÷ total energy input) × 100%')+units('Efficiency has <b>no unit</b>. As a number it is between 0 and 1; as a percentage it is between 0% and 100%. More than 100% is impossible.'))+
+  F_LAMPS+
+  worked('efficiency of a lamp','<p>A lamp is supplied with 200 J of electrical energy and gives out 30 J of light. What is its efficiency?</p><p><b>Step 1</b> useful output = 30 J; total input = 200 J.</p><p><b>Step 2</b> efficiency = 30 ÷ 200 = <b>0.15</b></p><p><b>Step 3</b> percentage efficiency = 0.15 × 100% = <b>15%</b>. The other 85% (170 J) is wasted as heat.</p>')+
+  worked('rearrange to find the input','<p>A motor is 60% efficient. It must give 300 J of useful kinetic energy. How much energy must be supplied?</p><p>total input = useful output ÷ efficiency = 300 J ÷ 0.60 = <b>500 J</b></p>')+
+  '<h2>Typical efficiencies</h2>'+
+  F_EFFBARS+
+  '<p>An <b>electric heater</b> is 100% efficient: heating is exactly what we want, so nothing is wasted. Even a modern gas-fired power station wastes about half its energy.</p>'+
+  '<h2>Why efficiency matters</h2><ul><li>We <b>pay</b> for all the energy we use, even the wasted part.</li><li>Energy supplies are <b>limited</b>.</li><li>Much electricity comes from burning fossil fuels, so waste means more <b>carbon dioxide</b> and more <b>global warming</b>.</li></ul>'+
+  tip('<p>Always put the <b>useful</b> number on top. If your efficiency comes out bigger than 1 (or 100%), you have the fraction upside down.</p>')+
+  deep('<ul><li>In everyday speech “efficient” often means “quick”. In physics it means <b>wasting little energy</b>. A slow machine can be very efficient.</li><li>The same equations work with <b>power</b> instead of energy: efficiency = useful power output ÷ total power input (see '+L(11,'Lesson 11')+').</li></ul>'),
+  quiz:[
+   {q:'A device is supplied with 400 J and gives 100 J of useful energy. What is its percentage efficiency?', o:['4%','25%','40%','400%'], a:1, e:'100 ÷ 400 = 0.25 = 25%.'},
+   {q:'Which device has an efficiency of 100%?', o:['A petrol car engine','A filament lamp','An electric heater','A diesel engine'], a:2, e:'For a heater, heat is the useful output, so none is wasted.'},
+   {q:'Which value of efficiency is impossible?', o:['0.05','0.75','95%','120%'], a:3, e:'You can never get out more energy than you put in, so efficiency can’t be more than 100%.'},
+   {q:'A lamp is 10% efficient and gives 6 J of light each second. How much energy is supplied each second?', o:['0.6 J','16 J','60 J','600 J'], a:2, e:'input = useful ÷ efficiency = 6 ÷ 0.10 = 60 J.'}
+  ]},
+/* ---------- 5 ---------- */
+{ code:'P2.02', title:'Gravitational potential energy',
+  html:
+  real('<p>Water in a tank on the roof of your building has gravitational potential energy. That is why it flows down to the taps without a pump. The higher the tank, and the more water in it, the more energy it stores.</p>')+
+  '<p>Lift an object and you increase its <b>gravitational potential energy (GPE)</b>. The change depends on two things:</p><ul><li>its <b>weight</b> (mg): heavier means more GPE;</li><li>the <b>change in height</b> (Δh): higher means more GPE.</li></ul>'+
+  F_GPE+
+  key('Key equation',fm('change in gravitational potential energy = mass × gravitational field strength × change in height','ΔE<sub>p</sub> = m g Δh')+units('ΔE<sub>p</sub> in <b>J</b>; m in <b>kg</b>; g in <b>N/kg</b> (about 9.8 on Earth; the book often rounds to 10); Δh in <b>m</b>. Δ (delta) means “change in”.'))+
+  worked('lifting a bag of rice','<p>A 5 kg bag of rice is lifted onto a shelf 1.8 m high. Take g = 10 N/kg. How much GPE does it gain?</p><p><b>Step 1</b> m = 5 kg, g = 10 N/kg, Δh = 1.8 m</p><p><b>Step 2</b> ΔE<sub>p</sub> = mgΔh = 5 × 10 × 1.8 = <b>90 J</b></p>')+
+  worked('climbing Nandi Hills','<p>A 50 kg hiker climbs from 900 m to 1480 m above sea level. Take g = 10 N/kg. By how much does her GPE increase?</p><p><b>Step 1</b> Δh = 1480 − 900 = 580 m</p><p><b>Step 2</b> ΔE<sub>p</sub> = 50 × 10 × 580 = 290 000 J = <b>290 kJ</b></p>')+
+  tip('<p>Mass must be in <b>kg</b> and height in <b>m</b>. A 200 g ball is 0.2 kg. And use the <b>change</b> in height, not the height above sea level.</p>')+
+  deep('<ul><li>On the Moon, g is about 1.6 N/kg, so lifting the same object through the same height gives it much less GPE. That is why astronauts could jump higher there.</li><li>We usually take GPE to be zero at ground level. Only the <b>change</b> matters, so any starting level works.</li></ul>'),
+  quiz:[
+   {q:'A 2 kg book is lifted 1.5 m. Take g = 10 N/kg. What is its gain in GPE?', o:['3 J','15 J','30 J','300 J'], a:2, e:'mgΔh = 2 × 10 × 1.5 = 30 J.'},
+   {q:'Which of these increases a ball’s GPE?', o:['Rolling it faster along the floor','Carrying it upstairs','Heating it','Squashing it'], a:1, e:'GPE depends on height, so raising it increases its GPE.'},
+   {q:'Is a bird flying at a constant height gaining, losing or keeping the same GPE?', o:['Gaining','Losing','Staying the same','It has none'], a:2, e:'Its height doesn’t change, so its GPE doesn’t change.'},
+   {q:'A 300 g mango falls 4 m from a tree. Take g = 10 N/kg. How much GPE does it lose?', o:['1.2 J','12 J','120 J','1200 J'], a:1, e:'300 g = 0.3 kg; 0.3 × 10 × 4 = 12 J.'}
+  ]},
+/* ---------- 6 ---------- */
+{ code:'P2.02', title:'Kinetic energy',
+  html:
+  real('<p>Speed limits near schools are low for a good reason. A car going twice as fast has <b>four times</b> as much kinetic energy, so in a crash it does far more damage and needs much further to stop.</p>')+
+  '<p>A moving object has a store of <b>kinetic energy</b>. It depends on:</p><ul><li>its <b>mass</b> m: more mass, more kinetic energy;</li><li>its <b>speed</b> v: faster, more kinetic energy (and speed counts much more, because it is squared).</li></ul>'+
+  key('Key equation',fm('kinetic energy = ½ × mass × speed²','E<sub>k</sub> = ½ m v²')+units('E<sub>k</sub> in <b>J</b>; m in <b>kg</b>; v in <b>m/s</b>'))+
+  worked('an auto-rickshaw','<p>An auto-rickshaw with passengers has a mass of 600 kg.</p><p>a) Find its kinetic energy at 10 m/s.<br>b) Find the increase when it speeds up to 20 m/s.</p><p><b>Step 1</b> At 10 m/s: E<sub>k</sub> = ½ × 600 × 10² = ½ × 600 × 100 = <b>30 000 J</b> (30 kJ)</p><p><b>Step 2</b> At 20 m/s: E<sub>k</sub> = ½ × 600 × 20² = ½ × 600 × 400 = <b>120 000 J</b> (120 kJ)</p><p><b>Step 3</b> Increase = 120 − 30 = <b>90 kJ</b>: three times as much as it took to get from 0 to 10 m/s.</p>')+
+  F_KE+
+  '<ul><li><b>Double</b> the speed → kinetic energy × <b>4</b>.</li><li><b>Triple</b> the speed → kinetic energy × <b>9</b>.</li><li>Double the <b>mass</b> → kinetic energy × 2 only.</li></ul>'+
+  tip('<p>Only the <b>speed</b> is squared. On a calculator: <b>square the speed first</b>, then multiply by the mass, then divide by 2. And change grams to kilograms: a 160 g cricket ball is 0.16 kg.</p>')+
+  deep('<ul><li>A wind turbine takes kinetic energy from the wind by <b>slowing the air down</b>. To use an object’s kinetic energy, you must slow it.</li><li>When brakes stop a bicycle, its kinetic energy is transferred to the internal store of the brakes, which get hot.</li><li>If you know E<sub>k</sub> and m, rearrange: v = √(2E<sub>k</sub> ÷ m).</li></ul>'),
+  quiz:[
+   {q:'What is the kinetic energy of a 4 kg ball moving at 3 m/s?', o:['6 J','12 J','18 J','36 J'], a:2, e:'½ × 4 × 3² = ½ × 4 × 9 = 18 J.'},
+   {q:'A cyclist doubles her speed. Her kinetic energy becomes…', o:['the same','2 times bigger','4 times bigger','half as big'], a:2, e:'E<sub>k</sub> depends on v², and 2² = 4.'},
+   {q:'Which has more kinetic energy: a 2 g bee at 1 m/s, or a 1 g bee at 2 m/s?', o:['The 2 g bee','The 1 g bee','They are equal','Neither is moving'], a:1, e:'2 g bee: ½ × 0.002 × 1 = 0.001 J. 1 g bee: ½ × 0.001 × 4 = 0.002 J. Speed matters more.'},
+   {q:'What happens to a bicycle’s kinetic energy when it brakes to a stop?', o:['It is destroyed','It goes into the internal (thermal) store of the brakes','It becomes chemical energy','It becomes elastic energy in the tyres'], a:1, e:'Friction in the brakes transfers it to thermal energy; the brakes get hot.'}
+  ]},
+/* ---------- 7 ---------- */
+{ code:'P2.03', title:'Energy resources',
+  html:
+  real('<p>Karnataka gets electricity from many resources: the <b>Pavagada solar park</b> in Tumakuru district, <b>wind farms</b> around Chitradurga, <b>hydroelectric</b> dams such as those on the Sharavathi river, and <b>coal-fired</b> stations such as Raichur. Each has its own good and bad points.</p>')+
+  '<p>An <b>energy resource</b> is something we can get useful energy from, often to generate electricity. Most of the world’s energy still comes from <b>fossil fuels</b>.</p>'+
+  F_WORLD+
+  key('Renewable or non-renewable?','<p><b>Renewable</b>: replaced naturally, so it will not run out (the wind blows again, the Sun shines again, crops grow again).</p><p><b>Non-renewable</b>: once used, gone for ever (coal, oil, natural gas, uranium nuclear fuel).</p>')+
+  F_RENEW+
+  '<h2>The resources one by one</h2>'+
+  '<div class="tablewrap"><table><tr><th>Resource</th><th>How it works</th></tr>'+
+  '<tr><td>☀️ <b>Solar</b></td><td><b>Solar cells</b> (photocells) turn sunlight straight into electricity. Solar panels can also heat water.</td></tr>'+
+  '<tr><td>🌬️ <b>Wind</b></td><td>The Sun heats some parts of the air more than others; the moving air (wind) turns turbines.</td></tr>'+
+  '<tr><td>🌊 <b>Waves</b></td><td>Wind makes waves; their kinetic energy turns a turbine.</td></tr>'+
+  '<tr><td>💧 <b>Hydroelectric</b></td><td>Water stored behind a dam (gravitational store) flows down through turbines.</td></tr>'+
+  '<tr><td>🪵 <b>Biofuels</b></td><td>Wood, dried cow dung, biogas from rotting waste: chemical energy from plants that captured sunlight recently.</td></tr>'+
+  '<tr><td>⚫ <b>Fossil fuels</b></td><td>Coal, oil and gas: chemical stores formed from plants and animals that lived millions of years ago. Burnt to release heat.</td></tr>'+
+  '<tr><td>☢️ <b>Nuclear</b></td><td>Uranium (sometimes plutonium) nuclei split in a reactor (<b>fission</b>), releasing heat.</td></tr>'+
+  '<tr><td>🌋 <b>Geothermal</b></td><td>Water is pumped down to hot rocks near the surface and comes back as steam.</td></tr>'+
+  '<tr><td>🌕 <b>Tidal</b></td><td>A barrage (dam) across an estuary; water flows through turbines as the tide goes in and out.</td></tr></table></div>'+
+  tip('<p>Biofuels <b>are</b> renewable (grow another crop), but fossil fuels are <b>not</b>, even though both come from living things. The difference is time: years versus millions of years.</p>')+
+  deep('<ul><li>Fossil fuels are mostly <b>hydrocarbons</b> (compounds of hydrogen and carbon). Burning them combines them with oxygen and releases heat and carbon dioxide.</li><li>Thorium is another possible nuclear fuel, with much bigger reserves than uranium.</li></ul>'),
+  quiz:[
+   {q:'Which of these is a non-renewable energy resource?', o:['Wind','Natural gas','Biofuel','Tidal'], a:1, e:'Natural gas is a fossil fuel: once used it is gone.'},
+   {q:'What store of energy do fossil fuels and biofuels have?', o:['Kinetic','Chemical','Elastic','Gravitational potential'], a:1, e:'Both are burnt to release energy from their chemical store.'},
+   {q:'Which two resources involve radioactive materials?', o:['Solar and wind','Nuclear and geothermal','Tidal and waves','Coal and oil'], a:1, e:'Nuclear fuel is radioactive, and geothermal heat comes from radioactive substances inside the Earth.'},
+   {q:'Roughly how much of the world’s energy comes from fossil fuels?', o:['About 15%','About 50%','About 85%','100%'], a:2, e:'Oil, coal and gas together supply about 85%.'}
+  ]},
+/* ---------- 8 ---------- */
+{ code:'P2.03', title:'Generating electricity and comparing resources',
+  html:
+  real('<p>At a coal power station, a long line of goods-train wagons brings coal every day. A nuclear power station needs only about <b>one truckload</b> of new fuel a year. That difference is what “a concentrated energy resource” means.</p>')+
+  '<h2>How a power station works</h2>'+
+  F_STATION+
+  '<ol><li>Fuel is burnt (or nuclei split) to release <b>thermal energy</b>.</li><li>The heat boils water in a <b>boiler</b> to make high-pressure <b>steam</b>.</li><li>The steam spins the blades of a <b>turbine</b> (thermal → kinetic).</li><li>The turbine turns a <b>generator</b>, which produces electricity (kinetic → electrical).</li><li>A <b>transformer</b> sends the electricity along transmission lines to homes and factories.</li></ol>'+
+  '<p>Wind, waves, tides and hydroelectric power need <b>no fuel and no boiler</b>: the moving air or water turns the turbine directly.</p>'+
+  '<h2>Comparing resources: six questions</h2>'+
+  '<div class="tablewrap"><table><tr><th>Factor</th><th>Question to ask</th></tr><tr><td><b>Renewability</b></td><td>Will it run out?</td></tr><tr><td><b>Cost</b></td><td>Cost to build and set up, and cost to run (fuel)?</td></tr><tr><td><b>Availability</b></td><td>Is it available in this place (sunny? windy? mountains and rain? hot rocks?)</td></tr><tr><td><b>Reliability</b></td><td>Is it there whenever we need it?</td></tr><tr><td><b>Scale</b></td><td>How much land or fuel is needed? Concentrated or dilute?</td></tr><tr><td><b>Environment</b></td><td>Carbon dioxide, pollution, flooding land, harm to wildlife?</td></tr></table></div>'+
+  '<div class="tablewrap"><table><tr><th>Resource</th><th>Advantages</th><th>Disadvantages</th></tr>'+
+  '<tr><td>Solar</td><td>renewable; no CO₂ when running; no fuel cost; good in remote places</td><td>unreliable (none at night, less when cloudy); large area needed; costly to set up</td></tr>'+
+  '<tr><td>Wind</td><td>renewable; no fuel cost; no CO₂ when running</td><td>unreliable (calm days); dilute: hundreds of turbines to match one fossil-fuel station; noise, spoils views</td></tr>'+
+  '<tr><td>Waves</td><td>renewable</td><td>unreliable; machines corrode in salt water and get damaged in storms</td></tr>'+
+  '<tr><td>Hydroelectric</td><td>renewable; reliable; starts up very quickly to meet peaks in demand</td><td>dams flood land: people lose homes, habitats destroyed</td></tr>'+
+  '<tr><td>Biofuels</td><td>renewable; reliable (burn when needed)</td><td>smoke indoors harms health; land used for fuel instead of food</td></tr>'+
+  '<tr><td>Fossil fuels</td><td>lots of energy; reliable (burn more when needed); compact</td><td>non-renewable; CO₂ causes global warming; coal and oil give sulfur dioxide (acid rain)</td></tr>'+
+  '<tr><td>Nuclear</td><td>huge energy from a small mass of fuel; no CO₂ when running</td><td>non-renewable; radioactive waste; accidents can be catastrophic; expensive to build and close down</td></tr>'+
+  '<tr><td>Geothermal</td><td>renewable; reliable</td><td>only where hot rocks are near the surface</td></tr>'+
+  '<tr><td>Tidal</td><td>renewable; tides are predictable, so fairly reliable; no fuel cost</td><td>expensive to build; floods estuary wetlands where birds feed; can block ships</td></tr></table></div>'+
+  tip('<p>For “advantages and disadvantages” questions, run through the six factors in your head: <b>R-C-A-R-S-E</b> (Renewable, Cost, Availability, Reliability, Scale, Environment).</p>')+
+  deep('<ul><li>Solar cells and wind turbines produce <b>no carbon dioxide while running</b>, but making and building them does use energy.</li><li>France makes about three-quarters of its electricity from nuclear power; Norway, with lots of rain and mountains, makes most of its electricity from hydroelectric power. Each country uses what it has.</li></ul>'),
+  quiz:[
+   {q:'In a coal-fired power station, what turns the generator?', o:['The boiler','The turbine','The transformer','The condenser'], a:1, e:'Steam spins the turbine, which is linked by an axle to the generator.'},
+   {q:'Why is wind power described as unreliable?', o:['It is non-renewable','The wind speed varies and some days are calm','It produces CO₂','It needs a boiler'], a:1, e:'No wind means no electricity.'},
+   {q:'Which resource does NOT need a boiler?', o:['Coal','Nuclear','Hydroelectric','Natural gas'], a:2, e:'Moving water turns the turbine directly.'},
+   {q:'Which is a disadvantage of burning fossil fuels?', o:['They are unreliable','They release carbon dioxide, adding to global warming','They need large areas of land','They only work in sunny places'], a:1, e:'CO₂ adds to the greenhouse effect; coal and oil also give sulfur dioxide.'}
+  ]},
+/* ---------- 9 ---------- */
+{ code:'P2.03', title:'Where our energy comes from',
+  html:
+  real('<p>The chapati you ate for breakfast was made from wheat that grew using sunlight. The petrol in the school bus came from plants that captured sunlight millions of years ago. Follow almost any energy back far enough and you reach the <b>Sun</b>.</p>')+
+  F_SUNTREE+
+  key('Remember','<p><b>Most</b> of our energy resources come from the Sun. The <b>three exceptions</b> are <b>geothermal</b>, <b>nuclear</b> and <b>tidal</b>.</p>')+
+  '<ul><li><b>Tidal:</b> the tides are caused mainly by the <b>Moon’s</b> gravity (the Sun helps a little). The sea rises and falls about every twelve and a half hours.</li><li><b>Nuclear:</b> uranium has been in the ground since the Earth formed, about 4.5 billion years ago.</li><li><b>Geothermal:</b> the rocks are hot because of radioactive substances inside the Earth, also there since it formed.</li></ul>'+
+  '<h2>Fusion and fission</h2>'+
+  F_FUSION+
+  '<div class="tablewrap"><table><tr><th></th><th>Nuclear fusion</th><th>Nuclear fission</th></tr><tr><td>What happens</td><td>small nuclei <b>join</b> together</td><td>a large nucleus <b>splits</b> into smaller ones</td></tr><tr><td>Where</td><td>in the <b>Sun</b> and other stars (hydrogen → helium)</td><td>in <b>nuclear power stations</b> (uranium)</td></tr><tr><td>Energy</td><td>released</td><td>released</td></tr><tr><td>Waste</td><td>—</td><td>radioactive for a long time</td></tr></table></div>'+
+  '<p>The Sun is <b>not burning</b> like a fire: there is no oxygen. Its energy comes from <b>nuclear fusion</b>. Fusion needs huge temperatures and pressures, so scientists are still working to make it a practical source of clean energy on Earth.</p>'+
+  tip('<p>To tell them apart: <b>fusion</b> sounds like “fuse”, which means join. <b>Fission</b> means splitting (think of a fissure, a crack in rock).</p>')+
+  deep('<ul><li>Sunlight takes about 8 minutes to travel the 150 million km from the Sun to the Earth.</li><li>Wind → waves: most of the energy in waves came from the wind, which came from the Sun heating the air unevenly.</li></ul>'),
+  quiz:[
+   {q:'Which energy resource does NOT come from the Sun?', o:['Wind','Hydroelectric','Tidal','Biofuel'], a:2, e:'Tides are caused mainly by the Moon’s gravity.'},
+   {q:'How does the Sun release its energy?', o:['Burning hydrogen with oxygen','Nuclear fission of uranium','Nuclear fusion of hydrogen nuclei','Chemical reactions'], a:2, e:'Hydrogen nuclei fuse to form helium.'},
+   {q:'What happens in nuclear fission?', o:['Small nuclei join','A large nucleus splits into smaller nuclei','Atoms burn in oxygen','Electrons are created'], a:1, e:'Fission = splitting.'},
+   {q:'Why are the rocks used for geothermal energy hot?', o:['The Sun heats them','Radioactive substances inside the Earth','Friction from tides','Burning coal underground'], a:1, e:'Radioactive substances have been releasing energy inside the Earth since it formed.'}
+  ]},
+/* ---------- 10 ---------- */
+{ code:'P2.04', title:'Doing work',
+  html:
+  real('<p>Two friends sit in the library. One is thinking hard about a maths problem. The other lifts a pile of books onto a shelf. In physics, only the second one is doing <b>work</b>, because only she uses a force to move something.</p>')+
+  key('What is work?','<p><b>Work is done when a force makes something move.</b> The force transfers energy, so</p>'+fm('work done = energy transferred','W = ΔE')+'<p>Work is measured in <b>joules (J)</b>, like energy.</p>')+
+  '<h2>How much work?</h2>'+
+  key('Key equation',fm('work done = force × distance moved in the direction of the force','W = F × d')+units('W in <b>J</b>; F in <b>N</b>; d in <b>m</b>. So 1 J = 1 N m (a joule is a newton metre).'))+
+  F_WORK+
+  '<ul><li>A <b>bigger force</b> does more work.</li><li>A <b>bigger distance</b> (in the direction of the force) means more work.</li><li><b>No movement, no work</b>: holding a heavy bag still, or pushing hard on a stuck door, does no work in the physics sense (even if you get tired!).</li></ul>'+
+  worked('a crane','<p>A crane lifts a load of steel rods 15 m with a force of 4000 N. How much work does it do?</p><p>W = F × d = 4000 N × 15 m = <b>60 000 J</b> (60 kJ). So 60 kJ is transferred to the rods’ gravitational store.</p>')+
+  worked('pushing a box up a ramp','<p>Ria pushes a 300 N box up a ramp 2.0 m long onto a stage 0.5 m high, pushing with 100 N along the ramp.</p><p><b>Step 1</b> Work she does = 100 N × 2.0 m = <b>200 J</b></p><p><b>Step 2</b> GPE gained by the box = weight × height = 300 N × 0.5 m = <b>150 J</b></p><p><b>Step 3</b> The other 50 J was work done against <b>friction</b> (it heats the ramp and box).</p>')+
+  '<p>This shows where ΔE<sub>p</sub> = mgh comes from: to lift something steadily you push up with a force equal to its <b>weight mg</b>, through a height <b>h</b>, so work = mg × h.</p>'+
+  tip('<p>Use the distance <b>in the direction of the force</b>. For gravity, that is the <b>vertical height</b>, not the length of the slope. A child sliding down a 4 m slide that is 2 m high has gravity doing work over 2 m.</p>')+
+  deep('<ul><li>When you carry a bag along a flat corridor, gravity does no work on it, because the bag doesn’t move up or down.</li><li>Friction does work too: brakes do work on a bicycle wheel and transfer its kinetic energy to thermal energy.</li><li>Electrical work is done when a current flows round a circuit, for example to light a lamp.</li></ul>'),
+  quiz:[
+   {q:'A boy pulls a cart with a force of 50 N for 20 m. How much work does he do?', o:['2.5 J','70 J','1000 J','100 J'], a:2, e:'W = F × d = 50 × 20 = 1000 J.'},
+   {q:'Which of these involves work being done (in physics)?', o:['Holding a heavy bag still for a minute','Pushing hard on a wall that doesn’t move','Lifting a spoon','Sitting still on a chair'], a:2, e:'Only lifting the spoon involves a force moving something.'},
+   {q:'What is 1 joule equal to?', o:['1 N/m','1 N m','1 W/s','1 kg m'], a:1, e:'From W = F × d: 1 J = 1 N × 1 m = 1 N m.'},
+   {q:'A 100 g apple falls 5 m. Take g = 10 N/kg. How much work does gravity do?', o:['0.5 J','5 J','50 J','500 J'], a:1, e:'Weight = 0.1 × 10 = 1 N; W = 1 N × 5 m = 5 J.'}
+  ]},
+/* ---------- 11 ---------- */
+{ code:'P2.05', title:'Power',
+  html:
+  real('<p>A mixer-grinder is labelled 750 W and a phone charger about 20 W. The mixer transfers energy much faster. <b>Power</b> tells you how <b>fast</b> energy is transferred.</p>')+
+  key('Key equations',fm('power = work done ÷ time taken','P = W ÷ t')+fm('power = energy transferred ÷ time taken','P = ΔE ÷ t')+units('P in <b>watts (W)</b>; W or ΔE in <b>J</b>; t in <b>s</b>. 1 W = 1 J/s.'))+
+  '<p>Two people lift identical boxes onto the same shelf. They do the <b>same work</b>. The one who does it faster has the <b>greater power</b>.</p>'+
+  F_POWER+
+  '<div class="tablewrap"><table><tr><th>Unit</th><th>Equal to</th></tr><tr><td>1 W</td><td>1 J/s</td></tr><tr><td>1 kilowatt (kW)</td><td>1000 W</td></tr><tr><td>1 megawatt (MW)</td><td>1 000 000 W</td></tr></table></div>'+
+  '<p>You can increase your power by lifting a <b>heavier</b> load in the same time, or lifting the same load <b>faster</b>. Machines are the same: a crane is more powerful if it lifts bigger loads faster.</p>'+
+  worked('a lamp','<p>A lamp transfers 1200 J in 20 s. What is its power?</p><p>P = ΔE ÷ t = 1200 J ÷ 20 s = <b>60 W</b></p>')+
+  worked('a car speeding up','<p>A 1000 kg car speeds up from rest to 20 m/s in 8 s. What is its power?</p><p><b>Step 1</b> Work done = gain in kinetic energy = ½ × 1000 × 20² = 200 000 J</p><p><b>Step 2</b> P = 200 000 J ÷ 8 s = 25 000 W = <b>25 kW</b></p><p>The engine actually transfers energy faster than this, because much is wasted as heat.</p>')+
+  worked('rearrange: energy in an hour','<p>A 40 W fan runs for 1 hour. How much energy does it transfer?</p><p>t = 1 h = 3600 s; ΔE = P × t = 40 × 3600 = <b>144 000 J</b> (144 kJ)</p>')+
+  key('Efficiency with power',fm('percentage efficiency = (useful power output ÷ total power input) × 100%'))+
+  tip('<p>Careful with the letter W! In equations, <i>W</i> (italic) means <b>work</b>; as a unit, W means <b>watts</b>. And always change minutes or hours into <b>seconds</b>.</p>')+
+  deep('<ul><li>Power ratings on appliances (40 W, 60 W, 750 W) tell you how many joules they transfer each second.</li><li>A gymnast holding the “iron cross” position on the rings is not moving, so she does no work and her useful power output is zero, even though her muscles are working hard.</li></ul>'),
+  quiz:[
+   {q:'A motor does 600 J of work in 4 s. What is its power?', o:['150 W','604 W','2400 W','0.0067 W'], a:0, e:'P = W ÷ t = 600 ÷ 4 = 150 W.'},
+   {q:'How many watts are in 2.5 kW?', o:['25 W','250 W','2500 W','2 500 000 W'], a:2, e:'1 kW = 1000 W, so 2.5 kW = 2500 W.'},
+   {q:'A 100 W bulb is on for 10 s. How much energy does it transfer?', o:['10 J','110 J','1000 J','0.1 J'], a:2, e:'ΔE = P × t = 100 × 10 = 1000 J.'},
+   {q:'Two girls carry identical bags up the same stairs. Asha takes 10 s, Bina takes 20 s. Which is true?', o:['Asha does more work','Bina has more power','They do the same work but Asha has more power','They have the same power'], a:2, e:'Same force and height means same work; less time means more power.'}
+  ]}
+];
+
+var INTRO_QUIZ = [
+  {q:'What is the unit of energy?', o:['watt','joule','newton','pascal'], a:1, e:'Energy and work are measured in joules (J), named after James Joule.'},
+  {q:'The word “kinetic” comes from a Greek word meaning…', o:['heat','movement','height','light'], a:1, e:'Greek kinesis = movement. Kinetic energy is the energy of a moving object.'},
+  {q:'Which of these is a renewable energy resource?', o:['Coal','Oil','Solar','Uranium'], a:2, e:'The Sun will keep shining, so solar energy is renewable.'}
+];
+
+var QB = {}; var QB_ORDER = [];
+function reg(prefix, arr, lesson){ arr.forEach(function(it,i){ var id = prefix+'-'+i; it.id=id; it.lesson=lesson; QB[id]=it; QB_ORDER.push(id); }); }
+reg('intro', INTRO_QUIZ, 0);
+LESSONS.forEach(function(l,i){ reg('L'+(i+1), l.quiz, i+1); });
+
+/* ================= P2: chapter settings ================= */
+var CH = { pq:'579–580' };
+var BOOK = {
+ 1:[['','556','Table P2.01: the different energy stores, with examples'],['P2.03',556,'a car driving uphill with several energy stores at once']],
+ 2:[['P2.01',555,'eight everyday devices (the “Before you start” box): describe the transfers in each'],['','557','Table P2.02: the four ways energy is transferred between stores'],['P2.04',557,'light and sound at a concert'],['P2.05',557,'a catapult: elastic store → kinetic store']],
+ 3:[['','558','the principle of conservation of energy and Worked example P2.01 (there is no figure for this part)']],
+ 4:[['','558','Table P2.04: typical efficiencies of devices'],['P2.06',559,'an old filament bulb and a modern energy-efficient bulb'],['','560','the efficiency equations']],
+ 5:[['P2.07',560,'jumping on the Moon, where gravity is weaker'],['P2.08',561,'gravitational potential energy grows with weight and height']],
+ 6:[['P2.09',562,'graph of a van’s kinetic energy against its speed'],['','561–562','Worked example P2.03 (doubling the speed)']],
+ 7:[['P2.10',563,'world energy use, by resource'],['P2.11',563,'a large array of solar cells'],['P2.12',564,'wind turbines'],['P2.13',564,'a giant hydroelectric dam'],['P2.14',564,'lighting a fire with dried dung (a biofuel)'],['P2.15',565,'coal, a fossil fuel'],['P2.16',565,'a nuclear power station']],
+ 8:[['P2.17',566,'a schematic diagram of a coal-fired power station'],['P2.18',566,'a wind turbine being built'],['','568','Table P2.05: advantages and disadvantages of each resource'],['P2.19',569,'map of an imaginary island for the energy-planning activity']],
+ 9:[['','569–570','where our energy comes from, nuclear fusion and nuclear fission (there is no figure for this part)']],
+ 10:[['P2.20',570,'lifting a box with a rope'],['P2.21',571,'three examples of forces doing work'],['P2.22',571,'who is doing more work?'],['P2.23',572,'a crane lifting a crate'],['P2.24',573,'using the right distance on a slide'],['P2.25',573,'sitting still: forces but no work'],['P2.26',573,'pushing a box up a ramp']],
+ 11:[['P2.27',574,'power in the gym'],['P2.28',575,'a gymnast holding the “iron cross”'],['','576','Worked example P2.06: the power of a car'],['P2.29',577,'a wind-up radio']]
+};
+var PQ_PAGE = {1:579,2:579,3:579,4:579,5:579,6:579,7:580,8:580,9:580};
+
+var SHOP = [
+ {i:'A notebook and pencil, a phone camera', w:'Lessons 1, 9', s:'At home'},
+ {i:'A toy car, thick rubber bands, a measuring tape', w:'Lessons 2, 6', s:'Toy shop, stationery shop'},
+ {i:'String or thread, a heavy metal nut or washer, sticky tape', w:'Lesson 3', s:'Hardware shop'},
+ {i:'Three different balls (tennis, rubber, table-tennis), a metre ruler or measuring tape', w:'Lesson 4', s:'Sports or toy shop'},
+ {i:'A bathroom scale and a measuring tape', w:'Lessons 5, 11', s:'At home'},
+ {i:'Marbles of two sizes, a plastic ruler with a groove (or a cardboard tube), a paper cup', w:'Lesson 6', s:'Stationery or toy shop'},
+ {i:'Two identical small plastic bottles, black and white paper, a digital kitchen thermometer', w:'Lesson 7', s:'Kitchen shop or Amazon'},
+ {i:'Thick paper, a drinking straw, a pin, thread, paper clips', w:'Lesson 8', s:'Stationery shop'},
+ {i:'A spring balance (newton meter, 0–50 N) or a luggage scale', w:'Lesson 10', s:'Amazon or a hardware shop'},
+ {i:'A phone stopwatch', w:'Lessons 3, 11', s:'At home'}
+];
+var HOME = [
+ {l:1, t:'Energy store hunt', time:'20 min',
+  need:['Notebook and pencil','A phone camera (optional)'],
+  steps:['Walk around your home and find <b>10 things</b> that store energy.','For each, write the store: kinetic, gravitational potential, chemical, elastic, internal (thermal), nuclear or electrostatic.','Try to find at least one example of every store except nuclear (look for: a spinning fan, water in an overhead tank, a matchbox, a hair band, hot chai, a battery).','Find one object that has <b>three or more</b> stores at once.'],
+  see:'Almost everything stores energy somehow. A running pressure cooker on the stove has chemical (gas), internal (hot) and even kinetic (the whistle weight moving) stores.',
+  idea:'There are several energy stores, and one object can have several at once (Lesson 1).',
+  safe:'Look, don’t touch, for hot or electrical things.'},
+ {l:2, t:'Rubber-band launcher', time:'25 min',
+  need:['A toy car','A thick rubber band','Two heavy books (or two chair legs)','Measuring tape'],
+  steps:['Stretch the rubber band between two heavy books standing upright, about 15 cm apart, at the height of the car’s bumper.','Pull the car back against the band by <b>2 cm</b> and let go. Measure how far the car travels.','Repeat with a pull-back of <b>4 cm</b> and <b>6 cm</b>. Do each three times and find the mean.','Write the energy transfer chain for one launch.'],
+  see:'The further you stretch the band, the further the car travels.',
+  idea:'Elastic store → kinetic store of the car → thermal store (friction slows it to a stop) (Lesson 2).',
+  safe:'Keep faces away from the stretched band; it can snap.'},
+ {l:3, t:'The pendulum that always comes back', time:'20 min',
+  need:['1 m of string','A heavy metal nut or washer','Sticky tape','A doorframe or a table edge','A pencil'],
+  steps:['Tape the string to the top of a doorframe so the nut hangs about 10 cm above the floor.','Pull the nut to one side and hold it level with a mark on the wall (stick a bit of tape there). Let go, without pushing.','Watch how high it swings on the other side. Mark it.','Now hold a pencil against the doorframe half-way down, so the string catches on it as it swings. Release from the same mark again.','Count how many swings it takes for the height to drop noticeably.'],
+  see:'The nut swings up almost to the same height every time, even when the string catches on the pencil. Slowly, over many swings, it rises a little less.',
+  idea:'Gravitational ⇄ kinetic: the total energy is conserved. The slow loss is energy wasted heating the air and the string (Lesson 3).',
+  safe:'Make sure nobody walks into the swinging nut.'},
+ {l:4, t:'How efficient is a bounce?', time:'25 min',
+  need:['Three different balls (tennis, rubber, table-tennis)','Metre ruler or measuring tape','Sticky tape','A phone camera (slow-motion helps)'],
+  steps:['Tape the measuring tape to a wall, starting at the floor.','Drop each ball (don’t throw) from <b>100 cm</b>. Film it and read the height of the <b>first</b> bounce.','Repeat three times for each ball and find the mean.','Because GPE ∝ height, the efficiency of the bounce = bounce height ÷ drop height. Work it out as a percentage for each ball.','Try the best ball on a different floor: tiles, a rug, a mattress.'],
+  see:'No ball bounces back to 100 cm. Different balls and floors give very different efficiencies; a soft rug gives a poor bounce.',
+  idea:'efficiency = useful energy out ÷ energy in; the rest is wasted as heat and sound (Lesson 4).',
+  safe:'Use a clear floor away from glass and breakables.'},
+ {l:5, t:'Your gravitational potential energy on the stairs', time:'15 min',
+  need:['A bathroom scale','Measuring tape','Calculator'],
+  steps:['Find your mass in kg on the bathroom scale.','Measure the height of <b>one</b> step in metres, then count the steps up one floor. Height = step height × number of steps.','Work out the GPE you gain climbing one floor: ΔE<sub>p</sub> = m × 10 × Δh.','Also work it out for a 5 kg bag of rice lifted onto the top of a cupboard.'],
+  see:'Climbing one floor (about 3 m) gives a 45 kg person about 1350 J of GPE.',
+  idea:'ΔE<sub>p</sub> = mgΔh (Lesson 5).',
+  safe:'Hold the handrail; this is a walking activity, not a race.'},
+ {l:6, t:'Marble crash test', time:'25 min',
+  need:['Marbles of two sizes (or a marble and a small steel ball)','A plastic ruler with a groove (or a cardboard tube cut in half)','A stack of books','A paper cup with a doorway cut in its rim','Ruler'],
+  steps:['Rest one end of the grooved ruler on a stack of books to make a ramp. Put the upside-down paper cup at the bottom with its doorway facing the ramp.','Roll the small marble from the top. Measure how far it pushes the cup.','Make the ramp steeper (more books) so the marble arrives faster. Measure again.','Now use the heavier marble from the first height.','Repeat each three times and find the mean.'],
+  see:'A faster marble pushes the cup much further; the heavier marble pushes it further too.',
+  idea:'Kinetic energy depends on mass and (much more) on speed: E<sub>k</sub> = ½mv² (Lesson 6).',
+  safe:'Pick up all the marbles afterwards so nobody slips on them.'},
+ {l:7, t:'Solar water heater test', time:'40 min (on a sunny day)',
+  need:['Two identical small plastic bottles','Black paper and white paper','Sticky tape','A digital kitchen thermometer','Water'],
+  steps:['Wrap one bottle in black paper and one in white paper.','Fill both with the same amount of tap water and measure the starting temperature.','Stand both in full sunshine on a balcony or terrace.','Measure the temperature of each every 10 minutes for 30 minutes.','Draw a temperature–time graph for both on the same axes.'],
+  see:'The black bottle warms up faster.',
+  idea:'Energy direct from the Sun can heat water, the idea behind rooftop solar water heaters (Lesson 7).',
+  safe:'Don’t drink the water afterwards; plastic bottles in the sun are not for drinking from.'},
+ {l:8, t:'Pinwheel turbine that lifts a load', time:'40 min',
+  need:['Thick paper (15 cm square)','A drinking straw','A pin','A pencil','Thread (40 cm)','Paper clips','Sticky tape','A table fan'],
+  steps:['Make a paper pinwheel: cut in from the four corners towards the centre, and fold every other point to the middle.','Push a pin through the centre into one end of the straw, so the pinwheel turns the straw.','Push a pencil loosely through the straw so the straw can spin around it. Hold the pencil level.','Tape the thread to the straw and hang a paper clip on the end.','Hold it in front of the fan. Count how many paper clips the turbine can wind up.'],
+  see:'The moving air turns the pinwheel, which winds up the thread and lifts the paper clips.',
+  idea:'Moving air (kinetic) turns a turbine. In a real wind turbine the turbine turns a generator instead of lifting clips (Lesson 8).',
+  safe:'Keep fingers and the paper away from the fan blades; use a fan with a guard.'},
+ {l:9, t:'Trace it back to the Sun', time:'20 min',
+  need:['Ten small cards or paper slips','Pencil'],
+  steps:['On each card write one energy source you use: LPG cylinder, petrol, chapati, rooftop solar panel, firewood, electricity from a dam, electricity from a wind farm, electricity from a nuclear station, tides, hot springs.','For each, write the chain back to where the energy started (e.g. chapati ← wheat ← photosynthesis ← sunlight ← fusion in the Sun).','Sort the cards into two piles: “from the Sun” and “not from the Sun”.','Check your “not from the Sun” pile has exactly the three exceptions.'],
+  see:'Almost every chain ends at the Sun. Only nuclear, geothermal (hot springs) and tidal don’t.',
+  idea:'Most energy resources come from the Sun’s nuclear fusion; geothermal, nuclear and tidal don’t (Lesson 9).',
+  safe:'No hazards.'},
+ {l:10, t:'Measure the work you do', time:'25 min',
+  need:['A spring balance (newton meter) or a luggage scale','A school bag with books','Measuring tape','A smooth floor'],
+  steps:['Hang the bag from the spring balance and read its weight in newtons. (A luggage scale reads kg: multiply by 10 to get N.)','Hook the balance to the bag and <b>pull it slowly and steadily along the floor</b> for 2 m. Read the force.','Work done dragging = force × 2 m.','Work done lifting the bag onto a 1 m high table = weight × 1 m.','Try dragging on a rug and on tiles. Which needs more work?'],
+  see:'Dragging needs much less force than lifting. Rougher floors need a bigger force, so more work for the same distance.',
+  idea:'Work done = force × distance moved in the direction of the force (Lesson 10).',
+  safe:'Lift with a straight back and bent knees; don’t overload the spring balance.'},
+ {l:11, t:'How powerful are you?', time:'20 min',
+  need:['Bathroom scale','Measuring tape','Phone stopwatch','A friend to time you'],
+  steps:['Find your mass (kg) and the height of one flight of stairs (m), as in the Lesson 5 activity.','Walk up the flight at a normal pace while a friend times you.','Walk up again, briskly (but safely), and time it.','Power = work done ÷ time = (m × 10 × height) ÷ time. Work it out for both climbs.','Compare with a 60 W bulb and a 750 W mixer-grinder.'],
+  see:'Most people develop about 100–300 W climbing stairs briskly: more power for the same work, because it took less time.',
+  idea:'P = W ÷ t: the same work done faster means more power (Lesson 11).',
+  safe:'Walk briskly, never run or take steps two at a time, and hold the handrail.'}
+];
+var HOME_SAFETY = '<ul><li>Do the stair and walking activities carefully, holding the handrail; never run on stairs.</li><li>Keep faces away from stretched rubber bands and swinging weights.</li><li>Stay away from mains electricity: no plugs, sockets or opening appliances. Use a table fan only with its guard on.</li><li>Pick up marbles and balls afterwards so nobody slips.</li><li>Take care with pins and scissors.</li></ul>';
+
+/* =========================================================
+   PRACTICE QUESTIONS (own-words labels and answers)
+   ========================================================= */
+var PQ_IN = [];
+var PQ_END = [
+ {n:'Q1', f:F_COASTER, l:'Pick which energy store is biggest at the top of the roller coaster, P (multiple choice).', m:1, a:'<p><b>A: gravitational potential energy.</b></p><p>P is the highest point (50 m up), so the cart’s gravitational store is at its biggest there. It is moving slowly at the top, so its kinetic store is small.</p>', r:[5,2]},
+ {n:'Q2', l:'Pick which store increases as the cart goes down from P to Q (multiple choice).', m:1, a:'<p><b>B: kinetic energy.</b></p><p>The cart loses height and speeds up: gravitational potential → kinetic.</p>', r:[2,6]},
+ {n:'Q3', l:'State the principle of conservation of energy.', m:1, a:'<p>Energy <b>cannot be created or destroyed</b>; it can only be transferred from one store to another. (The total energy before a transfer equals the total after it.)</p>', r:[3]},
+ {n:'Q4', l:'Give one renewable and one non-renewable energy resource.', m:2, a:'<p><b>Renewable</b> (any one): solar, wind, waves, hydroelectric, biofuels, geothermal, tidal ✔</p><p><b>Non-renewable</b> (any one): coal, oil, natural gas, nuclear fuel (uranium) ✔</p>', r:[7]},
+ {n:'Q5', l:'Fill the four gaps with work, energy, more or less.', m:4, a:'<ul><li>a: When a force makes an object move, <b>work</b> is done. ✔</li><li>b: The greater the distance moved, the <b>more</b> work it does. ✔</li><li>c: Power is the rate at which <b>energy</b> is transferred. ✔</li><li>d: A low-powered motor transfers <b>less</b> energy each second. ✔</li></ul>', r:[10,11]},
+ {n:'Q6', l:'State the SI units of energy, work and power.', m:3, a:'<ul><li>a: energy: <b>joule (J)</b> ✔</li><li>b: work: <b>joule (J)</b> ✔</li><li>c: power: <b>watt (W)</b> ✔</li></ul>', r:[1,10,11]},
+ {n:'Q7a', f:F_PEND, l:'State the equation linking kinetic energy, mass and speed.', m:1, a:'<p><b>E<sub>k</sub> = ½ m v²</b> (kinetic energy = ½ × mass × speed²)</p>', r:[6]},
+ {n:'Q7b', l:'Calculate the kinetic energy of the pendulum block just after it is hit.', m:2, a:'<p>E<sub>k</sub> = ½ × 4.7 kg × (1.24 m/s)² ✔</p><p>= ½ × 4.7 × 1.5376 = <b>3.6 J</b> (3.61 J) ✔</p><p class="hint">Square the speed first: 1.24² = 1.5376.</p>', r:[6]},
+ {n:'Q7c', l:'State the most gravitational potential energy the block can gain as it swings up.', m:1, a:'<p><b>3.6 J</b>: at most, all of its kinetic energy can be transferred to its gravitational store (conservation of energy).</p>', r:[3,2]},
+ {n:'Q7d', l:'State the equation linking gravitational potential energy, mass, g and height.', m:1, a:'<p><b>ΔE<sub>p</sub> = m g Δh</b></p>', r:[5]},
+ {n:'Q7e', l:'Calculate the greatest height the block rises.', m:2, a:'<p>Rearrange: Δh = ΔE<sub>p</sub> ÷ (m × g) ✔</p><p>With g = 9.8 N/kg: Δh = 3.61 ÷ (4.7 × 9.8) = <b>0.078 m</b> (7.8 cm) ✔</p><p class="hint">With g = 10 N/kg you get 0.077 m. Both are fine if you say which g you used.</p>', r:[5]},
+ {n:'Q8a', l:'Give one advantage of wind turbines over a coal-fired power station.', m:1, a:'<p>Any one: wind is <b>renewable</b>; <b>no carbon dioxide</b> (or sulfur dioxide) is released while running, so it doesn’t add to global warming; <b>no fuel cost</b>.</p>', r:[8]},
+ {n:'Q8b', l:'Explain why wind turbines have not replaced coal-fired power stations.', m:2, a:'<p>Any two:</p><ul><li>Wind is a <b>dilute</b> resource: 2500 MW ÷ 2.0 MW = <b>1250 turbines</b> would be needed to match one coal station, using a huge area of land. ✔</li><li>Wind is <b>unreliable</b>: on calm days no electricity is produced, but coal can be burnt whenever it is needed. ✔</li><li>Setting up so many turbines is <b>expensive</b>.</li></ul>', r:[8]},
+ {n:'Q9a', l:'Calculate the stair runner’s weight.', m:1, a:'<p>W = m × g = 62.5 kg × 9.8 N/kg = <b>613 N</b> (612.5 N)</p><p class="hint">With g = 10 N/kg: 625 N.</p>', r:[5,10]},
+ {n:'Q9b', l:'State the relationship between work done, force and distance.', m:1, a:'<p><b>W = F × d</b> (work done = force × distance moved in the direction of the force)</p>', r:[10]},
+ {n:'Q9c', l:'Calculate the work he does climbing the building, in kJ.', m:1, a:'<p>The force is his weight and the distance is the <b>vertical height</b>, 320 m.</p><p>W = 612.5 N × 320 m = 196 000 J = <b>196 kJ</b> (200 kJ with g = 10 N/kg)</p>', r:[10]},
+ {n:'Q9d', l:'State the relationship between power, work done and time.', m:1, a:'<p><b>P = W ÷ t</b> (power = work done ÷ time taken)</p>', r:[11]},
+ {n:'Q9e', l:'Calculate his average power output during the record run.', m:1, a:'<p>Time = 9 min 33 s = 9 × 60 + 33 = <b>573 s</b>.</p><p>P = 196 000 J ÷ 573 s = <b>342 W</b> (about 350 W with g = 10 N/kg)</p><p class="hint">This is only the useful power for lifting himself. His body transfers energy much faster, because a lot is wasted as heat.</p>', r:[11]}
+];
+
+/* =========================================================
+   CHECKLIST (reworded)
+   ========================================================= */
+var CHECK = [
+ {t:'I can name the different energy stores and give an example of each.', r:[1]},
+ {t:'I can describe how energy is transferred between stores (by forces, electrical currents, heating and waves).', r:[2]},
+ {t:'I can state the principle of conservation of energy and use it in calculations.', r:[3]},
+ {t:'I can explain what efficiency means.', r:[4]},
+ {t:'I can calculate efficiency and percentage efficiency.', r:[4,11]},
+ {t:'I can remember and use E<sub>k</sub> = ½mv².', r:[6]},
+ {t:'I can remember and use ΔE<sub>p</sub> = mgΔh.', r:[5]},
+ {t:'I can describe the different energy resources and say which are renewable.', r:[7]},
+ {t:'I can describe how a power station generates electricity (boiler, turbine, generator).', r:[8]},
+ {t:'I can give advantages and disadvantages of different energy resources.', r:[8]},
+ {t:'I can explain that most energy resources come from the Sun, and that the Sun releases energy by nuclear fusion.', r:[9]},
+ {t:'I can name the three energy resources that do not come from the Sun.', r:[9]},
+ {t:'I can explain what “work” means in physics.', r:[10]},
+ {t:'I can remember and use W = Fd = ΔE.', r:[10]},
+ {t:'I can explain how power is linked to the rate of doing work.', r:[11]},
+ {t:'I can remember and use P = W ÷ t and P = ΔE ÷ t.', r:[11]}
+];
+
+/* =========================================================
+   FINAL REVIEW
+   ========================================================= */
+var FINAL = [
+ { s:'A', title:'A. Multiple choice', ins:'Click the best answer. 1 mark each.', items:[
+   {id:'A1', t:'mcq', q:'A cricket ball is hit high into the air. At its highest point, which store is greatest?', o:['Kinetic','Gravitational potential','Elastic','Chemical'], a:1, e:'At the top it is at its highest and moving most slowly, so its gravitational store is greatest.'},
+   {id:'A2', t:'mcq', q:'A torch is switched on. Which chain is correct?', o:['Light → electrical → chemical','Chemical → (electrical current) → light and thermal','Kinetic → chemical → light','Thermal → chemical → light'], a:1, e:'The battery’s chemical store is transferred by the current to light and to heating the bulb.'},
+   {id:'A3', t:'mcq', q:'An LED lamp is 80% efficient. What happens to the other 20% of the energy?', o:['It is destroyed','It is stored in the lamp for later','It heats the surroundings','It turns back into electricity'], a:2, e:'Wasted energy is not destroyed; it spreads out, usually as heat.'},
+   {id:'A4', t:'mcq', q:'A car’s speed triples. Its kinetic energy is multiplied by…', o:['3','6','9','27'], a:2, e:'E<sub>k</sub> ∝ v², and 3² = 9.'},
+   {id:'A5', t:'mcq', q:'Which resource is renewable AND reliable?', o:['Wind','Solar','Hydroelectric','Coal'], a:2, e:'Hydroelectric is renewable and can be switched on whenever needed. Wind and solar are renewable but unreliable; coal isn’t renewable.'},
+   {id:'A6', t:'mcq', q:'Which process releases energy in the Sun?', o:['Burning hydrogen in oxygen','Nuclear fission of uranium','Nuclear fusion of hydrogen','Radioactive decay of coal'], a:2, e:'Hydrogen nuclei join (fuse) to make helium.'},
+   {id:'A7', t:'mcq', q:'In which case is NO work done on the object?', o:['A crane lifts a crate','A girl holds a heavy bag still','A cyclist brakes to a stop','An apple falls from a tree'], a:1, e:'No movement means no work, however tiring it is.'},
+   {id:'A8', t:'mcq', q:'Machine X does 2000 J of work in 10 s. Machine Y does 2000 J in 40 s. Which is true?', o:['X is more powerful','Y is more powerful','They are equally powerful','Y does more work'], a:0, e:'Same work in less time means more power: X is 200 W, Y is 50 W.'}
+ ]},
+ { s:'B', title:'B. Equations and processes', ins:'Type the missing words, or put the steps in order. 1 mark each (every part must be right).', items:[
+   {id:'B1', t:'blanks', q:'Complete the equation for efficiency.', parts:['efficiency = ',' energy output ÷ ',' energy input'], ans:[['useful','the useful'],['total','the total']], show:'efficiency = useful energy output ÷ total energy input'},
+   {id:'B2', t:'blanks', q:'Complete the definition of work done.', parts:['work done = force × ',' moved in the ',' of the force'], ans:[['distance','the distance'],['direction','the direction']], show:'work done = force × distance moved in the direction of the force'},
+   {id:'B3', t:'order', q:'Put the stages of a coal-fired power station in order (1 = first).', items:['The turbine turns the generator','Coal is burnt to release heat','Steam spins the turbine','Water is boiled in the boiler to make steam','A transformer sends the electricity to the grid'], correct:[4,1,3,2,5]},
+   {id:'B4', t:'order', q:'A ball is fired straight up from a catapult and falls back down. Put the main energy stores in order (1 = first).', items:['Kinetic (rising fast)','Kinetic (falling)','Elastic (stretched catapult)','Gravitational potential (at the top)'], correct:[2,4,1,3]},
+   {id:'B5', t:'match', q:'Match each quantity to its unit.', left:['Energy','Work done','Power','Force','Gravitational field strength','Efficiency'], right:['joule (J)','newton metre (N m)','watt (W)','newton (N)','N/kg','no unit'], correct:[0,1,2,3,4,5]},
+   {id:'B6', t:'match', q:'Match each resource to the energy store or process it uses.', left:['Fossil fuels','Hydroelectric','Wind','Nuclear power station','Geothermal','Solar cells'], right:['chemical store of ancient plants','gravitational store of water behind a dam','kinetic store of moving air','nuclear fission','hot rocks heated by radioactive substances','light from the Sun'], correct:[0,1,2,3,4,5]}
+ ]},
+ { s:'C', title:'C. Calculations', ins:'Type a number only. Answers within 2% are accepted. Take g = 10 N/kg. 1 mark each.', items:[
+   {id:'C1', t:'num', q:'A 60 kg student climbs stairs 4 m high. What is her gain in gravitational potential energy?', ans:2400, unit:'J', w:'ΔE<sub>p</sub> = mgΔh = 60 × 10 × 4 = <b>2400 J</b>.'},
+   {id:'C2', t:'num', q:'What is the kinetic energy of a 0.16 kg cricket ball bowled at 30 m/s?', ans:72, unit:'J', w:'½ × 0.16 × 30² = ½ × 0.16 × 900 = <b>72 J</b>.'},
+   {id:'C3', t:'num', q:'A motor is supplied with 800 J and gives 600 J of useful kinetic energy. What is its percentage efficiency?', ans:75, unit:'%', w:'600 ÷ 800 × 100% = <b>75%</b>.'},
+   {id:'C4', t:'num', q:'A kettle is supplied with 50 000 J. 42 000 J heats the water and the rest heats the kettle and the air. How much energy heats the kettle and the air?', ans:8000, unit:'J', w:'Conservation: 50 000 − 42 000 = <b>8000 J</b>.'},
+   {id:'C5', t:'num', q:'A man pushes a handcart with a force of 150 N for 40 m. How much work does he do?', ans:6000, unit:'J', w:'W = F × d = 150 × 40 = <b>6000 J</b>.'},
+   {id:'C6', t:'num', q:'A pump lifts water, doing 9000 J of work in 30 s. What is its power?', ans:300, unit:'W', w:'P = W ÷ t = 9000 ÷ 30 = <b>300 W</b>.'},
+   {id:'C7', t:'num', q:'A 1.5 kW geyser runs for 10 minutes. How much energy does it transfer, in kJ?', ans:900, unit:'kJ', w:'ΔE = P × t = 1500 W × 600 s = 900 000 J = <b>900 kJ</b>.'},
+   {id:'C8', t:'num', q:'A 2 kg stone falls from rest through 5 m. Ignoring air resistance, what is its speed just before it lands?', ans:10, unit:'m/s', w:'GPE lost = 2 × 10 × 5 = 100 J = E<sub>k</sub>. ½ × 2 × v² = 100, so v² = 100 and v = <b>10 m/s</b>.'},
+   {id:'C9', t:'num', q:'A lamp is 25% efficient. It gives 15 J of light each second. How much electrical energy is supplied each second?', ans:60, unit:'J', w:'input = useful ÷ efficiency = 15 ÷ 0.25 = <b>60 J</b>.'}
+ ]},
+ { s:'D', title:'D. Short answers', ins:'Type one word or term. Spelling must be close to the textbook’s. 1 mark each.', items:[
+   {id:'D1', t:'word', q:'The energy store of a moving object.', acc:['kinetic','kinetic energy','ke'], show:'kinetic energy'},
+   {id:'D2', t:'word', q:'The unit of power.', acc:['watt','watts','w','the watt'], show:'watt (W)'},
+   {id:'D3', t:'word', q:'An energy resource that will run out once it is used up is described as…', acc:['non-renewable','nonrenewable','non renewable'], show:'non-renewable'},
+   {id:'D4', t:'word', q:'The process in which small nuclei join and release energy, as in the Sun.', acc:['fusion','nuclear fusion'], show:'nuclear fusion'},
+   {id:'D5', t:'word', q:'The part of a power station that the steam spins.', acc:['turbine','turbines','the turbine'], show:'turbine'},
+   {id:'D6', t:'word', q:'Cells that turn sunlight directly into electricity.', acc:['solar cells','solar cell','photocells','photocell','photovoltaic cells','photovoltaic','solar panels','pv cells'], show:'solar cells (photocells)'},
+   {id:'D7', t:'word', q:'The energy resource that uses hot rocks underground.', acc:['geothermal','geothermal energy','geothermal power'], show:'geothermal'}
+ ]},
+ { s:'E', title:'E. Explain in one or two sentences', ins:'Write your answer, then click “Show model answer” and mark yourself honestly. 1 mark each.', items:[
+   {id:'E1', t:'explain', q:'Explain why a ball dropped onto the floor never bounces back to the height it was dropped from.', model:'In each bounce some of its energy is transferred to the surroundings as heat and sound, so less is left to go back into the gravitational store; the energy is not destroyed, it is wasted.', pts:['some energy transferred as heat (and sound)','less energy left for gravitational store, but total is conserved']},
+   {id:'E2', t:'explain', q:'Explain why replacing filament bulbs with LED bulbs reduces carbon dioxide emissions.', model:'LED bulbs are more efficient, so they need less electrical energy for the same light; much electricity comes from burning fossil fuels, so less fuel is burnt and less CO₂ released.', pts:['LEDs more efficient / waste less as heat','less electricity needed → less fossil fuel burnt']},
+   {id:'E3', t:'explain', q:'Explain why biofuels are described as renewable but fossil fuels are not.', model:'A new crop of biofuel can be grown in a few years to replace what was burnt, but fossil fuels took millions of years to form, so once used they are gone.', pts:['biofuels can be regrown quickly','fossil fuels take millions of years to form']},
+   {id:'E4', t:'explain', q:'Explain why a waiter holding a tray still does no work on the tray, in the physics sense.', model:'Work is done only when a force makes something move; the tray does not move, so the distance moved is zero and W = F × d = 0.', pts:['work needs movement in the direction of the force','distance is zero, so W = 0']}
+ ]}
+];
+var FIN_ITEMS = []; FINAL.forEach(function(sec){ sec.items.forEach(function(it){ it.sec=sec.s; FIN_ITEMS.push(it); }); });
+
+/* =========================================================
+   SUMMARY
+   ========================================================= */
+var SUMMARY = {
+ intro:'Everything to remember from the chapter on one page. Use “Hide the equations” to test yourself: cover, recall, then click to check.',
+ formulas:[
+  {n:'Conservation of energy', eq:'total energy in = total energy out', re:'useful energy + wasted energy = energy supplied', u:'J', r:[3]},
+  {n:'Efficiency', eq:'efficiency = useful energy output ÷ total energy input', re:'useful output = efficiency × input &nbsp;·&nbsp; input = useful output ÷ efficiency', u:'no unit (0 to 1)', r:[4]},
+  {n:'Percentage efficiency', eq:'(useful output ÷ total input) × 100%', re:'works with energy or with power', u:'%', r:[4,11]},
+  {n:'Gravitational potential energy', eq:'ΔE<sub>p</sub> = m g Δh', re:'m = ΔE<sub>p</sub> ÷ (gΔh) &nbsp;·&nbsp; Δh = ΔE<sub>p</sub> ÷ (mg)', u:'ΔE<sub>p</sub> in J; m in kg; g in N/kg (9.8, or 10 if the question says); Δh in m', r:[5]},
+  {n:'Kinetic energy', eq:'E<sub>k</sub> = ½ m v²', re:'m = 2E<sub>k</sub> ÷ v² &nbsp;·&nbsp; v = √(2E<sub>k</sub> ÷ m)', u:'E<sub>k</sub> in J; m in kg; v in m/s', r:[6]},
+  {n:'Work done', eq:'W = F × d = ΔE', re:'F = W ÷ d &nbsp;·&nbsp; d = W ÷ F', u:'W in J (= N m); F in N; d in m (in the direction of the force)', r:[10]},
+  {n:'Power', eq:'P = W ÷ t = ΔE ÷ t', re:'W = P × t &nbsp;·&nbsp; t = W ÷ P', u:'P in W (= J/s); W or ΔE in J; t in s', r:[11]}
+ ],
+ groups:[
+  {h:'📏 Unit conversions', items:[
+   {t:'1 kJ = 1000 J; 1 MJ = 1 000 000 J', r:[1]},
+   {t:'1 kW = 1000 W; 1 MW = 1 000 000 W; 1 W = 1 J/s', r:[11]},
+   {t:'1 J = 1 N m', r:[10]},
+   {t:'g to kg: ÷ 1000 (a 160 g ball is 0.16 kg)', r:[5,6]},
+   {t:'minutes to seconds: × 60; hours to seconds: × 3600', r:[11]}
+  ]},
+  {h:'⚡ Energy facts', items:[
+   {t:'Stores: kinetic, gravitational potential, chemical, elastic (strain), internal (thermal), nuclear, electrostatic.', r:[1]},
+   {t:'Transferred by: forces (work), electrical currents, heating, waves (light, sound, infrared).', r:[2]},
+   {t:'Energy is never created or destroyed. Wasted energy usually heats the surroundings.', r:[3]},
+   {t:'Efficiency can never be more than 100%. An electric heater is 100% efficient.', r:[4]},
+   {t:'Double the speed → 4 × the kinetic energy.', r:[6]}
+  ]},
+  {h:'🌍 Resource facts', items:[
+   {t:'Renewable: solar, wind, waves, hydroelectric, biofuels, geothermal, tidal. Non-renewable: coal, oil, natural gas, nuclear fuel.', r:[7]},
+   {t:'About 85% of world energy comes from fossil fuels.', r:[7]},
+   {t:'Fuel power stations: fuel → boiler (steam) → turbine → generator. Wind, waves, tides, hydro turn the turbine directly.', r:[8]},
+   {t:'Unreliable: wind, solar, waves. Reliable: fossil fuels, nuclear, hydroelectric, geothermal, biofuels; tidal is predictable.', r:[8]},
+   {t:'Most resources come from the Sun (nuclear fusion). Not from the Sun: geothermal, nuclear, tidal (mainly the Moon).', r:[9]},
+   {t:'Fusion = small nuclei join (the Sun). Fission = a large nucleus splits (nuclear power stations).', r:[9]}
+  ]},
+  {h:'💪 Work and power facts', items:[
+   {t:'Work is done only when a force makes something move. No movement → no work.', r:[10]},
+   {t:'For gravity, use the vertical height, not the length of a slope.', r:[10]},
+   {t:'More power = same work in less time, or more work in the same time.', r:[11]}
+  ]}
+ ],
+ words:[
+  {w:'Energy', d:'The quantity transferred whenever something changes; measured in joules.', r:[1]},
+  {w:'Energy store', d:'A way energy is held: kinetic, gravitational potential, chemical, elastic, internal, nuclear, electrostatic.', r:[1]},
+  {w:'Kinetic energy', d:'The energy store of a moving object.', r:[6]},
+  {w:'Gravitational potential energy', d:'The energy store of an object because of its height.', r:[5]},
+  {w:'Internal (thermal) energy', d:'The energy of the moving particles in a material; rises with temperature.', r:[1]},
+  {w:'Conservation of energy', d:'Energy cannot be created or destroyed, only transferred.', r:[3]},
+  {w:'Wasted energy', d:'Energy transferred to stores we don’t want, usually heating the surroundings.', r:[3]},
+  {w:'Efficiency', d:'The fraction of the energy supplied that is transferred usefully.', r:[4]},
+  {w:'Renewable', d:'An energy resource that is replaced naturally and won’t run out.', r:[7]},
+  {w:'Fossil fuel', d:'Coal, oil or natural gas, formed over millions of years from living things.', r:[7]},
+  {w:'Biofuel', d:'A fuel from recently living material: wood, dung, biogas.', r:[7]},
+  {w:'Solar cell (photocell)', d:'A device that turns sunlight directly into electricity.', r:[7]},
+  {w:'Turbine', d:'A wheel with blades, spun by steam, wind or water, that turns a generator.', r:[8]},
+  {w:'Generator', d:'Turns kinetic energy into electrical energy.', r:[8]},
+  {w:'Nuclear fusion', d:'Small nuclei join to make a bigger one, releasing energy (in the Sun).', r:[9]},
+  {w:'Nuclear fission', d:'A large nucleus splits into smaller ones, releasing energy (in nuclear power stations).', r:[9]},
+  {w:'Work', d:'Energy transferred when a force moves an object: W = F × d.', r:[10]},
+  {w:'Power', d:'The rate at which work is done or energy is transferred.', r:[11]},
+  {w:'Watt (W)', d:'The unit of power: 1 W = 1 J/s.', r:[11]}
+ ]
+};
+function pageStart(){
+  return '<span class="tag">Chapter P2 · pages 554–581</span><h1>How to use this page</h1>'+
+  '<p>Welcome! This page teaches you the whole <b>Energy, work and power</b> chapter in <b>11 short lessons</b>. It covers energy stores and transfers, conservation of energy, efficiency, kinetic and potential energy, energy resources, work and power. Work through the tabs from left to right.</p>'+
+  '<h2>In each lesson</h2><ol><li><b>Read</b> the explanation. Key words are in <b>bold</b>.</li><li>Go through each <b>worked example</b> slowly, with a pencil. Try to cover the answer and do it yourself first.</li><li>Do the <b>quick quiz</b> at the bottom. When you get one wrong, <b>read the explanation</b>. That’s where the learning happens!</li></ol>'+
+  '<h2>The boxes you’ll see</h2>'+
+  '<div class="box real"><span class="bh">🌍 In real life</span>Where the idea shows up in everyday life.</div>'+
+  '<div class="box key"><span class="bh">🔑 Key box</span>Definitions, equations (with units) and rules to learn word for word.</div>'+
+  '<div class="box worked"><span class="bh">✏️ Worked example</span>A problem solved step by step.</div>'+
+  '<div class="box tip"><span class="bh">💡 Tip</span>How to dodge the most common mistake, or a good way to learn.</div>'+
+  '<div class="box book"><span class="bh">📖 Look in your book</span>Which figures in your textbook to look at for each lesson, with their page numbers.</div>'+
+  '<details class="deep"><summary>📘 Deeper notes</summary><p>Click to open. Extra detail and the “why” behind the rules, for when you want to go further.</p></details>'+
+  '<h2>The tabs at the end</h2><ul><li><b>Try at home</b>: one safe experiment for each lesson, using cheap, easy-to-find things, with a shopping list and safety rules.</li><li><b>Summary</b>: every formula (with units and rearranged forms), unit conversion, graph rule, key fact and key word on one page, with a “hide” button to test yourself.</li><li><b>Practice Qs</b>: answer the book’s end-of-chapter questions on paper first, then reveal a worked answer.</li><li><b>Checklist</b>: rate how confident you feel about each skill.</li><li><b>Final review</b>: a '+FIN_ITEMS.length+'-mark quiz on the whole chapter, all new questions.</li><li><b>Review my mistakes</b>: every lesson-quiz question you got wrong, ready to try again.</li></ul>'+
+  '<p>Your answers are saved in this browser, so you can stop and come back later.</p>'+
+  tip('<p>Physics is full of calculations, so use the same <b>5 steps every time</b>: (1) write down what you know, with units; (2) make the units match; (3) write the equation; (4) put the numbers in and rearrange if needed; (5) give the answer <b>with its unit</b>.</p>')+
+  key('Must-remember equations and facts (full list in the Summary tab)', '<div class="tablewrap"><table><tr><th>Quantity</th><th>Equation</th><th>Units</th></tr>'+
+   '<tr><td>Efficiency</td><td>useful energy output ÷ total energy input (× 100% for a percentage)</td><td>no unit</td></tr>'+
+   '<tr><td>Gravitational potential energy</td><td>ΔE<sub>p</sub> = m g Δh</td><td>J</td></tr>'+
+   '<tr><td>Kinetic energy</td><td>E<sub>k</sub> = ½ m v²</td><td>J</td></tr>'+
+   '<tr><td>Work done</td><td>W = F × d = ΔE</td><td>J (= N m)</td></tr>'+
+   '<tr><td>Power</td><td>P = W ÷ t = ΔE ÷ t</td><td>W (= J/s)</td></tr></table></div>'+
+   '<ul><li>Energy <b>cannot be created or destroyed</b>, only transferred between stores.</li><li>Renewable: solar, wind, waves, hydroelectric, biofuels, geothermal, tidal. Non-renewable: coal, oil, gas, nuclear fuel.</li><li>Most energy comes from the <b>Sun</b> (nuclear fusion), except <b>geothermal, nuclear and tidal</b>.</li><li>No movement, <b>no work</b>.</li></ul>')+
+  '<div style="margin-top:18px"><button class="btn red" id="resetAll">Reset all answers</button> <span class="hint" id="resetMsg"></span></div>';
+}
+function pageIntro(){
+  return '<span class="tag">Introduction</span><h1>What is energy, and why should I care?</h1>'+
+  real('<p>Every time anything happens, energy is on the move: a Namma Metro train speeds up, a pressure cooker whistles, a ceiling fan spins, a mango falls from a tree. This chapter teaches you to <b>follow the energy</b>: where it is stored, where it goes, how much is wasted, and where all our energy comes from in the first place.</p>')+
+  '<h2>The words</h2>'+
+  '<ul><li><b>Energy</b> comes from the Greek <i>energeia</i> = activity, being at work.</li><li><b>Kinetic</b> comes from the Greek <i>kinesis</i> = movement.</li><li><b>Potential</b> comes from the Latin <i>potentia</i> = power that is held back, ready to be used.</li><li>The <b>joule</b> is named after James Joule, who showed that work can be turned into heat. The <b>watt</b> is named after James Watt, who improved the steam engine.</li></ul>'+
+  key('The big question this chapter answers','<p class="center"><b>Where is energy stored, how does it move, and how can we get the energy we need without wasting it?</b></p>')+
+  '<h2>Roadmap</h2>'+
+  '<div class="road"><div class="st"><b>Lessons 1–4</b>Stores, transfers, conservation, efficiency</div><div class="ar">→</div><div class="st"><b>Lessons 5–6</b>Calculating GPE and kinetic energy</div><div class="ar">→</div><div class="st"><b>Lessons 7–9</b>Energy resources and where they come from</div><div class="ar">→</div><div class="st"><b>Lessons 10–11</b>Work and power</div></div>'+
+  '<h2>Where it’s used in real life</h2>'+
+  '<div class="tablewrap"><table><tr><th>Area</th><th>Example</th><th>Lesson</th></tr>'+
+  '<tr><td>🏠 Home</td><td>LED bulbs give the same light for much less electricity</td><td>'+L(4,'Lesson 4')+'</td></tr>'+
+  '<tr><td>🚰 Building</td><td>Water in an overhead tank flows to the taps without a pump</td><td>'+L(5,'Lesson 5')+'</td></tr>'+
+  '<tr><td>🚗 Road safety</td><td>Twice the speed means four times the kinetic energy in a crash</td><td>'+L(6,'Lesson 6')+'</td></tr>'+
+  '<tr><td>☀️ Karnataka</td><td>Pavagada solar park, Chitradurga wind farms, Sharavathi hydroelectric power</td><td>'+L(7,'Lesson 7')+' '+L(8,'Lesson 8')+'</td></tr>'+
+  '<tr><td>🌞 Space</td><td>The Sun shines by nuclear fusion</td><td>'+L(9,'Lesson 9')+'</td></tr>'+
+  '<tr><td>🏗️ Construction</td><td>A crane lifting steel does work against gravity</td><td>'+L(10,'Lesson 10')+'</td></tr>'+
+  '<tr><td>🍹 Kitchen</td><td>A 750 W mixer-grinder transfers energy faster than a 20 W charger</td><td>'+L(11,'Lesson 11')+'</td></tr></table></div>'+
+  '<h2>Three memory hooks</h2>'+
+  '<ol><li><b>“Energy is never lost, only moved.”</b> If some seems to vanish, look for heat and sound.</li><li><b>“Speed is squared.”</b> In E<sub>k</sub> = ½mv², double the speed gives four times the energy.</li><li><b>“No move, no work.”</b> Work = force × distance moved; if nothing moves, no work is done.</li></ol>'+
+  tip('<p>Make a <b>formula card</b> with the five equations from the Start tab, every symbol and its unit. Read it aloud before each lesson.</p>')+
+  deep('<p><b>The big ideas the chapter rests on</b></p><ul><li><b>Stores and transfers</b>: energy sits in stores and moves between them.</li><li><b>Conservation</b>: the total never changes; “wasted” energy just spreads out.</li><li><b>Calculating energy</b>: mgΔh, ½mv², F × d.</li><li><b>Rates</b>: power is energy per second.</li><li><b>Choices</b>: every energy resource has advantages and disadvantages.</li></ul>')+
+  quizHTML(INTRO_QUIZ,'Quick quiz');
+}
+
+
+function bookBox(n){
+  var b=BOOK[n]; if(!b||!b.length) return '';
+  return '<div class="box book"><span class="bh">📖 Look in your book</span><p>Open your textbook next to this lesson and look at:</p><ul>'+b.map(function(x){ return x[0] ? '<li><b>Figure '+x[0]+'</b> (page '+x[1]+'): '+x[2]+'</li>' : '<li><b>Pages '+x[1]+'</b>: '+x[2]+'</li>'; }).join('')+'</ul></div>';
+}
+
+/* =========================================================
+   PAGES / NAV
+   ========================================================= */
+/* ===== Past paper questions for this chapter ===== */
+function pagePastPapers(){
+  var L=(typeof PPQ!=='undefined'&&PPQ)?PPQ:[];
+  var h='<span class="tag">Past papers</span><h1>Past paper questions on this chapter</h1>';
+  if(!L.length) return h+'<p>None of the past papers added so far have questions on this chapter. More exam series will appear here as they are added.</p>';
+  h+='<p>These are real Cambridge 0653 questions on this chapter. Open the question paper named (e.g. <i>0653_s26_qp_41.pdf</i> for May/June 2026, <i>0653_m26_qp_42.pdf</i> for February/March 2026), find the question, try it on paper, then tap it here to see the answer. Tip: <b>right-click</b> a blue “📄 Open … question paper” link and choose <b>“Open link in split view”</b> to dock the paper beside this page in Chrome.</p>'+
+    '<div class="box tip"><span class="bh">💡 Tip</span>The full papers, a grade calculator and flashcards are on the past-paper pages: <a href="0653_m26_Past_papers_mark_and_learn.html" target="_blank" rel="noopener">February/March 2026</a> and <a href="0653_s26_Past_papers_mark_and_learn.html" target="_blank" rel="noopener">May/June 2026</a>.</div>';
+  var groups={}, order=[], last='';
+  L.forEach(function(x){ var g=x.ser+' · Paper '+x.ref.split('/')[1][0]+(x.k==='mcq'?' (multiple choice)':''); if(!groups[g]){groups[g]=[];order.push(g);} groups[g].push(x); });
+  order.forEach(function(g){
+    h+='<h2>'+g+'</h2>';
+    var codes={}; groups[g].forEach(function(x){ codes[x.qp]=x.ref.split(' ')[0]; });
+    h+='<p>'+Object.keys(codes).map(function(u){ return '<a href="https://docs.google.com/viewer?url='+encodeURIComponent(u)+'" target="_blank" rel="noopener" style="display:inline-block;margin:2px 6px 2px 0;padding:6px 12px;border-radius:10px;background:#e3f2fd;color:#0d47a1;font-weight:700;text-decoration:none">📄 Open '+codes[u]+' question paper</a>'; }).join('')+'</p>';
+    groups[g].forEach(function(x){
+      h+='<details class="ppq" style="border:1px solid #dfe6e1;border-radius:12px;padding:10px 12px;margin:8px 0;background:#fff"><summary style="cursor:pointer"><b>'+x.ref+'</b> · '+x.t+(x.m?' <span class="hint">['+x.m+' mark'+(x.m>1?'s':'')+']</span>':'')+'</summary>'+
+        '<div style="margin-top:8px;background:#e8f4ec;border-radius:10px;padding:8px 12px">'+x.a+'</div>'+(x.x?'<details style="margin-top:8px;border:1px solid #c5cae9;border-radius:10px;padding:8px 12px;background:#f5f6ff"><summary style="cursor:pointer;font-weight:700;color:#283593">📘 Why? (explanation)</summary><div style="margin-top:6px">'+x.x+'</div></details>':'')+(x.tip?'<div class="box tip" style="margin-top:8px"><span class="bh">💡 Tip</span>'+x.tip+'</div>':'')+'</details>';
+    });
+  });
+  return h+'<p class="hint">'+L.length+' question'+(L.length>1?'s':'')+' so far. Answers are summarised in plain words from Cambridge’s published mark schemes.</p>';
+}
+function ppqOpen(ev,a){ try{ var sw=screen.availWidth||1200, sh=screen.availHeight||800, w=Math.floor(sw/2); var win=window.open(a.href,'qp','popup=yes,left='+(sw-w)+',top=0,width='+w+',height='+sh); if(win){ ev.preventDefault(); try{win.focus();}catch(e){} } }catch(e){} }
+
+var PPQ=[{"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_21.pdf", "ref": "0653/21 Q30", "k": "mcq", "t": "Kinetic energy", "a": "Answer <b>D<\/b>. KE = ½mv², so m = 2 × KE ÷ v² = 2 × 190 000 ÷ 13.0² = <b>2250 kg<\/b>. Change kJ into J first."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_22.pdf", "ref": "0653/22 Q29", "k": "mcq", "t": "Kinetic energy", "a": "Answer <b>C<\/b>. KE = ½mv² = ½ × 10 × 5.0² = <b>125 J<\/b>."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_22.pdf", "ref": "0653/22 Q30", "k": "mcq", "t": "Efficiency", "a": "Answer <b>C<\/b>. Efficiency = useful energy output ÷ total energy input × 100%: the <b>percentage<\/b> of the input that is useful."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_23.pdf", "ref": "0653/23 Q29", "k": "mcq", "t": "Energy transfers", "a": "Answer <b>C<\/b>. ½mv² = mgh, so v = √(2gh) = √(2 × 9.8 × 1.25) = √24.5 = <b>4.9 m/s<\/b>. The mass cancels."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_42.pdf", "ref": "0653/42 Q9(a)", "k": "w", "t": "Energy resources and a solar toy car: Two resources not from the Sun", "m": 2, "a": "Any two: <b>geothermal<\/b>, <b>nuclear<\/b>, <b>tidal<\/b>.", "tip": "Hydroelectric depends on the Sun (water cycle), so it doesn’t count.", "x": "Most resources trace back to the Sun (fossil fuels, wind, waves, hydroelectric, solar, biofuels). The exceptions: geothermal (Earth’s hot interior), nuclear (uranium) and tidal (the Moon’s gravity)."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_42.pdf", "ref": "0653/42 Q9(c)(i)", "k": "w", "t": "Energy resources and a solar toy car: Show final KE = 0.031 J", "m": 3, "a": "½ × m × 0.25² = 1.25 × 10⁻³ ✔ → m = <b>0.04 kg<\/b> ✔; KE = ½ × 0.04 × 1.25² = <b>0.031 J<\/b> ✔ (or: speed × 5, so KE × 25)", "tip": "", "x": "Use the starting KE to find the mass (m = 2KE ÷ v²), then put the mass and the final speed into KE = ½mv². Quick check: the speed goes up 5 times, so KE goes up 5² = 25 times."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_43.pdf", "ref": "0653/43 Q8(b)", "k": "w", "t": "Tyrannosaur: weight, pressure, acceleration: Acceleration", "m": 5, "a": "52 000 = ½ × 6500 × v² ✔ → v = <b>4.0 m/s<\/b> ✔; change in speed = 4.0 − 1.0 = <b>3.0 m/s<\/b> ✔; a = Δv ÷ Δt = 3.0 ÷ 15 ✔ = <b>0.20 m/s²<\/b> ✔", "tip": "", "x": "Use the final kinetic energy to find the final speed (v = √(2KE ÷ m)). Then acceleration = change in speed ÷ time."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_43.pdf", "ref": "0653/43 Q9(b)(i)", "k": "w", "t": "Electric kettle: Efficiency of the kettle", "m": 4, "a": "E = Pt = 2.2 × 5.0 × 60 ✔ = <b>660 kJ<\/b> ✔; efficiency = useful ÷ total × 100 = 610 ÷ 660 × 100 ✔ = <b>92%<\/b> ✔", "tip": "Change minutes to seconds.", "x": "Energy supplied = power × time (in seconds). Efficiency = useful energy out ÷ total energy in × 100%. Keep both energies in the same unit (kJ)."}, {"ser": "February/March 2026", "url": "0653_m26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_m26_qp_22.pdf", "ref": "0653/22 Q30", "k": "mcq", "t": "Work done", "a": "Answer <b>A<\/b>. Work done = force × distance, so force = work ÷ distance. You can’t find speed or time without a time measurement."}, {"ser": "February/March 2026", "url": "0653_m26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_m26_qp_42.pdf", "ref": "0653/42 Q8(b)", "k": "w", "t": "Cars, LEDs and light: Speed from kinetic energy", "m": 2, "a": "v = √(2 × 61 000 ÷ 850) ✔ = <b>12 m/s<\/b> ✔", "tip": "", "x": "Start from KE = ½mv² and rearrange: v² = 2KE ÷ m = 2 × 61 000 ÷ 850 = 143.5, so v = √143.5 ≈ 12 m/s. Forgetting the 2 or the square root are the two most common mistakes."}];
+var PAGES = [{id:'start',label:'Start'},{id:'intro',label:'Intro'}];
+LESSONS.forEach(function(l,i){ PAGES.push({id:'lesson-'+(i+1), label:String(i+1)}); });
+PAGES.push({id:'home',label:'Try at home'},{id:'summary',label:'Summary'},{id:'practice',label:'Practice Qs'},{id:'checklist',label:'Checklist'},{id:'final',label:'Final review'},{id:'mistakes',label:'Review my mistakes'},{id:'pastpapers',label:'📝 Past paper Qs'});
+var cur = 'start';
+
+function renderTabs(){
+  var h=''; PAGES.forEach(function(p){
+    var done=false;
+    if(p.id.indexOf('lesson-')===0){ var n=+p.id.split('-')[1]; done = LESSONS[n-1].quiz.every(function(q){return S.q[q.id]!==undefined;}); }
+    if(p.id==='intro') done = INTRO_QUIZ.every(function(q){return S.q[q.id]!==undefined;});
+    h+='<button data-p="'+p.id+'" class="'+(p.id===cur?'on ':'')+(done?'done':'')+'" title="'+(p.id.indexOf('lesson-')===0?'Lesson '+p.label+': '+esc(LESSONS[+p.label-1].title):esc(p.label))+'">'+esc(p.label)+'</button>';
+  });
+  var t=document.getElementById('tabs'); t.innerHTML=h;
+  t.querySelectorAll('button').forEach(function(b){ b.onclick=function(){ go(b.getAttribute('data-p')); }; });
+  var on=t.querySelector('.on'); if(on && on.scrollIntoView){ try{ on.scrollIntoView({block:'nearest',inline:'center'}); }catch(e){} }
+}
+function go(id){ if(location.hash!=='#'+id){ location.hash=id; } else { show(id); } }
+function show(id){
+  if(!PAGES.some(function(p){return p.id===id;})) id='start';
+  cur=id; renderTabs();
+  var m=document.getElementById('main');
+  var html;
+  if(id==='start') html=pageStart();
+  else if(id==='intro') html=pageIntro();
+  else if(id.indexOf('lesson-')===0) html=pageLesson(+id.split('-')[1]);
+  else if(id==='home') html=pageHome();
+  else if(id==='summary') html=pageSummary();
+  else if(id==='practice') html=pagePractice();
+  else if(id==='checklist') html=pageChecklist();
+  else if(id==='final') html=pageFinal();
+  else if(id==='pastpapers') html=pagePastPapers();
+  else html=pageMistakes();
+  m.innerHTML='<div class="card">'+html+prevNext(id)+'</div>';
+  wire(id);
+  window.scrollTo(0,0);
+  if(id==='home' && pendingExp){ var t=document.getElementById('exp-'+pendingExp); pendingExp=0; if(t){ try{ t.scrollIntoView({block:'start',behavior:'instant'}); }catch(e){} } }
+  updateProgress();
+}
+var pendingExp=0;
+function prevNext(id){
+  var i=PAGES.findIndex(function(p){return p.id===id;});
+  var pv=PAGES[i-1], nx=PAGES[i+1];
+  function lab(p){ return p.id.indexOf('lesson-')===0 ? 'Lesson '+p.label : p.label; }
+  return '<div class="pn">'+(pv?'<button class="btn ghost" data-go="'+pv.id+'">← '+esc(lab(pv))+'</button>':'<span></span>')+(nx?'<button class="btn" data-go="'+nx.id+'">'+esc(lab(nx))+' →</button>':'<span></span>')+'</div>';
+}
+window.addEventListener('hashchange',function(){ show(location.hash.replace('#','')||'start'); });
+
+/* =========================================================
+   PROGRESS
+   ========================================================= */
+function updateProgress(){
+  var total=QB_ORDER.length+FIN_ITEMS.length, ans=0, ok=0;
+  QB_ORDER.forEach(function(id){ if(S.q[id]!==undefined){ ans++; if(S.q[id]===QB[id].a) ok++; } });
+  FIN_ITEMS.forEach(function(it){ var r=S.f[it.id]; if(r&&r.done){ ans++; if(r.ok) ok++; } });
+  document.getElementById('pAns').style.width=(ans/total*100)+'%';
+  document.getElementById('pOk').style.width=(ok/total*100)+'%';
+  document.getElementById('pLbl').textContent=ans+' of '+total+' questions answered · '+ok+' correct';
+}
+
+/* =========================================================
+   QUIZ RENDERING (lesson + intro)
+   ========================================================= */
+function quizHTML(items, title){
+  var h='<div class="quiz"><h2>🧠 '+(title||'Quick quiz')+'</h2><p class="hint">Click an answer. Read the explanation, especially when you get one wrong.</p>';
+  items.forEach(function(it,i){ h+='<div class="q" id="q-'+it.id+'">'+qInner(it,i)+'</div>'; });
+  h+='<div id="sc-'+items[0].id.split('-')[0]+'"></div></div>';
+  return h;
+}
+function qInner(it,i){
+  var ch=S.q[it.id], answered = ch!==undefined;
+  var h='<div class="qt">'+(i+1)+'. '+tx(it.q)+'</div><div class="opts">';
+  it.o.forEach(function(o,j){
+    var cls='opt'; if(answered){ if(j===it.a) cls+=' right'; else if(j===ch) cls+=' wrong'; }
+    h+='<button class="'+cls+'" data-q="'+it.id+'" data-o="'+j+'"'+(answered?' disabled':'')+'>'+String.fromCharCode(65+j)+'. '+tx(o)+'</button>';
+  });
+  h+='</div>';
+  if(answered){ var r=ch===it.a; h+='<div class="ex '+(r?'ok':'no')+'"><b>'+(r?'✅ Correct!':'❌ Not quite.')+'</b> '+tx(it.e)+'</div>'; }
+  return h;
+}
+function scoreHTML(items){
+  var done=items.filter(function(q){return S.q[q.id]!==undefined;}).length;
+  if(done<items.length) return '';
+  var ok=items.filter(function(q){return S.q[q.id]===q.a;}).length, n=items.length, miss=n-ok, msg;
+  if(miss===0) msg='🌟 Perfect! You got all '+n+'.';
+  else if(ok/n>=0.6) msg='👍 Good, '+ok+' out of '+n+'. Check the '+(miss===1?'one':'ones')+' you missed.';
+  else msg='🔁 '+ok+' out of '+n+'. Re-read the lesson, then try the questions again in “Review my mistakes”.';
+  return '<div class="score">'+msg+'</div>';
+}
+function wireQuiz(items){
+  var box=document.getElementById('sc-'+items[0].id.split('-')[0]);
+  function refreshScore(){ if(box) box.innerHTML=scoreHTML(items); }
+  items.forEach(function(it,i){
+    var el=document.getElementById('q-'+it.id);
+    el.querySelectorAll('.opt').forEach(function(b){ b.onclick=function(){
+      if(S.q[it.id]!==undefined) return;
+      var j=+b.getAttribute('data-o'); S.q[it.id]=j;
+      if(j!==it.a) S.mist[it.id]=1;
+      save(); el.innerHTML=qInner(it,i); refreshScore(); updateProgress(); renderTabs();
+    };});
+  });
+  refreshScore();
+}
+
+/* =========================================================
+   PAGES
+   ========================================================= */
+/* pageStart() and pageIntro() come from the chapter file */
+function pageLesson(n){
+  var l=LESSONS[n-1];
+  var ex=HOME.filter(function(x){return x.l===n;})[0];
+  var hb=ex?'<div class="box home"><span class="bh">🏠 Try it at home</span><p><b>'+esc(ex.t)+'</b> ('+esc(ex.time)+'). '+(S.h[n]?'✅ You have done this one. ':'')+'<a class="lk" href="#home" data-exp="'+n+'">See the experiment →</a></p></div>':'';
+  return '<span class="tag">Lesson '+n+' of '+LESSONS.length+' · '+l.code+'</span><h1>'+esc(l.title)+'</h1>'+l.html+bookBox(n)+hb+quizHTML(l.quiz,'Quick quiz');
+}
+function pageHome(){
+  var done=HOME.filter(function(x){return S.h[x.l];}).length;
+  var h='<span class="tag">Hands-on</span><h1>Try at home: experiments for every lesson</h1>'+
+  '<p>Seeing physics happen with your own hands makes it stick. Each experiment matches one lesson and uses cheap things that are easy to find. Read the lesson first, <b>predict</b> what will happen, then try it.</p>'+
+  '<div class="score">🏠 Done '+done+' of '+HOME.length+' experiments</div>'+
+  '<div class="box warn"><span class="bh">⚠️ Safety first: read before you start</span>'+HOME_SAFETY+'</div>'+
+  '<h2>🛒 Shopping list</h2><p class="hint">Everything is low-cost and easy to find. The same few items are used again and again.</p>'+
+  '<div class="tablewrap"><table><tr><th>Item</th><th>Used in</th><th>Where to get it</th></tr>'+SHOP.map(function(s){return '<tr><td>'+s.i+'</td><td>'+s.w+'</td><td>'+s.s+'</td></tr>';}).join('')+'</table></div>'+
+  tip('<p>Keep a small notebook: for each experiment write your <b>prediction</b>, what you <b>saw</b>, and one sentence using the lesson’s key words. Photos or a short video help too.</p>');
+  HOME.forEach(function(x){
+    h+='<div class="exp" id="exp-'+x.l+'"><span class="tag">Lesson '+x.l+' · '+esc(x.time)+'</span> '+L(x.l,'Lesson '+x.l)+
+    '<h2>'+esc(x.t)+'</h2>'+
+    '<h3>🧰 What you need</h3><ul>'+x.need.map(function(n){return '<li>'+n+'</li>';}).join('')+'</ul>'+
+    '<h3>👣 Steps</h3><ol>'+x.steps.map(function(n){return '<li>'+n+'</li>';}).join('')+'</ol>'+
+    '<div class="box real"><span class="bh">👀 What you should see</span><p>'+x.see+'</p></div>'+
+    '<div class="box key"><span class="bh">🔑 The idea behind it</span><p>'+x.idea+'</p></div>'+
+    '<p class="safe"><b>⚠️ Safety:</b> '+x.safe+'</p>'+
+    '<button class="btn small '+(S.h[x.l]?'':'ghost')+'" data-hd="'+x.l+'">'+(S.h[x.l]?'✅ Done it (tap to undo)':'Mark as done ✓')+'</button></div>';
+  });
+  return h;
+}
+function revLinks(r){ return r.map(function(n){ return L(n,'Revise this: lesson '+n); }).join(' &nbsp; '); }
+function sumLinks(r){ return (r||[]).map(function(n){ return L(n,'L'+n); }).join(' '); }
+function pageSummary(){
+  var h='<span class="tag">Whole chapter</span><h1>Summary: formulas and things to remember</h1><p>'+SUMMARY.intro+'</p>';
+  if(SUMMARY.formulas.length){
+    h+='<h2>🧮 Equations</h2><div class="sumtools"><button class="btn small ghost" id="sumHide">Hide the equations</button><span class="hint" id="sumHint"></span></div>';
+    h+='<div class="tablewrap"><table class="sumf" id="sumF"><tr><th>Quantity</th><th>Equation</th><th>Symbols and units</th><th>Lesson</th></tr>';
+    SUMMARY.formulas.forEach(function(f){ h+='<tr><td>'+f.n+'</td><td class="sq">'+f.eq+(f.re?'<span class="re">'+f.re+'</span>':'')+'</td><td>'+f.u+'</td><td>'+sumLinks(f.r)+'</td></tr>'; });
+    h+='</table></div>';
+  }
+  SUMMARY.groups.forEach(function(g){
+    h+='<div class="box key sumg"><span class="bh">'+g.h+'</span><ul>'+g.items.map(function(it){ return '<li>'+it.t+' '+sumLinks(it.r)+'</li>'; }).join('')+'</ul></div>';
+  });
+  if(SUMMARY.words.length){
+    h+='<h2>📖 Key words</h2><div class="tablewrap"><table><tr><th>Word</th><th>Meaning</th><th>Lesson</th></tr>';
+    SUMMARY.words.forEach(function(w){ h+='<tr><td><b>'+w.w+'</b></td><td>'+w.d+'</td><td>'+sumLinks(w.r)+'</td></tr>'; });
+    h+='</table></div>';
+  }
+  h+=tip('<p>Cover-recall-check: click <b>Hide the equations</b>, say each equation and its units aloud, then click it to check. Then cover the rules boxes with your hand and act out each hand rule. Do this before the Final review.</p>');
+  return h;
+}
+function pagePractice(){
+  var h='<span class="tag">Practice questions</span><h1>Worked answers to the book’s questions</h1>'+
+  '<p><b>Answer each question in your book on paper first.</b> The 📖 tag shows the page it is on. Then click <b>Show answer</b> and compare. If you missed something, follow the “Revise this” link.</p>'+
+  tip('<p>The number in square brackets, like <b>[2]</b>, tells you how many marks a question is worth. That’s roughly how many separate points you need to make. A [4] question needs four clear facts, not one long sentence.</p>');
+  if(PQ_IN.length){ h+='<h2>Questions inside the chapter</h2>'; PQ_IN.forEach(function(p,i){ h+=pqHTML(p,'in'+i); }); }
+  h+='<h2>Practice questions at the end of the chapter (pages '+CH.pq+')</h2>';
+  PQ_END.forEach(function(p,i){ h+=pqHTML(p,'end'+i); });
+  return h;
+}
+function pqHTML(p,k){
+  var qn=parseInt(String(p.n).replace(/^Q/,''),10), pg=PQ_PAGE[qn];
+  return '<div class="pq" id="pq-'+k+'"><div class="pl">'+esc(p.n)+': '+esc(p.l)+(p.m?' <span class="muted">['+p.m+']</span>':'')+(pg?' <span class="pgtag">📖 book p. '+pg+'</span>':'')+'</div><div style="margin-top:6px"><button class="btn small ghost" data-pq="'+k+'">Show answer</button></div><div class="ans">'+(p.f||'')+p.a+'<p style="margin-top:8px">'+revLinks(p.r)+'</p></div></div>';
+}
+function pageChecklist(){
+  var h='<span class="tag">Self-evaluation</span><h1>Checklist: how confident am I?</h1><p>Be honest. For each skill, pick a button. Anything not yet <b>Confident</b> shows a link to the lesson to revise.</p><div id="ckSum" class="score"></div>';
+  CHECK.forEach(function(c,i){ h+='<div class="ck" id="ck-'+i+'">'+ckInner(c,i)+'</div>'; });
+  return h;
+}
+function ckInner(c,i){
+  var v=S.c[i];
+  var h='<div>'+esc(c.t)+' <span class="hint">('+c.r.map(function(n){return 'Lesson '+n;}).join(', ')+')</span></div><div class="cb">'+
+  '<button class="c0'+(v===0?' on':'')+'" data-ck="'+i+'" data-v="0">Needs more work</button>'+
+  '<button class="c1'+(v===1?' on':'')+'" data-ck="'+i+'" data-v="1">Almost there</button>'+
+  '<button class="c2'+(v===2?' on':'')+'" data-ck="'+i+'" data-v="2">Confident</button></div>';
+  if(v!==2) h+='<div class="rv">'+c.r.map(function(n){ return L(n,'Revise lesson '+n); }).join(' &nbsp; ')+'</div>';
+  return h;
+}
+function ckSummary(){ var n=CHECK.filter(function(c,i){return S.c[i]===2;}).length; return '✅ Confident in '+n+' of '+CHECK.length+' skills'+(n===CHECK.length?'. Brilliant! Try the Final review.':''); }
+
+/* ---------- Final review ---------- */
+function tx(s){ return (typeof RAWQ!=='undefined'&&RAWQ)?String(s):esc(s); }
+function norm(s){ return String(s||'').toLowerCase().replace(/[₀-₉]/g,function(d){return String('₀₁₂₃₄₅₆₇₈₉'.indexOf(d));}).replace(/[.,!;:]+$/,'').replace(/\s+/g,' ').trim(); }
+function numParse(s){ var t=String(s||'').replace(/,/g,'').replace(/\s/g,'').replace(/[^0-9.\-]/g,''); if(t===''||t==='-'||t==='.') return NaN; return parseFloat(t); }
+function pageFinal(){
+  var h='<span class="tag">Whole chapter</span><h1>Final review</h1><p>'+FIN_ITEMS.length+' marks, all new questions. Take your time and use what you learned in the lessons.</p><div class="fscore" id="fScore"></div>';
+  FINAL.forEach(function(sec){
+    h+='<div class="sec"><h2>'+tx(sec.title)+'</h2><p>'+tx(sec.ins)+'</p></div>';
+    if(sec.s==='C' && typeof GRAPHS_C!=='undefined') h+=GRAPHS_C;
+    sec.items.forEach(function(it,i){ h+='<div class="fq" id="f-'+it.id+'">'+fInner(it)+'</div>'; });
+  });
+  h+='<div id="fDone"></div>';
+  return h;
+}
+function fInner(it){
+  var r=S.f[it.id]||{}, done=!!r.done, dis=done?' disabled':'';
+  var h='<span class="mk">[1]</span><div class="qt">'+it.id+'. '+tx(it.q)+'</div>';
+  if(it.t==='mcq'){
+    h+='<div class="opts">'; it.o.forEach(function(o,j){ var c='opt'; if(done){ if(j===it.a)c+=' right'; else if(j===r.v)c+=' wrong'; } h+='<button class="'+c+'" data-fo="'+j+'"'+dis+'>'+String.fromCharCode(65+j)+'. '+tx(o)+'</button>'; }); h+='</div>';
+    if(done) h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ Correct.':'❌ Not this time.')+'</b> '+tx(it.e)+'</div>';
+  } else if(it.t==='blanks'){
+    var v=r.v||[]; h+='<div class="eqline">';
+    it.parts.forEach(function(p,j){ h+='<span>'+tx(p)+'</span>'; if(j<it.ans.length) h+='<input type="text" style="width:'+(it.w||(it.id==='B2'?70:130))+'px" data-bl="'+j+'" value="'+esc(v[j]||'')+'"'+dis+' aria-label="blank '+(j+1)+'">'; });
+    h+='</div>';
+    if(!done) h+='<div class="row"><button class="btn small" data-chk="1">Check</button></div>';
+    else h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ Correct.':'❌ Not quite.')+'</b> '+(r.ok?'':'Correct answer: <b>'+tx(it.show)+'</b>')+'</div>';
+  } else if(it.t==='order'){
+    var vv=r.v||[];
+    it.items.forEach(function(s,j){
+      h+='<div class="row"><select data-or="'+j+'"'+dis+' aria-label="position"><option value="">–</option>';
+      for(var k=1;k<=it.items.length;k++) h+='<option'+(String(vv[j])===String(k)?' selected':'')+'>'+k+'</option>';
+      h+='</select><span>'+tx(s)+'</span>'+(done&&!r.ok?' <span class="ok-t">→ '+it.correct[j]+'</span>':'')+'</div>';
+    });
+    if(!done) h+='<div class="row"><button class="btn small" data-chk="1">Check</button></div>';
+    else h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ All in the right order.':'❌ Not quite.')+'</b> '+(r.ok?'':'The correct position is shown in green after each step.')+'</div>';
+  } else if(it.t==='match'){
+    var mv=r.v||[];
+    it.left.forEach(function(s,j){
+      h+='<div class="row"><b style="min-width:150px">'+tx(s)+'</b><select data-mt="'+j+'"'+dis+'><option value="">choose…</option>';
+      var order=it.right.map(function(x,k){return k;}); order.sort(function(a,b){ return it.right[a].localeCompare(it.right[b]); });
+      order.forEach(function(k){ h+='<option value="'+k+'"'+(String(mv[j])===String(k)?' selected':'')+'>'+tx(it.right[k])+'</option>'; });
+      h+='</select>'+(done&&!r.ok&&String(mv[j])!==String(it.correct[j])?' <span class="ok-t">→ '+tx(it.right[it.correct[j]])+'</span>':'')+'</div>';
+    });
+    if(!done) h+='<div class="row"><button class="btn small" data-chk="1">Check</button></div>';
+    else h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ All matched.':'❌ Not quite.')+'</b> '+(r.ok?'':'Correct matches are shown in green.')+'</div>';
+  } else if(it.t==='num'){
+    h+='<div class="row"><input type="text" inputmode="decimal" data-num="1" value="'+esc(r.v||'')+'"'+dis+' aria-label="answer"> <span class="muted">'+esc(it.unit)+'</span>'+(!done?' <button class="btn small" data-chk="1">Check</button>':'')+'</div>';
+    if(done) h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ Correct.':'❌ Not quite. The answer is '+it.ans+'.')+'</b> Working: '+it.w+'</div>';
+  } else if(it.t==='word'){
+    h+='<div class="row"><input type="text" class="wide" data-wd="1" value="'+esc(r.v||'')+'"'+dis+' aria-label="answer">'+(!done?' <button class="btn small" data-chk="1">Check</button>':'')+'</div>';
+    if(done) h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ Correct.':'❌ Not quite.')+'</b> Answer: <b>'+tx(it.show)+'</b></div>';
+  } else if(it.t==='explain'){
+    h+='<textarea data-tx="1"'+(r.shown?' disabled':'')+' aria-label="your answer">'+esc(r.v||'')+'</textarea>';
+    if(!r.shown) h+='<div class="row"><button class="btn small" data-show="1">Show model answer</button></div>';
+    else {
+      h+='<div class="res mod"><b>Model answer:</b> '+tx(it.model)+'<br><b>Key points needed for the mark:</b><ul>'+it.pts.map(function(p){return '<li>'+tx(p)+'</li>';}).join('')+'</ul>';
+      if(!done) h+='Did your answer include these points? <button class="btn small" data-self="1">✓ Yes, 1 mark</button> <button class="btn small red" data-self="0">✗ Not yet</button>';
+      else h+=(r.ok?'<span class="ok-t">✓ You gave yourself the mark.</span>':'<span class="no-t">✗ No mark this time. Compare your answer with the key points.</span>');
+      h+='</div>';
+    }
+  }
+  return h;
+}
+function finalScoreText(){
+  var ans=0, ok=0; FIN_ITEMS.forEach(function(it){ var r=S.f[it.id]; if(r&&r.done){ans++; if(r.ok)ok++;} });
+  return {ans:ans, ok:ok, txt:'Score: '+ok+' / '+FIN_ITEMS.length+' · answered '+ans+' of '+FIN_ITEMS.length};
+}
+function finalDoneHTML(){
+  var f=finalScoreText(); if(f.ans<FIN_ITEMS.length) return '';
+  var h='<div class="score" style="background:var(--leaf-l)"><div class="center big">🎉</div><p class="center">You finished the Final review with <b>'+f.ok+' out of '+FIN_ITEMS.length+'</b>.</p><table><tr><th>Section</th><th>Marks</th></tr>';
+  FINAL.forEach(function(sec){ var o=sec.items.filter(function(it){return S.f[it.id]&&S.f[it.id].ok;}).length; h+='<tr><td>'+esc(sec.title)+'</td><td>'+o+' / '+sec.items.length+'</td></tr>'; });
+  var pc=f.ok/FIN_ITEMS.length, msg = pc>=0.85?'Outstanding! You really know this chapter.':pc>=0.65?'Great work! Look back at the sections where you dropped marks.':pc>=0.4?'Good effort. Revisit the lessons linked to the questions you missed, then try again.':'Keep going: work back through the lessons and quizzes, then come back and try again. You will improve.';
+  h+='</table><p class="center"><b>'+msg+'</b></p><p class="center"><button class="btn" id="fRestart">Start the final review again</button></p></div>';
+  return h;
+}
+function checkFinal(it, el){
+  var r=S.f[it.id]||{};
+  if(it.t==='blanks'){
+    var v=[].map.call(el.querySelectorAll('[data-bl]'),function(x){return x.value;});
+    if(v.some(function(x){return !x.trim();})) return flash(el,'Fill in every box first.');
+    r.v=v; r.ok=it.ans.every(function(acc,j){ return acc.indexOf(norm(v[j]))>=0; });
+  } else if(it.t==='order'){
+    var o=[].map.call(el.querySelectorAll('[data-or]'),function(x){return x.value;});
+    if(o.some(function(x){return !x;})) return flash(el,'Give every step a number first.');
+    r.v=o; r.ok=o.every(function(x,j){ return +x===it.correct[j]; });
+  } else if(it.t==='match'){
+    var m=[].map.call(el.querySelectorAll('[data-mt]'),function(x){return x.value;});
+    if(m.some(function(x){return x==='';})) return flash(el,'Choose a match for every row first.');
+    r.v=m; r.ok=m.every(function(x,j){ return +x===it.correct[j]; });
+  } else if(it.t==='num'){
+    var s=el.querySelector('[data-num]').value, n=numParse(s);
+    if(isNaN(n)) return flash(el,'Type a number.');
+    r.v=s; r.ok = it.ans===0 ? n===0 : Math.abs(n-it.ans) <= Math.abs(it.ans)*0.02 + 1e-9;
+  } else if(it.t==='word'){
+    var w=el.querySelector('[data-wd]').value; if(!w.trim()) return flash(el,'Type an answer first.');
+    r.v=w;
+    if(it.ion){ var nI=String(w).replace(/\s+/g,'').replace(/\((aq|l|s|g)\)/gi,'').replace(/→|=+>|=/g,'->').replace(/[−–]/g,'-').replace(/⁺/g,'+').replace(/⁻/g,'-').replace(/₂/g,'2'); r.ok=it.acc.indexOf(nI)>=0; }
+    else if(it.cs||it.contains){ var nC=String(w).replace(/\s+/g,'').replace(/[₀-₉]/g,function(c){return '0123456789'[c.charCodeAt(0)-8320];}); r.ok = it.contains ? nC.toLowerCase().indexOf(it.acc[0])>=0 : it.acc.some(function(a){ return it.cs ? nC===a : nC.toLowerCase()===a.toLowerCase(); }); }
+    else r.ok = it.acc.indexOf(norm(w))>=0;
+  }
+  r.done=true; S.f[it.id]=r; save(); el.innerHTML=fInner(it); wireF(it); finalRefresh();
+}
+function flash(el,msg){ var d=el.querySelector('.res.no.tmp'); if(!d){ d=document.createElement('div'); d.className='res no tmp'; el.appendChild(d);} d.textContent=msg; }
+function finalRefresh(){
+  var s=document.getElementById('fScore'); if(s){ s.textContent=finalScoreText().txt; var hd=document.querySelector('header'); if(hd) s.style.top=(hd.offsetHeight+6)+'px'; }
+  var d=document.getElementById('fDone'); if(d){ d.innerHTML=finalDoneHTML(); var b=document.getElementById('fRestart'); if(b) b.onclick=function(){ S.f={}; save(); show('final'); }; }
+  updateProgress();
+}
+function wireF(it){
+  var el=document.getElementById('f-'+it.id);
+  el.querySelectorAll('[data-fo]').forEach(function(b){ b.onclick=function(){ if(S.f[it.id]&&S.f[it.id].done) return; var j=+b.getAttribute('data-fo'); S.f[it.id]={v:j, ok:j===it.a, done:true}; save(); el.innerHTML=fInner(it); wireF(it); finalRefresh(); }; });
+  var c=el.querySelector('[data-chk]'); if(c) c.onclick=function(){ checkFinal(it,el); };
+  el.querySelectorAll('input[type=text]').forEach(function(inp){ inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ var b=el.querySelector('[data-chk]'); if(b) b.click(); } }); });
+  var sh=el.querySelector('[data-show]'); if(sh) sh.onclick=function(){ var r=S.f[it.id]||{}; r.v=el.querySelector('[data-tx]').value; r.shown=true; S.f[it.id]=r; save(); el.innerHTML=fInner(it); wireF(it); };
+  el.querySelectorAll('[data-self]').forEach(function(b){ b.onclick=function(){ var r=S.f[it.id]||{}; r.ok=b.getAttribute('data-self')==='1'; r.done=true; S.f[it.id]=r; save(); el.innerHTML=fInner(it); wireF(it); finalRefresh(); }; });
+  var tx=el.querySelector('[data-tx]'); if(tx && !tx.disabled) tx.addEventListener('input',function(){ var r=S.f[it.id]||{}; r.v=tx.value; S.f[it.id]=r; save(); });
+}
+
+/* ---------- Mistakes ---------- */
+function pageMistakes(){
+  var ids=QB_ORDER.filter(function(id){return S.mist[id];});
+  var h='<span class="tag">Review</span><h1>Review my mistakes</h1>';
+  if(!ids.length){
+    var any=Object.keys(S.q).length;
+    return h+'<div class="score center"><div class="big">🌟</div>'+(any?'No mistakes to review. Every question you got wrong has been cleared. Well done!':'Nothing here yet. Questions you get wrong in the lesson quizzes will appear here so you can try them again.')+'</div>';
+  }
+  h+='<p>Here are the lesson-quiz questions you got wrong. Try each one again. A correct answer clears it from the list.</p><div id="mList">';
+  ids.forEach(function(id){ h+='<div class="q" id="m-'+id+'">'+mInner(QB[id])+'</div>'; });
+  return h+'</div>';
+}
+function mInner(it, picked){
+  var where = it.lesson===0 ? 'Intro' : 'Lesson '+it.lesson;
+  var h='<div class="hint">'+where+' · '+(it.lesson?L(it.lesson,'Revise lesson '+it.lesson):'<a class="lk" href="#intro">Revise the intro →</a>')+'</div><div class="qt">'+tx(it.q)+'</div><div class="opts">';
+  it.o.forEach(function(o,j){ var c='opt'; if(picked!==undefined){ if(j===picked) c+= (j===it.a?' right':' wrong'); } h+='<button class="'+c+'" data-m="'+j+'"'+(picked!==undefined?' disabled':'')+'>'+String.fromCharCode(65+j)+'. '+tx(o)+'</button>'; });
+  h+='</div>';
+  if(picked!==undefined){
+    if(picked===it.a) h+='<div class="ex ok"><b>✅ Cleared!</b> '+tx(it.e)+'</div>';
+    else h+='<div class="ex no"><b>❌ Not yet.</b> Have another look at the lesson, then try again.</div><div style="margin-top:8px"><button class="btn small" data-again="1">Try again</button></div>';
+  }
+  return h;
+}
+function wireMistakes(){
+  QB_ORDER.filter(function(id){return S.mist[id];}).forEach(function(id){
+    var it=QB[id], el=document.getElementById('m-'+id);
+    function bind(){
+      el.querySelectorAll('[data-m]').forEach(function(b){ b.onclick=function(){
+        var j=+b.getAttribute('data-m');
+        if(j===it.a){ delete S.mist[id]; save(); }
+        el.innerHTML=mInner(it,j); bind();
+      };});
+      var a=el.querySelector('[data-again]'); if(a) a.onclick=function(){ el.innerHTML=mInner(it); bind(); };
+    }
+    bind();
+  });
+}
+
+/* =========================================================
+   WIRING
+   ========================================================= */
+function wire(id){
+  document.querySelectorAll('[data-exp]').forEach(function(a){ a.addEventListener('click',function(){ pendingExp=+a.getAttribute('data-exp'); if(cur==='home'){ var t=document.getElementById('exp-'+pendingExp); pendingExp=0; if(t) t.scrollIntoView({behavior:'instant'}); } }); });
+  if(id==='home') document.querySelectorAll('[data-hd]').forEach(function(b){ b.onclick=function(){ var n=+b.getAttribute('data-hd'); if(S.h[n]) delete S.h[n]; else S.h[n]=1; save(); var y=window.scrollY; show('home'); window.scrollTo(0,y); }; });
+  document.querySelectorAll('[data-go]').forEach(function(b){ b.onclick=function(){ go(b.getAttribute('data-go')); }; });
+  if(id==='start'){
+    var b=document.getElementById('resetAll'), armed=false;
+    b.onclick=function(){
+      if(!armed){ armed=true; b.textContent='Tap again to confirm reset'; document.getElementById('resetMsg').textContent='This clears every quiz answer, checklist rating, final review answer and Try at home tick.'; return; }
+      S={q:{},mist:{},c:{},f:{},h:{}}; save(); armed=false; b.textContent='Reset all answers'; document.getElementById('resetMsg').textContent='✔ All answers cleared.'; updateProgress(); renderTabs();
+    };
+  }
+  if(id==='intro') wireQuiz(INTRO_QUIZ);
+  if(id.indexOf('lesson-')===0) wireQuiz(LESSONS[+id.split('-')[1]-1].quiz);
+  if(typeof CH.wire==='function') CH.wire(id);
+  if(id==='summary'){
+    var sb=document.getElementById('sumHide'), tb=document.getElementById('sumF');
+    if(sb&&tb){
+      sb.onclick=function(){ var on=tb.classList.toggle('hideq'); tb.querySelectorAll('.sq').forEach(function(c){ c.classList.remove('show'); }); sb.textContent=on?'Show all equations':'Hide the equations'; document.getElementById('sumHint').textContent=on?'Click an equation to reveal it.':''; };
+      tb.querySelectorAll('.sq').forEach(function(c){ c.onclick=function(){ if(tb.classList.contains('hideq')) c.classList.toggle('show'); }; });
+    }
+  }
+  if(id==='practice') document.querySelectorAll('[data-pq]').forEach(function(b){ b.onclick=function(){ var p=document.getElementById('pq-'+b.getAttribute('data-pq')); var o=p.classList.toggle('open'); b.textContent=o?'Hide answer':'Show answer'; }; });
+  if(id==='checklist'){
+    document.getElementById('ckSum').textContent=ckSummary();
+    function bindCk(){ document.querySelectorAll('[data-ck]').forEach(function(b){ b.onclick=function(){ var i=+b.getAttribute('data-ck'); S.c[i]=+b.getAttribute('data-v'); save(); document.getElementById('ck-'+i).innerHTML=ckInner(CHECK[i],i); document.getElementById('ckSum').textContent=ckSummary(); bindCk(); }; }); }
+    bindCk();
+  }
+  if(id==='final'){ FIN_ITEMS.forEach(wireF); finalRefresh(); }
+  if(id==='mistakes') wireMistakes();
+}
+
+show((location.hash||'#start').replace('#',''));
+</script>
+</body>
+</html>

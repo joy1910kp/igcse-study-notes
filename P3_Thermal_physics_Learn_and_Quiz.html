@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>/* GitHub Pages: downloads without Claude */
+if(typeof window.claude==='undefined'){window.claude={use:function(n){return Promise.resolve(n==='downloads'?{save:function(o){return new Promise(function(res){var u=URL.createObjectURL(o.data instanceof Blob?o.data:new Blob([o.data]));var a=document.createElement('a');a.href=u;a.download=o.filename||'file';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},4000);res();});}}:null);}};}
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P3 Thermal physics · Learn &amp; Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{
+  --leaf:#2f8f4e; --leaf-d:#1f6b38; --leaf-l:#e6f4ea; --sun:#f5b301; --sun-l:#fff6d9;
+  --sky:#2a7ab8; --sky-l:#e5f1fa; --rose:#c94a4a; --rose-l:#fbe9e9; --amber:#d48a00; --amber-l:#fff1d6;
+  --ink:#1d2a22; --muted:#5d6b62; --line:#d8e2db; --bg:#f6faf7; --card:#fff; --purple:#6b4fa0; --purple-l:#f0ebf8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Nunito,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:17px;line-height:1.6}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.top{max-width:960px;margin:0 auto;padding:10px 14px 6px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:18px;color:var(--leaf-d);white-space:nowrap}
+.brand span{color:var(--sun)}
+.prog{flex:1;min-width:200px}
+.prog .bar{height:10px;background:#e9efe9;border-radius:99px;overflow:hidden;position:relative}
+.prog .fill{position:absolute;left:0;top:0;bottom:0;background:#9fd3ae;border-radius:99px;transition:width .3s}
+.prog .fill2{position:absolute;left:0;top:0;bottom:0;background:var(--leaf);border-radius:99px;transition:width .3s}
+.prog .lbl{font-size:13px;color:var(--muted);margin-top:2px}
+nav.tabs{max-width:960px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:4px 14px 10px;scrollbar-width:thin}
+nav.tabs button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:14px;font-weight:700;padding:6px 12px;border-radius:99px;cursor:pointer}
+nav.tabs button:hover{border-color:var(--leaf)}
+nav.tabs button.on{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+nav.tabs button.done{box-shadow:inset 0 -3px 0 #9fd3ae}
+main{max-width:860px;margin:0 auto;padding:18px 14px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px;box-shadow:0 2px 10px rgba(0,0,0,.03)}
+.tag{display:inline-block;background:var(--leaf-l);color:var(--leaf-d);font-weight:800;font-size:13px;padding:3px 10px;border-radius:99px;letter-spacing:.2px}
+h1{font-size:28px;line-height:1.25;margin:8px 0 14px}
+h2{font-size:21px;margin:26px 0 8px;color:var(--leaf-d)}
+h3{font-size:18px;margin:18px 0 6px}
+p{margin:8px 0}
+ul,ol{margin:6px 0 10px;padding-left:24px}
+li{margin:3px 0}
+.box{border-radius:14px;padding:12px 16px;margin:14px 0;border:1px solid}
+.box > :first-child{margin-top:0}.box > :last-child{margin-bottom:0}
+.box .bh{font-weight:800;display:block;margin-bottom:4px}
+.real{background:var(--sky-l);border-color:#bcd9ef}
+.real .bh{color:var(--sky)}
+.key{background:var(--sun-l);border-color:#f1d77d}
+.key .bh{color:#8a6400}
+.tip{background:var(--leaf-l);border-color:#b9dfc4}
+.tip .bh{color:var(--leaf-d)}
+.worked{background:var(--purple-l);border-color:#d5c9ea}
+.worked .bh{color:var(--purple)}
+.eq{font-size:18px;text-align:center;padding:8px 4px;font-weight:700;line-height:1.3}
+.arrow{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 6px;font-size:12px;font-weight:600;color:var(--muted);line-height:1.1}
+.arrow b{font-size:22px;color:var(--ink);line-height:.9}
+details.deep{border:1px dashed #9db8a6;border-radius:14px;padding:10px 16px;margin:16px 0;background:#fbfdfb}
+details.deep summary{cursor:pointer;font-weight:800;color:var(--leaf-d)}
+details.deep[open] summary{margin-bottom:6px}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15.5px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef5f0}
+.tablewrap{overflow-x:auto}
+.quiz{margin-top:26px;border-top:2px solid var(--line);padding-top:8px}
+.q{margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fcfdfc}
+.q .qt{font-weight:700;margin-bottom:8px}
+.opts{display:grid;gap:7px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:16px;background:#fff;border:2px solid var(--line);border-radius:11px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+.opt:hover:not([disabled]){border-color:var(--leaf)}
+.opt[disabled]{cursor:default}
+.opt.right{background:#e3f5e8;border-color:var(--leaf);font-weight:700}
+.opt.wrong{background:var(--rose-l);border-color:var(--rose)}
+.ex{margin-top:9px;padding:9px 12px;border-radius:10px;font-size:15.5px}
+.ex.ok{background:#e3f5e8}.ex.no{background:var(--rose-l)}
+.score{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--sun-l);font-weight:800;font-size:17px}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
+.btn{font:inherit;font-weight:800;font-size:15px;border:none;border-radius:11px;padding:10px 16px;cursor:pointer;background:var(--leaf);color:#fff}
+.btn:hover{background:var(--leaf-d)}
+.btn.ghost{background:#fff;color:var(--leaf-d);border:2px solid var(--leaf)}
+.btn.small{padding:6px 11px;font-size:14px}
+.btn.red{background:var(--rose)}
+.btn[disabled]{opacity:.5;cursor:default}
+a.lk,button.lk{color:var(--sky);font-weight:700;text-decoration:none;cursor:pointer;background:none;border:none;font:inherit;font-weight:700;padding:0}
+a.lk:hover,button.lk:hover{text-decoration:underline}
+.road{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:12px 0}
+.road .st{flex:1 1 120px;background:var(--leaf-l);border:1px solid #b9dfc4;border-radius:12px;padding:8px 10px;font-size:14.5px}
+.road .st b{display:block;color:var(--leaf-d);font-size:13px}
+.road .ar{align-self:center;font-size:22px;color:var(--leaf);font-weight:800}
+.leafdia{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:12px 0;font-size:14.5px}
+.leafdia div{padding:6px 12px;display:flex;justify-content:space-between;gap:10px}
+.leafdia div span:last-child{color:#33463a;text-align:right}
+.l-cut{background:#fff9d9}.l-ue{background:#eef3ff}.l-pal{background:#c9ebcf;min-height:70px;align-items:center}
+.l-spo{background:#e3f6e6;min-height:70px;align-items:center;background-image:radial-gradient(circle,#fff 18%,transparent 19%);background-size:28px 28px}
+.l-vb{background:#f7e2cf}.l-le{background:#eef3ff}
+.pq{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:#fcfdfc}
+.pq .pl{font-weight:700}
+.pq .ans{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:#f2f8f3;border-left:4px solid var(--leaf)}
+.pq.open .ans{display:block}
+.ck{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;background:#fff}
+.ck .cb{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ck .cb button{font:inherit;font-size:13.5px;font-weight:700;border-radius:9px;padding:6px 9px;cursor:pointer;border:2px solid}
+.c0{border-color:var(--rose)!important;color:var(--rose);background:#fff}.c0.on{background:var(--rose);color:#fff}
+.c1{border-color:var(--amber)!important;color:var(--amber);background:#fff}.c1.on{background:var(--amber);color:#fff}
+.c2{border-color:var(--leaf)!important;color:var(--leaf);background:#fff}.c2.on{background:var(--leaf);color:#fff}
+.ck .rv{grid-column:1/-1;font-size:14.5px}
+@media (max-width:620px){.ck{grid-template-columns:1fr}.ck .cb{justify-content:flex-start}h1{font-size:24px}.card{padding:16px 14px}}
+.sec{margin:26px 0 8px;padding:10px 14px;border-radius:12px;background:var(--leaf-l)}
+.sec h2{margin:0}
+.sec p{margin:4px 0 0;font-size:15px;color:var(--muted)}
+.fq{margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.fq .qt{font-weight:700;margin-bottom:8px}
+.fq input[type=text],.fq textarea,.fq select{font:inherit;font-size:16px;border:2px solid var(--line);border-radius:9px;padding:6px 9px;background:#fff;color:var(--ink)}
+.fq input[type=text]{width:160px}
+.fq input.wide{width:260px;max-width:100%}
+.fq textarea{width:100%;min-height:70px}
+.fq select{max-width:100%}
+.fq .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.fq .res{margin-top:9px;padding:9px 12px;border-radius:10px;font-size:15.5px}
+.fq .res.ok{background:#e3f5e8}.fq .res.no{background:var(--rose-l)}.fq .res.mod{background:var(--sun-l)}
+.mk{float:right;font-size:13px;font-weight:800;color:var(--muted)}
+.fscore{position:sticky;top:96px;z-index:5;background:var(--sun-l);border:1px solid #f1d77d;border-radius:12px;padding:8px 14px;font-weight:800;margin-bottom:10px}
+.ok-t{color:var(--leaf-d);font-weight:800}.no-t{color:var(--rose);font-weight:800}
+.eqline{font-size:17px;font-weight:700;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.muted{color:var(--muted)}
+.center{text-align:center}
+.big{font-size:40px}
+.hint{font-size:14px;color:var(--muted)}
+.sumf td:nth-child(2){font-weight:700}
+.sumf .re{display:block;font-weight:600;color:var(--muted);font-size:14.5px;margin-top:2px}
+.sumf.hideq .sq{filter:blur(6px);cursor:pointer;user-select:none}
+.sumf.hideq .sq.show{filter:none}
+.sumg ul{margin:4px 0 0}.sumg li{margin:5px 0}
+.sumg .lk{font-size:13.5px;white-space:nowrap}
+.sumtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 4px}
+.home{background:#fff3e8;border-color:#f3cfa8}.home .bh{color:#a85a12}
+.warn{background:var(--rose-l);border-color:#efc2c2}.warn .bh{color:var(--rose)}
+.exp{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:18px 0;background:#fcfdfc;scroll-margin-top:110px}
+.exp h2{margin-top:10px}.exp h3{font-size:16.5px;color:var(--leaf-d)}
+.safe{background:#fff8ef;border-left:4px solid var(--amber);padding:8px 12px;border-radius:8px;font-size:15.5px}
+.book{background:#f3effa;border-color:#d5c9ea}.book .bh{color:var(--purple)}.book ul{margin-bottom:0}
+.pgtag{display:inline-block;font-size:12.5px;font-weight:700;color:var(--purple);background:#f3effa;border-radius:99px;padding:1px 8px;margin-left:4px}
+.figrow{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:10px 0}.figrow figure{flex:1 1 220px;margin:0;text-align:center;max-width:340px}.figrow figcaption{font-size:14px;font-weight:700;color:var(--muted);margin-top:-4px}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.15}
+.frac span:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+.frac span:last-child{padding:0 4px}
+@media (max-width:620px){.brand{white-space:normal;font-size:16px}}
+.stgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:12px 0}.stc{border:2px solid var(--c);border-radius:12px;padding:10px 12px;background:#fff}.stc b{display:block;color:var(--c);font-size:15px}.stc span{font-size:14px;color:#444}.sti{font-size:26px}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand">🌡️ P3 Thermal physics <span>·</span> Learn &amp; Quiz</div>
+    <div class="prog">
+      <div class="bar"><div class="fill" id="pAns"></div><div class="fill2" id="pOk"></div></div>
+      <div class="lbl" id="pLbl">0 answered · 0 correct</div>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+</header>
+<main id="main"></main>
+<footer style="max-width:860px;margin:0 auto;padding:0 14px 40px;font-size:13px;line-height:1.5;color:#5d6b62;text-align:center">Personal study notes written to accompany the Cambridge IGCSE™ Combined and Co-ordinated Sciences coursebook. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment. Explanations, quizzes and diagrams are original; textbook figures and questions are referred to by number, not reproduced. Use alongside your own copy of the textbook.</footer>
+
+<script>
+/* =========================================================
+   Storage (safe)
+   ========================================================= */
+var KEY = 'p3-thermal-v1';
+var S = {q:{}, mist:{}, c:{}, f:{}, h:{}};
+function load(){ try{ var t = localStorage.getItem(KEY); if(t){ var o = JSON.parse(t); S.q=o.q||{}; S.mist=o.mist||{}; S.c=o.c||{}; S.f=o.f||{}; S.h=o.h||{}; } }catch(e){} }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+load();
+
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+/* Helpers for content */
+function real(t){ return '<div class="box real"><span class="bh">🌍 In real life</span>'+t+'</div>'; }
+function key(h,t){ return '<div class="box key"><span class="bh">🔑 '+h+'</span>'+t+'</div>'; }
+function tip(t){ return '<div class="box tip"><span class="bh">💡 Tip</span>'+t+'</div>'; }
+function worked(h,t){ return '<div class="box worked"><span class="bh">✏️ Worked example: '+h+'</span>'+t+'</div>'; }
+function deep(t){ return '<details class="deep"><summary>📘 Deeper notes</summary>'+t+'</details>'; }
+function L(n,txt){ return '<a class="lk" href="#lesson-'+n+'">'+(txt||('lesson '+n))+' →</a>'; }
+
+/* =========================================================
+   LESSONS
+   ========================================================= */
+/* Physics helpers */
+function fm(word, sym){ return '<div class="eq">'+word+(sym?'<br><span style="font-weight:600;color:var(--muted)">'+sym+'</span>':'')+'</div>'; }
+function units(t){ return '<p class="center hint" style="margin-top:0">'+t+'</p>'; }
+
+/* ---- shared drawing helpers ---- */
+var SVGF = 'font-family="Nunito,Arial,sans-serif"';
+function arrowHead(x,y,ang,col,sz){ sz=sz||8; var a=ang*Math.PI/180, c=Math.cos(a), s=Math.sin(a);
+  function P(px,py){ return (x+px*c-py*s).toFixed(1)+','+(y+px*s+py*c).toFixed(1); }
+  return '<polygon points="'+P(sz,0)+' '+P(-sz*0.7,-sz*0.7)+' '+P(-sz*0.7,sz*0.7)+'" fill="'+col+'"/>'; }
+function svgO(w,h,max,label){ return '<svg viewBox="0 0 '+w+' '+h+'" width="100%" style="max-width:'+max+'px;display:block;margin:10px auto" role="img" aria-label="'+label+'"><g '+SVGF+' font-size="13" fill="#333">'; }
+var SVGC='</g></svg>';
+function Tx(x,y,t,o){ o=o||{}; return '<text x="'+x+'" y="'+y+'"'+(o.a?' text-anchor="'+o.a+'"':'')+(o.w?' font-weight="'+o.w+'"':'')+(o.f?' fill="'+o.f+'"':'')+(o.s?' font-size="'+o.s+'"':'')+'>'+t+'</text>'; }
+function arw(x1,y1,x2,y2,col,w,dash){ w=w||2.4; var a=Math.atan2(y2-y1,x2-x1), sz=w*3.2, d=a*180/Math.PI;
+  var ex=x2-Math.cos(a)*sz*0.9, ey=y2-Math.sin(a)*sz*0.9;
+  return '<line x1="'+x1+'" y1="'+y1+'" x2="'+ex.toFixed(1)+'" y2="'+ey.toFixed(1)+'" stroke="'+col+'" stroke-width="'+w+'"'+(dash?' stroke-dasharray="5 4"':'')+'/>'+arrowHead(x2-Math.cos(a)*sz,y2-Math.sin(a)*sz,d,col,sz); }
+function dotC(x,y,r,col){ return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#fff" stroke="'+col+'" stroke-width="2.4"/><circle cx="'+x+'" cy="'+y+'" r="'+(r/3.2)+'" fill="'+col+'"/>'; }
+function crossC(x,y,r,col){ var k=r*0.55; return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#fff" stroke="'+col+'" stroke-width="2.4"/><path d="M '+(x-k)+' '+(y-k)+' L '+(x+k)+' '+(y+k)+' M '+(x+k)+' '+(y-k)+' L '+(x-k)+' '+(y+k)+'" stroke="'+col+'" stroke-width="2.4"/>'; }
+function pole(x,y,w,h,lab){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6" fill="'+(lab==='N'?'#c94a4a':'#2a7ab8')+'"/>'+Tx(x+w/2,y+h/2+9,lab,{a:'middle',w:800,f:'#fff',s:26}); }
+function figrow(items){ return '<div class="figrow">'+items.map(function(it){ return '<figure>'+it[0]+'<figcaption>'+it[1]+'</figcaption></figure>'; }).join('')+'</div>'; }
+var CR='#c94a4a', CG='#2f8f4e', CB='#2a7ab8', CP='#6b4fa0', CW='#b8732f';
+
+
+/* ================= P3 explanatory figures (own drawings) ================= */
+function rnd(seed){ var s=seed; return function(){ s=(s*9301+49297)%233280; return s/233280; }; }
+function ptc(x,y,r,col){ return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r+'" fill="'+(col||'#6fa8dc')+'" stroke="#2a5d8f" stroke-width="1.2"/>'; }
+/* L1/L2: particles in three states */
+function stateBox(kind,lab){
+  var s=svgO(180,190,200,lab), R=rnd(kind==='solid'?3:kind==='liquid'?7:11), i, j;
+  s+='<rect x="10" y="10" width="160" height="130" rx="6" fill="#f7fbff" stroke="#555" stroke-width="2"/>';
+  if(kind==='solid'){ for(i=0;i<5;i++) for(j=0;j<6;j++){ var x=35+j*22, y=45+i*22; s+=ptc(x,y,10); } s+=Tx(90,24,'≈ vibrate in place',{a:'middle',s:11,f:CR,w:700}); }
+  if(kind==='liquid'){ var pts=[[30,128],[52,129],[74,128],[96,129],[118,128],[140,129],[160,126],[41,108],[63,109],[86,107],[108,110],[130,108],[152,105],[30,88],[52,90],[75,87],[97,91],[119,88],[141,86],[45,69],[68,70],[110,68],[132,70]];
+    pts.forEach(function(p){ s+=ptc(p[0],p[1],10); }); s+=arw(86,70,100,56,CR,1.6)+arw(140,86,156,74,CR,1.6); s+=Tx(90,32,'slide past each other',{a:'middle',s:11,f:CR,w:700}); }
+  if(kind==='gas'){ var g=[[32,40],[120,32],[70,78],[150,92],[40,118],[105,122],[140,52]]; g.forEach(function(p,k){ s+=ptc(p[0],p[1],10); var a=R()*6.28; s+=arw(p[0]+12*Math.cos(a),p[1]+12*Math.sin(a),p[0]+28*Math.cos(a),p[1]+28*Math.sin(a),CR,1.6); }); }
+  var t={solid:['SOLID','close, regular pattern'],liquid:['LIQUID','close, random'],gas:['GAS','far apart, fast, random']}[kind];
+  s+=Tx(90,160,t[0],{a:'middle',w:900,s:14})+Tx(90,178,t[1],{a:'middle',s:11});
+  return s+SVGC;
+}
+var F_PARTICLES = figrow([[stateBox('solid','Solid: particles packed closely in a regular pattern, vibrating about fixed positions.'),'Solid: fixed shape and volume'],[stateBox('liquid','Liquid: particles close together but randomly arranged, moving past each other.'),'Liquid: fixed volume, flows'],[stateBox('gas','Gas: particles far apart, moving fast in random directions.'),'Gas: fills its container']]);
+var F_CHANGES = (function(){
+  var s=svgO(480,200,480,'Changes of state: solid to liquid is melting; liquid to gas is boiling or evaporation; gas to liquid is condensing; liquid to solid is solidifying (freezing). Energy is taken in going right and given out going left.');
+  function box(x,t,c){ return '<rect x="'+x+'" y="74" width="110" height="52" rx="12" fill="'+c+'" stroke="#888"/>'+Tx(x+55,106,t,{a:'middle',w:900,s:15}); }
+  s+=box(10,'SOLID','#e5f1fa')+box(185,'LIQUID','#e6f4ea')+box(360,'GAS','#fff3e0');
+  s+='<path d="M 70 72 Q 150 20 235 72" fill="none" stroke="'+CR+'" stroke-width="2.4"/>'+arrowHead(233,70,40,CR,9)+Tx(152,30,'melting',{a:'middle',w:800,f:CR});
+  s+='<path d="M 245 72 Q 330 20 415 72" fill="none" stroke="'+CR+'" stroke-width="2.4"/>'+arrowHead(413,70,40,CR,9)+Tx(330,30,'boiling or evaporation',{a:'middle',w:800,f:CR});
+  s+='<path d="M 235 128 Q 150 180 70 128" fill="none" stroke="'+CB+'" stroke-width="2.4"/>'+arrowHead(72,130,-140,CB,9)+Tx(152,180,'solidifying (freezing)',{a:'middle',w:800,f:CB});
+  s+='<path d="M 415 128 Q 330 180 245 128" fill="none" stroke="'+CB+'" stroke-width="2.4"/>'+arrowHead(247,130,-140,CB,9)+Tx(330,180,'condensing',{a:'middle',w:800,f:CB});
+  s+=Tx(240,12,'red: energy taken in · blue: energy given out',{a:'middle',s:11,w:700,f:'#5d6b62'});
+  return s+SVGC;
+})();
+/* L3: Brownian motion */
+var F_BROWN = (function(){
+  var a=svgO(220,200,240,'A large smoke particle is hit unevenly by many tiny, invisible air molecules, so it follows a random zigzag path.');
+  var path='M 40 150 L 70 120 L 58 92 L 96 84 L 112 120 L 140 100 L 128 60 L 170 48 L 186 80';
+  a+='<path d="'+path+'" fill="none" stroke="#888" stroke-width="1.6" stroke-dasharray="4 3"/>';
+  a+='<circle cx="186" cy="80" r="14" fill="#9e9e9e" stroke="#555"/>'+Tx(186,118,'smoke',{a:'middle',s:11,w:800});
+  [[160,64],[206,66],[208,92],[164,92],[186,56]].forEach(function(p){ a+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="2.5" fill="'+CB+'"/>'; });
+  a+=Tx(110,186,'random, zigzag path',{a:'middle',w:800,s:12})+Tx(110,20,'tiny dots = air molecules',{a:'middle',s:11,f:CB,w:700});
+  a+=SVGC;
+  var b=svgO(220,200,240,'Smoke cell: a microscope looks down into a small glass cell containing air and smoke, lit from the side.');
+  b+='<rect x="96" y="14" width="28" height="60" rx="4" fill="#cfd8dc" stroke="#555"/><rect x="104" y="74" width="12" height="16" fill="#90a4ae"/>'+Tx(132,40,'microscope',{s:11,w:700});
+  b+='<rect x="60" y="104" width="100" height="50" fill="#eef6fb" stroke="#555" stroke-width="2"/><line x1="56" y1="102" x2="164" y2="102" stroke="#555" stroke-width="2"/>';
+  b+=Tx(110,170,'glass cell: air + smoke',{a:'middle',s:11,w:700});
+  var R=rnd(5); for(var i=0;i<8;i++) b+='<circle cx="'+(70+R()*80).toFixed(0)+'" cy="'+(112+R()*36).toFixed(0)+'" r="2.2" fill="#777"/>';
+  b+='<rect x="2" y="122" width="26" height="14" rx="3" fill="#f5c518" stroke="#a87b00"/>'+arw(30,129,56,129,'#d4a000',2)+Tx(4,116,'light',{s:11,w:700});
+  return figrow([[a,'What you see: random motion'],[b+SVGC,'The smoke cell']]);
+})();
+/* L4: gas pressure */
+function gasBox(w,speed,lab,seed){
+  var s=svgO(170,170,190,lab), R=rnd(seed);
+  s+='<rect x="'+(85-w/2)+'" y="20" width="'+w+'" height="110" fill="#fbfdff" stroke="#555" stroke-width="2.4"/>';
+  var fx=[.15,.75,.45,.85,.25,.6,.35,.8], fy=[.1,.15,.35,.5,.6,.75,.92,.9];
+  for(var i=0;i<8;i++){ var x=85-w/2+12+fx[i]*(w-24), y=32+fy[i]*86, a=R()*6.28; s+=ptc(x,y,5)+arw(x+6*Math.cos(a),y+6*Math.sin(a),x+(6+speed)*Math.cos(a),y+(6+speed)*Math.sin(a),CR,1.4); }
+  return s;
+}
+var F_PRESS = figrow([
+ [gasBox(130,12,'Gas in a container: particles hit the walls, causing pressure.',4)+Tx(85,152,'particles hit the walls',{a:'middle',s:11,w:700})+SVGC,'Starting point'],
+ [gasBox(70,12,'Same gas squashed into a smaller volume: more hits on each part of the wall, so higher pressure.',4)+Tx(85,152,'smaller → more hits',{a:'middle',s:11,w:700})+SVGC,'Squashed: pressure ↑'],
+ [gasBox(130,24,'Same gas heated: particles move faster and hit the walls harder and more often, so higher pressure.',4)+Tx(85,152,'hotter → faster, harder hits',{a:'middle',s:11,w:700})+SVGC,'Heated: pressure ↑']]);
+/* L5: expansion of solids */
+var F_BALLRING = (function(){
+  function pan(hot,lab){ var s=svgO(200,190,210,lab);
+    s+='<line x1="100" y1="10" x2="100" y2="30" stroke="#555" stroke-width="3"/>'+Tx(108,22,'handle',{s:10});
+    s+='<ellipse cx="100" cy="120" rx="44" ry="10" fill="none" stroke="#555" stroke-width="6"/>'+Tx(160,124,'ring',{s:11,w:700});
+    if(!hot){ s+='<circle cx="100" cy="150" r="22" fill="#b0bec5" stroke="#455a64" stroke-width="2"/><line x1="100" y1="30" x2="100" y2="128" stroke="#555" stroke-width="3"/>'+Tx(100,186,'cold: passes through',{a:'middle',w:800,s:12,f:CB}); }
+    else { s+='<line x1="100" y1="30" x2="100" y2="70" stroke="#555" stroke-width="3"/><circle cx="100" cy="98" r="30" fill="#ffab91" stroke="#c62828" stroke-width="2"/>'+Tx(100,186,'hot: too big to pass',{a:'middle',w:800,s:12,f:CR}); }
+    return s+SVGC; }
+  return figrow([[pan(false,'Cold metal ball on a handle just fits through a metal ring.'),'Cold ball'],[pan(true,'The same ball after heating has expanded and sits on top of the ring.'),'Hot ball expands']]);
+})();
+var F_BIMETAL = (function(){
+  var a=svgO(220,130,230,'A bimetallic strip at room temperature is straight: a copper layer bonded to an invar layer.');
+  a+='<rect x="20" y="50" width="180" height="10" fill="#d9822b"/><rect x="20" y="60" width="180" height="10" fill="#90a4ae"/>'+Tx(110,44,'copper (expands more)',{a:'middle',s:11,w:700,f:'#b25e12'})+Tx(110,88,'invar (expands very little)',{a:'middle',s:11,w:700,f:'#455a64'})+Tx(110,118,'cool: straight',{a:'middle',w:800,s:12});
+  var b=svgO(220,130,230,'When heated, the copper expands more, so the strip bends with copper on the outside of the curve.');
+  b+='<path d="M 20 96 Q 110 14 200 96" fill="none" stroke="#d9822b" stroke-width="10"/><path d="M 26 104 Q 110 26 194 104" fill="none" stroke="#90a4ae" stroke-width="10"/>';
+  b+=Tx(110,118,'hot: bends, copper on the outside',{a:'middle',w:800,s:12,f:CR});
+  return figrow([[a+SVGC,'Cool'],[b+SVGC,'Heated']]);
+})();
+var F_JOINT = (function(){
+  function j(gap,lab,t){ var s=svgO(200,120,210,lab), i;
+    s+='<rect x="0" y="50" width="'+(100-gap/2)+'" height="20" fill="#b0bec5" stroke="#555"/><rect x="'+(100+gap/2)+'" y="50" width="'+(100-gap/2)+'" height="20" fill="#b0bec5" stroke="#555"/>';
+    s+='<line x1="'+(100-gap/2)+'" y1="40" x2="'+(100-gap/2)+'" y2="80" stroke="'+CR+'" stroke-dasharray="3 3"/><line x1="'+(100+gap/2)+'" y1="40" x2="'+(100+gap/2)+'" y2="80" stroke="'+CR+'" stroke-dasharray="3 3"/>';
+    s+=Tx(100,34,'gap',{a:'middle',s:11,f:CR,w:700})+Tx(100,104,t,{a:'middle',w:800,s:12}); return s+SVGC; }
+  return figrow([[j(30,'On a cold day the bridge sections contract and the gap is wide.','cold day: wide gap'),'Cold: sections contract'],[j(6,'On a hot day the sections expand and the gap almost closes.','hot day: gap nearly closed'),'Hot: sections expand']]);
+})();
+/* L6: liquids and gases */
+var F_THERMO = (function(){
+  function th(level,lab,t){ var s=svgO(120,220,130,lab);
+    s+='<rect x="52" y="14" width="16" height="160" rx="8" fill="#fff" stroke="#555" stroke-width="2"/><circle cx="60" cy="186" r="16" fill="#e53935" stroke="#555" stroke-width="2"/>';
+    s+='<rect x="57" y="'+(176-level)+'" width="6" height="'+(level+10)+'" fill="#e53935"/>';
+    for(var k=0;k<=5;k++) s+='<line x1="70" y1="'+(170-k*28)+'" x2="78" y2="'+(170-k*28)+'" stroke="#555"/>';
+    s+=Tx(60,216,t,{a:'middle',w:800,s:12}); return s+SVGC; }
+  return figrow([[th(40,'Cool: the liquid in the thermometer has contracted and its level is low.','cool'),'Cool: liquid contracts'],[th(120,'Hot: the liquid has expanded and risen up the narrow tube.','hot'),'Hot: liquid expands up the tube']]);
+})();
+var F_PISTON = (function(){
+  function cyl(h,hot,lab){ var s=svgO(170,210,180,lab), R=rnd(hot?9:9);
+    s+='<path d="M 40 30 V 170 H 130 V 30" fill="none" stroke="#555" stroke-width="3"/>';
+    var top=170-h; s+='<rect x="42" y="'+(top-12)+'" width="86" height="12" fill="#78909c"/><rect x="80" y="'+(top-40)+'" width="10" height="28" fill="#78909c"/>';
+    var fx=[.1,.5,.9,.3,.7,.15,.8], fy=[.2,.15,.3,.55,.6,.85,.9];
+    for(var i=0;i<7;i++){ var x=52+fx[i]*66, y=top+8+fy[i]*(h-16), a=R()*6.28, L=hot?16:8; s+=ptc(x,y,4)+arw(x+5*Math.cos(a),y+5*Math.sin(a),x+(5+L)*Math.cos(a),y+(5+L)*Math.sin(a),CR,1.3); }
+    if(hot) s+='<path d="M 70 194 q 6 -12 0 -18 q 12 8 6 18 z M 92 194 q 6 -12 0 -18 q 12 8 6 18 z" fill="#ff7043"/>';
+    s+=Tx(85,206,hot?'heated: piston rises':'cold',{a:'middle',w:800,s:12,f:hot?CR:'#333'}); return s+SVGC; }
+  return figrow([[cyl(70,false,'Cold gas in a cylinder under a piston: particles move slowly.'),'Cold gas'],[cyl(110,true,'Heated gas: particles move faster, push harder and lift the piston, so the gas expands.'),'Hot gas expands']]);
+})();
+/* L7: heating and cooling curves */
+var F_HEAT = (function(){
+  var s=svgO(440,280,440,'Temperature against time for ice heated steadily: A ice warms from −20 °C to 0 °C; B flat at 0 °C while it melts; C water warms to 100 °C; D flat at 100 °C while it boils; E steam heats up.');
+  var L=56,T=16,W=360,H=210; function X(t){return L+t/30*W;} function Y(c){return T+H-(c+30)/160*H;}
+  for(var c=-20;c<=120;c+=20){ s+='<line x1="'+L+'" y1="'+Y(c)+'" x2="'+(L+W)+'" y2="'+Y(c)+'" stroke="#e2ebe5"/>'+Tx(L-6,Y(c)+4,String(c),{a:'end',s:11}); }
+  for(var t=0;t<=30;t+=5) s+=Tx(X(t),T+H+15,String(t),{a:'middle',s:11});
+  var pts=[[0,-20],[2,0],[8,0],[14,100],[25,100],[28,125]];
+  s+='<polyline fill="none" stroke="'+CR+'" stroke-width="2.8" points="'+pts.map(function(p){return X(p[0])+','+Y(p[1]);}).join(' ')+'"/>';
+  [['A',0.1,4],['B',5,6],['C',9.2,56],['D',19.5,106],['E',26.8,128]].forEach(function(l){ s+=Tx(X(l[1]),Y(l[2])-4,l[0],{w:900,s:14,f:'#1f6b38'}); });
+  s+=Tx(X(5),Y(0)+18,'melting at 0 °C',{a:'middle',s:11,w:700,f:CB})+Tx(X(19.5),Y(100)+18,'boiling at 100 °C',{a:'middle',s:11,w:700,f:CB});
+  s+=Tx(L+W/2,T+H+34,'Time / min',{a:'middle',w:800,s:12})+'<text x="14" y="'+(T+H/2)+'" text-anchor="middle" font-weight="800" font-size="12" transform="rotate(-90 14 '+(T+H/2)+')">Temperature / °C</text>';
+  return s+SVGC;
+})();
+var F_COOL = (function(){
+  var s=svgO(400,250,400,'Cooling curve for stearic acid: temperature falls to about 70 °C, stays flat while it solidifies, then falls again.');
+  var L=56,T=16,W=320,H=180; function X(t){return L+t/16*W;} function Y(c){return T+H-(c-40)/60*H;}
+  for(var c=40;c<=100;c+=10){ s+='<line x1="'+L+'" y1="'+Y(c)+'" x2="'+(L+W)+'" y2="'+Y(c)+'" stroke="#e2ebe5"/>'+Tx(L-6,Y(c)+4,String(c),{a:'end',s:11}); }
+  for(var t=0;t<=16;t+=4) s+=Tx(X(t),T+H+15,String(t),{a:'middle',s:11});
+  s+='<path d="M '+X(0)+' '+Y(95)+' Q '+X(2)+' '+Y(75)+' '+X(4)+' '+Y(70)+' L '+X(10)+' '+Y(70)+' Q '+X(12)+' '+Y(56)+' '+X(16)+' '+Y(48)+'" fill="none" stroke="'+CB+'" stroke-width="2.8"/>';
+  s+=Tx(X(7),Y(70)-8,'solidifying at 70 °C',{a:'middle',s:11,w:800,f:CR});
+  s+=Tx(L+W/2,T+H+34,'Time / min',{a:'middle',w:800,s:12})+'<text x="14" y="'+(T+H/2)+'" text-anchor="middle" font-weight="800" font-size="12" transform="rotate(-90 14 '+(T+H/2)+')">Temperature / °C</text>';
+  return s+SVGC;
+})();
+/* L8: evaporation */
+var F_EVAP = (function(){
+  var s=svgO(300,210,320,'Evaporation: the fastest-moving particles near the surface escape from the liquid; the slower ones left behind make the liquid cooler.'), R=rnd(13);
+  s+='<path d="M 50 70 V 190 H 250 V 70" fill="none" stroke="#555" stroke-width="3"/><rect x="52" y="100" width="196" height="88" fill="#d6ecfa"/>';
+  for(var i=0;i<4;i++) for(var j=0;j<8;j++) s+=ptc(66+j*24+(i%2)*8,112+i*20,7,'#6fa8dc');
+  s+=ptc(150,62,7,'#ef9a9a')+arw(150,54,150,26,CR,2)+ptc(210,48,7,'#ef9a9a')+arw(216,42,236,22,CR,2);
+  s+=Tx(170,16,'fast particles escape',{s:11,w:800,f:CR})+Tx(150,204,'slower particles stay: liquid cools',{a:'middle',s:11,w:800,f:CB});
+  return s+SVGC;
+})();
+var F_EVAPF = (function(){
+  function p(kind,lab,t){ var s=svgO(170,150,180,lab);
+    if(kind==='temp'){ s+='<rect x="45" y="50" width="80" height="60" fill="#d6ecfa" stroke="#555" stroke-width="2"/><path d="M 70 130 q 6 -14 0 -18 q 14 8 6 18 z M 96 130 q 6 -14 0 -18 q 14 8 6 18 z" fill="#ff7043"/>'+arw(70,46,70,20,CR,2)+arw(100,46,104,20,CR,2); }
+    if(kind==='area'){ s+='<rect x="10" y="80" width="150" height="26" fill="#d6ecfa" stroke="#555" stroke-width="2"/>'; [30,60,90,120,145].forEach(function(x){ s+=arw(x,76,x,48,CR,2); }); }
+    if(kind==='wind'){ s+='<rect x="45" y="60" width="80" height="60" fill="#d6ecfa" stroke="#555" stroke-width="2"/>'+arw(70,56,70,34,CR,2)+arw(72,32,130,26,'#7a8a99',2,true)+arw(12,30,60,30,'#7a8a99',2,true)+arw(12,44,40,44,'#7a8a99',2,true); }
+    s+=Tx(85,142,t,{a:'middle',w:800,s:12}); return s+SVGC; }
+  return figrow([[p('temp','Warmer liquid: more particles have enough energy to escape.','warmer'),'Higher temperature'],[p('area','A wider, shallower liquid has more particles at the surface.','bigger surface'),'Larger surface area'],[p('wind','A breeze carries escaped particles away so they cannot fall back.','breeze'),'Air moving across it']]);
+})();
+/* L9: conduction */
+var F_CONDLIST = (function(){
+  var m=['diamond','silver, copper','aluminium, steel','lead','ice, marble, glass','plastics (polythene, nylon)','rubber, wood','polystyrene','glass wool (mostly air)'];
+  var s=svgO(420,300,420,'Thermal conductors from best to worst: diamond; silver, copper; aluminium, steel; lead; ice, marble, glass; plastics; rubber, wood; polystyrene; glass wool. The worst conductors are the best insulators.');
+  m.forEach(function(t,i){ var y=14+i*31; s+='<rect x="120" y="'+y+'" width="180" height="27" rx="5" fill="'+(i<4?'#fde3d3':'#e5f1fa')+'" stroke="#bbb"/>'+Tx(210,y+18,t,{a:'middle',s:12,w:700}); });
+  s+=arw(70,20,70,280,CR,3)+Tx(70,12,'best conductor',{a:'middle',s:11,w:800,f:CR})+Tx(70,296,'worst conductor',{a:'middle',s:11,w:800,f:CR});
+  s+=arw(350,280,350,20,CB,3)+Tx(350,12,'worst insulator',{a:'middle',s:11,w:800,f:CB})+Tx(350,296,'best insulator',{a:'middle',s:11,w:800,f:CB});
+  return s+SVGC;
+})();
+var F_COND = (function(){
+  var a=svgO(240,150,260,'Non-metal rod heated at one end: hot atoms vibrate a lot and bump their neighbours, passing energy slowly along the rod.');
+  a+='<rect x="10" y="50" width="220" height="50" rx="6" fill="#eef6fb" stroke="#555"/>';
+  for(var i=0;i<8;i++) for(var j=0;j<2;j++){ var x=26+i*27, y=64+j*22, amp=(8-i)*0.9; a+=ptc(x,y,7,i<3?'#ef9a9a':'#90caf9'); if(amp>2) a+='<path d="M '+(x-amp-7)+' '+y+' h -3 M '+(x+amp+7)+' '+y+' h 3" stroke="'+CR+'" stroke-width="1.4"/>'; }
+  a+=Tx(30,40,'HOT',{a:'middle',w:900,f:CR,s:12})+Tx(210,40,'cold',{a:'middle',w:900,f:CB,s:12})+arw(70,122,170,122,'#555',2)+Tx(120,142,'vibrations passed on: slow',{a:'middle',s:11,w:700});
+  var b=svgO(240,150,260,'Metal rod: as well as vibrating atoms, free electrons move quickly through the metal carrying energy, so metals conduct well.');
+  b+='<rect x="10" y="50" width="220" height="50" rx="6" fill="#fff8e1" stroke="#555"/>';
+  for(var k=0;k<8;k++) for(var l=0;l<2;l++) b+=ptc(26+k*27,64+l*22,7,'#bdbdbd');
+  [[40,75],[90,58],[130,90],[170,74],[205,60]].forEach(function(p,n){ b+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" fill="'+CB+'"/>'+arw(p[0]+4,p[1],p[0]+18,p[1]+(n%2?-4:4),CB,1.4); });
+  b+=Tx(30,40,'HOT',{a:'middle',w:900,f:CR,s:12})+Tx(210,40,'cold',{a:'middle',w:900,f:CB,s:12})+Tx(120,122,'blue dots: free electrons',{a:'middle',s:11,w:700,f:CB})+Tx(120,142,'carry energy fast',{a:'middle',s:11,w:700});
+  return figrow([[a+SVGC,'Non-metals: vibrations only'],[b+SVGC,'Metals: free electrons too']]);
+})();
+/* L10: convection */
+var F_CONV = (function(){
+  var s=svgO(280,220,300,'A pan of water heated at the bottom centre: hot water rises above the flame, spreads out at the top, cools and sinks at the sides, forming a convection current.');
+  s+='<path d="M 40 40 V 170 H 240 V 40" fill="none" stroke="#555" stroke-width="3"/><rect x="42" y="56" width="196" height="112" fill="#e3f2fd"/>';
+  s+='<path d="M 140 160 V 72 Q 140 64 132 64 H 72 Q 60 64 60 76 V 150 Q 60 160 72 160 H 120" fill="none" stroke="'+CR+'" stroke-width="2.4"/>'+arrowHead(140,80,-90,CR,8)+arrowHead(60,130,90,CB,8)+arrowHead(116,160,0,CB,8);
+  s+='<path d="M 140 160 V 72 Q 140 64 148 64 H 208 Q 220 64 220 76 V 150 Q 220 160 208 160 H 160" fill="none" stroke="'+CR+'" stroke-width="2.4"/>'+arrowHead(220,130,90,CB,8)+arrowHead(164,160,180,CB,8);
+  s+='<path d="M 128 200 q 6 -16 0 -24 q 16 10 8 24 z M 148 200 q 6 -16 0 -24 q 16 10 8 24 z" fill="#ff7043"/>';
+  s+=Tx(140,30,'hot water rises (less dense)',{a:'middle',s:11,w:800,f:CR})+Tx(250,110,'cool',{s:11,w:800,f:CB})+Tx(250,124,'sinks',{s:11,w:800,f:CB})+Tx(4,110,'cool',{s:11,w:800,f:CB})+Tx(4,124,'sinks',{s:11,w:800,f:CB});
+  return s+SVGC;
+})();
+var F_FRIDGE = (function(){
+  var s=svgO(340,240,340,'A fridge with the freezer at the top: cold air sinks from the freezer, warmer air rises to take its place, so the whole fridge is cooled.');
+  s+='<g transform="translate(60,0)">';
+  s+='<rect x="40" y="14" width="140" height="210" rx="8" fill="#fafafa" stroke="#555" stroke-width="2.4"/><rect x="50" y="24" width="120" height="34" fill="#b3e5fc" stroke="#0288d1"/>'+Tx(110,46,'freezer',{a:'middle',w:800,s:12});
+  s+='<line x1="50" y1="120" x2="170" y2="120" stroke="#999"/><line x1="50" y1="170" x2="170" y2="170" stroke="#999"/>';
+  s+=arw(80,66,80,208,CB,2.6)+arw(140,208,140,66,CR,2.6)+Tx(36,140,'cold air sinks',{a:'end',s:11,w:800,f:CB})+Tx(186,140,'warm air rises',{s:11,w:800,f:CR});
+  return s+'</g>'+SVGC;
+})();
+/* L11: radiation */
+var F_SURF = (function(){
+  function sf(black,lab,t){ var s=svgO(210,170,220,lab);
+    s+='<rect x="20" y="110" width="170" height="26" fill="'+(black?'#212121':'#eceff1')+'" stroke="#555"/>'+(black?'':'<path d="M 24 116 h 160" stroke="#fff" stroke-width="3"/>');
+    [50,105,160].forEach(function(x){ s+=arw(x-30,24,x,104,'#e53935',2.2); if(!black) s+=arw(x,106,x+30,26,'#e53935',2.2,true); else s+='<path d="M '+(x-4)+' 120 q 4 -6 8 0" stroke="#ffab40" fill="none" stroke-width="2"/>'; });
+    s+=Tx(105,158,t,{a:'middle',w:800,s:12}); return s+SVGC; }
+  return figrow([[sf(true,'Matte black surface: absorbs most of the infrared that falls on it, and is also the best emitter.','matte black: absorbs, warms up'),'Matte black: best absorber and emitter'],[sf(false,'Shiny silver surface: reflects most of the infrared, so it absorbs and emits little.','shiny silver: reflects'),'Shiny or white: best reflector']]);
+})();
+var F_BEAKERS = (function(){
+  var s=svgO(470,190,470,'Three beakers in a room at 20 °C. A at 5 °C absorbs more infrared than it emits, so it warms up. B at 80 °C emits more than it absorbs, so it cools down. C at 20 °C absorbs and emits at the same rate, so its temperature stays the same.');
+  function bk(x,t,inW,outW,note,col){ var r='<path d="M '+(x-35)+' 70 V 150 H '+(x+35)+' V 70" fill="'+col+'" stroke="#555" stroke-width="2"/>'+Tx(x,120,t,{a:'middle',w:900,s:13});
+    r+=arw(x-60,40,x-38,70,'#1565c0',inW)+arw(x+38,70,x+60,40,'#c62828',outW); r+=Tx(x,172,note,{a:'middle',s:11,w:800}); return r; }
+  s+=bk(80,'5 °C',4,1.5,'A: absorbs more → warms','#e3f2fd')+bk(235,'80 °C',1.5,4.5,'B: emits more → cools','#ffebee')+bk(390,'20 °C',2.5,2.5,'C: equal → stays at 20 °C','#f1f8e9');
+  s+=Tx(235,18,'room at 20 °C · blue = absorbed · red = emitted (thicker = more)',{a:'middle',s:11,w:700,f:'#5d6b62'});
+  return s+SVGC;
+})();
+/* L12: applications */
+var F_FLASK = (function(){
+  var s=svgO(380,300,380,'Vacuum flask: a plastic stopper; a double-walled glass bottle with a vacuum between the walls; silvered surfaces facing the vacuum; insulating supports; an outer case.');
+  s+='<g transform="translate(30,0)">';
+  s+='<rect x="90" y="40" width="120" height="240" rx="18" fill="#eceff1" stroke="#555" stroke-width="2.4"/>';
+  s+='<rect x="104" y="64" width="92" height="200" rx="14" fill="#fff" stroke="#9e9e9e" stroke-width="3"/><rect x="116" y="76" width="68" height="176" rx="10" fill="#ffccbc" stroke="#9e9e9e" stroke-width="3"/>';
+  s+='<rect x="118" y="30" width="64" height="50" rx="6" fill="#8d6e63"/>';
+  s+='<rect x="140" y="264" width="20" height="10" fill="#555"/>';
+  s+=Tx(150,170,'hot drink',{a:'middle',s:12,w:800});
+  function lab(y,x2,t){ return '<line x1="214" y1="'+y+'" x2="'+x2+'" y2="'+y+'" stroke="#555"/>'+Tx(x2!=null?222:0,y+4,t,{s:11,w:700}); }
+  s+='<line x1="182" y1="50" x2="222" y2="50" stroke="#555"/>'+Tx(226,54,'plastic stopper',{s:11,w:700});
+  s+='<line x1="186" y1="120" x2="222" y2="120" stroke="#555"/>'+Tx(226,118,'silvered',{s:11,w:700})+Tx(226,131,'surfaces',{s:11,w:700});
+  s+='<line x1="110" y1="160" x2="76" y2="160" stroke="#555"/>'+Tx(72,156,'vacuum',{a:'end',s:11,w:700})+Tx(72,169,'between walls',{a:'end',s:11,w:700});
+  s+='<line x1="150" y1="272" x2="80" y2="290" stroke="#555"/>'+Tx(76,294,'support',{a:'end',s:11,w:700});
+  s+='<line x1="210" y1="230" x2="226" y2="230" stroke="#555"/>'+Tx(230,234,'outer case',{s:11,w:700});
+  return s+'</g>'+SVGC;
+})();
+var F_HOUSE = (function(){
+  var s=svgO(580,260,560,'Where a house loses or gains thermal energy and how to cut it: loft insulation in the roof; cavity wall insulation; double glazing; draught excluders and curtains at doors; carpets and underfloor insulation.');
+  s+='<g transform="translate(60,0)">';
+  s+='<polygon points="130,90 230,30 330,90" fill="#bcaaa4" stroke="#555" stroke-width="2"/><rect x="140" y="90" width="180" height="130" fill="#ffe0b2" stroke="#555" stroke-width="2"/>';
+  s+='<rect x="160" y="110" width="44" height="36" fill="#bbdefb" stroke="#555"/><line x1="182" y1="110" x2="182" y2="146" stroke="#555"/><rect x="258" y="150" width="36" height="70" fill="#8d6e63" stroke="#555"/><rect x="140" y="220" width="180" height="10" fill="#a1887f"/>';
+  function L(x1,y1,x2,y2,t,a){ return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#555"/>'+Tx(x2+(a==='end'?-4:4),y2+4,t,{a:a||'start',s:11,w:700}); }
+  s+=L(230,60,330,30,'roof: loft insulation')+L(320,120,350,110,'walls: fill the cavity')+L(160,128,120,110,'windows: double glazing','end')+L(294,190,350,200,'door: draught excluders')+L(160,225,120,240,'floor: carpet, underfloor','end');
+  return s+'</g>'+SVGC;
+})();
+var F_GREEN = (function(){
+  var s=svgO(480,220,480,'Greenhouse effect: radiation from the Sun warms the Earth; the warm Earth emits infrared; greenhouse gases such as carbon dioxide absorb some and warm the atmosphere.');
+  s+='<circle cx="40" cy="40" r="26" fill="#f5c518"/>'+Tx(40,44,'Sun',{a:'middle',w:900,s:12});
+  s+='<path d="M 60 210 Q 210 150 360 210" fill="#81c784" stroke="#2e7d32" stroke-width="2"/>'+Tx(210,204,'Earth',{a:'middle',w:900,s:12});
+  s+='<path d="M 10 110 Q 210 60 410 110" fill="none" stroke="#90a4ae" stroke-width="10" opacity=".5"/>'+Tx(210,60,'greenhouse gases (e.g. CO₂) in the atmosphere',{a:'middle',s:11,w:700,f:'#455a64'});
+  s+=arw(66,56,170,176,'#f9a825',3)+Tx(70,150,'sunlight',{s:11,w:800,f:'#a87b00'});
+  s+=arw(230,176,270,96,CR,2.4)+arw(270,96,300,150,CR,2.4,true)+arw(300,176,340,70,CR,2.4)+Tx(352,140,'infrared from',{s:11,w:800,f:CR})+Tx(352,154,'the warm Earth',{s:11,w:800,f:CR});
+  return s+SVGC;
+})();
+/* Practice sketches */
+var F_TANK = (function(){
+  var s=svgO(300,250,300,'Electric water heater: a copper tank, cold water in at the bottom, an electric immersion heater near the bottom, hot water out at the top.');
+  s+='<path d="M 100 60 Q 100 30 150 30 Q 200 30 200 60 V 220 H 100 Z" fill="#e3f2fd" stroke="#b87333" stroke-width="5"/>';
+  s+='<rect x="146" y="10" width="10" height="22" fill="#b87333"/>'+arw(146,14,96,14,CR,2.4)+Tx(90,18,'hot water out',{a:'end',s:12,w:800,f:CR});
+  s+=arw(30,206,98,206,CB,2.4)+Tx(8,226,'cold water in',{s:12,w:800,f:CB});
+  s+='<path d="M 200 190 H 140 Q 128 190 128 182 Q 128 174 140 174 H 190" fill="none" stroke="#555" stroke-width="5"/>'+Tx(210,186,'electric heater',{s:12,w:800});
+  s+=Tx(210,110,'copper wall',{s:12,w:800,f:'#8d5524'});
+  return s+SVGC;
+})();
+var F_LESLIE = (function(){
+  var s=svgO(340,200,330,'Leslie cube on a heatproof mat: a hollow metal cube filled with hot water, with four different sides (matte black, matte white, shiny black, shiny silver), and an infrared detector held the same distance from each side.');
+  s+='<polygon points="30,170 90,130 320,130 260,170" fill="#eceff1" stroke="#999"/>';
+  s+='<rect x="110" y="70" width="80" height="80" fill="#333" stroke="#111"/><polygon points="110,70 140,50 220,50 190,70" fill="#cfd8dc" stroke="#555"/><polygon points="190,70 220,50 220,130 190,150" fill="#fafafa" stroke="#555"/>';
+  s+=Tx(150,114,'matte black',{a:'middle',s:11,w:800,f:'#fff'})+Tx(206,112,'white',{a:'middle',s:10,w:800});
+  s+='<rect x="250" y="90" width="50" height="16" rx="3" fill="#607d8b"/>'+Tx(275,82,'IR detector',{a:'middle',s:11,w:800});
+  s+=Tx(170,190,'same distance from each side',{a:'middle',s:11,w:700,f:'#1f6b38'})+'<line x1="222" y1="98" x2="248" y2="98" stroke="#1f6b38" stroke-dasharray="3 2"/>';
+  s+=Tx(60,40,'other sides: shiny black, shiny silver',{s:11,w:700});
+  return s+SVGC;
+})();
+var F_SYRINGE = (function(){
+  var s=svgO(440,140,430,'A sealed syringe lying flat with a scale from 0 to 13 cm³; the plunger seal is at the 6 cm³ mark.');
+  s+='<rect x="40" y="40" width="330" height="44" fill="#fff" stroke="#555" stroke-width="2"/><path d="M 40 50 L 20 58 V 66 L 40 74" fill="#eee" stroke="#555"/><rect x="6" y="58" width="16" height="8" fill="#555"/>';
+  var sc=24; for(var i=0;i<=13;i++){ var x=40+i*sc; s+='<line x1="'+x+'" y1="40" x2="'+x+'" y2="'+(i%1?48:54)+'" stroke="#333"/>'+Tx(x,34,String(i),{a:'middle',s:10}); }
+  var p=40+6*sc; s+='<rect x="'+p+'" y="42" width="10" height="40" fill="#424242"/><rect x="'+(p+10)+'" y="56" width="'+(400-p)+'" height="12" fill="#bdbdbd"/><rect x="410" y="34" width="8" height="56" fill="#9e9e9e"/>';
+  s+=Tx(40+3*sc,70,'air',{a:'middle',w:800,s:13,f:CB})+Tx(370,104,'cm³',{a:'middle',s:11,w:700})+Tx(200,124,'plunger seal at the 6 mark',{a:'middle',s:11,w:800,f:CR});
+  return s+SVGC;
+})();
+
+/* =========================================================
+   LESSONS (P3 Thermal physics)
+   ========================================================= */
+var LESSONS = [
+/* ---------- 1 ---------- */
+{ code:'P3.01', title:'States of matter',
+  html:
+  real('<p>A glass of nimbu pani with ice has all three states at once: solid ice cubes, liquid water, and (if you look closely at the cold glass) water vapour from the air condensing into droplets on the outside.</p>')+
+  '<p>Matter exists in three <b>states</b>: <b>solid</b>, <b>liquid</b> and <b>gas</b>. We can tell them apart by their <b>shape</b> and <b>volume</b>.</p>'+
+  '<div class="tablewrap"><table><tr><th>State</th><th>Shape</th><th>Volume</th><th>Can it be squashed?</th></tr>'+
+  '<tr><td><b>Solid</b></td><td>fixed shape (rigid)</td><td>fixed volume</td><td>no</td></tr>'+
+  '<tr><td><b>Liquid</b></td><td>no fixed shape: takes the shape of its container</td><td>fixed volume</td><td>no</td></tr>'+
+  '<tr><td><b>Gas</b></td><td>no fixed shape</td><td>no fixed volume: expands to fill its container</td><td>yes</td></tr></table></div>'+
+  '<h2>Changes of state</h2>'+
+  F_CHANGES+
+  '<ul><li><b>Melting</b>: solid → liquid (ice melting in a drink).</li><li><b>Boiling</b> or <b>evaporation</b>: liquid → gas.</li><li><b>Condensing</b>: gas → liquid (droplets on a cold glass).</li><li><b>Solidifying</b> (freezing): liquid → solid (making ice in the freezer).</li></ul>'+
+  '<p>Heating makes the changes go one way (solid → liquid → gas); cooling makes them go back.</p>'+
+  tip('<p>Steam itself is an <b>invisible gas</b>. The white “steam” you see above a boiling pot is really tiny droplets of liquid water: the gas has already condensed.</p>')+
+  deep('<ul><li>Water is unusual: it is <b>less dense as a solid</b> than as a liquid, so ice floats. Between 4 °C and 0 °C water expands as it cools, so a pond freezes from the <b>top</b> down and fish survive in the water underneath.</li><li>The shape of a measuring cylinder doesn’t affect a liquid’s volume: a liquid keeps its volume whatever container it is in.</li></ul>'),
+  quiz:[
+   {q:'Which state has a fixed volume but takes the shape of its container?', o:['Solid','Liquid','Gas','None of them'], a:1, e:'A liquid flows to fill the bottom of a container, but its volume stays the same.'},
+   {q:'What is the change from gas to liquid called?', o:['Melting','Evaporating','Condensing','Solidifying'], a:2, e:'Condensing, like water droplets forming on a cold glass.'},
+   {q:'Which state can be squashed into a smaller volume?', o:['Solid','Liquid','Gas','All of them equally'], a:2, e:'Gas particles are far apart, so they can be pushed closer.'},
+   {q:'The white cloud above a boiling kettle is…', o:['steam (a gas)','tiny droplets of liquid water','smoke','air'], a:1, e:'Steam is invisible; the cloud is steam that has condensed into droplets.'}
+  ]},
+/* ---------- 2 ---------- */
+{ code:'P3.01', title:'The kinetic particle model',
+  html:
+  real('<p>You can smell a dosa being made in the kitchen from your bedroom. Tiny particles of the smell have travelled through the air to your nose. This only makes sense if the air is made of moving particles.</p>')+
+  '<p>The <b>kinetic particle model</b> says that all matter is made of tiny <b>particles</b> (atoms, molecules or ions) that are always <b>moving</b>. “Kinetic” means to do with movement. We draw every particle as a small sphere.</p>'+
+  F_PARTICLES+
+  '<div class="tablewrap"><table><tr><th></th><th>Arrangement</th><th>Separation</th><th>Motion</th></tr>'+
+  '<tr><td><b>Solid</b></td><td>regular pattern</td><td>very close, touching</td><td>vibrate about fixed positions</td></tr>'+
+  '<tr><td><b>Liquid</b></td><td>random</td><td>close, touching (slightly further apart than in a solid)</td><td>vibrate and move past each other</td></tr>'+
+  '<tr><td><b>Gas</b></td><td>random</td><td>far apart</td><td>move fast and freely in all directions, bouncing off each other and the walls</td></tr></table></div>'+
+  '<h2>Forces between particles</h2>'+
+  '<p>Particles in solids and liquids stick together because there are <b>attractive forces</b> between them. These forces are strong when particles are close, but have a <b>short range</b>, so in a gas (particles far apart) they are almost zero.</p>'+
+  key('Temperature and particle motion','<p class="center">The <b>higher the temperature</b>, the more <b>kinetic energy</b> the particles have, so the <b>faster</b> they move (or vibrate).</p>')+
+  '<h2>Explaining what we see</h2><ul><li><b>Solids keep their shape</b>: particles are held tightly in place.</li><li><b>Liquids flow</b>: particles can move past each other.</li><li><b>Gases fill their container</b>: particles move freely everywhere.</li><li><b>Diffusion</b>: a smell spreads across a room because its particles move and mix with the air. Sugar spreads through hot chai faster than through cold milk, because the particles move faster when hotter.</li></ul>'+
+  tip('<p>For “describe the particles” questions, always cover <b>three things</b>: <b>arrangement</b> (pattern or random), <b>separation</b> (how close) and <b>motion</b> (how they move).</p>')+
+  deep('<ul><li>Drawing every particle as an identical sphere is a big simplification, but it explains a lot.</li><li>You can walk through air (particles far apart, free to move) and swim through water (particles can slide past), but not through a wall (particles held firmly in place).</li></ul>'),
+  quiz:[
+   {q:'In which state are the particles in a regular pattern?', o:['Solid','Liquid','Gas','Liquid and gas'], a:0, e:'Solid particles are packed in a regular pattern, vibrating in place.'},
+   {q:'In which state do the particles move fastest (at the same temperature)?', o:['Solid','Liquid','Gas','They are all the same'], a:2, e:'Gas particles move freely and fast.'},
+   {q:'What happens to particles when a substance gets hotter?', o:['They get bigger','They move faster','They stop moving','They lose energy'], a:1, e:'Higher temperature means more kinetic energy, so faster movement.'},
+   {q:'Why are the attractive forces between gas particles almost zero?', o:['Gas particles have no mass','The particles are far apart and the forces only act over short distances','Gas particles are charged','Gases are always hot'], a:1, e:'The forces have a short range.'}
+  ]},
+/* ---------- 3 ---------- */
+{ code:'P3.01', title:'Brownian motion',
+  html:
+  real('<p>In a sunbeam coming through a window, you can sometimes see specks of dust jiggling about even when the air seems still. That jiggling is a clue that the air is made of tiny moving particles.</p>')+
+  '<p>In <b>1827</b>, Robert Brown looked through a microscope at pollen grains in water and saw tiny particles <b>jiggling about randomly</b>. Dust grains did the same, so they weren’t alive. This random movement is called <b>Brownian motion</b>.</p>'+
+  F_BROWN+
+  '<h2>The smoke cell experiment</h2><ol><li>A small glass cell is filled with air and a little smoke.</li><li>Light shines in from the side, and you look through a microscope.</li><li>The smoke particles show up as tiny <b>specks of light</b> that move in a <b>random, zigzag path</b>, constantly changing direction.</li></ol>'+
+  key('Explaining Brownian motion','<p>The smoke particles are being hit by the <b>much smaller, fast-moving air molecules</b> (which are far too small to see). At any instant, more molecules hit one side than the other, so the smoke particle is pushed in a random direction.</p>')+
+  '<p>This does not <i>prove</i> that air is made of moving particles, but it is strong <b>evidence</b> for the kinetic particle model.</p>'+
+  '<ul><li><b>Colder air</b>: the air molecules move more slowly, so the smoke particles jiggle <b>less</b>.</li><li><b>Hotter air</b>: faster molecules, more vigorous jiggling.</li></ul>'+
+  tip('<p>Be precise: we <b>see the smoke particles</b>, not the air molecules. The air molecules are what <b>cause</b> the movement.</p>')+
+  deep('<ul><li>Smoke particles are chosen because they are just big enough to see in a microscope but small enough to be pushed about by the air molecules.</li><li>You can model Brownian motion with a tray of marbles and one bigger, different-coloured ball: shake the tray and watch the big ball wander.</li></ul>'),
+  quiz:[
+   {q:'What do you see in a smoke cell?', o:['Air molecules moving in straight lines','Smoke particles moving in a random, zigzag way','Smoke particles staying still','Air molecules vibrating'], a:1, e:'The specks of smoke jiggle randomly.'},
+   {q:'What causes the movement of the smoke particles?', o:['Convection currents','Collisions with fast-moving air molecules','Light pushing them','Gravity'], a:1, e:'Invisible air molecules keep hitting them unevenly.'},
+   {q:'The experiment is repeated in a much colder room. What changes?', o:['The smoke particles move more slowly','They move faster','They stop completely','Nothing'], a:0, e:'Colder air molecules move more slowly, so they hit less hard.'},
+   {q:'Brownian motion provides evidence for…', o:['the kinetic particle model','thermal expansion','infrared radiation','conduction'], a:0, e:'It shows matter is made of tiny moving particles.'}
+  ]},
+/* ---------- 4 ---------- */
+{ code:'P3.02', title:'Gas pressure',
+  html:
+  real('<p>Before a long drive, the petrol-pump attendant checks the tyre pressure. On a hot afternoon on the highway the tyres warm up and the pressure inside goes up, which is why you shouldn’t over-inflate them.</p>')+
+  '<p>Gas particles move about freely and keep <b>hitting the walls</b> of their container. Each hit gives a tiny push. Billions of hits every second add up to a steady force on each area of wall: this is the gas <b>pressure</b>.</p>'+
+  F_PRESS+
+  '<div class="tablewrap"><table><tr><th>Change</th><th>What the particles do</th><th>Pressure</th></tr>'+
+  '<tr><td><b>Heat</b> the gas (same volume)</td><td>move <b>faster</b>, so hit the walls <b>more often</b> and <b>harder</b></td><td>increases</td></tr>'+
+  '<tr><td><b>Squash</b> the gas into a smaller volume (same temperature)</td><td>have less distance to travel between hits, so hit the walls <b>more often</b></td><td>increases</td></tr>'+
+  '<tr><td><b>Cool</b> the gas</td><td>move more slowly</td><td>decreases</td></tr></table></div>'+
+  worked('a sealed tin heated','<p>A sealed tin of air is heated. Describe what happens.</p><ol><li>The air molecules <b>speed up</b>.</li><li>They hit the walls <b>more often</b>…</li><li>…and with <b>more force</b>.</li><li>So the <b>pressure increases</b> (and the tin could burst: never heat a sealed can!).</li></ol>')+
+  tip('<p>In pressure answers, use both ideas: <b>more often</b> AND <b>harder</b> (for heating), or just <b>more often</b> (for squashing). Always mention the <b>walls</b>.</p>')+
+  deep('<ul><li>An inflated balloon put in a freezer shrinks: the air particles slow down, hit the rubber less often and less hard, so the pressure inside drops and the balloon gets smaller.</li><li>Pumping up a tyre squashes many more particles into the same space, so there are more hits per second and the pressure rises.</li></ul>'),
+  quiz:[
+   {q:'What causes gas pressure on the walls of a container?', o:['Particles sticking to the walls','Particles colliding with the walls','The weight of the container','Heat escaping'], a:1, e:'Countless collisions produce a steady force on the walls.'},
+   {q:'A gas is squashed into a smaller volume at the same temperature. Its pressure…', o:['increases','decreases','stays the same','becomes zero'], a:0, e:'The particles hit the walls more often.'},
+   {q:'Why does heating a gas in a sealed container increase its pressure?', o:['The particles get bigger','The particles move faster and hit the walls more often and harder','More particles are made','The container shrinks'], a:1, e:'Faster particles: more frequent and harder collisions.'},
+   {q:'A balloon is put in a freezer. What happens?', o:['It gets bigger','It gets smaller','It bursts','Nothing'], a:1, e:'Cold particles move slowly, the pressure inside drops, and the balloon shrinks.'}
+  ]},
+/* ---------- 5 ---------- */
+{ code:'P3.03', title:'Thermal expansion of solids',
+  html:
+  real('<p>Next time you cross a long flyover, look for the metal strips with “teeth” across the road every so often. These are <b>expansion joints</b>: on a hot afternoon the concrete and steel sections expand, and the joints give them room.</p>')+
+  '<p>Most substances <b>expand</b> (get bigger) when heated and <b>contract</b> (get smaller) when cooled. This is <b>thermal expansion</b>. The particles gain energy and vibrate more, pushing each other a little further apart.</p>'+
+  '<h2>The ball and ring</h2>'+
+  F_BALLRING+
+  '<ul><li>Cold: the metal ball just fits through the ring.</li><li>Heat only the ball: it expands and no longer fits.</li><li>Let it cool: it contracts and fits through again.</li></ul>'+
+  '<h2>Useful expansion</h2>'+
+  '<ul><li><b>Rivets</b>: a red-hot rivet is pushed through two metal plates and hammered flat. As it cools it contracts and pulls the plates tightly together.</li><li><b>A stuck metal lid</b> on a glass jar: run hot water over it. The metal expands more than the glass, so the lid loosens.</li><li><b>Train wheels</b>: a steel tyre is heated, fitted over the wheel, then cools and grips tightly.</li></ul>'+
+  '<h2>The bimetallic strip</h2>'+
+  F_BIMETAL+
+  '<p>Two metals (for example copper and invar) are joined firmly. Copper expands <b>more</b>, so when heated the strip <b>bends</b>, with copper on the <b>outside</b> of the curve (the longer side). Used in <b>thermostats</b> (in irons and ovens) and fire alarms: the bending strip switches a circuit on or off.</p>'+
+  '<h2>Problems with expansion</h2>'+
+  F_JOINT+
+  '<ul><li><b>Bridges</b> are built in sections with expansion joints, and one end often sits on <b>rollers</b> so it can move.</li><li><b>Railway lines</b> could buckle on hot days; they are now made of alloys that expand very little.</li><li><b>Concrete roads</b> are laid in slabs with soft tar in the gaps.</li></ul>'+
+  tip('<p>The particles themselves do <b>not</b> get bigger. They vibrate more and move further apart, so the <b>object</b> gets bigger.</p>')+
+  deep('<ul><li>Overhead power cables are hung with some slack, so that on a cold night when they contract they don’t snap.</li></ul>'),
+  quiz:[
+   {q:'Why does a metal ball expand when heated?', o:['Its particles get bigger','Its particles vibrate more and move further apart','It gains more particles','Air gets inside it'], a:1, e:'More energy means more vibration and bigger spacing.'},
+   {q:'A bimetallic strip of copper and invar is heated. Which way does it bend?', o:['With copper on the outside of the curve','With invar on the outside','It doesn’t bend, it just gets longer','It twists'], a:0, e:'Copper expands more, so it ends up on the longer, outer side.'},
+   {q:'Why does one end of a long bridge sit on rollers?', o:['To make it cheaper','So it can move as it expands and contracts','To let water drain','To reduce friction for cars'], a:1, e:'It needs room to change length with temperature.'},
+   {q:'How does a hot rivet hold two plates tightly?', o:['It expands as it cools','It contracts as it cools, pulling the plates together','It melts and glues them','It rusts'], a:1, e:'Cooling makes it contract and squeeze the plates.'}
+  ]},
+/* ---------- 6 ---------- */
+{ code:'P3.03', title:'Expansion of liquids and gases',
+  html:
+  real('<p>A clinical thermometer works because the liquid inside expands as it warms up and climbs up a very narrow tube. A hot-air balloon rises because heated air expands and becomes less dense than the cold air around it.</p>')+
+  '<h2>Liquids</h2>'+
+  F_THERMO+
+  '<p>Liquids expand more than solids when heated. In a <b>liquid-in-glass thermometer</b>, the liquid (mercury or coloured alcohol) expands as it warms and rises up a narrow tube. Alcohol stays liquid at very low temperatures, so it is used in thermometers for very cold places.</p>'+
+  '<p>Different liquids expand by different amounts. Heated the same way, equal volumes of ethanol, water and mercury rise by different heights.</p>'+
+  '<p><b>Glass can crack</b> when hot liquid is poured in: the inner surface heats and expands before the outer surface does. Heat-resistant glass (such as Pyrex) expands very little, so it is used for cookware.</p>'+
+  '<h2>Gases</h2>'+
+  F_PISTON+
+  '<p>Gases expand most of all. In a cylinder with a movable piston, heating the gas makes the particles move faster and push harder on the piston, so it rises: the gas expands.</p>'+
+  key('Why hot air rises','<p>When a gas expands, its <b>mass stays the same</b> but its <b>volume increases</b>, so its <b>density decreases</b>. The less dense hot air is pushed up by the denser cold air around it.</p>')+
+  tip('<p>Order of expansion for the same temperature rise: <b>gases expand most</b>, then <b>liquids</b>, then <b>solids</b> least.</p>')+
+  deep('<ul><li>Birds of prey such as kites circle upwards on rising currents of warm air (thermals) without flapping, as hang gliders do.</li></ul>'),
+  quiz:[
+   {q:'Why does the liquid in a thermometer rise when it warms up?', o:['The glass shrinks','The liquid expands','Air pushes it up','The liquid evaporates'], a:1, e:'The liquid expands and has nowhere to go but up the narrow tube.'},
+   {q:'When a gas is heated and expands, what happens to its density?', o:['Increases','Decreases','Stays the same','Becomes zero'], a:1, e:'Same mass, bigger volume, so lower density.'},
+   {q:'Which expands the most for the same rise in temperature?', o:['Solid','Liquid','Gas','They are all equal'], a:2, e:'Gases expand most.'},
+   {q:'Why might a thick glass crack when boiling water is poured into it?', o:['The inside expands before the outside','The glass melts','The water contracts','Glass doesn’t expand'], a:0, e:'Uneven expansion creates forces that crack the glass.'}
+  ]},
+/* ---------- 7 ---------- */
+{ code:'P3.03', title:'Melting, boiling and heating curves',
+  html:
+  real('<p>Cooking rice at a hill station takes longer. High in the mountains the air pressure is lower, so water boils at a lower temperature (on top of Mount Everest only about 71 °C), and the rice cooks more slowly.</p>')+
+  '<p>Take ice from the freezer (perhaps −20 °C) and heat it steadily. The temperature does <b>not</b> rise all the time:</p>'+
+  F_HEAT+
+  '<div class="tablewrap"><table><tr><th>Part</th><th>What is happening</th><th>Temperature</th></tr><tr><td>A</td><td>ice warming up</td><td>rises to 0 °C</td></tr><tr><td>B</td><td><b>ice melting</b></td><td>stays at <b>0 °C</b> (melting point)</td></tr><tr><td>C</td><td>water warming up</td><td>rises to 100 °C</td></tr><tr><td>D</td><td><b>water boiling</b></td><td>stays at <b>100 °C</b> (boiling point)</td></tr><tr><td>E</td><td>steam heating up</td><td>rises</td></tr></table></div>'+
+  key('Why the flat parts?','<p>During a change of state, energy is still being supplied, but it is used to <b>break the bonds</b> between particles (melting) or to <b>overcome the attraction</b> between them (boiling), not to make them move faster. So the <b>temperature stays constant</b>.</p><p>When the changes go the other way (condensing, solidifying), the same energy is <b>given out</b>, again with no change in temperature.</p>')+
+  '<h2>Cooling curve</h2>'+
+  F_COOL+
+  '<p>Hot liquid stearic acid cools, then stays at about <b>70 °C</b> while it <b>solidifies</b>, giving out energy, before cooling further as a solid.</p>'+
+  '<p>Water melts at 0 °C and boils at 100 °C at normal atmospheric pressure (sea level). At lower pressure (higher altitude) it boils at a lower temperature.</p>'+
+  tip('<p>A flat section on a heating or cooling curve always means <b>a change of state</b> is happening. Read the temperature of the flat part to find the melting or boiling point.</p>')+
+  deep('<ul><li>A pressure cooker does the opposite of a mountain: higher pressure inside raises the boiling point above 100 °C, so food cooks faster.</li><li>Steam put into a freezer would give a “mirror” curve: cooling, flat at 100 °C (condensing), cooling, flat at 0 °C (freezing), cooling.</li></ul>'),
+  quiz:[
+   {q:'On a heating curve for ice, what is happening during the flat part at 0 °C?', o:['Ice warming up','Ice melting','Water boiling','Water cooling'], a:1, e:'The temperature stays at the melting point while it melts.'},
+   {q:'Why does the temperature stay constant while water boils?', o:['The heater turns off','The energy is used to overcome the attraction between particles','The water loses energy','The particles stop moving'], a:1, e:'Energy goes into separating particles, not speeding them up.'},
+   {q:'At the top of a high mountain, water boils…', o:['at a higher temperature than 100 °C','at exactly 100 °C','at a lower temperature than 100 °C','not at all'], a:2, e:'Lower air pressure means a lower boiling point.'},
+   {q:'When a liquid solidifies, energy is…', o:['taken in','given out','destroyed','not involved'], a:1, e:'Solidifying and condensing give out energy.'}
+  ]},
+/* ---------- 8 ---------- */
+{ code:'P3.03', title:'Evaporation',
+  html:
+  real('<p>In summer, water in a <b>matka</b> (clay pot) stays cool. Water seeps through the tiny pores of the clay and evaporates from the outside, and evaporation cools the pot and the water inside.</p>')+
+  '<p>After rain, puddles dry up even though the water never reaches 100 °C. The water <b>evaporates</b>: it turns into water vapour in the air. <b>Evaporation</b> is a liquid changing to a gas at a temperature <b>below its boiling point</b>.</p>'+
+  F_EVAP+
+  key('How evaporation happens','<p>Particles in a liquid move at different speeds. The <b>fastest-moving</b> particles near the surface have enough energy to <b>escape</b> into the air.</p>')+
+  '<h2>Evaporation causes cooling</h2>'+
+  '<p>The particles that escape are the ones with the <b>most kinetic energy</b>. The ones left behind are slower on average, so the <b>temperature of the liquid drops</b>. That is why you feel cold getting out of a swimming pool, and why sweating cools you down.</p>'+
+  '<h2>Speeding up evaporation</h2>'+
+  F_EVAPF+
+  '<ul><li><b>Higher temperature</b>: more particles have enough energy to escape.</li><li><b>Larger surface area</b>: more particles are near the surface.</li><li><b>Air moving across the surface</b> (a breeze or fan): escaped particles are blown away so they can’t fall back in.</li></ul>'+
+  '<p>That is why washing spread out on a line on a warm, windy day dries quickly, but a wet towel folded in a bag stays wet.</p>'+
+  '<h2>Evaporation versus boiling</h2>'+
+  '<div class="tablewrap"><table><tr><th>Evaporation</th><th>Boiling</th></tr><tr><td>happens at <b>any temperature</b></td><td>happens only at the <b>boiling point</b></td></tr><tr><td>only at the <b>surface</b></td><td><b>throughout</b> the liquid (bubbles form inside)</td></tr><tr><td>the liquid <b>cools</b> as the fastest particles leave</td><td>energy must be <b>supplied</b> to keep it boiling</td></tr></table></div>'+
+  tip('<p>“Evaporation causes cooling” answers need the key idea: <b>the most energetic (fastest) particles escape</b>, so the <b>average</b> energy of those left is lower.</p>')+
+  deep('<ul><li>A vapour is a gas below its boiling point, like water vapour in the air on a normal day.</li></ul>'),
+  quiz:[
+   {q:'Which particles escape from a liquid during evaporation?', o:['The slowest ones at the bottom','The fastest ones near the surface','Any particles at random','Only particles at the boiling point'], a:1, e:'Only fast particles near the surface have enough energy.'},
+   {q:'Why does evaporation cool the liquid left behind?', o:['Cold air gets in','The most energetic particles leave, so the average energy drops','The liquid gets heavier','Heat is destroyed'], a:1, e:'Average kinetic energy falls, so temperature falls.'},
+   {q:'Which does NOT speed up evaporation?', o:['Higher temperature','Bigger surface area','A breeze','Covering the liquid with a lid'], a:3, e:'A lid traps the vapour, so particles fall back in.'},
+   {q:'How is boiling different from evaporation?', o:['Boiling happens only at the surface','Boiling happens throughout the liquid at the boiling point','Evaporation needs 100 °C','There is no difference'], a:1, e:'Boiling: bubbles throughout, at one temperature. Evaporation: surface only, any temperature.'}
+  ]},
+/* ---------- 9 ---------- */
+{ code:'P3.04', title:'Conduction',
+  html:
+  real('<p>Touch a steel spoon and a wooden spoon lying on the same kitchen counter. The steel one feels colder, but they are at the <b>same temperature</b>! The steel conducts energy away from your finger much faster, so your finger feels cold.</p>')+
+  '<p>Thermal energy always flows from a <b>hotter</b> place to a <b>colder</b> place. There must be a <b>temperature difference</b>. There are three ways it travels: <b>conduction</b>, <b>convection</b> and <b>radiation</b>.</p>'+
+  key('Conduction','<p><b>Conduction</b> is the transfer of thermal energy through a material <b>without the material itself moving</b>. It is the main way energy passes through <b>solids</b>.</p>')+
+  '<h2>Conductors and insulators</h2>'+
+  F_CONDLIST+
+  '<ul><li><b>Metals</b> are good thermal <b>conductors</b>.</li><li>Most <b>non-metals</b> (plastics, wood, rubber, glass) are poor conductors, which means they are good <b>insulators</b>.</li><li><b>Air</b> is a very poor conductor. Materials that trap air (wool, polystyrene, glass wool) are excellent insulators.</li></ul>'+
+  '<p><b>Comparing conductors:</b> rods of different materials are fixed to a stand, each with a paper clip stuck to the far end with petroleum jelly. The near ends are heated equally. On the best conductor the jelly melts first and the clip drops first.</p>'+
+  '<h2>Explaining conduction</h2>'+
+  F_COND+
+  '<ul><li><b>All solids</b>: atoms at the hot end vibrate more. They bump into their neighbours and pass on energy, atom by atom. This is slow.</li><li><b>Metals</b>: they also have <b>free (delocalised) electrons</b> that move quickly through the metal and carry energy from the hot end to the cold end. This is why metals conduct so well.</li><li><b>Liquids</b> conduct a little (particles touch but move about). <b>Gases</b> conduct very poorly (particles are far apart).</li></ul>'+
+  tip('<p>For “why are metals good conductors?” the key words are <b>free electrons</b>. For non-metals, say <b>vibrating atoms pass energy to their neighbours</b>.</p>')+
+  deep('<ul><li>Two thin layers of clothing are warmer than one thick layer because air is trapped between them, and air is a good insulator.</li><li>A marble floor feels colder than a wooden one to bare feet because marble conducts energy away from your feet faster.</li><li>Stir hot dal with a wooden spoon: wood is a poor conductor, so the handle stays cool.</li></ul>'),
+  quiz:[
+   {q:'Why are metals good thermal conductors?', o:['They are heavy','They have free electrons that carry energy','Their atoms don’t vibrate','They contain air'], a:1, e:'Free electrons move quickly and carry energy through the metal.'},
+   {q:'Which is the best thermal insulator?', o:['Copper','Steel','Glass wool','Aluminium'], a:2, e:'Glass wool is mostly trapped air.'},
+   {q:'In which state does conduction mostly happen?', o:['Solids','Liquids','Gases','A vacuum'], a:0, e:'Particles in solids are close and held together, so vibrations pass on well.'},
+   {q:'Why does a metal spoon feel colder than a wooden one at the same temperature?', o:['The metal is colder','Metal conducts energy away from your hand faster','Wood is warmer','Metal reflects heat'], a:1, e:'Energy flows out of your finger quickly into the metal.'}
+  ]},
+/* ---------- 10 ---------- */
+{ code:'P3.04', title:'Convection',
+  html:
+  real('<p>The freezer compartment in an old-style fridge is at the <b>top</b>. Cold air sinks from it and flows down past the food, while warmer air rises to be cooled. If the freezer were at the bottom, the cold air would just stay there.</p>')+
+  key('Convection','<p><b>Convection</b> is the transfer of thermal energy by the <b>movement of a fluid</b> (a liquid or a gas). The warm fluid moves and carries its energy with it. It is the main way energy is transferred in <b>liquids and gases</b>.</p>')+
+  F_CONV+
+  '<h2>How a convection current forms</h2><ol><li>The fluid near the heat source is <b>heated</b>.</li><li>It <b>expands</b>: same mass, bigger volume, so it becomes <b>less dense</b>.</li><li>The less dense warm fluid <b>rises</b>; the denser cooler fluid <b>sinks</b> to take its place.</li><li>The warm fluid cools at the top, becomes denser and sinks again. A loop forms: a <b>convection current</b>.</li></ol>'+
+  '<p>You can see this in a beaker of water by dropping a crystal of potassium manganate(VII) at the bottom near the flame: the purple colour rises above the flame and sinks at the sides.</p>'+
+  F_FRIDGE+
+  '<h2>Convection in everyday life</h2><ul><li>An electric heater warms a whole room: warm air rises above it and spreads across the ceiling.</li><li>An ice cube floats at the top of a drink: cold water sinks below it, warmer water rises, so all the drink is cooled.</li><li>A kettle element is at the <b>bottom</b>: an element at the top would only heat the water above it, because hot water doesn’t sink.</li><li>Sea breezes during the day in Mumbai or Chennai: land heats faster than the sea, warm air rises over the land and cooler air blows in from the sea.</li></ul>'+
+  key('Conduction vs convection','<p><b>Conduction</b>: energy moves through the material; the material does <b>not</b> move. <b>Convection</b>: the material <b>itself moves</b>, carrying the energy. Convection <b>cannot</b> happen in solids, because their particles can’t flow.</p>')+
+  tip('<p>The chain to remember: <b>heated → expands → less dense → rises</b>. Use the words “expand” and “density” in convection answers.</p>'),
+  quiz:[
+   {q:'In which states can convection happen?', o:['Solids only','Liquids and gases','Gases only','All three states'], a:1, e:'Convection needs a fluid that can flow.'},
+   {q:'Why does hot air rise?', o:['It is lighter because it has fewer particles','It has expanded, so it is less dense than the cold air around it','Heat always moves upwards','The particles are smaller'], a:1, e:'Heated → expands → less dense → pushed up by denser fluid.'},
+   {q:'Why is a kettle’s heating element at the bottom?', o:['To keep it safe','So that convection currents carry heated water up through all the water','Because it is heavy','To save electricity'], a:1, e:'Hot water rises from the bottom, mixing the whole kettle.'},
+   {q:'What is the main difference between conduction and convection?', o:['In convection the material itself moves','Conduction only happens in gases','Convection needs no material','There is no difference'], a:0, e:'In convection the fluid flows, carrying energy.'}
+  ]},
+/* ---------- 11 ---------- */
+{ code:'P3.04', title:'Infrared radiation',
+  html:
+  real('<p>Why are so many rooftops in hot places painted <b>white</b>, and why do we wear light-coloured cotton in summer? White surfaces reflect much of the Sun’s infrared radiation, so they stay cooler. A black car parked in the sun becomes too hot to touch.</p>')+
+  '<p>Energy reaches us from the Sun across <b>150 million km of empty space</b>. There are no particles to conduct or carry it, so it must travel as <b>radiation</b>.</p>'+
+  key('Infrared radiation','<ul><li>is given out by all warm and hot objects (the hotter, the more);</li><li>is a type of <b>electromagnetic wave</b>;</li><li>travels in straight lines at the speed of light;</li><li><b>does not need a medium</b>: it can travel through a <b>vacuum</b>;</li><li>warms the object that absorbs it;</li><li>is invisible to our eyes, but nerves in our skin can feel it.</li></ul><p>Radiation is the only way thermal energy can cross empty space.</p>')+
+  '<h2>Surfaces matter</h2>'+
+  F_SURF+
+  '<div class="tablewrap"><table><tr><th>Surface</th><th>Absorbing</th><th>Emitting</th><th>Reflecting</th></tr><tr><td><b>Matte (dull) black</b></td><td>best</td><td>best</td><td>worst</td></tr><tr><td><b>Shiny silver or white</b></td><td>worst</td><td>worst</td><td>best</td></tr></table></div>'+
+  '<ul><li>A shiny <b>sunshade</b> behind a car windscreen reflects infrared and keeps the car cooler.</li><li>Workers near molten metal wear <b>shiny suits</b> to reflect the radiation.</li><li>Tea stays hot longer in a <b>shiny</b> teapot than a dark one, because the shiny surface is a poor emitter.</li></ul>'+
+  '<h2>Absorbing and emitting at the same time</h2>'+
+  F_BEAKERS+
+  '<p>Everything both absorbs and emits infrared all the time. An object <b>hotter</b> than its surroundings emits more than it absorbs, so it <b>cools</b>. An object <b>cooler</b> than its surroundings absorbs more, so it <b>warms up</b>. When it emits and absorbs at the <b>same rate</b>, its temperature stays <b>constant</b>. A bigger <b>surface area</b> also emits energy faster.</p>'+
+  '<h2>Testing surfaces</h2><p>Fill a <b>matte black</b> can and a <b>shiny silver</b> can (same size, with lids) with equal volumes of the same hot water. Record both temperatures every minute. The black can cools faster: it is the better <b>emitter</b>. Put the same cans, filled with cold water, the same distance from a heater: the black can warms faster: it is the better <b>absorber</b>.</p>'+
+  tip('<p>To decide which transfer it is, ask: <b>can it cross empty space?</b> If yes, it must be radiation. <b>Does the material flow?</b> Convection. <b>Does energy pass through a solid that stays still?</b> Conduction.</p>')+
+  deep('<ul><li>Infrared cameras show warm things as bright colours. They are used to find people in the dark, check where houses lose heat, and spot fevers.</li><li>In the can experiment, the lids stop losses by convection and evaporation, and standing the cans on wood stops conduction into the bench, so the test is fair.</li></ul>'),
+  quiz:[
+   {q:'Why can thermal energy from the Sun only reach us by radiation?', o:['Radiation is fastest','Space is a vacuum, and conduction and convection need particles','The Sun only makes radiation','Air blocks convection'], a:1, e:'There is no material in space to conduct or convect.'},
+   {q:'Which surface is the best emitter of infrared?', o:['Shiny silver','Shiny white','Matte black','Polished gold'], a:2, e:'Matte black is the best absorber and the best emitter.'},
+   {q:'A cup of chai is hotter than the room. What happens?', o:['It absorbs more than it emits and warms up','It emits more than it absorbs and cools down','It stops emitting','Its temperature stays the same'], a:1, e:'Hotter than surroundings → net loss → cools.'},
+   {q:'Why does a firefighter near very hot flames wear a shiny suit?', o:['To look visible','Shiny surfaces reflect infrared radiation','To stop convection','Shiny materials are good conductors'], a:1, e:'Shiny surfaces reflect most of the radiation.'}
+  ]},
+/* ---------- 12 ---------- */
+{ code:'P3.04', title:'Keeping warm, keeping cool',
+  html:
+  real('<p>A steel vacuum flask keeps your chai hot for the whole school day, and keeps cold water cold on a summer picnic. It works by blocking all three ways thermal energy moves.</p>')+
+  '<p>Energy always tends to escape from hot objects to cooler surroundings by <b>conduction</b>, <b>convection</b> and <b>radiation</b>. To keep something hot (or cold), we <b>insulate</b> it and block each route.</p>'+
+  '<h2>The vacuum flask</h2>'+
+  F_FLASK+
+  '<div class="tablewrap"><table><tr><th>Part</th><th>What it stops</th></tr><tr><td><b>Vacuum</b> between the double walls</td><td>conduction and convection (both need particles)</td></tr><tr><td><b>Silvered</b> surfaces</td><td>radiation (reflects infrared back)</td></tr><tr><td><b>Plastic stopper</b></td><td>convection and evaporation out of the top (and conduction, as plastic is an insulator)</td></tr><tr><td>Insulating <b>supports</b></td><td>conduction to the outer case</td></tr></table></div>'+
+  '<p>A flask doesn’t “keep the cold in”: it stops thermal energy from getting <b>in</b>. The same design stores liquid nitrogen at very low temperatures in hospitals and laboratories.</p>'+
+  '<h2>Insulating a house</h2>'+
+  F_HOUSE+
+  '<div class="tablewrap"><table><tr><th>Method</th><th>How it works</th></tr><tr><td>Thick curtains, draught excluders</td><td>stop convection currents and draughts</td></tr><tr><td>Loft and underfloor insulation</td><td>trapped air reduces conduction</td></tr><tr><td>Double glazing</td><td>the gap between the panes cuts conduction and convection</td></tr><tr><td>Cavity walls</td><td>the air gap reduces conduction</td></tr><tr><td>Foam or mineral wool in the cavity</td><td>stops convection currents forming in the gap</td></tr><tr><td>White paint, shade</td><td>reflects infrared, keeping a house cool in a hot climate</td></tr></table></div>'+
+  '<h2>Campfires and the climate</h2>'+
+  '<p>Sitting near a bonfire, you are warmed mainly by <b>radiation</b> (a dark T-shirt absorbs more and feels hotter). Convection carries hot air <b>upwards</b>, away from you.</p>'+
+  F_GREEN+
+  '<p>The Sun’s radiation warms the Earth, and the warm Earth emits infrared. <b>Greenhouse gases</b> such as carbon dioxide absorb some of it and warm the atmosphere. This <b>greenhouse effect</b> keeps Earth warm enough for life. But adding more greenhouse gases means the Earth absorbs more than it emits, so it warms up: this is <b>global warming</b>.</p>'+
+  '<p>A <b>solar water heater</b> uses all three ideas: a <b>black</b> panel absorbs radiation; the back is <b>insulated</b>; cold water enters at the <b>bottom</b> and hot water leaves at the <b>top</b>, helped by convection.</p>'+
+  tip('<p>For any insulation question, name the transfer each feature reduces: <b>conduction</b>, <b>convection</b> or <b>radiation</b>. Examiners give a mark for each correct link.</p>'),
+  quiz:[
+   {q:'How does the vacuum in a flask reduce energy transfer?', o:['It reflects infrared','Conduction and convection need particles, and the vacuum has none','It absorbs heat','It makes the flask lighter'], a:1, e:'No particles, so no conduction or convection.'},
+   {q:'What do the silvered surfaces in a flask reduce?', o:['Conduction','Convection','Radiation','Evaporation'], a:2, e:'Shiny surfaces reflect infrared radiation.'},
+   {q:'Why is foam put into the cavity of a cavity wall?', o:['To stop convection currents in the air gap','To make the wall stronger','To absorb radiation','To conduct heat out'], a:0, e:'Foam traps the air so it can’t circulate.'},
+   {q:'Sitting by a campfire, you are warmed mainly by…', o:['conduction','convection','radiation','evaporation'], a:2, e:'Air is a poor conductor and convection carries heat upwards, so radiation does most of the warming.'}
+  ]}
+];
+
+var INTRO_QUIZ = [
+  {q:'What does the word “kinetic” mean?', o:['To do with heat','To do with movement','To do with light','To do with size'], a:1, e:'Greek kinesis = movement. The kinetic particle model is about moving particles.'},
+  {q:'Which way does thermal energy flow?', o:['From cold to hot','From hot to cold','Upwards only','It doesn’t flow'], a:1, e:'Always from a higher temperature to a lower one.'},
+  {q:'Which of these is the only way thermal energy can cross empty space?', o:['Conduction','Convection','Radiation','Evaporation'], a:2, e:'Infrared radiation needs no medium.'}
+];
+
+var QB = {}; var QB_ORDER = [];
+function reg(prefix, arr, lesson){ arr.forEach(function(it,i){ var id = prefix+'-'+i; it.id=id; it.lesson=lesson; QB[id]=it; QB_ORDER.push(id); }); }
+reg('intro', INTRO_QUIZ, 0);
+LESSONS.forEach(function(l,i){ reg('L'+(i+1), l.quiz, i+1); });
+
+/* ================= P3: chapter settings ================= */
+var CH = { pq:'607–609' };
+var BOOK = {
+ 1:[['','584','Table P3.01: the properties of solids, liquids and gases'],['P3.02',583,'a frozen pond: why ice forms on top (Science in context)'],['P3.03',585,'the names of the changes of state']],
+ 2:[['P3.04',585,'air is a mixture of different particles'],['P3.05',585,'the model: all particles drawn as identical spheres'],['','586','Table P3.02: arrangement and motion of particles in each state']],
+ 3:[['P3.06',587,'the smoke cell for Brownian motion, and the random path of a smoke particle'],['P3.07',587,'modelling the particles with marbles in a tray (Activity P3.01)']],
+ 4:[['','588','Table P3.03: the effects of heating or squashing a gas'],['P3.08',589,'pumping up a bicycle tyre']],
+ 5:[['P3.09',589,'the ball-and-ring experiment'],['P3.10',589,'joining two plates with a rivet'],['P3.11',590,'fitting steel tyres to train wheels'],['P3.12',590,'a bimetallic strip'],['P3.13',590,'an expansion joint on a road bridge'],['P3.17',591,'a bridge with one end on rollers']],
+ 6:[['P3.14',590,'a thermometer that uses the expansion of a liquid'],['P3.15',591,'a gas expanding in a cylinder with a piston'],['P3.16',591,'a hang glider using rising warm air'],['P3.18',591,'comparing how much different liquids expand']],
+ 7:[['P3.19',592,'the heating curve for ice turning into steam'],['P3.20',592,'boiling point on top of Mount Everest'],['P3.21',592,'the cooling curve of stearic acid'],['P3.22',593,'a bored particle in a solid (Activity P3.02)']],
+ 8:[['P3.23',593,'puddles evaporating'],['P3.24',593,'fast particles escaping from a liquid’s surface'],['','594','Table P3.04 (speeding up evaporation) and Table P3.05 (boiling vs evaporation)']],
+ 9:[['P3.25',595,'comparing thermal conductors with rods and paper clips'],['P3.26',595,'materials ranked from best conductor to best insulator'],['P3.27',596,'conduction in a glass rod'],['P3.28',596,'conduction in a metal rod by free electrons']],
+ 10:[['P3.29',597,'heating the air in a hot-air balloon'],['P3.30',597,'cold air sinking below a cold object'],['P3.31',597,'seeing a convection current in water with a purple dye'],['P3.32',598,'convection currents in a room'],['P3.33',598,'convection in a fridge'],['P3.34',598,'heating a pan of water'],['P3.35',598,'cooling a drink with ice']],
+ 11:[['P3.36',599,'a photo from an infrared camera'],['P3.37',600,'an infrared photo of a car'],['P3.39',600,'a car sunshield'],['P3.40',601,'a house painted white'],['P3.41',601,'a worker in a shiny suit near molten metal'],['P3.42',601,'three beakers absorbing and emitting infrared'],['P3.43',602,'apparatus for testing black and shiny cans (also P3.44)']],
+ 12:[['P3.45',603,'where a house loses thermal energy'],['','603–604','Table P3.06: methods of insulating a house'],['P3.46',604,'cavity walls, with and without foam'],['P3.48',604,'how a vacuum flask is made'],['P3.49',605,'children sitting by a campfire'],['P3.50',605,'the greenhouse effect'],['P3.51',605,'a solar water heater']]
+};
+var PQ_PAGE = {1:607,2:607,3:607,4:608,5:608,6:608,7:608,8:608,9:609};
+
+var SHOP = [
+ {i:'Ice cubes and steel glasses or tumblers', w:'Lessons 1, 7', s:'At home'},
+ {i:'Marbles (about 30) and a shallow tray', w:'Lesson 2', s:'Toy or stationery shop'},
+ {i:'A torch, a dark room and a dusty cloth', w:'Lesson 3', s:'At home'},
+ {i:'Balloons, a plastic bottle, a bowl of hot tap water and a bowl of ice water', w:'Lessons 4, 6', s:'Stationery or party shop'},
+ {i:'A jar with a tight metal lid; a coin and a glass bottle', w:'Lesson 5', s:'At home'},
+ {i:'A digital kitchen thermometer', w:'Lessons 7, 8, 11, 12', s:'Kitchen shop or Amazon'},
+ {i:'Cotton cloth, a hand fan or table fan, two saucers', w:'Lesson 8', s:'At home'},
+ {i:'Steel, plastic and wooden spoons; butter; small beads or peppercorns', w:'Lesson 9', s:'At home'},
+ {i:'Food colouring and a clear glass', w:'Lesson 10', s:'Grocery shop'},
+ {i:'Two identical steel tumblers, black paper, aluminium foil, rubber bands', w:'Lessons 11, 12', s:'At home or a stationery shop'},
+ {i:'Newspaper, a woollen sock, a shoebox', w:'Lesson 12', s:'At home'}
+];
+var HOME = [
+ {l:1, t:'Three states in one glass', time:'15 min',
+  need:['Ice cubes','A steel glass or tumbler','A paper towel'],
+  steps:['Wipe the outside of the steel glass dry and put a few ice cubes in it with a little water.','Wait 5 minutes and look at the outside of the glass.','Wipe the droplets with the paper towel. Do they come back?','Write down which state each part is in, and name the change of state you see on the outside.'],
+  see:'Droplets of water appear on the outside of the glass, even though no water spilled.',
+  idea:'Water vapour (a gas) in the air condenses on the cold surface: gas → liquid. The ice melts: solid → liquid (Lesson 1).',
+  safe:'No hazards.'},
+ {l:2, t:'Marble model of solids, liquids and gases', time:'20 min',
+  need:['About 30 marbles','A shallow tray with sides (a baking tray or box lid)'],
+  steps:['Put the marbles in the tray so they cover about a quarter of it.','Tilt the tray so all the marbles roll to one end and pack together: this is a <b>solid</b>.','Keep it tilted and shake gently: the marbles jiggle and slide past each other: a <b>liquid</b>.','Lay the tray flat and shake harder: the marbles fly around and bounce off the sides: a <b>gas</b>.','Add three different-coloured marbles in one corner (the “perfume”) and shake. Watch them spread out.'],
+  see:'The marbles act like particles in each state, and the coloured ones slowly spread through the rest.',
+  idea:'The kinetic particle model and diffusion (Lesson 2).',
+  safe:'Pick up every marble afterwards so nobody slips.'},
+ {l:3, t:'Dancing dust in a torch beam', time:'10 min',
+  need:['A torch','A dark room','A dusty cloth or a little talcum powder'],
+  steps:['Darken the room and shine the torch across it, near a wall.','Shake the dusty cloth gently (or puff a tiny pinch of talcum powder) into the beam.','Look from the side, close to the beam. Watch one bright speck for 10 seconds.','Close doors and windows so the air is still, and watch again.'],
+  see:'The bright specks wander about randomly, even when the air feels still.',
+  idea:'Tiny dust and smoke particles are knocked about by invisible, fast-moving air molecules: like Brownian motion (Lesson 3).',
+  safe:'Don’t breathe the powder in: use only a tiny pinch.'},
+ {l:4, t:'The bottle-and-balloon pressure test', time:'20 min',
+  need:['A small empty plastic bottle','A balloon','A bowl of hot tap water','A bowl of ice water'],
+  steps:['Stretch the balloon over the neck of the empty bottle (full of air).','Stand the bottle in the bowl of hot tap water for 3 minutes. Watch the balloon.','Now move it into the bowl of ice water for 3 minutes.','Explain each change using particles hitting the walls.'],
+  see:'In hot water the balloon inflates a little; in ice water it goes floppy and may be pulled into the bottle.',
+  idea:'Heated air particles move faster and hit the walls harder and more often, so the pressure rises; cooling does the opposite (Lesson 4).',
+  safe:'Use hot water from the tap, not boiling water.'},
+ {l:5, t:'Opening a stuck jar lid', time:'10 min',
+  need:['A glass jar with a tight metal screw lid','Hot tap water','A towel'],
+  steps:['Screw the lid on tightly. Try to open it and notice how hard it is.','Close it again just as tightly. Hold the jar upside down so only the lid is under hot running tap water for 30 seconds.','Dry it with the towel and try to open it.','Explain why it is easier.'],
+  see:'After warming, the lid turns much more easily.',
+  idea:'The metal lid expands more than the glass, so it loosens (Lesson 5).',
+  safe:'Use hot tap water only, and hold the jar with a towel so it doesn’t slip.'},
+ {l:6, t:'The rising-water thermometer', time:'20 min',
+  need:['A small plastic bottle','A clear drinking straw','Play dough or modelling clay','Water with food colouring','A bowl of hot tap water'],
+  steps:['Fill the bottle to the brim with coloured water.','Push the straw in so its end is under the water, and seal the neck around the straw with the dough. Some water should rise a little way up the straw.','Mark the level on the straw with a pen.','Stand the bottle in the bowl of hot tap water and watch the level.'],
+  see:'The coloured water slowly rises up the straw.',
+  idea:'Liquids expand when heated; a thermometer uses a narrow tube to show this (Lesson 6).',
+  safe:'Use hot tap water, not boiling water.'},
+ {l:7, t:'Make your own melting curve', time:'60 min',
+  need:['A steel tumbler of crushed ice with a little cold water','A digital kitchen thermometer','A phone stopwatch'],
+  steps:['Leave the tumbler of crushed ice on a table in a warm room. Stir it gently with the thermometer.','Read the temperature every 3 minutes.','Write down the time when the last bit of ice has melted.','Keep reading every 3 minutes for another 20 minutes.','Draw a temperature–time graph.'],
+  see:'The temperature stays close to 0 °C for as long as there is ice in the tumbler, then starts to rise.',
+  idea:'During melting the temperature stays constant: the energy taken in breaks the bonds between particles (Lesson 7).',
+  safe:'No hazards: the room does all the heating.'},
+ {l:8, t:'Evaporation race', time:'30 min',
+  need:['Three identical small cotton cloths','Water','Two saucers','A hand fan (or a table fan with a guard)'],
+  steps:['Wet all three cloths equally and squeeze them out the same amount.','Cloth 1: fold it up small on a saucer. Cloth 2: spread it out flat on a saucer. Cloth 3: spread it out flat in front of a fan.','Check every 10 minutes which one is driest.','Then wet your hand and wave it about. How does it feel?'],
+  see:'The spread-out cloth in the breeze dries first, the folded one last. Your wet hand feels cold.',
+  idea:'Larger surface area and moving air speed up evaporation; evaporation causes cooling (Lesson 8).',
+  safe:'Keep fingers and cloth away from fan blades; use a fan with a guard.'},
+ {l:9, t:'Spoon conduction race', time:'15 min',
+  need:['A steel spoon, a plastic spoon and a wooden spoon of similar length','Butter','Three peppercorns or small beads','A mug of hot tap water'],
+  steps:['Stick a peppercorn to the handle of each spoon with a small blob of butter, the same distance from the top.','Stand all three spoons in the mug of hot water at the same time.','Watch which peppercorn slides off first.'],
+  see:'The bead on the steel spoon falls first; the plastic and wooden ones may not fall at all.',
+  idea:'Metals are good conductors (free electrons); plastic and wood are insulators (Lesson 9).',
+  safe:'Use hot tap water, not boiling water.'},
+ {l:10, t:'See a convection current', time:'15 min',
+  need:['A clear glass','Cold water','Food colouring','A small cup of hot tap water'],
+  steps:['Fill the glass with cold water and let it settle.','Add a few drops of food colouring to the cup of hot tap water.','Very gently pour a little of the coloured hot water down the side so it goes to the bottom of the cold water… then watch.','Now try with coloured <b>ice</b>: freeze coloured water in an ice tray and float one cube on warm water.'],
+  see:'Hot coloured water rises to the top. Cold coloured water from the melting ice cube sinks in streams.',
+  idea:'Hot fluid is less dense and rises; cold fluid is denser and sinks (Lesson 10).',
+  safe:'Use hot tap water only.'},
+ {l:11, t:'Black versus shiny in the sun', time:'40 min (sunny day)',
+  need:['Two identical steel tumblers','Black paper and aluminium foil','Rubber bands','A digital kitchen thermometer','Water'],
+  steps:['Wrap one tumbler in black paper and the other in foil (shiny side out).','Fill both with the same amount of cold water and measure the temperature.','Stand them side by side in full sun.','Measure each temperature every 10 minutes for 30 minutes.','Plot both on one graph.'],
+  see:'The black tumbler warms up faster.',
+  idea:'Matte black surfaces are good absorbers; shiny surfaces reflect infrared (Lesson 11).',
+  safe:'Don’t look at the Sun; don’t drink the water.'},
+ {l:12, t:'Design a home-made flask', time:'60 min',
+  need:['Two identical steel tumblers','Hot tap water','A digital kitchen thermometer','Insulators: newspaper, a woollen sock, aluminium foil, a shoebox, a lid'],
+  steps:['Fill both tumblers with the same amount of hot tap water. Record the starting temperatures.','Leave one tumbler bare. Insulate the other with any of the materials (wrap it in foil, then a sock, put it in a newspaper-stuffed box, cover the top).','Record both temperatures every 10 minutes for 40 minutes.','For each material, write which transfer it reduces: conduction, convection or radiation.'],
+  see:'The insulated tumbler stays hot much longer, especially with a lid.',
+  idea:'Insulation works by blocking conduction (trapped air), convection (lid, stopping air moving) and radiation (shiny foil) (Lesson 12).',
+  safe:'Use hot tap water, not boiling water.'}
+];
+var HOME_SAFETY = '<ul><li>Use <b>hot tap water</b> for these activities, never boiling water.</li><li>No flames or stoves are needed for any of these activities.</li><li>Keep fingers and paper away from fan blades.</li><li>Pick up marbles afterwards so nobody slips.</li></ul>';
+
+/* =========================================================
+   PRACTICE QUESTIONS (own-words labels and answers)
+   ========================================================= */
+var PQ_IN = [];
+var PQ_END = [
+ {n:'Q1', l:'Pick the statement that describes a gas (multiple choice).', m:1, a:'<p><b>A: it expands to fill the volume of its container.</b></p><p>B describes a solid, C a liquid, and D (strong forces between particles) fits solids and liquids, not gases.</p>', r:[1,2]},
+ {n:'Q2', l:'Pick the word for a material that does not let thermal energy pass through it (multiple choice).', m:1, a:'<p><b>D: insulator.</b></p><p>A vacuum is not a material, and “resistor” is about electric current.</p>', r:[9]},
+ {n:'Q3', l:'Give the two states of matter in which convection can happen.', m:2, a:'<p><b>Liquid</b> ✔ and <b>gas</b> ✔ (fluids, which can flow).</p>', r:[10]},
+ {n:'Q4', l:'Explain why hot fluids rise and cold fluids sink.', m:3, a:'<ul><li>When a fluid is heated it <b>expands</b> (its particles move faster and further apart) ✔</li><li>Its mass stays the same but its volume increases, so its <b>density decreases</b> ✔</li><li>The less dense hot fluid <b>rises</b>, pushed up by the denser cold fluid, which <b>sinks</b> ✔</li></ul>', r:[10,6]},
+ {n:'Q5', l:'Describe how the particles in solids, liquids and gases differ in arrangement and movement.', m:6, a:'<div class="tablewrap"><table><tr><th></th><th>Arrangement</th><th>Movement</th></tr><tr><td>Solid</td><td>packed closely, in a regular pattern ✔</td><td>vibrate about fixed positions ✔</td></tr><tr><td>Liquid</td><td>close together, random arrangement ✔</td><td>vibrate and move past each other ✔</td></tr><tr><td>Gas</td><td>far apart, random ✔</td><td>move quickly and freely in all directions ✔</td></tr></table></div>', r:[2]},
+ {n:'Q6a', f:F_TANK, l:'Name the process by which thermal energy passes through the copper wall.', m:1, a:'<p><b>Conduction.</b></p>', r:[9]},
+ {n:'Q6b', l:'Describe how a heater at the bottom of the tank heats all the water.', m:3, a:'<ul><li>The water next to the heater is heated, <b>expands</b> and becomes <b>less dense</b> ✔</li><li>The hot water <b>rises</b> to the top ✔</li><li>Cooler, denser water <b>sinks</b> to the bottom to be heated, setting up a <b>convection current</b> that circulates all the water ✔</li></ul>', r:[10]},
+ {n:'Q6c', l:'Suggest a way of reducing the thermal energy lost from the tank’s hot walls.', m:1, a:'<p>Any one: wrap the tank in an <b>insulating jacket</b> (foam, glass wool or another material that traps air); or give the outside a <b>shiny</b> surface to reduce radiation.</p>', r:[12]},
+ {n:'Q7a', l:'Describe the movement of the smoke particles seen in the microscope.', m:1, a:'<p>They move in a <b>random, zigzag</b> way, constantly changing direction.</p>', r:[3]},
+ {n:'Q7b', l:'Name the particles that cause this movement.', m:1, a:'<p><b>Air molecules</b> (the oxygen and nitrogen molecules in the air).</p>', r:[3]},
+ {n:'Q7c', l:'Explain why this movement is evidence for the kinetic particle model.', m:2, a:'<ul><li>The smoke particles are being hit by <b>tiny, invisible, fast-moving</b> air molecules ✔</li><li>This shows that air is made of particles that are <b>constantly moving</b> randomly, as the model says ✔</li></ul>', r:[3]},
+ {n:'Q8a', f:F_LESLIE, l:'State why the detector must stay the same distance from each side of the cube.', m:1, a:'<p>To make it a <b>fair test</b>: the amount of radiation reaching the detector also depends on distance, so only the surface should change.</p>', r:[11]},
+ {n:'Q8b', l:'Match three temperatures to the matte black, matte white and shiny silver sides.', m:3, a:'<ul><li>Matte black: <b>71.2 °C</b> (best emitter) ✔</li><li>Matte white: <b>64.5 °C</b> ✔</li><li>Shiny silver: <b>60.4 °C</b> (worst emitter) ✔</li></ul><p class="hint">Matte surfaces emit more than shiny ones, and black more than white or silver.</p>', r:[11]},
+ {n:'Q8c', l:'Consider how a second student’s conclusion differs if his detector only reads to the nearest degree.', m:1, a:'<p>His readings would be about 71, 65, 65 and 60 °C. He <b>could not tell the shiny black and matte white sides apart</b> (both 65 °C), so he could not rank those two surfaces. His overall conclusion (matte black best, shiny silver worst) would stay the same.</p>', r:[11]},
+ {n:'Q9a', f:F_SYRINGE, l:'Read the amount of air in the sealed syringe from the diagram.', m:1, a:'<p>The plunger’s seal is at the 6 mark, so there is <b>6 cm³</b> of air.</p><p class="hint">Read the scale at the edge of the plunger nearest the air.</p>', r:[4]},
+ {n:'Q9b', l:'State and explain what happens to the air pressure when the plunger is pushed in.', m:2, a:'<ul><li>The pressure <b>increases</b> ✔</li><li>The same number of air molecules is in a smaller volume, so they hit the walls (and plunger) <b>more often</b> ✔</li></ul>', r:[4]},
+ {n:'Q9c', l:'Explain, in terms of air molecules, why the air’s volume increased on a warm radiator.', m:2, a:'<ul><li>The air molecules gain energy and <b>move faster</b> ✔</li><li>They hit the plunger <b>harder and more often</b>, pushing it out, so the gas <b>expands</b> ✔</li></ul>', r:[4,6]}
+];
+
+/* =========================================================
+   CHECKLIST (reworded)
+   ========================================================= */
+var CHECK = [
+ {t:'I can describe the properties of solids, liquids and gases (shape, volume, squashability).', r:[1]},
+ {t:'I can describe the arrangement, separation and movement of particles in each state.', r:[2]},
+ {t:'I can explain the states using the forces and distances between particles.', r:[2]},
+ {t:'I can link the temperature of a substance to how fast its particles move.', r:[2]},
+ {t:'I can describe Brownian motion and explain why it is evidence for the kinetic particle model.', r:[3]},
+ {t:'I can explain that evaporation causes cooling.', r:[8]},
+ {t:'I can describe what affects how fast a liquid evaporates.', r:[8]},
+ {t:'I can explain how a gas causes pressure and what makes the pressure increase.', r:[4]},
+ {t:'I can describe thermal expansion of solids, liquids and gases.', r:[5,6]},
+ {t:'I can give uses and problems of thermal expansion.', r:[5,6]},
+ {t:'I can explain what is happening during the flat parts of heating and cooling curves.', r:[7]},
+ {t:'I can name the three ways thermal energy is transferred.', r:[9]},
+ {t:'I can name some good thermal conductors and insulators.', r:[9]},
+ {t:'I can explain how vibrating particles and free electrons conduct thermal energy.', r:[9]},
+ {t:'I can explain how density changes cause convection currents in fluids.', r:[10]},
+ {t:'I can state which transfer needs no medium and can cross a vacuum.', r:[11]},
+ {t:'I can describe experiments to find which surfaces are the best emitters and absorbers of infrared.', r:[11]},
+ {t:'I can identify and explain conduction, convection and radiation in everyday examples (flasks, houses, the climate).', r:[12]}
+];
+
+/* =========================================================
+   FINAL REVIEW
+   ========================================================= */
+var FINAL = [
+ { s:'A', title:'A. Multiple choice', ins:'Click the best answer. 1 mark each.', items:[
+   {id:'A1', t:'mcq', q:'Which describes the particles in a liquid?', o:['Regular pattern, vibrating in place','Close together, random, moving past each other','Far apart, moving fast','Not moving at all'], a:1, e:'Liquid particles touch but are randomly arranged and can slide past each other.'},
+   {id:'A2', t:'mcq', q:'In a smoke cell, the smoke particles move randomly because…', o:['they are alive','they are hit by fast-moving air molecules','convection currents carry them','light pushes them'], a:1, e:'Collisions with invisible air molecules: Brownian motion.'},
+   {id:'A3', t:'mcq', q:'A bicycle tyre gets hot in the sun. What happens to the air pressure inside?', o:['Increases','Decreases','Stays the same','Becomes zero'], a:0, e:'Faster particles hit the walls harder and more often.'},
+   {id:'A4', t:'mcq', q:'On a heating curve, the temperature stays constant while…', o:['the substance changes state','the heater is off','the particles move faster','the substance cools'], a:0, e:'Energy goes into breaking bonds, not raising the temperature.'},
+   {id:'A5', t:'mcq', q:'Which change makes a puddle evaporate faster?', o:['Making it deeper and narrower','A cold, still day','A warm, windy day','Covering it'], a:2, e:'Higher temperature and moving air both speed up evaporation.'},
+   {id:'A6', t:'mcq', q:'Why are saucepan handles often made of plastic or wood?', o:['They are good conductors','They are poor conductors (insulators)','They reflect infrared','They are cheap'], a:1, e:'Insulators keep the handle cool.'},
+   {id:'A7', t:'mcq', q:'Why does a fridge have its freezer compartment at the top?', o:['Cold air sinks and sets up a convection current through the fridge','Cold air rises','To make conduction faster','Radiation works best at the top'], a:0, e:'Cold, dense air sinks from the top and cools everything below.'},
+   {id:'A8', t:'mcq', q:'Which surface would cool a cup of hot water fastest?', o:['Shiny silver','Shiny white','Matte black','Polished steel'], a:2, e:'Matte black is the best emitter.'}
+ ]},
+ { s:'B', title:'B. Key words and processes', ins:'Type the missing words, or put the steps in order. 1 mark each (every part must be right).', items:[
+   {id:'B1', t:'blanks', q:'Complete the description of convection.', parts:['When a fluid is heated it ',' and becomes less ',', so it rises.'], ans:[['expands','expand'],['dense','denser']], show:'When a fluid is heated it expands and becomes less dense, so it rises.'},
+   {id:'B2', t:'blanks', q:'Complete the explanation of evaporation.', parts:['The ','-moving particles escape from the ',' of the liquid.'], ans:[['fastest','fast','faster','most energetic'],['surface','top']], show:'The fastest-moving particles escape from the surface of the liquid.'},
+   {id:'B3', t:'order', q:'Put the stages of a convection current in a pan of water in order (1 = first).', items:['The hot water rises','Cooler, denser water sinks to replace it','Water at the bottom is heated by the flame','The heated water expands and becomes less dense'], correct:[3,4,1,2]},
+   {id:'B4', t:'order', q:'Put the stages of heating ice from −10 °C to steam in order (1 = first).', items:['Water boils at 100 °C','Ice warms to 0 °C','Water warms from 0 °C to 100 °C','Ice melts at 0 °C','Steam heats above 100 °C'], correct:[4,1,3,2,5]},
+   {id:'B5', t:'match', q:'Match each change of state to its name.', left:['Solid → liquid','Liquid → gas at the boiling point','Gas → liquid','Liquid → solid','Liquid → gas below the boiling point'], right:['melting','boiling','condensing','solidifying (freezing)','evaporation'], correct:[0,1,2,3,4]},
+   {id:'B6', t:'match', q:'Match each feature of a vacuum flask to the transfer it mainly reduces.', left:['Vacuum between the walls','Silvered surfaces','Plastic stopper','Insulating supports'], right:['conduction and convection','radiation','convection and evaporation from the top','conduction to the outer case'], correct:[0,1,2,3]}
+ ]},
+ { s:'C', title:'C. Reading graphs and data', ins:'Type a number only. Answers within 2% are accepted. 1 mark each.', items:[
+   {id:'C1', t:'num', q:'Use the Lesson 7 heating curve for ice. At what temperature does the ice melt?', ans:0, unit:'°C', w:'The first flat section is at <b>0 °C</b>.'},
+   {id:'C2', t:'num', q:'Use the same graph. For how many minutes does the water boil (flat section D)?', ans:11, unit:'min', w:'D runs from 14 min to 25 min: <b>11 minutes</b>.'},
+   {id:'C3', t:'num', q:'Use the Lesson 7 cooling curve. At what temperature does the stearic acid solidify?', ans:70, unit:'°C', w:'The flat section is at <b>70 °C</b>.'},
+   {id:'C4', t:'num', q:'Use the cooling curve. For how many minutes does it stay at its freezing point?', ans:6, unit:'min', w:'From 4 min to 10 min: <b>6 minutes</b>.'},
+   {id:'C5', t:'num', q:'A sealed syringe holds 6 cm³ of air. The plunger is pushed to the 2 cm³ mark. By what factor has the volume been reduced? (Type the number of times smaller.)', ans:3, unit:'times', w:'6 ÷ 2 = <b>3</b> times smaller (so the particles hit the walls more often and the pressure goes up).'},
+   {id:'C6', t:'num', q:'A bridge section is 50 m long and expands by 1.2 mm for every 1 °C rise in temperature. How many mm does it expand when the temperature rises from 20 °C to 45 °C?', ans:30, unit:'mm', w:'Rise = 25 °C; 25 × 1.2 = <b>30 mm</b>. The expansion joint must allow for this.'}
+ ]},
+ { s:'D', title:'D. Short answers', ins:'Type one word or term. Spelling must be close to the textbook’s. 1 mark each.', items:[
+   {id:'D1', t:'word', q:'The random movement of smoke or pollen particles caused by collisions with fluid molecules.', acc:['brownian motion','brownian','brownian movement'], show:'Brownian motion'},
+   {id:'D2', t:'word', q:'The spreading of particles from one place to another, like a smell across a room.', acc:['diffusion','diffuse','diffusing'], show:'diffusion'},
+   {id:'D3', t:'word', q:'A strip of two metals that bends when heated.', acc:['bimetallic strip','bimetallic','bi-metallic strip','bimetal strip'], show:'bimetallic strip'},
+   {id:'D4', t:'word', q:'Thermal energy transfer through a solid without the material moving.', acc:['conduction','thermal conduction'], show:'conduction'},
+   {id:'D5', t:'word', q:'The particles in metals that make them good thermal conductors (two words).', acc:['free electrons','delocalised electrons','delocalized electrons','mobile electrons','electrons'], show:'free (delocalised) electrons'},
+   {id:'D6', t:'word', q:'The type of radiation given out by all warm objects.', acc:['infrared','infra-red','infrared radiation','ir'], show:'infrared'},
+   {id:'D7', t:'word', q:'The effect by which gases such as carbon dioxide keep the Earth warm.', acc:['greenhouse effect','the greenhouse effect','greenhouse'], show:'the greenhouse effect'}
+ ]},
+ { s:'E', title:'E. Explain in one or two sentences', ins:'Write your answer, then click “Show model answer” and mark yourself honestly. 1 mark each.', items:[
+   {id:'E1', t:'explain', q:'Explain why you feel cold when you get out of a swimming pool, even on a warm day.', model:'Water on your skin evaporates; the fastest, most energetic particles escape, so the average energy of the water left on your skin falls and it cools you down.', pts:['water evaporates from the skin','most energetic particles leave, so the rest is cooler']},
+   {id:'E2', t:'explain', q:'Explain why a steel spoon in hot dal soon feels hot at the handle, but a wooden spoon does not.', model:'Steel is a metal with free electrons, so it conducts thermal energy quickly along the handle; wood is a poor conductor (an insulator).', pts:['steel/metal is a good conductor (free electrons)','wood is an insulator']},
+   {id:'E3', t:'explain', q:'Explain why a kettle with its heating element at the top would not work well.', model:'Hot water rises, so water heated at the top would stay at the top; no convection current would carry heat down, so the water below would stay cold.', pts:['heated water rises/stays at top','no convection current to heat the water below']},
+   {id:'E4', t:'explain', q:'Explain why expansion joints are needed on long bridges.', model:'On hot days the bridge sections expand; without gaps to allow for this, the sections would push against each other and the bridge could buckle or crack.', pts:['the bridge expands when hot (contracts when cold)','gaps stop it buckling or cracking']}
+ ]}
+];
+var FIN_ITEMS = []; FINAL.forEach(function(sec){ sec.items.forEach(function(it){ it.sec=sec.s; FIN_ITEMS.push(it); }); });
+
+/* =========================================================
+   SUMMARY
+   ========================================================= */
+var SUMMARY = {
+ intro:'Everything to remember from the chapter on one page. This chapter has no equations to learn, but lots of explanations: cover each line, say it aloud, then check.',
+ formulas:[],
+ groups:[
+  {h:'🧊 States and particles', items:[
+   {t:'Solid: fixed shape and volume; particles close, regular, vibrating in place.', r:[1,2]},
+   {t:'Liquid: fixed volume, takes the container’s shape; particles close, random, moving past each other.', r:[1,2]},
+   {t:'Gas: fills its container, can be squashed; particles far apart, fast, random.', r:[1,2]},
+   {t:'Attractive forces between particles are strong when close, almost zero in gases.', r:[2]},
+   {t:'Higher temperature → particles have more kinetic energy → move faster.', r:[2]},
+   {t:'Brownian motion: smoke particles jiggle randomly because invisible air molecules hit them. Evidence for the particle model.', r:[3]}
+  ]},
+  {h:'🎈 Gas pressure', items:[
+   {t:'Pressure is caused by gas particles hitting the walls of the container.', r:[4]},
+   {t:'Heat a gas (same volume): faster particles, more frequent and harder hits → pressure ↑.', r:[4]},
+   {t:'Squash a gas (same temperature): more frequent hits → pressure ↑.', r:[4]}
+  ]},
+  {h:'🌡️ Expansion and changes of state', items:[
+   {t:'Solids, liquids and gases expand when heated (gases most, solids least) and contract when cooled.', r:[5,6]},
+   {t:'Uses: rivets, loosening lids, thermometers, bimetallic strips in thermostats. Problems: bridges, railway lines, roads (so use expansion joints, rollers).', r:[5,6]},
+   {t:'Hot fluid: same mass, bigger volume → less dense → rises.', r:[6,10]},
+   {t:'During melting or boiling the temperature stays constant: energy breaks bonds. Water: melts at 0 °C, boils at 100 °C (at sea-level pressure).', r:[7]},
+   {t:'Evaporation: fastest particles escape from the surface, at any temperature, so the liquid cools. Faster when warmer, with a larger surface area, or with a breeze.', r:[8]}
+  ]},
+  {h:'🔥 Thermal energy transfer', items:[
+   {t:'Thermal energy flows from hotter to colder places.', r:[9]},
+   {t:'Conduction: through solids, material doesn’t move. Metals best (free electrons); non-metals by vibrating atoms; air is a very poor conductor.', r:[9]},
+   {t:'Convection: in fluids, the fluid itself moves; warm rises, cool sinks.', r:[10]},
+   {t:'Radiation: infrared electromagnetic waves; needs no medium; the only way across a vacuum.', r:[11]},
+   {t:'Matte black: best absorber and emitter. Shiny or white: best reflector, poorest absorber and emitter.', r:[11]},
+   {t:'Hotter than surroundings → emits more than it absorbs → cools. Same rate → constant temperature.', r:[11]},
+   {t:'Vacuum flask: vacuum (conduction, convection), silvering (radiation), stopper (convection, evaporation).', r:[12]}
+  ]}
+ ],
+ words:[
+  {w:'Kinetic particle model', d:'The idea that all matter is made of tiny particles that are always moving.', r:[2]},
+  {w:'Melting / solidifying', d:'Solid → liquid / liquid → solid.', r:[1]},
+  {w:'Boiling / condensing', d:'Liquid → gas at the boiling point / gas → liquid.', r:[1,7]},
+  {w:'Evaporation', d:'Liquid → gas below the boiling point, from the surface only.', r:[8]},
+  {w:'Brownian motion', d:'The random movement of small visible particles caused by collisions with fluid molecules.', r:[3]},
+  {w:'Diffusion', d:'Particles spreading out and mixing because they move randomly.', r:[2]},
+  {w:'Pressure (of a gas)', d:'The force on each unit area of the walls caused by particles hitting them.', r:[4]},
+  {w:'Thermal expansion', d:'An increase in size when a substance is heated.', r:[5]},
+  {w:'Bimetallic strip', d:'Two metals bonded together that bend when heated because they expand by different amounts.', r:[5]},
+  {w:'Melting point / boiling point', d:'The temperature at which a substance melts / boils.', r:[7]},
+  {w:'Conduction', d:'Thermal energy transfer through a material without the material moving.', r:[9]},
+  {w:'Thermal insulator', d:'A material that is a poor conductor of thermal energy.', r:[9]},
+  {w:'Free (delocalised) electrons', d:'Electrons that can move through a metal, carrying energy and electric current.', r:[9]},
+  {w:'Convection current', d:'A circulating flow of fluid that carries energy from warmer to cooler places.', r:[10]},
+  {w:'Fluid', d:'A liquid or a gas: anything that can flow.', r:[10]},
+  {w:'Infrared radiation', d:'Electromagnetic waves given out by warm objects; can travel through a vacuum.', r:[11]},
+  {w:'Greenhouse effect', d:'Greenhouse gases absorb infrared from the Earth and warm the atmosphere.', r:[12]}
+ ]
+};
+function pageStart(){
+  return '<span class="tag">Chapter P3 · pages 582–610</span><h1>How to use this page</h1>'+
+  '<p>Welcome! This page teaches you the whole <b>Thermal physics</b> chapter in <b>12 short lessons</b>. It covers the particle model, gas pressure, thermal expansion, changes of state, evaporation, and conduction, convection and radiation. Work through the tabs from left to right.</p>'+
+  '<h2>In each lesson</h2><ol><li><b>Read</b> the explanation. Key words are in <b>bold</b>.</li><li>Go through each <b>worked example</b> slowly, with a pencil. Try to cover the answer and do it yourself first.</li><li>Do the <b>quick quiz</b> at the bottom. When you get one wrong, <b>read the explanation</b>. That’s where the learning happens!</li></ol>'+
+  '<h2>The boxes you’ll see</h2>'+
+  '<div class="box real"><span class="bh">🌍 In real life</span>Where the idea shows up in everyday life.</div>'+
+  '<div class="box key"><span class="bh">🔑 Key box</span>Definitions, equations (with units) and rules to learn word for word.</div>'+
+  '<div class="box worked"><span class="bh">✏️ Worked example</span>A problem solved step by step.</div>'+
+  '<div class="box tip"><span class="bh">💡 Tip</span>How to dodge the most common mistake, or a good way to learn.</div>'+
+  '<div class="box book"><span class="bh">📖 Look in your book</span>Which figures in your textbook to look at for each lesson, with their page numbers.</div>'+
+  '<details class="deep"><summary>📘 Deeper notes</summary><p>Click to open. Extra detail and the “why” behind the rules, for when you want to go further.</p></details>'+
+  '<h2>The tabs at the end</h2><ul><li><b>Try at home</b>: one safe experiment for each lesson, using cheap, easy-to-find things, with a shopping list and safety rules.</li><li><b>Summary</b>: every key fact and key word on one page.</li><li><b>Practice Qs</b>: answer the book’s end-of-chapter questions on paper first, then reveal a worked answer.</li><li><b>Checklist</b>: rate how confident you feel about each skill.</li><li><b>Final review</b>: a '+FIN_ITEMS.length+'-mark quiz on the whole chapter, all new questions.</li><li><b>Review my mistakes</b>: every lesson-quiz question you got wrong, ready to try again.</li></ul>'+
+  '<p>Your answers are saved in this browser, so you can stop and come back later.</p>'+
+  tip('<p>This chapter is mostly about <b>explaining</b>, not calculating. Nearly every answer comes back to <b>what the particles are doing</b>: how close they are, how fast they move, and what they hit.</p>')+
+  key('Must-remember ideas (full list in the Summary tab)', '<ul><li><b>Solid</b>: close, regular, vibrate. <b>Liquid</b>: close, random, slide past. <b>Gas</b>: far apart, fast, random.</li><li>Hotter = particles move <b>faster</b>.</li><li>Gas pressure = particles <b>hitting the walls</b>. Hotter or squashed → pressure ↑.</li><li>Heated things <b>expand</b>; hot fluids are <b>less dense</b> and rise.</li><li>Temperature stays <b>constant</b> during melting and boiling.</li><li>Evaporation: fastest particles escape, so the liquid <b>cools</b>.</li><li><b>Conduction</b> (solids; metals best, free electrons), <b>convection</b> (fluids move), <b>radiation</b> (infrared; crosses a vacuum).</li><li><b>Matte black</b>: best absorber and emitter. <b>Shiny</b>: best reflector.</li></ul>')+
+  '<div style="margin-top:18px"><button class="btn red" id="resetAll">Reset all answers</button> <span class="hint" id="resetMsg"></span></div>';
+}
+function pageIntro(){
+  return '<span class="tag">Introduction</span><h1>What is thermal physics, and why should I care?</h1>'+
+  real('<p>Why does a matka keep water cool? Why do flyovers have metal “teeth” across the road? Why is a steel flask so good at keeping chai hot, and why does the freezer sit at the top of a fridge? Thermal physics answers all of these with one simple picture: everything is made of tiny particles that never stop moving.</p>')+
+  '<h2>The words</h2>'+
+  '<ul><li><b>Thermal</b> comes from the Greek <i>thermos</i> = hot (as in a Thermos flask).</li><li><b>Kinetic</b> comes from the Greek <i>kinesis</i> = movement.</li><li><b>Convection</b> comes from the Latin <i>convehere</i> = to carry together: the fluid carries the energy.</li><li><b>Conduction</b> comes from the Latin <i>conducere</i> = to lead: energy is led through the material.</li><li><b>Infrared</b> means “below red”: radiation just beyond the red end of visible light.</li></ul>'+
+  key('The big question this chapter answers','<p class="center"><b>How does the movement of particles explain the states of matter, and how does thermal energy move from place to place?</b></p>')+
+  '<h2>Roadmap</h2>'+
+  '<div class="road"><div class="st"><b>Lessons 1–3</b>States of matter and the particle model</div><div class="ar">→</div><div class="st"><b>Lesson 4</b>Gas pressure</div><div class="ar">→</div><div class="st"><b>Lessons 5–8</b>Expansion, changes of state, evaporation</div><div class="ar">→</div><div class="st"><b>Lessons 9–12</b>Conduction, convection, radiation and their uses</div></div>'+
+  '<h2>Where it’s used in real life</h2>'+
+  '<div class="tablewrap"><table><tr><th>Area</th><th>Example</th><th>Lesson</th></tr>'+
+  '<tr><td>🚗 Travel</td><td>Tyre pressure rises on a hot highway</td><td>'+L(4,'Lesson 4')+'</td></tr>'+
+  '<tr><td>🌉 Roads</td><td>Expansion joints on flyovers and bridges</td><td>'+L(5,'Lesson 5')+'</td></tr>'+
+  '<tr><td>🏔️ Mountains</td><td>Water boils below 100 °C at high altitude</td><td>'+L(7,'Lesson 7')+'</td></tr>'+
+  '<tr><td>🏺 Home</td><td>A clay matka cools water by evaporation</td><td>'+L(8,'Lesson 8')+'</td></tr>'+
+  '<tr><td>🍲 Kitchen</td><td>Wooden spoon for hot dal; kettle element at the bottom</td><td>'+L(9,'Lesson 9')+' '+L(10,'Lesson 10')+'</td></tr>'+
+  '<tr><td>☀️ Summer</td><td>White rooftops and light cotton clothes stay cooler</td><td>'+L(11,'Lesson 11')+'</td></tr>'+
+  '<tr><td>🧃 School bag</td><td>A vacuum flask blocks conduction, convection and radiation</td><td>'+L(12,'Lesson 12')+'</td></tr></table></div>'+
+  '<h2>Three memory hooks</h2>'+
+  '<ol><li><b>“Hot particles hurry.”</b> Higher temperature always means faster particles.</li><li><b>“Heat, expand, less dense, rise.”</b> The chain behind hot-air balloons and convection.</li><li><b>“Space needs radiation.”</b> If energy crosses a vacuum, it must be radiation.</li></ol>'+
+  tip('<p>Keep a page of <b>particle sketches</b>: solid, liquid, gas, a gas being heated, a gas being squashed, evaporation. Most answers in this chapter are one of these pictures put into words.</p>')+
+  deep('<p><b>The big ideas the chapter rests on</b></p><ul><li><b>Particles</b>: arrangement, separation and motion explain the three states.</li><li><b>Energy and temperature</b>: more energy means faster particles, until a change of state.</li><li><b>Density</b>: expansion lowers density, which drives convection.</li><li><b>Three transfers</b>: conduction, convection and radiation, and how to block each one.</li></ul>')+
+  quizHTML(INTRO_QUIZ,'Quick quiz');
+}
+
+
+function bookBox(n){
+  var b=BOOK[n]; if(!b||!b.length) return '';
+  return '<div class="box book"><span class="bh">📖 Look in your book</span><p>Open your textbook next to this lesson and look at:</p><ul>'+b.map(function(x){ return x[0] ? '<li><b>Figure '+x[0]+'</b> (page '+x[1]+'): '+x[2]+'</li>' : '<li><b>Pages '+x[1]+'</b>: '+x[2]+'</li>'; }).join('')+'</ul></div>';
+}
+
+/* =========================================================
+   PAGES / NAV
+   ========================================================= */
+/* ===== Past paper questions for this chapter ===== */
+function pagePastPapers(){
+  var L=(typeof PPQ!=='undefined'&&PPQ)?PPQ:[];
+  var h='<span class="tag">Past papers</span><h1>Past paper questions on this chapter</h1>';
+  if(!L.length) return h+'<p>None of the past papers added so far have questions on this chapter. More exam series will appear here as they are added.</p>';
+  h+='<p>These are real Cambridge 0653 questions on this chapter. Open the question paper named (e.g. <i>0653_s26_qp_41.pdf</i> for May/June 2026, <i>0653_m26_qp_42.pdf</i> for February/March 2026), find the question, try it on paper, then tap it here to see the answer. Tip: <b>right-click</b> a blue “📄 Open … question paper” link and choose <b>“Open link in split view”</b> to dock the paper beside this page in Chrome.</p>'+
+    '<div class="box tip"><span class="bh">💡 Tip</span>The full papers, a grade calculator and flashcards are on the past-paper pages: <a href="0653_m26_Past_papers_mark_and_learn.html" target="_blank" rel="noopener">February/March 2026</a> and <a href="0653_s26_Past_papers_mark_and_learn.html" target="_blank" rel="noopener">May/June 2026</a>.</div>';
+  var groups={}, order=[], last='';
+  L.forEach(function(x){ var g=x.ser+' · Paper '+x.ref.split('/')[1][0]+(x.k==='mcq'?' (multiple choice)':''); if(!groups[g]){groups[g]=[];order.push(g);} groups[g].push(x); });
+  order.forEach(function(g){
+    h+='<h2>'+g+'</h2>';
+    var codes={}; groups[g].forEach(function(x){ codes[x.qp]=x.ref.split(' ')[0]; });
+    h+='<p>'+Object.keys(codes).map(function(u){ return '<a href="https://docs.google.com/viewer?url='+encodeURIComponent(u)+'" target="_blank" rel="noopener" style="display:inline-block;margin:2px 6px 2px 0;padding:6px 12px;border-radius:10px;background:#e3f2fd;color:#0d47a1;font-weight:700;text-decoration:none">📄 Open '+codes[u]+' question paper</a>'; }).join('')+'</p>';
+    groups[g].forEach(function(x){
+      h+='<details class="ppq" style="border:1px solid #dfe6e1;border-radius:12px;padding:10px 12px;margin:8px 0;background:#fff"><summary style="cursor:pointer"><b>'+x.ref+'</b> · '+x.t+(x.m?' <span class="hint">['+x.m+' mark'+(x.m>1?'s':'')+']</span>':'')+'</summary>'+
+        '<div style="margin-top:8px;background:#e8f4ec;border-radius:10px;padding:8px 12px">'+x.a+'</div>'+(x.x?'<details style="margin-top:8px;border:1px solid #c5cae9;border-radius:10px;padding:8px 12px;background:#f5f6ff"><summary style="cursor:pointer;font-weight:700;color:#283593">📘 Why? (explanation)</summary><div style="margin-top:6px">'+x.x+'</div></details>':'')+(x.tip?'<div class="box tip" style="margin-top:8px"><span class="bh">💡 Tip</span>'+x.tip+'</div>':'')+'</details>';
+    });
+  });
+  return h+'<p class="hint">'+L.length+' question'+(L.length>1?'s':'')+' so far. Answers are summarised in plain words from Cambridge’s published mark schemes.</p>';
+}
+function ppqOpen(ev,a){ try{ var sw=screen.availWidth||1200, sh=screen.availHeight||800, w=Math.floor(sw/2); var win=window.open(a.href,'qp','popup=yes,left='+(sw-w)+',top=0,width='+w+',height='+sh); if(win){ ev.preventDefault(); try{win.focus();}catch(e){} } }catch(e){} }
+
+var PPQ=[{"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_21.pdf", "ref": "0653/21 Q31", "k": "mcq", "t": "Thermal expansion", "a": "Answer <b>B<\/b>. Cooling makes X <b>contract<\/b> so it slips in. Cooling both tubes would shrink both by the same amount, so it still wouldn’t fit."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_21.pdf", "ref": "0653/21 Q32", "k": "mcq", "t": "Thermal energy transfer", "a": "Answer <b>B<\/b>. Hot air rising from the drink is <b>convection<\/b>; the lid traps it (and stops evaporation)."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_22.pdf", "ref": "0653/22 Q32", "k": "mcq", "t": "Gas pressure", "a": "Answer <b>B<\/b>. Cooling makes the particles move <b>more slowly<\/b>, so they hit the walls less often and less hard: the pressure <b>falls<\/b>."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_22.pdf", "ref": "0653/22 Q33", "k": "mcq", "t": "Evaporation and cooling", "a": "Answer <b>B<\/b>. The <b>more energetic<\/b> molecules escape, so the average energy of those left goes down: the water (and the milk) <b>cools<\/b>. Common in Indian homes: a wet cloth round a clay pot (matka)."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_22.pdf", "ref": "0653/22 Q34", "k": "mcq", "t": "Convection", "a": "Answer <b>D<\/b>. Put the cooler at the <b>top<\/b>: cold water is denser, so it sinks and warmer water rises to take its place, setting up a <b>convection<\/b> current."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_23.pdf", "ref": "0653/23 Q31", "k": "mcq", "t": "Convection", "a": "Answer <b>D<\/b>. Hot air is less dense, so it rises: <b>convection<\/b>."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_23.pdf", "ref": "0653/23 Q32", "k": "mcq", "t": "Thermal radiation", "a": "Answer <b>A<\/b>. <b>Dull black<\/b> surfaces are the best emitters (and absorbers); shiny white/silver are the worst."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_41.pdf", "ref": "0653/41 Q8(a)", "k": "w", "t": "Gas pressure and sound: Gas heated in a sealed container", "m": 3, "a": "Pressure <b>increases<\/b> ✔; particles gain kinetic energy / move faster ✔; they hit the walls <b>more often and harder<\/b> ✔", "tip": "The volume is fixed, so don’t say the particles spread out.", "x": "Heating gives the particles more kinetic energy, so they move faster. In a fixed volume they hit the walls more often and with more force, so the pressure rises."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_42.pdf", "ref": "0653/42 Q8(b)", "k": "w", "t": "Waves, expansion and conduction: Why solids expand less than gases", "m": 2, "a": "Particles in a solid are <b>closer together<\/b> ✔ and the <b>forces between them are stronger<\/b> ✔", "tip": "", "x": "In a solid the particles are close together and held by strong forces, so heating can only make them vibrate a little more. Gas particles are far apart with almost no forces, so they spread out much more."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_42.pdf", "ref": "0653/42 Q8(c)", "k": "w", "t": "Waves, expansion and conduction: Conduction in a metal", "m": 3, "a": "<b>Vibrations<\/b> passed from particle to neighbouring particle (lattice) ✔; metals have <b>free (delocalised) electrons<\/b> ✔ which carry energy from hot to cold by moving through the metal and colliding ✔", "tip": "", "x": "Two mechanisms: hot particles vibrate more and pass the vibration to their neighbours (in all solids), and free electrons in metals move quickly through the metal, carrying energy to cooler parts. The free electrons make metals much better conductors."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_43.pdf", "ref": "0653/43 Q9(a)", "k": "w", "t": "Electric kettle: Energy from element to water (particles)", "m": 2, "a": "Particles in the hot element <b>vibrate more<\/b> (gain kinetic energy) ✔; <b>collisions<\/b> pass the energy on to water particles ✔", "tip": "", "x": "The element’s particles vibrate faster as it heats up. They collide with the water particles touching it and pass on kinetic energy: conduction. Convection then spreads the heat through the water."}, {"ser": "February/March 2026", "url": "0653_m26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_m26_qp_22.pdf", "ref": "0653/22 Q31", "k": "mcq", "t": "Thermal expansion", "a": "Answer <b>A<\/b>. Everything expands, including the hole: the whole sheet gets bigger like a photo enlargement, so <b>both increase<\/b>."}, {"ser": "February/March 2026", "url": "0653_m26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_m26_qp_22.pdf", "ref": "0653/22 Q32", "k": "mcq", "t": "Conduction", "a": "Answer <b>C<\/b>. Metals conduct by <b>free (delocalised) electrons and atomic vibrations<\/b>. Wood (an insulator) has no free electrons, only molecular vibrations."}, {"ser": "February/March 2026", "url": "0653_m26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_m26_qp_42.pdf", "ref": "0653/42 Q7(c)", "k": "w", "t": "Stars and planets: Convection in a gas", "m": 2, "a": "Hot gas is <b>less dense<\/b> ✔, so it <b>rises<\/b> (cooler, denser gas sinks) ✔", "tip": "", "x": "When gas is heated, its particles move faster and spread out, so the same mass takes up more volume: its density falls. Less dense gas floats upwards and cooler, denser gas sinks to replace it, making a convection current."}];
+var PAGES = [{id:'start',label:'Start'},{id:'intro',label:'Intro'}];
+LESSONS.forEach(function(l,i){ PAGES.push({id:'lesson-'+(i+1), label:String(i+1)}); });
+PAGES.push({id:'home',label:'Try at home'},{id:'summary',label:'Summary'},{id:'practice',label:'Practice Qs'},{id:'checklist',label:'Checklist'},{id:'final',label:'Final review'},{id:'mistakes',label:'Review my mistakes'},{id:'pastpapers',label:'📝 Past paper Qs'});
+var cur = 'start';
+
+function renderTabs(){
+  var h=''; PAGES.forEach(function(p){
+    var done=false;
+    if(p.id.indexOf('lesson-')===0){ var n=+p.id.split('-')[1]; done = LESSONS[n-1].quiz.every(function(q){return S.q[q.id]!==undefined;}); }
+    if(p.id==='intro') done = INTRO_QUIZ.every(function(q){return S.q[q.id]!==undefined;});
+    h+='<button data-p="'+p.id+'" class="'+(p.id===cur?'on ':'')+(done?'done':'')+'" title="'+(p.id.indexOf('lesson-')===0?'Lesson '+p.label+': '+esc(LESSONS[+p.label-1].title):esc(p.label))+'">'+esc(p.label)+'</button>';
+  });
+  var t=document.getElementById('tabs'); t.innerHTML=h;
+  t.querySelectorAll('button').forEach(function(b){ b.onclick=function(){ go(b.getAttribute('data-p')); }; });
+  var on=t.querySelector('.on'); if(on && on.scrollIntoView){ try{ on.scrollIntoView({block:'nearest',inline:'center'}); }catch(e){} }
+}
+function go(id){ if(location.hash!=='#'+id){ location.hash=id; } else { show(id); } }
+function show(id){
+  if(!PAGES.some(function(p){return p.id===id;})) id='start';
+  cur=id; renderTabs();
+  var m=document.getElementById('main');
+  var html;
+  if(id==='start') html=pageStart();
+  else if(id==='intro') html=pageIntro();
+  else if(id.indexOf('lesson-')===0) html=pageLesson(+id.split('-')[1]);
+  else if(id==='home') html=pageHome();
+  else if(id==='summary') html=pageSummary();
+  else if(id==='practice') html=pagePractice();
+  else if(id==='checklist') html=pageChecklist();
+  else if(id==='final') html=pageFinal();
+  else if(id==='pastpapers') html=pagePastPapers();
+  else html=pageMistakes();
+  m.innerHTML='<div class="card">'+html+prevNext(id)+'</div>';
+  wire(id);
+  window.scrollTo(0,0);
+  if(id==='home' && pendingExp){ var t=document.getElementById('exp-'+pendingExp); pendingExp=0; if(t){ try{ t.scrollIntoView({block:'start',behavior:'instant'}); }catch(e){} } }
+  updateProgress();
+}
+var pendingExp=0;
+function prevNext(id){
+  var i=PAGES.findIndex(function(p){return p.id===id;});
+  var pv=PAGES[i-1], nx=PAGES[i+1];
+  function lab(p){ return p.id.indexOf('lesson-')===0 ? 'Lesson '+p.label : p.label; }
+  return '<div class="pn">'+(pv?'<button class="btn ghost" data-go="'+pv.id+'">← '+esc(lab(pv))+'</button>':'<span></span>')+(nx?'<button class="btn" data-go="'+nx.id+'">'+esc(lab(nx))+' →</button>':'<span></span>')+'</div>';
+}
+window.addEventListener('hashchange',function(){ show(location.hash.replace('#','')||'start'); });
+
+/* =========================================================
+   PROGRESS
+   ========================================================= */
+function updateProgress(){
+  var total=QB_ORDER.length+FIN_ITEMS.length, ans=0, ok=0;
+  QB_ORDER.forEach(function(id){ if(S.q[id]!==undefined){ ans++; if(S.q[id]===QB[id].a) ok++; } });
+  FIN_ITEMS.forEach(function(it){ var r=S.f[it.id]; if(r&&r.done){ ans++; if(r.ok) ok++; } });
+  document.getElementById('pAns').style.width=(ans/total*100)+'%';
+  document.getElementById('pOk').style.width=(ok/total*100)+'%';
+  document.getElementById('pLbl').textContent=ans+' of '+total+' questions answered · '+ok+' correct';
+}
+
+/* =========================================================
+   QUIZ RENDERING (lesson + intro)
+   ========================================================= */
+function quizHTML(items, title){
+  var h='<div class="quiz"><h2>🧠 '+(title||'Quick quiz')+'</h2><p class="hint">Click an answer. Read the explanation, especially when you get one wrong.</p>';
+  items.forEach(function(it,i){ h+='<div class="q" id="q-'+it.id+'">'+qInner(it,i)+'</div>'; });
+  h+='<div id="sc-'+items[0].id.split('-')[0]+'"></div></div>';
+  return h;
+}
+function qInner(it,i){
+  var ch=S.q[it.id], answered = ch!==undefined;
+  var h='<div class="qt">'+(i+1)+'. '+tx(it.q)+'</div><div class="opts">';
+  it.o.forEach(function(o,j){
+    var cls='opt'; if(answered){ if(j===it.a) cls+=' right'; else if(j===ch) cls+=' wrong'; }
+    h+='<button class="'+cls+'" data-q="'+it.id+'" data-o="'+j+'"'+(answered?' disabled':'')+'>'+String.fromCharCode(65+j)+'. '+tx(o)+'</button>';
+  });
+  h+='</div>';
+  if(answered){ var r=ch===it.a; h+='<div class="ex '+(r?'ok':'no')+'"><b>'+(r?'✅ Correct!':'❌ Not quite.')+'</b> '+tx(it.e)+'</div>'; }
+  return h;
+}
+function scoreHTML(items){
+  var done=items.filter(function(q){return S.q[q.id]!==undefined;}).length;
+  if(done<items.length) return '';
+  var ok=items.filter(function(q){return S.q[q.id]===q.a;}).length, n=items.length, miss=n-ok, msg;
+  if(miss===0) msg='🌟 Perfect! You got all '+n+'.';
+  else if(ok/n>=0.6) msg='👍 Good, '+ok+' out of '+n+'. Check the '+(miss===1?'one':'ones')+' you missed.';
+  else msg='🔁 '+ok+' out of '+n+'. Re-read the lesson, then try the questions again in “Review my mistakes”.';
+  return '<div class="score">'+msg+'</div>';
+}
+function wireQuiz(items){
+  var box=document.getElementById('sc-'+items[0].id.split('-')[0]);
+  function refreshScore(){ if(box) box.innerHTML=scoreHTML(items); }
+  items.forEach(function(it,i){
+    var el=document.getElementById('q-'+it.id);
+    el.querySelectorAll('.opt').forEach(function(b){ b.onclick=function(){
+      if(S.q[it.id]!==undefined) return;
+      var j=+b.getAttribute('data-o'); S.q[it.id]=j;
+      if(j!==it.a) S.mist[it.id]=1;
+      save(); el.innerHTML=qInner(it,i); refreshScore(); updateProgress(); renderTabs();
+    };});
+  });
+  refreshScore();
+}
+
+/* =========================================================
+   PAGES
+   ========================================================= */
+/* pageStart() and pageIntro() come from the chapter file */
+function pageLesson(n){
+  var l=LESSONS[n-1];
+  var ex=HOME.filter(function(x){return x.l===n;})[0];
+  var hb=ex?'<div class="box home"><span class="bh">🏠 Try it at home</span><p><b>'+esc(ex.t)+'</b> ('+esc(ex.time)+'). '+(S.h[n]?'✅ You have done this one. ':'')+'<a class="lk" href="#home" data-exp="'+n+'">See the experiment →</a></p></div>':'';
+  return '<span class="tag">Lesson '+n+' of '+LESSONS.length+' · '+l.code+'</span><h1>'+esc(l.title)+'</h1>'+l.html+bookBox(n)+hb+quizHTML(l.quiz,'Quick quiz');
+}
+function pageHome(){
+  var done=HOME.filter(function(x){return S.h[x.l];}).length;
+  var h='<span class="tag">Hands-on</span><h1>Try at home: experiments for every lesson</h1>'+
+  '<p>Seeing physics happen with your own hands makes it stick. Each experiment matches one lesson and uses cheap things that are easy to find. Read the lesson first, <b>predict</b> what will happen, then try it.</p>'+
+  '<div class="score">🏠 Done '+done+' of '+HOME.length+' experiments</div>'+
+  '<div class="box warn"><span class="bh">⚠️ Safety first: read before you start</span>'+HOME_SAFETY+'</div>'+
+  '<h2>🛒 Shopping list</h2><p class="hint">Everything is low-cost and easy to find. The same few items are used again and again.</p>'+
+  '<div class="tablewrap"><table><tr><th>Item</th><th>Used in</th><th>Where to get it</th></tr>'+SHOP.map(function(s){return '<tr><td>'+s.i+'</td><td>'+s.w+'</td><td>'+s.s+'</td></tr>';}).join('')+'</table></div>'+
+  tip('<p>Keep a small notebook: for each experiment write your <b>prediction</b>, what you <b>saw</b>, and one sentence using the lesson’s key words. Photos or a short video help too.</p>');
+  HOME.forEach(function(x){
+    h+='<div class="exp" id="exp-'+x.l+'"><span class="tag">Lesson '+x.l+' · '+esc(x.time)+'</span> '+L(x.l,'Lesson '+x.l)+
+    '<h2>'+esc(x.t)+'</h2>'+
+    '<h3>🧰 What you need</h3><ul>'+x.need.map(function(n){return '<li>'+n+'</li>';}).join('')+'</ul>'+
+    '<h3>👣 Steps</h3><ol>'+x.steps.map(function(n){return '<li>'+n+'</li>';}).join('')+'</ol>'+
+    '<div class="box real"><span class="bh">👀 What you should see</span><p>'+x.see+'</p></div>'+
+    '<div class="box key"><span class="bh">🔑 The idea behind it</span><p>'+x.idea+'</p></div>'+
+    '<p class="safe"><b>⚠️ Safety:</b> '+x.safe+'</p>'+
+    '<button class="btn small '+(S.h[x.l]?'':'ghost')+'" data-hd="'+x.l+'">'+(S.h[x.l]?'✅ Done it (tap to undo)':'Mark as done ✓')+'</button></div>';
+  });
+  return h;
+}
+function revLinks(r){ return r.map(function(n){ return L(n,'Revise this: lesson '+n); }).join(' &nbsp; '); }
+function sumLinks(r){ return (r||[]).map(function(n){ return L(n,'L'+n); }).join(' '); }
+function pageSummary(){
+  var h='<span class="tag">Whole chapter</span><h1>Summary: formulas and things to remember</h1><p>'+SUMMARY.intro+'</p>';
+  if(SUMMARY.formulas.length){
+    h+='<h2>🧮 Equations</h2><div class="sumtools"><button class="btn small ghost" id="sumHide">Hide the equations</button><span class="hint" id="sumHint"></span></div>';
+    h+='<div class="tablewrap"><table class="sumf" id="sumF"><tr><th>Quantity</th><th>Equation</th><th>Symbols and units</th><th>Lesson</th></tr>';
+    SUMMARY.formulas.forEach(function(f){ h+='<tr><td>'+f.n+'</td><td class="sq">'+f.eq+(f.re?'<span class="re">'+f.re+'</span>':'')+'</td><td>'+f.u+'</td><td>'+sumLinks(f.r)+'</td></tr>'; });
+    h+='</table></div>';
+  }
+  SUMMARY.groups.forEach(function(g){
+    h+='<div class="box key sumg"><span class="bh">'+g.h+'</span><ul>'+g.items.map(function(it){ return '<li>'+it.t+' '+sumLinks(it.r)+'</li>'; }).join('')+'</ul></div>';
+  });
+  if(SUMMARY.words.length){
+    h+='<h2>📖 Key words</h2><div class="tablewrap"><table><tr><th>Word</th><th>Meaning</th><th>Lesson</th></tr>';
+    SUMMARY.words.forEach(function(w){ h+='<tr><td><b>'+w.w+'</b></td><td>'+w.d+'</td><td>'+sumLinks(w.r)+'</td></tr>'; });
+    h+='</table></div>';
+  }
+  h+=tip('<p>Cover-recall-check: click <b>Hide the equations</b>, say each equation and its units aloud, then click it to check. Then cover the rules boxes with your hand and act out each hand rule. Do this before the Final review.</p>');
+  return h;
+}
+function pagePractice(){
+  var h='<span class="tag">Practice questions</span><h1>Worked answers to the book’s questions</h1>'+
+  '<p><b>Answer each question in your book on paper first.</b> The 📖 tag shows the page it is on. Then click <b>Show answer</b> and compare. If you missed something, follow the “Revise this” link.</p>'+
+  tip('<p>The number in square brackets, like <b>[2]</b>, tells you how many marks a question is worth. That’s roughly how many separate points you need to make. A [4] question needs four clear facts, not one long sentence.</p>');
+  if(PQ_IN.length){ h+='<h2>Questions inside the chapter</h2>'; PQ_IN.forEach(function(p,i){ h+=pqHTML(p,'in'+i); }); }
+  h+='<h2>Practice questions at the end of the chapter (pages '+CH.pq+')</h2>';
+  PQ_END.forEach(function(p,i){ h+=pqHTML(p,'end'+i); });
+  return h;
+}
+function pqHTML(p,k){
+  var qn=parseInt(String(p.n).replace(/^Q/,''),10), pg=PQ_PAGE[qn];
+  return '<div class="pq" id="pq-'+k+'"><div class="pl">'+esc(p.n)+': '+esc(p.l)+(p.m?' <span class="muted">['+p.m+']</span>':'')+(pg?' <span class="pgtag">📖 book p. '+pg+'</span>':'')+'</div><div style="margin-top:6px"><button class="btn small ghost" data-pq="'+k+'">Show answer</button></div><div class="ans">'+(p.f||'')+p.a+'<p style="margin-top:8px">'+revLinks(p.r)+'</p></div></div>';
+}
+function pageChecklist(){
+  var h='<span class="tag">Self-evaluation</span><h1>Checklist: how confident am I?</h1><p>Be honest. For each skill, pick a button. Anything not yet <b>Confident</b> shows a link to the lesson to revise.</p><div id="ckSum" class="score"></div>';
+  CHECK.forEach(function(c,i){ h+='<div class="ck" id="ck-'+i+'">'+ckInner(c,i)+'</div>'; });
+  return h;
+}
+function ckInner(c,i){
+  var v=S.c[i];
+  var h='<div>'+esc(c.t)+' <span class="hint">('+c.r.map(function(n){return 'Lesson '+n;}).join(', ')+')</span></div><div class="cb">'+
+  '<button class="c0'+(v===0?' on':'')+'" data-ck="'+i+'" data-v="0">Needs more work</button>'+
+  '<button class="c1'+(v===1?' on':'')+'" data-ck="'+i+'" data-v="1">Almost there</button>'+
+  '<button class="c2'+(v===2?' on':'')+'" data-ck="'+i+'" data-v="2">Confident</button></div>';
+  if(v!==2) h+='<div class="rv">'+c.r.map(function(n){ return L(n,'Revise lesson '+n); }).join(' &nbsp; ')+'</div>';
+  return h;
+}
+function ckSummary(){ var n=CHECK.filter(function(c,i){return S.c[i]===2;}).length; return '✅ Confident in '+n+' of '+CHECK.length+' skills'+(n===CHECK.length?'. Brilliant! Try the Final review.':''); }
+
+/* ---------- Final review ---------- */
+function tx(s){ return (typeof RAWQ!=='undefined'&&RAWQ)?String(s):esc(s); }
+function norm(s){ return String(s||'').toLowerCase().replace(/[₀-₉]/g,function(d){return String('₀₁₂₃₄₅₆₇₈₉'.indexOf(d));}).replace(/[.,!;:]+$/,'').replace(/\s+/g,' ').trim(); }
+function numParse(s){ var t=String(s||'').replace(/,/g,'').replace(/\s/g,'').replace(/[^0-9.\-]/g,''); if(t===''||t==='-'||t==='.') return NaN; return parseFloat(t); }
+function pageFinal(){
+  var h='<span class="tag">Whole chapter</span><h1>Final review</h1><p>'+FIN_ITEMS.length+' marks, all new questions. Take your time and use what you learned in the lessons.</p><div class="fscore" id="fScore"></div>';
+  FINAL.forEach(function(sec){
+    h+='<div class="sec"><h2>'+tx(sec.title)+'</h2><p>'+tx(sec.ins)+'</p></div>';
+    if(sec.s==='C' && typeof GRAPHS_C!=='undefined') h+=GRAPHS_C;
+    sec.items.forEach(function(it,i){ h+='<div class="fq" id="f-'+it.id+'">'+fInner(it)+'</div>'; });
+  });
+  h+='<div id="fDone"></div>';
+  return h;
+}
+function fInner(it){
+  var r=S.f[it.id]||{}, done=!!r.done, dis=done?' disabled':'';
+  var h='<span class="mk">[1]</span><div class="qt">'+it.id+'. '+tx(it.q)+'</div>';
+  if(it.t==='mcq'){
+    h+='<div class="opts">'; it.o.forEach(function(o,j){ var c='opt'; if(done){ if(j===it.a)c+=' right'; else if(j===r.v)c+=' wrong'; } h+='<button class="'+c+'" data-fo="'+j+'"'+dis+'>'+String.fromCharCode(65+j)+'. '+tx(o)+'</button>'; }); h+='</div>';
+    if(done) h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ Correct.':'❌ Not this time.')+'</b> '+tx(it.e)+'</div>';
+  } else if(it.t==='blanks'){
+    var v=r.v||[]; h+='<div class="eqline">';
+    it.parts.forEach(function(p,j){ h+='<span>'+tx(p)+'</span>'; if(j<it.ans.length) h+='<input type="text" style="width:'+(it.w||(it.id==='B2'?70:130))+'px" data-bl="'+j+'" value="'+esc(v[j]||'')+'"'+dis+' aria-label="blank '+(j+1)+'">'; });
+    h+='</div>';
+    if(!done) h+='<div class="row"><button class="btn small" data-chk="1">Check</button></div>';
+    else h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ Correct.':'❌ Not quite.')+'</b> '+(r.ok?'':'Correct answer: <b>'+tx(it.show)+'</b>')+'</div>';
+  } else if(it.t==='order'){
+    var vv=r.v||[];
+    it.items.forEach(function(s,j){
+      h+='<div class="row"><select data-or="'+j+'"'+dis+' aria-label="position"><option value="">–</option>';
+      for(var k=1;k<=it.items.length;k++) h+='<option'+(String(vv[j])===String(k)?' selected':'')+'>'+k+'</option>';
+      h+='</select><span>'+tx(s)+'</span>'+(done&&!r.ok?' <span class="ok-t">→ '+it.correct[j]+'</span>':'')+'</div>';
+    });
+    if(!done) h+='<div class="row"><button class="btn small" data-chk="1">Check</button></div>';
+    else h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ All in the right order.':'❌ Not quite.')+'</b> '+(r.ok?'':'The correct position is shown in green after each step.')+'</div>';
+  } else if(it.t==='match'){
+    var mv=r.v||[];
+    it.left.forEach(function(s,j){
+      h+='<div class="row"><b style="min-width:150px">'+tx(s)+'</b><select data-mt="'+j+'"'+dis+'><option value="">choose…</option>';
+      var order=it.right.map(function(x,k){return k;}); order.sort(function(a,b){ return it.right[a].localeCompare(it.right[b]); });
+      order.forEach(function(k){ h+='<option value="'+k+'"'+(String(mv[j])===String(k)?' selected':'')+'>'+tx(it.right[k])+'</option>'; });
+      h+='</select>'+(done&&!r.ok&&String(mv[j])!==String(it.correct[j])?' <span class="ok-t">→ '+tx(it.right[it.correct[j]])+'</span>':'')+'</div>';
+    });
+    if(!done) h+='<div class="row"><button class="btn small" data-chk="1">Check</button></div>';
+    else h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ All matched.':'❌ Not quite.')+'</b> '+(r.ok?'':'Correct matches are shown in green.')+'</div>';
+  } else if(it.t==='num'){
+    h+='<div class="row"><input type="text" inputmode="decimal" data-num="1" value="'+esc(r.v||'')+'"'+dis+' aria-label="answer"> <span class="muted">'+esc(it.unit)+'</span>'+(!done?' <button class="btn small" data-chk="1">Check</button>':'')+'</div>';
+    if(done) h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ Correct.':'❌ Not quite. The answer is '+it.ans+'.')+'</b> Working: '+it.w+'</div>';
+  } else if(it.t==='word'){
+    h+='<div class="row"><input type="text" class="wide" data-wd="1" value="'+esc(r.v||'')+'"'+dis+' aria-label="answer">'+(!done?' <button class="btn small" data-chk="1">Check</button>':'')+'</div>';
+    if(done) h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ Correct.':'❌ Not quite.')+'</b> Answer: <b>'+tx(it.show)+'</b></div>';
+  } else if(it.t==='explain'){
+    h+='<textarea data-tx="1"'+(r.shown?' disabled':'')+' aria-label="your answer">'+esc(r.v||'')+'</textarea>';
+    if(!r.shown) h+='<div class="row"><button class="btn small" data-show="1">Show model answer</button></div>';
+    else {
+      h+='<div class="res mod"><b>Model answer:</b> '+tx(it.model)+'<br><b>Key points needed for the mark:</b><ul>'+it.pts.map(function(p){return '<li>'+tx(p)+'</li>';}).join('')+'</ul>';
+      if(!done) h+='Did your answer include these points? <button class="btn small" data-self="1">✓ Yes, 1 mark</button> <button class="btn small red" data-self="0">✗ Not yet</button>';
+      else h+=(r.ok?'<span class="ok-t">✓ You gave yourself the mark.</span>':'<span class="no-t">✗ No mark this time. Compare your answer with the key points.</span>');
+      h+='</div>';
+    }
+  }
+  return h;
+}
+function finalScoreText(){
+  var ans=0, ok=0; FIN_ITEMS.forEach(function(it){ var r=S.f[it.id]; if(r&&r.done){ans++; if(r.ok)ok++;} });
+  return {ans:ans, ok:ok, txt:'Score: '+ok+' / '+FIN_ITEMS.length+' · answered '+ans+' of '+FIN_ITEMS.length};
+}
+function finalDoneHTML(){
+  var f=finalScoreText(); if(f.ans<FIN_ITEMS.length) return '';
+  var h='<div class="score" style="background:var(--leaf-l)"><div class="center big">🎉</div><p class="center">You finished the Final review with <b>'+f.ok+' out of '+FIN_ITEMS.length+'</b>.</p><table><tr><th>Section</th><th>Marks</th></tr>';
+  FINAL.forEach(function(sec){ var o=sec.items.filter(function(it){return S.f[it.id]&&S.f[it.id].ok;}).length; h+='<tr><td>'+esc(sec.title)+'</td><td>'+o+' / '+sec.items.length+'</td></tr>'; });
+  var pc=f.ok/FIN_ITEMS.length, msg = pc>=0.85?'Outstanding! You really know this chapter.':pc>=0.65?'Great work! Look back at the sections where you dropped marks.':pc>=0.4?'Good effort. Revisit the lessons linked to the questions you missed, then try again.':'Keep going: work back through the lessons and quizzes, then come back and try again. You will improve.';
+  h+='</table><p class="center"><b>'+msg+'</b></p><p class="center"><button class="btn" id="fRestart">Start the final review again</button></p></div>';
+  return h;
+}
+function checkFinal(it, el){
+  var r=S.f[it.id]||{};
+  if(it.t==='blanks'){
+    var v=[].map.call(el.querySelectorAll('[data-bl]'),function(x){return x.value;});
+    if(v.some(function(x){return !x.trim();})) return flash(el,'Fill in every box first.');
+    r.v=v; r.ok=it.ans.every(function(acc,j){ return acc.indexOf(norm(v[j]))>=0; });
+  } else if(it.t==='order'){
+    var o=[].map.call(el.querySelectorAll('[data-or]'),function(x){return x.value;});
+    if(o.some(function(x){return !x;})) return flash(el,'Give every step a number first.');
+    r.v=o; r.ok=o.every(function(x,j){ return +x===it.correct[j]; });
+  } else if(it.t==='match'){
+    var m=[].map.call(el.querySelectorAll('[data-mt]'),function(x){return x.value;});
+    if(m.some(function(x){return x==='';})) return flash(el,'Choose a match for every row first.');
+    r.v=m; r.ok=m.every(function(x,j){ return +x===it.correct[j]; });
+  } else if(it.t==='num'){
+    var s=el.querySelector('[data-num]').value, n=numParse(s);
+    if(isNaN(n)) return flash(el,'Type a number.');
+    r.v=s; r.ok = it.ans===0 ? n===0 : Math.abs(n-it.ans) <= Math.abs(it.ans)*0.02 + 1e-9;
+  } else if(it.t==='word'){
+    var w=el.querySelector('[data-wd]').value; if(!w.trim()) return flash(el,'Type an answer first.');
+    r.v=w;
+    if(it.ion){ var nI=String(w).replace(/\s+/g,'').replace(/\((aq|l|s|g)\)/gi,'').replace(/→|=+>|=/g,'->').replace(/[−–]/g,'-').replace(/⁺/g,'+').replace(/⁻/g,'-').replace(/₂/g,'2'); r.ok=it.acc.indexOf(nI)>=0; }
+    else if(it.cs||it.contains){ var nC=String(w).replace(/\s+/g,'').replace(/[₀-₉]/g,function(c){return '0123456789'[c.charCodeAt(0)-8320];}); r.ok = it.contains ? nC.toLowerCase().indexOf(it.acc[0])>=0 : it.acc.some(function(a){ return it.cs ? nC===a : nC.toLowerCase()===a.toLowerCase(); }); }
+    else r.ok = it.acc.indexOf(norm(w))>=0;
+  }
+  r.done=true; S.f[it.id]=r; save(); el.innerHTML=fInner(it); wireF(it); finalRefresh();
+}
+function flash(el,msg){ var d=el.querySelector('.res.no.tmp'); if(!d){ d=document.createElement('div'); d.className='res no tmp'; el.appendChild(d);} d.textContent=msg; }
+function finalRefresh(){
+  var s=document.getElementById('fScore'); if(s){ s.textContent=finalScoreText().txt; var hd=document.querySelector('header'); if(hd) s.style.top=(hd.offsetHeight+6)+'px'; }
+  var d=document.getElementById('fDone'); if(d){ d.innerHTML=finalDoneHTML(); var b=document.getElementById('fRestart'); if(b) b.onclick=function(){ S.f={}; save(); show('final'); }; }
+  updateProgress();
+}
+function wireF(it){
+  var el=document.getElementById('f-'+it.id);
+  el.querySelectorAll('[data-fo]').forEach(function(b){ b.onclick=function(){ if(S.f[it.id]&&S.f[it.id].done) return; var j=+b.getAttribute('data-fo'); S.f[it.id]={v:j, ok:j===it.a, done:true}; save(); el.innerHTML=fInner(it); wireF(it); finalRefresh(); }; });
+  var c=el.querySelector('[data-chk]'); if(c) c.onclick=function(){ checkFinal(it,el); };
+  el.querySelectorAll('input[type=text]').forEach(function(inp){ inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ var b=el.querySelector('[data-chk]'); if(b) b.click(); } }); });
+  var sh=el.querySelector('[data-show]'); if(sh) sh.onclick=function(){ var r=S.f[it.id]||{}; r.v=el.querySelector('[data-tx]').value; r.shown=true; S.f[it.id]=r; save(); el.innerHTML=fInner(it); wireF(it); };
+  el.querySelectorAll('[data-self]').forEach(function(b){ b.onclick=function(){ var r=S.f[it.id]||{}; r.ok=b.getAttribute('data-self')==='1'; r.done=true; S.f[it.id]=r; save(); el.innerHTML=fInner(it); wireF(it); finalRefresh(); }; });
+  var tx=el.querySelector('[data-tx]'); if(tx && !tx.disabled) tx.addEventListener('input',function(){ var r=S.f[it.id]||{}; r.v=tx.value; S.f[it.id]=r; save(); });
+}
+
+/* ---------- Mistakes ---------- */
+function pageMistakes(){
+  var ids=QB_ORDER.filter(function(id){return S.mist[id];});
+  var h='<span class="tag">Review</span><h1>Review my mistakes</h1>';
+  if(!ids.length){
+    var any=Object.keys(S.q).length;
+    return h+'<div class="score center"><div class="big">🌟</div>'+(any?'No mistakes to review. Every question you got wrong has been cleared. Well done!':'Nothing here yet. Questions you get wrong in the lesson quizzes will appear here so you can try them again.')+'</div>';
+  }
+  h+='<p>Here are the lesson-quiz questions you got wrong. Try each one again. A correct answer clears it from the list.</p><div id="mList">';
+  ids.forEach(function(id){ h+='<div class="q" id="m-'+id+'">'+mInner(QB[id])+'</div>'; });
+  return h+'</div>';
+}
+function mInner(it, picked){
+  var where = it.lesson===0 ? 'Intro' : 'Lesson '+it.lesson;
+  var h='<div class="hint">'+where+' · '+(it.lesson?L(it.lesson,'Revise lesson '+it.lesson):'<a class="lk" href="#intro">Revise the intro →</a>')+'</div><div class="qt">'+tx(it.q)+'</div><div class="opts">';
+  it.o.forEach(function(o,j){ var c='opt'; if(picked!==undefined){ if(j===picked) c+= (j===it.a?' right':' wrong'); } h+='<button class="'+c+'" data-m="'+j+'"'+(picked!==undefined?' disabled':'')+'>'+String.fromCharCode(65+j)+'. '+tx(o)+'</button>'; });
+  h+='</div>';
+  if(picked!==undefined){
+    if(picked===it.a) h+='<div class="ex ok"><b>✅ Cleared!</b> '+tx(it.e)+'</div>';
+    else h+='<div class="ex no"><b>❌ Not yet.</b> Have another look at the lesson, then try again.</div><div style="margin-top:8px"><button class="btn small" data-again="1">Try again</button></div>';
+  }
+  return h;
+}
+function wireMistakes(){
+  QB_ORDER.filter(function(id){return S.mist[id];}).forEach(function(id){
+    var it=QB[id], el=document.getElementById('m-'+id);
+    function bind(){
+      el.querySelectorAll('[data-m]').forEach(function(b){ b.onclick=function(){
+        var j=+b.getAttribute('data-m');
+        if(j===it.a){ delete S.mist[id]; save(); }
+        el.innerHTML=mInner(it,j); bind();
+      };});
+      var a=el.querySelector('[data-again]'); if(a) a.onclick=function(){ el.innerHTML=mInner(it); bind(); };
+    }
+    bind();
+  });
+}
+
+/* =========================================================
+   WIRING
+   ========================================================= */
+function wire(id){
+  document.querySelectorAll('[data-exp]').forEach(function(a){ a.addEventListener('click',function(){ pendingExp=+a.getAttribute('data-exp'); if(cur==='home'){ var t=document.getElementById('exp-'+pendingExp); pendingExp=0; if(t) t.scrollIntoView({behavior:'instant'}); } }); });
+  if(id==='home') document.querySelectorAll('[data-hd]').forEach(function(b){ b.onclick=function(){ var n=+b.getAttribute('data-hd'); if(S.h[n]) delete S.h[n]; else S.h[n]=1; save(); var y=window.scrollY; show('home'); window.scrollTo(0,y); }; });
+  document.querySelectorAll('[data-go]').forEach(function(b){ b.onclick=function(){ go(b.getAttribute('data-go')); }; });
+  if(id==='start'){
+    var b=document.getElementById('resetAll'), armed=false;
+    b.onclick=function(){
+      if(!armed){ armed=true; b.textContent='Tap again to confirm reset'; document.getElementById('resetMsg').textContent='This clears every quiz answer, checklist rating, final review answer and Try at home tick.'; return; }
+      S={q:{},mist:{},c:{},f:{},h:{}}; save(); armed=false; b.textContent='Reset all answers'; document.getElementById('resetMsg').textContent='✔ All answers cleared.'; updateProgress(); renderTabs();
+    };
+  }
+  if(id==='intro') wireQuiz(INTRO_QUIZ);
+  if(id.indexOf('lesson-')===0) wireQuiz(LESSONS[+id.split('-')[1]-1].quiz);
+  if(typeof CH.wire==='function') CH.wire(id);
+  if(id==='summary'){
+    var sb=document.getElementById('sumHide'), tb=document.getElementById('sumF');
+    if(sb&&tb){
+      sb.onclick=function(){ var on=tb.classList.toggle('hideq'); tb.querySelectorAll('.sq').forEach(function(c){ c.classList.remove('show'); }); sb.textContent=on?'Show all equations':'Hide the equations'; document.getElementById('sumHint').textContent=on?'Click an equation to reveal it.':''; };
+      tb.querySelectorAll('.sq').forEach(function(c){ c.onclick=function(){ if(tb.classList.contains('hideq')) c.classList.toggle('show'); }; });
+    }
+  }
+  if(id==='practice') document.querySelectorAll('[data-pq]').forEach(function(b){ b.onclick=function(){ var p=document.getElementById('pq-'+b.getAttribute('data-pq')); var o=p.classList.toggle('open'); b.textContent=o?'Hide answer':'Show answer'; }; });
+  if(id==='checklist'){
+    document.getElementById('ckSum').textContent=ckSummary();
+    function bindCk(){ document.querySelectorAll('[data-ck]').forEach(function(b){ b.onclick=function(){ var i=+b.getAttribute('data-ck'); S.c[i]=+b.getAttribute('data-v'); save(); document.getElementById('ck-'+i).innerHTML=ckInner(CHECK[i],i); document.getElementById('ckSum').textContent=ckSummary(); bindCk(); }; }); }
+    bindCk();
+  }
+  if(id==='final'){ FIN_ITEMS.forEach(wireF); finalRefresh(); }
+  if(id==='mistakes') wireMistakes();
+}
+
+show((location.hash||'#start').replace('#',''));
+</script>
+</body>
+</html>

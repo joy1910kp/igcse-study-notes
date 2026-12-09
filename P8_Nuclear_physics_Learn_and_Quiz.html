@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>/* GitHub Pages: downloads without Claude */
+if(typeof window.claude==='undefined'){window.claude={use:function(n){return Promise.resolve(n==='downloads'?{save:function(o){return new Promise(function(res){var u=URL.createObjectURL(o.data instanceof Blob?o.data:new Blob([o.data]));var a=document.createElement('a');a.href=u;a.download=o.filename||'file';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},4000);res();});}}:null);}};}
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P8 Nuclear physics · Learn &amp; Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{
+  --leaf:#2f8f4e; --leaf-d:#1f6b38; --leaf-l:#e6f4ea; --sun:#f5b301; --sun-l:#fff6d9;
+  --sky:#2a7ab8; --sky-l:#e5f1fa; --rose:#c94a4a; --rose-l:#fbe9e9; --amber:#d48a00; --amber-l:#fff1d6;
+  --ink:#1d2a22; --muted:#5d6b62; --line:#d8e2db; --bg:#f6faf7; --card:#fff; --purple:#6b4fa0; --purple-l:#f0ebf8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Nunito,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:17px;line-height:1.6}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.top{max-width:960px;margin:0 auto;padding:10px 14px 6px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:18px;color:var(--leaf-d);white-space:nowrap}
+.brand span{color:var(--sun)}
+.prog{flex:1;min-width:200px}
+.prog .bar{height:10px;background:#e9efe9;border-radius:99px;overflow:hidden;position:relative}
+.prog .fill{position:absolute;left:0;top:0;bottom:0;background:#9fd3ae;border-radius:99px;transition:width .3s}
+.prog .fill2{position:absolute;left:0;top:0;bottom:0;background:var(--leaf);border-radius:99px;transition:width .3s}
+.prog .lbl{font-size:13px;color:var(--muted);margin-top:2px}
+nav.tabs{max-width:960px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:4px 14px 10px;scrollbar-width:thin}
+nav.tabs button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:14px;font-weight:700;padding:6px 12px;border-radius:99px;cursor:pointer}
+nav.tabs button:hover{border-color:var(--leaf)}
+nav.tabs button.on{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+nav.tabs button.done{box-shadow:inset 0 -3px 0 #9fd3ae}
+main{max-width:860px;margin:0 auto;padding:18px 14px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px;box-shadow:0 2px 10px rgba(0,0,0,.03)}
+.tag{display:inline-block;background:var(--leaf-l);color:var(--leaf-d);font-weight:800;font-size:13px;padding:3px 10px;border-radius:99px;letter-spacing:.2px}
+h1{font-size:28px;line-height:1.25;margin:8px 0 14px}
+h2{font-size:21px;margin:26px 0 8px;color:var(--leaf-d)}
+h3{font-size:18px;margin:18px 0 6px}
+p{margin:8px 0}
+ul,ol{margin:6px 0 10px;padding-left:24px}
+li{margin:3px 0}
+.box{border-radius:14px;padding:12px 16px;margin:14px 0;border:1px solid}
+.box > :first-child{margin-top:0}.box > :last-child{margin-bottom:0}
+.box .bh{font-weight:800;display:block;margin-bottom:4px}
+.real{background:var(--sky-l);border-color:#bcd9ef}
+.real .bh{color:var(--sky)}
+.key{background:var(--sun-l);border-color:#f1d77d}
+.key .bh{color:#8a6400}
+.tip{background:var(--leaf-l);border-color:#b9dfc4}
+.tip .bh{color:var(--leaf-d)}
+.worked{background:var(--purple-l);border-color:#d5c9ea}
+.worked .bh{color:var(--purple)}
+.eq{font-size:18px;text-align:center;padding:8px 4px;font-weight:700;line-height:1.3}
+.arrow{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 6px;font-size:12px;font-weight:600;color:var(--muted);line-height:1.1}
+.arrow b{font-size:22px;color:var(--ink);line-height:.9}
+details.deep{border:1px dashed #9db8a6;border-radius:14px;padding:10px 16px;margin:16px 0;background:#fbfdfb}
+details.deep summary{cursor:pointer;font-weight:800;color:var(--leaf-d)}
+details.deep[open] summary{margin-bottom:6px}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15.5px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef5f0}
+.tablewrap{overflow-x:auto}
+.quiz{margin-top:26px;border-top:2px solid var(--line);padding-top:8px}
+.q{margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fcfdfc}
+.q .qt{font-weight:700;margin-bottom:8px}
+.opts{display:grid;gap:7px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:16px;background:#fff;border:2px solid var(--line);border-radius:11px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+.opt:hover:not([disabled]){border-color:var(--leaf)}
+.opt[disabled]{cursor:default}
+.opt.right{background:#e3f5e8;border-color:var(--leaf);font-weight:700}
+.opt.wrong{background:var(--rose-l);border-color:var(--rose)}
+.ex{margin-top:9px;padding:9px 12px;border-radius:10px;font-size:15.5px}
+.ex.ok{background:#e3f5e8}.ex.no{background:var(--rose-l)}
+.score{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--sun-l);font-weight:800;font-size:17px}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
+.btn{font:inherit;font-weight:800;font-size:15px;border:none;border-radius:11px;padding:10px 16px;cursor:pointer;background:var(--leaf);color:#fff}
+.btn:hover{background:var(--leaf-d)}
+.btn.ghost{background:#fff;color:var(--leaf-d);border:2px solid var(--leaf)}
+.btn.small{padding:6px 11px;font-size:14px}
+.btn.red{background:var(--rose)}
+.btn[disabled]{opacity:.5;cursor:default}
+a.lk,button.lk{color:var(--sky);font-weight:700;text-decoration:none;cursor:pointer;background:none;border:none;font:inherit;font-weight:700;padding:0}
+a.lk:hover,button.lk:hover{text-decoration:underline}
+.road{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:12px 0}
+.road .st{flex:1 1 120px;background:var(--leaf-l);border:1px solid #b9dfc4;border-radius:12px;padding:8px 10px;font-size:14.5px}
+.road .st b{display:block;color:var(--leaf-d);font-size:13px}
+.road .ar{align-self:center;font-size:22px;color:var(--leaf);font-weight:800}
+.leafdia{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:12px 0;font-size:14.5px}
+.leafdia div{padding:6px 12px;display:flex;justify-content:space-between;gap:10px}
+.leafdia div span:last-child{color:#33463a;text-align:right}
+.l-cut{background:#fff9d9}.l-ue{background:#eef3ff}.l-pal{background:#c9ebcf;min-height:70px;align-items:center}
+.l-spo{background:#e3f6e6;min-height:70px;align-items:center;background-image:radial-gradient(circle,#fff 18%,transparent 19%);background-size:28px 28px}
+.l-vb{background:#f7e2cf}.l-le{background:#eef3ff}
+.pq{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:#fcfdfc}
+.pq .pl{font-weight:700}
+.pq .ans{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:#f2f8f3;border-left:4px solid var(--leaf)}
+.pq.open .ans{display:block}
+.ck{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;background:#fff}
+.ck .cb{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ck .cb button{font:inherit;font-size:13.5px;font-weight:700;border-radius:9px;padding:6px 9px;cursor:pointer;border:2px solid}
+.c0{border-color:var(--rose)!important;color:var(--rose);background:#fff}.c0.on{background:var(--rose);color:#fff}
+.c1{border-color:var(--amber)!important;color:var(--amber);background:#fff}.c1.on{background:var(--amber);color:#fff}
+.c2{border-color:var(--leaf)!important;color:var(--leaf);background:#fff}.c2.on{background:var(--leaf);color:#fff}
+.ck .rv{grid-column:1/-1;font-size:14.5px}
+@media (max-width:620px){.ck{grid-template-columns:1fr}.ck .cb{justify-content:flex-start}h1{font-size:24px}.card{padding:16px 14px}}
+.sec{margin:26px 0 8px;padding:10px 14px;border-radius:12px;background:var(--leaf-l)}
+.sec h2{margin:0}
+.sec p{margin:4px 0 0;font-size:15px;color:var(--muted)}
+.fq{margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.fq .qt{font-weight:700;margin-bottom:8px}
+.fq input[type=text],.fq textarea,.fq select{font:inherit;font-size:16px;border:2px solid var(--line);border-radius:9px;padding:6px 9px;background:#fff;color:var(--ink)}
+.fq input[type=text]{width:160px}
+.fq input.wide{width:260px;max-width:100%}
+.fq textarea{width:100%;min-height:70px}
+.fq select{max-width:100%}
+.fq .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.fq .res{margin-top:9px;padding:9px 12px;border-radius:10px;font-size:15.5px}
+.fq .res.ok{background:#e3f5e8}.fq .res.no{background:var(--rose-l)}.fq .res.mod{background:var(--sun-l)}
+.mk{float:right;font-size:13px;font-weight:800;color:var(--muted)}
+.fscore{position:sticky;top:96px;z-index:5;background:var(--sun-l);border:1px solid #f1d77d;border-radius:12px;padding:8px 14px;font-weight:800;margin-bottom:10px}
+.ok-t{color:var(--leaf-d);font-weight:800}.no-t{color:var(--rose);font-weight:800}
+.eqline{font-size:17px;font-weight:700;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.muted{color:var(--muted)}
+.center{text-align:center}
+.big{font-size:40px}
+.hint{font-size:14px;color:var(--muted)}
+.sumf td:nth-child(2){font-weight:700}
+.sumf .re{display:block;font-weight:600;color:var(--muted);font-size:14.5px;margin-top:2px}
+.sumf.hideq .sq{filter:blur(6px);cursor:pointer;user-select:none}
+.sumf.hideq .sq.show{filter:none}
+.sumg ul{margin:4px 0 0}.sumg li{margin:5px 0}
+.sumg .lk{font-size:13.5px;white-space:nowrap}
+.sumtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 4px}
+.home{background:#fff3e8;border-color:#f3cfa8}.home .bh{color:#a85a12}
+.warn{background:var(--rose-l);border-color:#efc2c2}.warn .bh{color:var(--rose)}
+.exp{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:18px 0;background:#fcfdfc;scroll-margin-top:110px}
+.exp h2{margin-top:10px}.exp h3{font-size:16.5px;color:var(--leaf-d)}
+.safe{background:#fff8ef;border-left:4px solid var(--amber);padding:8px 12px;border-radius:8px;font-size:15.5px}
+.book{background:#f3effa;border-color:#d5c9ea}.book .bh{color:var(--purple)}.book ul{margin-bottom:0}
+.pgtag{display:inline-block;font-size:12.5px;font-weight:700;color:var(--purple);background:#f3effa;border-radius:99px;padding:1px 8px;margin-left:4px}
+.figrow{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:10px 0}.figrow figure{flex:1 1 220px;margin:0;text-align:center;max-width:340px}.figrow figcaption{font-size:14px;font-weight:700;color:var(--muted);margin-top:-4px}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.15}
+.frac span:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+.frac span:last-child{padding:0 4px}
+@media (max-width:620px){.brand{white-space:normal;font-size:16px}}
+.stgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:12px 0}.stc{border:2px solid var(--c);border-radius:12px;padding:10px 12px;background:#fff}.stc b{display:block;color:var(--c);font-size:15px}.stc span{font-size:14px;color:#444}.sti{font-size:26px}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand">☢️ P8 Nuclear physics <span>·</span> Learn &amp; Quiz</div>
+    <div class="prog">
+      <div class="bar"><div class="fill" id="pAns"></div><div class="fill2" id="pOk"></div></div>
+      <div class="lbl" id="pLbl">0 answered · 0 correct</div>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+</header>
+<main id="main"></main>
+<footer style="max-width:860px;margin:0 auto;padding:0 14px 40px;font-size:13px;line-height:1.5;color:#5d6b62;text-align:center">Personal study notes written to accompany the Cambridge IGCSE™ Combined and Co-ordinated Sciences coursebook. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment. Explanations, quizzes and diagrams are original; textbook figures and questions are referred to by number, not reproduced. Use alongside your own copy of the textbook.</footer>
+
+<script>
+/* =========================================================
+   Storage (safe)
+   ========================================================= */
+var KEY = 'p8-nuclear-v1';
+var S = {q:{}, mist:{}, c:{}, f:{}, h:{}};
+function load(){ try{ var t = localStorage.getItem(KEY); if(t){ var o = JSON.parse(t); S.q=o.q||{}; S.mist=o.mist||{}; S.c=o.c||{}; S.f=o.f||{}; S.h=o.h||{}; } }catch(e){} }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+load();
+
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+/* Helpers for content */
+function real(t){ return '<div class="box real"><span class="bh">🌍 In real life</span>'+t+'</div>'; }
+function key(h,t){ return '<div class="box key"><span class="bh">🔑 '+h+'</span>'+t+'</div>'; }
+function tip(t){ return '<div class="box tip"><span class="bh">💡 Tip</span>'+t+'</div>'; }
+function worked(h,t){ return '<div class="box worked"><span class="bh">✏️ Worked example: '+h+'</span>'+t+'</div>'; }
+function deep(t){ return '<details class="deep"><summary>📘 Deeper notes</summary>'+t+'</details>'; }
+function L(n,txt){ return '<a class="lk" href="#lesson-'+n+'">'+(txt||('lesson '+n))+' →</a>'; }
+
+/* =========================================================
+   LESSONS
+   ========================================================= */
+/* Physics helpers */
+function fm(word, sym){ return '<div class="eq">'+word+(sym?'<br><span style="font-weight:600;color:var(--muted)">'+sym+'</span>':'')+'</div>'; }
+function units(t){ return '<p class="center hint" style="margin-top:0">'+t+'</p>'; }
+
+/* ---- shared drawing helpers ---- */
+var SVGF = 'font-family="Nunito,Arial,sans-serif"';
+function arrowHead(x,y,ang,col,sz){ sz=sz||8; var a=ang*Math.PI/180, c=Math.cos(a), s=Math.sin(a);
+  function P(px,py){ return (x+px*c-py*s).toFixed(1)+','+(y+px*s+py*c).toFixed(1); }
+  return '<polygon points="'+P(sz,0)+' '+P(-sz*0.7,-sz*0.7)+' '+P(-sz*0.7,sz*0.7)+'" fill="'+col+'"/>'; }
+function svgO(w,h,max,label){ return '<svg viewBox="0 0 '+w+' '+h+'" width="100%" style="max-width:'+max+'px;display:block;margin:10px auto" role="img" aria-label="'+label+'"><g '+SVGF+' font-size="13" fill="#333">'; }
+var SVGC='</g></svg>';
+function Tx(x,y,t,o){ o=o||{}; return '<text x="'+x+'" y="'+y+'"'+(o.a?' text-anchor="'+o.a+'"':'')+(o.w?' font-weight="'+o.w+'"':'')+(o.f?' fill="'+o.f+'"':'')+(o.s?' font-size="'+o.s+'"':'')+'>'+t+'</text>'; }
+function arw(x1,y1,x2,y2,col,w,dash){ w=w||2.4; var a=Math.atan2(y2-y1,x2-x1), sz=w*3.2, d=a*180/Math.PI;
+  var ex=x2-Math.cos(a)*sz*0.9, ey=y2-Math.sin(a)*sz*0.9;
+  return '<line x1="'+x1+'" y1="'+y1+'" x2="'+ex.toFixed(1)+'" y2="'+ey.toFixed(1)+'" stroke="'+col+'" stroke-width="'+w+'"'+(dash?' stroke-dasharray="5 4"':'')+'/>'+arrowHead(x2-Math.cos(a)*sz,y2-Math.sin(a)*sz,d,col,sz); }
+function dotC(x,y,r,col){ return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#fff" stroke="'+col+'" stroke-width="2.4"/><circle cx="'+x+'" cy="'+y+'" r="'+(r/3.2)+'" fill="'+col+'"/>'; }
+function crossC(x,y,r,col){ var k=r*0.55; return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#fff" stroke="'+col+'" stroke-width="2.4"/><path d="M '+(x-k)+' '+(y-k)+' L '+(x+k)+' '+(y+k)+' M '+(x+k)+' '+(y-k)+' L '+(x-k)+' '+(y+k)+'" stroke="'+col+'" stroke-width="2.4"/>'; }
+function pole(x,y,w,h,lab){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6" fill="'+(lab==='N'?'#c94a4a':'#2a7ab8')+'"/>'+Tx(x+w/2,y+h/2+9,lab,{a:'middle',w:800,f:'#fff',s:26}); }
+function figrow(items){ return '<div class="figrow">'+items.map(function(it){ return '<figure>'+it[0]+'<figcaption>'+it[1]+'</figcaption></figure>'; }).join('')+'</div>'; }
+var CR='#c94a4a', CG='#2f8f4e', CB='#2a7ab8', CP='#6b4fa0', CW='#b8732f';
+
+/* ================= P8 explanatory figures (own drawings) ================= */
+function rnd(seed){ var s=seed; return function(){ s=(s*9301+49297)%233280; return s/233280; }; }
+function nucleus(cx,cy,p,n,r,seed){ var s='', tot=p+n, pts=[], np=0, nn=0;
+  for(var i=0;i<tot;i++){ var a=i*2.39996, d=(i===0?0:r*1.15*Math.sqrt(i)); pts.push([cx+d*Math.cos(a),cy+d*Math.sin(a)]); }
+  pts.reverse().forEach(function(q,k){ var isP = (np<p) && (nn>=n || k%2===0); if(isP) np++; else nn++;
+    s+='<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="'+r+'" fill="'+(isP?'#e57373':'#90a4ae')+'" stroke="#555" stroke-width="1"/>'+(isP?Tx(q[0].toFixed(1),(q[1]+r*0.45).toFixed(1),'+',{a:'middle',s:Math.max(8,r*1.2),w:900,f:'#fff'}):''); }); return s; }
+/* L1 atom */
+var F_ATOM = (function(){
+  var s=svgO(420,260,420,'The nuclear model of a carbon atom: a tiny nucleus of 6 protons (positive) and 6 neutrons (neutral), with 6 electrons (negative) orbiting around it.');
+  var cx=170, cy=130; s+='<ellipse cx="'+cx+'" cy="'+cy+'" rx="70" ry="70" fill="none" stroke="#bbb" stroke-dasharray="4 3"/><ellipse cx="'+cx+'" cy="'+cy+'" rx="115" ry="115" fill="none" stroke="#bbb" stroke-dasharray="4 3"/>';
+  s+=nucleus(cx,cy,6,6,8,5);
+  [[70,0],[70,180],[115,40],[115,130],[115,220],[115,310]].forEach(function(e){ var a=e[1]*Math.PI/180; s+='<circle cx="'+(cx+e[0]*Math.cos(a))+'" cy="'+(cy+e[0]*Math.sin(a))+'" r="6" fill="#42a5f5" stroke="#1565c0"/>'+Tx(cx+e[0]*Math.cos(a),cy+e[0]*Math.sin(a)+4,'−',{a:'middle',s:10,w:900,f:'#fff'}); });
+  s+='<circle cx="310" cy="60" r="8" fill="#e57373" stroke="#555"/>'+Tx(324,64,'proton (+1)',{s:12,w:800});
+  s+='<circle cx="310" cy="95" r="8" fill="#90a4ae" stroke="#555"/>'+Tx(324,99,'neutron (0)',{s:12,w:800});
+  s+='<circle cx="310" cy="130" r="6" fill="#42a5f5" stroke="#1565c0"/>'+Tx(324,134,'electron (−1)',{s:12,w:800});
+  s+=Tx(300,180,'nucleus: tiny,',{s:11,w:800})+Tx(300,194,'but nearly all the mass',{s:11,w:800});
+  return s+SVGC;
+})();
+/* L2 nuclide notation */
+var F_NUCLIDE = (function(){
+  var s=svgO(420,170,420,'Nuclide notation for carbon-14: the nucleon number 14 at the top left, the proton number 6 at the bottom left, and the symbol C. Neutrons = 14 − 6 = 8.');
+  s+='<text x="160" y="105" font-size="72" font-weight="800" fill="#1d2a22">C</text><text x="112" y="60" font-size="30" font-weight="800" fill="'+CR+'">14</text><text x="126" y="118" font-size="30" font-weight="800" fill="'+CB+'">6</text>';
+  s+=arw(110,40,90,40,CR,1.8)+Tx(10,16,'nucleon number A',{s:12,w:800,f:CR})+Tx(10,32,'(protons + neutrons)',{s:11,w:700,f:CR});
+  s+=arw(118,114,60,140,CB,1.8)+Tx(10,156,'proton number Z (protons)',{s:12,w:800,f:CB});
+  s+=Tx(260,60,'neutrons N = A − Z',{s:13,w:900,f:'#1f6b38'})+Tx(260,82,'= 14 − 6 = 8',{s:13,w:900,f:'#1f6b38'})+Tx(260,112,'electrons = Z = 6',{s:11,w:800});
+  return s+SVGC;
+})();
+var F_ISOTOPES = (function(){
+  function iso(n,name,sym){ var s=svgO(150,170,160,'Hydrogen isotope '+name+': 1 proton and '+n+' neutron(s).'); s+='<circle cx="75" cy="70" r="52" fill="none" stroke="#bbb" stroke-dasharray="4 3"/>'+nucleus(75,70,1,n,9,n+1)+'<circle cx="127" cy="70" r="6" fill="#42a5f5" stroke="#1565c0"/>'+Tx(75,140,name,{a:'middle',s:12,w:900})+Tx(75,160,sym,{a:'middle',s:12,w:800,f:'#555'}); return s+SVGC; }
+  return figrow([[iso(0,'hydrogen-1','1 p, 0 n'),'protium'],[iso(1,'hydrogen-2','1 p, 1 n'),'deuterium'],[iso(2,'hydrogen-3','1 p, 2 n'),'tritium (radioactive)']]);
+})();
+/* L3 fission and fusion */
+var F_FISSION = (function(){
+  var s=svgO(460,200,460,'Fission: a neutron hits a uranium-235 nucleus, which splits into two smaller nuclei, releasing energy and three more neutrons, which can split more nuclei in a chain reaction.');
+  s+='<circle cx="30" cy="100" r="7" fill="#90a4ae" stroke="#555"/>'+arw(40,100,96,100,'#555',2)+Tx(30,124,'neutron',{a:'middle',s:11,w:800});
+  s+='<circle cx="140" cy="100" r="38" fill="#ffcc80" stroke="#8d6e63" stroke-width="2"/>'+Tx(140,104,'U-235',{a:'middle',s:13,w:900});
+  s+=arw(182,100,232,100,'#555',2.4);
+  s+='<circle cx="280" cy="60" r="26" fill="#ffe0b2" stroke="#8d6e63"/>'+Tx(280,64,'Ba',{a:'middle',s:12,w:900})+'<circle cx="280" cy="146" r="22" fill="#ffe0b2" stroke="#8d6e63"/>'+Tx(280,150,'Kr',{a:'middle',s:12,w:900});
+  [[360,60],[380,100],[360,140]].forEach(function(p){ s+=arw(310,100,p[0]-8,p[1],'#555',1.6)+'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="7" fill="#90a4ae" stroke="#555"/>'; });
+  s+=Tx(420,96,'3 neutrons',{a:'middle',s:11,w:800})+Tx(420,112,'+ energy',{a:'middle',s:11,w:900,f:CR})+Tx(230,192,'the new neutrons can split more U-235 nuclei: a chain reaction',{a:'middle',s:11,w:800});
+  return s+SVGC;
+})();
+/* L4 background */
+var F_BG = (function(){
+  var d=[['radon gas in the air',42,'#90a4ae'],['buildings and soil',18,'#a1887f'],['medical (X-rays etc.)',14,'#e57373'],['cosmic rays',14,'#7986cb'],['food and drink',11,'#81c784'],['nuclear industry',1,'#ffb74d']];
+  var s=svgO(460,230,460,'Approximate sources of the average yearly radiation dose: radon gas about 42%, buildings and soil 18%, medical 14%, cosmic rays 14%, food and drink 11%, nuclear industry about 1%. About 85% is natural.'), a0=-Math.PI/2, cx=110, cy=115, R=95;
+  d.forEach(function(r){ var a1=a0+r[1]/100*2*Math.PI, large=(a1-a0)>Math.PI?1:0; s+='<path d="M '+cx+' '+cy+' L '+(cx+R*Math.cos(a0)).toFixed(1)+' '+(cy+R*Math.sin(a0)).toFixed(1)+' A '+R+' '+R+' 0 '+large+' 1 '+(cx+R*Math.cos(a1)).toFixed(1)+' '+(cy+R*Math.sin(a1)).toFixed(1)+' Z" fill="'+r[2]+'" stroke="#fff" stroke-width="2"/>'; a0=a1; });
+  d.forEach(function(r,i){ var y=30+i*28; s+='<rect x="230" y="'+(y-11)+'" width="14" height="14" fill="'+r[2]+'"/>'+Tx(250,y,r[0]+': '+r[1]+'%',{s:12,w:800}); });
+  s+=Tx(340,210,'natural ≈ 85% · artificial ≈ 15%',{a:'middle',s:12,w:900,f:'#1f6b38'});
+  return s+SVGC;
+})();
+/* L5 penetration */
+var F_PEN = (function(){
+  var s=svgO(460,210,460,'Penetration: alpha is stopped by paper (or a few cm of air); beta passes paper but is stopped by a few mm of aluminium; gamma passes both and is only reduced by thick lead.');
+  s+='<rect x="160" y="20" width="8" height="160" fill="#f5f5f5" stroke="#999"/>'+Tx(164,198,'paper',{a:'middle',s:11,w:800});
+  s+='<rect x="260" y="20" width="14" height="160" fill="#cfd8dc" stroke="#78909c"/>'+Tx(267,198,'aluminium',{a:'middle',s:11,w:800});
+  s+='<rect x="360" y="20" width="40" height="160" fill="#78909c" stroke="#455a64"/>'+Tx(380,198,'thick lead',{a:'middle',s:11,w:800});
+  s+=Tx(20,54,'α',{s:22,w:900,f:CR})+arw(44,48,156,48,CR,3);
+  s+=Tx(20,104,'β',{s:22,w:900,f:CB})+arw(44,98,256,98,CB,3);
+  s+=Tx(20,154,'γ',{s:22,w:900,f:CP})+arw(44,148,356,148,CP,3)+'<line x1="404" y1="148" x2="450" y2="148" stroke="'+CP+'" stroke-width="1.6" stroke-dasharray="4 3"/>'+Tx(430,140,'reduced',{a:'middle',s:10,w:800,f:CP});
+  return s+SVGC;
+})();
+/* L6 decay */
+var F_DECAY = (function(){
+  function pan(title,before,after,emit,lab){ var s=svgO(210,160,220,lab);
+    s+=nucleus(50,70,before[0],before[1],7,11)+arw(90,70,120,70,'#555',2)+nucleus(160,70,after[0],after[1],7,12)+emit;
+    s+=Tx(105,140,title,{a:'middle',s:12,w:900}); return s+SVGC; }
+  return figrow([[pan('α: loses 2p + 2n',[5,6],[3,4],'<circle cx="150" cy="20" r="7" fill="#e57373" stroke="#555"/><circle cx="162" cy="20" r="7" fill="#90a4ae" stroke="#555"/><circle cx="150" cy="32" r="7" fill="#90a4ae" stroke="#555"/><circle cx="162" cy="32" r="7" fill="#e57373" stroke="#555"/>'+Tx(186,30,'α',{s:16,w:900,f:CR}),'Alpha decay: the nucleus emits a helium nucleus of 2 protons and 2 neutrons.'),'Alpha: Z − 2, A − 4'],[pan('β: a neutron → proton + electron',[4,6],[5,5],'<circle cx="170" cy="22" r="5" fill="#42a5f5" stroke="#1565c0"/>'+Tx(186,28,'β',{s:16,w:900,f:CB}),'Beta decay: a neutron turns into a proton, and a fast electron is emitted.'),'Beta: Z + 1, A same'],[pan('γ: energy only',[5,5],[5,5],'<path d="M 140 30 q 6 -8 12 0 t 12 0 t 12 0" fill="none" stroke="'+CP+'" stroke-width="2"/>'+Tx(186,28,'γ',{s:16,w:900,f:CP}),'Gamma: the nucleus gives out energy as an electromagnetic wave; the particles don’t change.'),'Gamma: no change in Z or A']]);
+})();
+/* L7 half-life */
+var F_HALF = (function(){
+  var s=svgO(440,280,440,'Decay curve: count rate starts at 80 counts per second and halves every 2 days: 40 at 2 days, 20 at 4 days, 10 at 6 days. The half-life is 2 days.');
+  var L=56,T=16,W=340,H=200; function X(t){return L+t/10*W;} function Y(c){return T+H-c/80*H;}
+  for(var t=0;t<=10;t+=2) s+='<line x1="'+X(t)+'" y1="'+T+'" x2="'+X(t)+'" y2="'+(T+H)+'" stroke="#e2ebe5"/>'+Tx(X(t),T+H+15,String(t),{a:'middle',s:11});
+  for(var c=0;c<=80;c+=20) s+='<line x1="'+L+'" y1="'+Y(c)+'" x2="'+(L+W)+'" y2="'+Y(c)+'" stroke="#e2ebe5"/>'+Tx(L-6,Y(c)+4,String(c),{a:'end',s:11});
+  var pts=[]; for(var u=0;u<=10;u+=0.2) pts.push(X(u).toFixed(1)+','+Y(80*Math.pow(0.5,u/2)).toFixed(1));
+  s+='<polyline fill="none" stroke="'+CR+'" stroke-width="2.8" points="'+pts.join(' ')+'"/>';
+  [[2,40],[4,20],[6,10]].forEach(function(p){ s+='<line x1="'+L+'" y1="'+Y(p[1])+'" x2="'+X(p[0])+'" y2="'+Y(p[1])+'" stroke="'+CB+'" stroke-dasharray="4 3"/><line x1="'+X(p[0])+'" y1="'+Y(p[1])+'" x2="'+X(p[0])+'" y2="'+(T+H)+'" stroke="'+CB+'" stroke-dasharray="4 3"/>'; });
+  s+=Tx(X(2)+6,Y(40)-6,'half: 40 at 2 days',{s:11,w:800,f:CB})+Tx(X(4)+6,Y(20)-6,'half again: 20 at 4 days',{s:11,w:800,f:CB});
+  s+=Tx(L+W/2,T+H+34,'Time / days',{a:'middle',w:800,s:12})+'<text x="14" y="'+(T+H/2)+'" text-anchor="middle" font-weight="800" font-size="12" transform="rotate(-90 14 '+(T+H/2)+')">Count rate / count/s</text>';
+  return s+SVGC;
+})();
+var F_COINS = (function(){
+  var s=svgO(460,140,460,'Random decay model: start with 64 undecayed nuclei; after each half-life about half of those left have decayed: 64, 32, 16, 8.');
+  [64,32,16,8].forEach(function(n,k){ var x0=10+k*115; for(var i=0;i<64;i++){ var col=i%8, row=Math.floor(i/8); s+='<circle cx="'+(x0+10+col*12)+'" cy="'+(14+row*12)+'" r="4.5" fill="'+(i<n?'#ffb74d':'#424242')+'"/>'; } s+=Tx(x0+52,124,(k===0?'start: ':k+' half-li'+(k>1?'ves':'fe')+': ')+n,{a:'middle',s:11,w:800}); });
+  return s+SVGC;
+})();
+/* L9 uses */
+var F_SMOKE = (function(){
+  var s=svgO(440,170,440,'Smoke detector: an americium-241 alpha source sends alpha particles across a small gap to a detector, making a small current. Smoke in the gap absorbs the alpha particles, the current stops and the alarm sounds.');
+  s+='<rect x="20" y="60" width="60" height="50" rx="6" fill="#ffcc80" stroke="#8d6e63"/>'+Tx(50,90,'Am-241',{a:'middle',s:11,w:900})+Tx(50,128,'α source',{a:'middle',s:11,w:800});
+  s+='<rect x="230" y="60" width="60" height="50" rx="6" fill="#cfd8dc" stroke="#607d8b"/>'+Tx(260,90,'detector',{a:'middle',s:11,w:900});
+  s+=arw(82,74,226,74,CR,2)+arw(82,96,226,96,CR,2)+Tx(155,64,'α particles',{a:'middle',s:11,w:800,f:CR});
+  s+='<circle cx="150" cy="88" r="6" fill="#9e9e9e" opacity=".7"/><circle cx="165" cy="80" r="5" fill="#9e9e9e" opacity=".7"/><circle cx="140" cy="102" r="5" fill="#9e9e9e" opacity=".7"/>'+Tx(170,152,'smoke absorbs α → no current',{a:'middle',s:11,w:800});
+  s+=arw(292,85,326,85,'#555',2)+'<rect x="330" y="60" width="90" height="50" rx="6" fill="#ffebee" stroke="'+CR+'"/>'+Tx(375,90,'🔔 alarm',{a:'middle',s:12,w:900,f:CR});
+  return s+SVGC;
+})();
+var F_THICK = (function(){
+  var s=svgO(440,180,440,'Thickness control: a beta source below a moving sheet of paper and a detector above it. If the sheet is too thick, less beta gets through and the rollers squeeze it thinner.');
+  s+='<rect x="20" y="86" width="400" height="10" fill="#fff8e1" stroke="#bbb"/>'+arw(330,80,410,80,'#555',1.6)+Tx(370,74,'paper moves',{a:'middle',s:10.5,w:800});
+  s+='<circle cx="80" cy="66" r="20" fill="#cfd8dc" stroke="#607d8b"/><circle cx="80" cy="116" r="20" fill="#cfd8dc" stroke="#607d8b"/>'+Tx(80,154,'rollers',{a:'middle',s:11,w:800});
+  s+='<rect x="210" y="120" width="40" height="24" rx="4" fill="#ffcc80" stroke="#8d6e63"/>'+Tx(230,162,'β source',{a:'middle',s:11,w:800})+arw(230,118,230,46,CB,2.2);
+  s+='<rect x="205" y="18" width="50" height="24" rx="4" fill="#cfd8dc" stroke="#607d8b"/>'+Tx(230,12,'detector',{a:'middle',s:11,w:800});
+  s+='<path d="M 205 30 C 150 30 100 30 92 44" fill="none" stroke="#555" stroke-dasharray="4 3"/>'+arrowHead(92,44,120,'#555',7)+Tx(150,22,'feedback',{a:'middle',s:10.5,w:800});
+  return s+SVGC;
+})();
+/* Practice sketch */
+var F_BE = (function(){
+  var s=svgO(260,240,240,'A neutral beryllium atom: a nucleus of 4 protons and 5 neutrons, with 4 electrons in orbit.');
+  s+='<ellipse cx="130" cy="120" rx="60" ry="60" fill="none" stroke="#999" stroke-dasharray="4 3"/><ellipse cx="130" cy="120" rx="100" ry="100" fill="none" stroke="#999" stroke-dasharray="4 3"/>'+nucleus(130,120,4,5,9,7);
+  [[60,40],[60,220],[100,300],[100,130]].forEach(function(e){ var a=e[1]*Math.PI/180; s+='<circle cx="'+(130+e[0]*Math.cos(a))+'" cy="'+(120+e[0]*Math.sin(a))+'" r="6" fill="#42a5f5" stroke="#1565c0"/>'; });
+  s+=Tx(10,20,'red = proton, grey = neutron',{s:10.5,w:800});
+  return s+SVGC;
+})();
+var F_SAFE = (function(){
+  function pan(k,lab,t){ var s=svgO(200,150,210,lab);
+    s+='<circle cx="30" cy="70" r="12" fill="#ffcc80" stroke="#8d6e63"/>'+Tx(30,74,'☢',{a:'middle',s:12,w:900});
+    if(k==='shield'){ s+='<rect x="90" y="20" width="20" height="100" fill="#78909c"/>'+Tx(100,14,'lead',{a:'middle',s:11,w:800})+arw(44,70,86,70,CP,2.4)+'<circle cx="160" cy="70" r="12" fill="#f3c9a2" stroke="#a8714a"/>'; }
+    if(k==='dist'){ s+='<line x1="44" y1="70" x2="150" y2="70" stroke="#555" stroke-width="3"/>'+Tx(97,60,'tongs',{a:'middle',s:11,w:800})+'<circle cx="166" cy="70" r="12" fill="#f3c9a2" stroke="#a8714a"/>'; }
+    if(k==='time'){ s+='<circle cx="120" cy="70" r="30" fill="#fff" stroke="#555" stroke-width="2"/><line x1="120" y1="70" x2="120" y2="48" stroke="#555" stroke-width="3"/><line x1="120" y1="70" x2="136" y2="78" stroke="#555" stroke-width="3"/>'; }
+    s+=Tx(100,146,t,{a:'middle',s:12,w:900}); return s+SVGC; }
+  return figrow([[pan('shield','Shielding: a lead barrier absorbs radiation before it reaches the person.','SHIELDING'),'Put something in the way'],[pan('dist','Distance: handle sources with long tongs so your body stays further away.','DISTANCE'),'Keep your distance'],[pan('time','Time: keep exposure time as short as possible.','TIME'),'Be quick']]);
+})();
+
+/* =========================================================
+   LESSONS (P8 Nuclear physics)
+   ========================================================= */
+var LESSONS = [
+/* ---------- 1 ---------- */
+{ code:'P8.01', title:'The nuclear atom',
+  html:
+  real('<p>If an atom were blown up to the size of a cricket stadium, its nucleus would be about the size of a pea on the centre of the pitch, yet that pea would hold almost all of the atom’s mass. The rest is mostly empty space with electrons whizzing around.</p>')+
+  '<p>In 1911, Ernest Rutherford discovered that an atom has a tiny, dense, positively charged <b>nucleus</b> at its centre.</p>'+
+  F_ATOM+
+  '<div class="tablewrap"><table><tr><th>Particle</th><th>Where</th><th>Relative charge</th><th>Relative mass</th></tr>'+
+  '<tr><td><b>proton</b></td><td>in the nucleus</td><td>+1</td><td>1</td></tr>'+
+  '<tr><td><b>neutron</b></td><td>in the nucleus</td><td>0</td><td>1</td></tr>'+
+  '<tr><td><b>electron</b></td><td>orbiting the nucleus</td><td>−1</td><td>almost 0 (about 1/1840)</td></tr></table></div>'+
+  key('Key words','<ul><li>Protons and neutrons together are called <b>nucleons</b>.</li><li>The nucleus holds nearly all the mass because electrons are so light.</li><li>A neutral atom has the <b>same number of electrons as protons</b>.</li><li>The charge on a nucleus equals the number of protons (e.g. +6 for carbon).</li></ul>')+
+  tip('<p>Learn the table row by row: <b>p</b> = <b>p</b>ositive, <b>n</b> = <b>n</b>eutral, <b>e</b>lectron = <b>e</b>xtremely light and negative.</p>'),
+  quiz:[
+   {q:'Which particles are found in the nucleus?', o:['Protons and electrons','Protons and neutrons','Neutrons and electrons','Only electrons'], a:1, e:'Protons and neutrons (nucleons).'},
+   {q:'What is the relative charge of a neutron?', o:['+1','−1','0','+2'], a:2, e:'Neutrons are neutral.'},
+   {q:'Where is most of the mass of an atom?', o:['In the electrons','In the nucleus','Evenly spread','In the empty space'], a:1, e:'Protons and neutrons are much heavier than electrons.'},
+   {q:'A nucleus has 8 protons and 8 neutrons. What is its charge?', o:['0','+8','+16','−8'], a:1, e:'Only protons are charged: +8.'}
+  ]},
+/* ---------- 2 ---------- */
+{ code:'P8.01', title:'Nuclide notation and isotopes',
+  html:
+  real('<p>Archaeologists date ancient wooden objects using carbon-14, a slightly heavier form of carbon. Carbon-12 and carbon-14 are both carbon, but carbon-14 has two extra neutrons and is radioactive.</p>')+
+  F_NUCLIDE+
+  key('Nuclide notation','<p>A nucleus of element X is written <b><sup>A</sup><sub>Z</sub>X</b>:</p><ul><li><b>Z</b> = <b>proton number</b> (atomic number): number of protons.</li><li><b>A</b> = <b>nucleon number</b> (mass number): protons + neutrons.</li><li>Number of neutrons <b>N = A − Z</b>.</li></ul>')+
+  worked('what’s inside ¹⁴₆C?','<p>Symbol C = carbon. Z = 6 protons; a neutral atom has 6 electrons. Neutrons = 14 − 6 = <b>8</b>.</p>')+
+  '<h2>Isotopes</h2>'+
+  F_ISOTOPES+
+  key('Isotopes','<p><b>Isotopes</b> are atoms of the <b>same element</b> with the <b>same number of protons</b> but <b>different numbers of neutrons</b> (so different nucleon numbers).</p><ul><li>Isotopes have the <b>same chemical properties</b> (same electrons).</li><li>Isotopes with more neutrons are heavier.</li><li>Some isotopes are <b>unstable</b> and radioactive.</li></ul>')+
+  '<div class="tablewrap"><table><tr><th>Isotope</th><th>Protons</th><th>Neutrons</th><th>Nucleons</th></tr><tr><td>helium-4, ⁴₂He</td><td>2</td><td>2</td><td>4</td></tr><tr><td>helium-3, ³₂He</td><td>2</td><td>1</td><td>3</td></tr><tr><td>uranium-235, ²³⁵₉₂U</td><td>92</td><td>143</td><td>235</td></tr><tr><td>uranium-238, ²³⁸₉₂U</td><td>92</td><td>146</td><td>238</td></tr></table></div>'+
+  tip('<p>The <b>name</b> of the element is fixed by the <b>proton number</b>. Change the protons → a different element. Change the neutrons → a different isotope of the same element.</p>'),
+  quiz:[
+   {q:'How many neutrons are in ²³Na (Z = 11)?', o:['11','12','23','34'], a:1, e:'23 − 11 = 12.'},
+   {q:'Isotopes of an element have the same number of…', o:['neutrons','nucleons','protons','everything'], a:2, e:'Same protons, different neutrons.'},
+   {q:'What does the top number in ¹²₆C tell you?', o:['Protons','Neutrons','Protons + neutrons','Electrons'], a:2, e:'The nucleon number A.'},
+   {q:'Why do isotopes of carbon react in the same way?', o:['They have the same mass','They have the same number of electrons','They have the same number of neutrons','They are all radioactive'], a:1, e:'Chemistry depends on electrons, which match the protons.'}
+  ]},
+/* ---------- 3 ---------- */
+{ code:'P8.01', title:'Nuclear fission and fusion',
+  html:
+  real('<p>The Kudankulam nuclear power station in Tamil Nadu generates electricity by splitting uranium nuclei. The Sun shines by joining hydrogen nuclei together. These are the two ways of releasing nuclear energy.</p>')+
+  F_FISSION+
+  key('Fission','<p><b>Nuclear fission</b> is the <b>splitting</b> of a large nucleus (e.g. uranium-235) into two smaller nuclei, after it absorbs a neutron. It releases a large amount of <b>energy</b> and two or three more <b>neutrons</b>. These neutrons can split more nuclei: a <b>chain reaction</b>. This is how nuclear power stations work.</p>')+
+  key('Fusion','<p><b>Nuclear fusion</b> is the <b>joining</b> of two small nuclei (e.g. hydrogen) to make a larger nucleus. It releases even more energy than fission, but needs <b>extremely high temperatures</b>. This is how <b>stars</b>, including the Sun, produce their heat and light.</p>')+
+  tip('<p>Fis<b>s</b>ion = <b>s</b>plit. Fu<b>s</b>ion = joined (as in “fused”). Both release energy.</p>'),
+  quiz:[
+   {q:'What is nuclear fission?', o:['Joining small nuclei','Splitting a large nucleus','Emitting an electron','Burning fuel'], a:1, e:'Fission = splitting.'},
+   {q:'Where does fusion happen naturally?', o:['Nuclear power stations','In stars like the Sun','In smoke detectors','In batteries'], a:1, e:'Hydrogen nuclei fuse in stars.'},
+   {q:'What keeps a fission chain reaction going?', o:['Electrons','The extra neutrons released','Heat from the Sun','Gamma rays'], a:1, e:'They split more nuclei.'},
+   {q:'Why is fusion hard to achieve on Earth?', o:['It needs extremely high temperatures','It needs uranium','It is too slow','It gives no energy'], a:0, e:'Nuclei must collide very fast to join.'}
+  ]},
+/* ---------- 4 ---------- */
+{ code:'P8.02', title:'Background radiation and detecting it',
+  html:
+  real('<p>You are exposed to a little radiation all the time: from the air you breathe, the bricks of your home, the food you eat and even from space. People living high in the Himalayas get a bit more radiation from cosmic rays than people at sea level.</p>')+
+  '<p>Some isotopes are unstable. Their nuclei give out <b>ionising nuclear radiation</b>: high-energy radiation that can knock electrons out of atoms, turning them into <b>ions</b>. Such isotopes are <b>radioactive</b>.</p>'+
+  key('Background radiation','<p><b>Background radiation</b> is the low level of ionising radiation that is around us all the time, from natural and artificial sources.</p>')+
+  F_BG+
+  '<div class="tablewrap"><table><tr><th>Natural sources (about 85%)</th><th>Artificial sources (about 15%)</th></tr><tr><td><b>radon</b> gas from rocks; <b>rocks and building materials</b>; <b>food and drink</b>; <b>cosmic rays</b> from space</td><td><b>medical</b> X-rays and gamma rays; the <b>nuclear industry</b>; past nuclear weapons tests</td></tr></table></div>'+
+  '<p>Aircraft crews get more cosmic rays than most people, because they spend so long high in the atmosphere.</p>'+
+  '<h2>Detecting radiation</h2><p>A <b>Geiger counter</b> (a Geiger–Müller tube connected to a counter) clicks each time radiation is detected. It measures the <b>count rate</b> in <b>counts per second (count/s)</b> or counts per minute.</p>'+
+  tip('<p>When measuring a radioactive source, first measure the <b>background count</b> without the source, then <b>subtract</b> it from your readings.</p>'),
+  quiz:[
+   {q:'What is the largest source of background radiation for most people?', o:['Nuclear power','Radon gas in the air','Mobile phones','X-rays'], a:1, e:'Radon from underground rocks.'},
+   {q:'Which is an artificial source of background radiation?', o:['Cosmic rays','Rocks','Medical X-rays','Food'], a:2, e:'Medical uses are the main artificial source.'},
+   {q:'What does a Geiger counter measure?', o:['Temperature','Count rate of radiation','Voltage','Mass'], a:1, e:'Counts per second or per minute.'},
+   {q:'Why do pilots receive more background radiation?', o:['More radon in planes','More cosmic rays at high altitude','Radioactive fuel','Engine noise'], a:1, e:'Less atmosphere above them to absorb cosmic rays.'}
+  ]},
+/* ---------- 5 ---------- */
+{ code:'P8.02', title:'Alpha, beta and gamma',
+  html:
+  real('<p>A smoke detector uses alpha radiation, paper mills use beta radiation, and hospitals use gamma rays. Each is chosen because of how far it can travel through materials.</p>')+
+  '<div class="tablewrap"><table><tr><th></th><th>Alpha (α)</th><th>Beta (β)</th><th>Gamma (γ)</th></tr>'+
+  '<tr><td>What it is</td><td>2 protons + 2 neutrons (a helium nucleus)</td><td>a fast electron</td><td>an electromagnetic wave</td></tr>'+
+  '<tr><td>Charge</td><td>+2</td><td>−1</td><td>0</td></tr>'+
+  '<tr><td>Stopped by</td><td>a sheet of <b>paper</b> or a few cm of air</td><td>a few mm of <b>aluminium</b></td><td>reduced by thick <b>lead</b> or concrete (never completely stopped)</td></tr>'+
+  '<tr><td>Ionising</td><td><b>strongly</b></td><td>weakly</td><td>very weakly</td></tr></table></div>'+
+  F_PEN+
+  key('Remember the trade-off','<p>The <b>more ionising</b> a radiation is, the <b>less penetrating</b> it is: it gives up its energy quickly. Alpha: most ionising, least penetrating. Gamma: least ionising, most penetrating.</p>')+
+  '<p>Gamma rays travel at the <b>speed of light</b>, because they are electromagnetic waves.</p>'+
+  tip('<p>To identify radiation: put paper in front of the detector. If the count drops to background → alpha. If not, try aluminium: if it drops → beta. If it still gets through → gamma.</p>'),
+  quiz:[
+   {q:'Which radiation is stopped by a sheet of paper?', o:['Alpha','Beta','Gamma','None of them'], a:0, e:'Alpha is the least penetrating.'},
+   {q:'What is a beta particle?', o:['A helium nucleus','A fast electron','An electromagnetic wave','A neutron'], a:1, e:'A high-speed electron from the nucleus.'},
+   {q:'Which radiation is the most ionising?', o:['Alpha','Beta','Gamma','They are equal'], a:0, e:'Alpha: big, slow and highly charged.'},
+   {q:'Which radiation travels at the speed of light?', o:['Alpha','Beta','Gamma','All three'], a:2, e:'Gamma is electromagnetic.'}
+  ]},
+/* ---------- 6 ---------- */
+{ code:'P8.02', title:'Radioactive decay and equations',
+  html:
+  real('<p>Listen to a Geiger counter near a radioactive rock: click…click-click……click. You can never predict the next click. Radioactive decay is completely <b>random</b>.</p>')+
+  key('Radioactive decay','<p>An unstable nucleus gives out alpha, beta or gamma radiation to become more stable. This is <b>radioactive decay</b>. It is <b>random</b> and <b>spontaneous</b>: you cannot predict which nucleus will decay or when, and it isn’t affected by temperature or other conditions.</p>')+
+  F_DECAY+
+  '<div class="tablewrap"><table><tr><th>Decay</th><th>Proton number Z</th><th>Nucleon number A</th><th>New element?</th></tr><tr><td>α</td><td>− 2</td><td>− 4</td><td>yes</td></tr><tr><td>β</td><td>+ 1 (a neutron becomes a proton)</td><td>same</td><td>yes</td></tr><tr><td>γ</td><td>same</td><td>same</td><td>no (just energy)</td></tr></table></div>'+
+  '<p>In equations, an alpha particle is written <sup>4</sup><sub>2</sub>He (or <sup>4</sup><sub>2</sub>α) and a beta particle <sup>0</sup><sub>−1</sub>e (or <sup>0</sup><sub>−1</sub>β). The top numbers must balance, and so must the bottom numbers.</p>'+
+  worked('alpha decay of americium','<p><sup>241</sup><sub>95</sub>Am → <sup>237</sup><sub>93</sub>Np + <sup>4</sup><sub>2</sub>He</p><p>Check: 241 = 237 + 4 ✔; 95 = 93 + 2 ✔. Z = 93 is neptunium.</p>')+
+  worked('beta decay of carbon-14','<p><sup>14</sup><sub>6</sub>C → <sup>14</sup><sub>7</sub>N + <sup>0</sup><sub>−1</sub>e</p><p>Check: 14 = 14 + 0 ✔; 6 = 7 + (−1) ✔. A neutron has become a proton, so carbon becomes nitrogen.</p>')+
+  tip('<p>Use the Periodic Table: once you know the new proton number, look up the new symbol.</p>'),
+  quiz:[
+   {q:'In alpha decay, the proton number…', o:['goes up by 1','goes down by 2','stays the same','goes down by 4'], a:1, e:'2 protons leave in the alpha particle.'},
+   {q:'In beta decay, the nucleon number…', o:['goes up by 1','goes down by 4','stays the same','goes down by 1'], a:2, e:'A neutron becomes a proton: total unchanged.'},
+   {q:'²³⁸₉₂U emits an alpha particle. The new nucleus has…', o:['A = 234, Z = 90','A = 238, Z = 93','A = 234, Z = 92','A = 236, Z = 90'], a:0, e:'238 − 4 = 234; 92 − 2 = 90 (thorium).'},
+   {q:'Why does gamma emission not change the element?', o:['It emits protons','It is just energy; the protons don’t change','It adds a neutron','It is too fast'], a:1, e:'No change in Z or A.'}
+  ]},
+/* ---------- 7 ---------- */
+{ code:'P8.02', title:'Half-life',
+  html:
+  real('<p>Hospitals use technetium-99 as a tracer because its half-life is only about 6 hours: long enough to take a scan, but it doesn’t stay radioactive in the patient for long. Nuclear waste with half-lives of thousands of years must be stored safely for a very long time.</p>')+
+  '<p>As nuclei decay, there are fewer unstable ones left, so the <b>activity</b> (decays per second) and the <b>count rate</b> fall. The graph is always the same shape: it falls quickly at first, then more and more slowly.</p>'+
+  key('Half-life','<p>The <b>half-life</b> of a radioactive isotope is the time taken for <b>half</b> the nuclei in a sample to decay, or for the <b>count rate (activity) to halve</b>.</p>')+
+  F_HALF+
+  '<p>Read the half-life from a graph: find the starting count, halve it, read across to the curve and down to the time. Check by halving again.</p>'+
+  F_COINS+
+  '<p>Because decay is random, in each half-life about half of the <b>remaining</b> nuclei decay: 100 → 50 → 25 → 12.5…, not 100 → 50 → 0.</p>'+
+  worked('how long to fall to 30?','<p>Strontium-90 has a half-life of 28 years. 480 nuclei → how long until 30 remain?</p><p>480 → 240 → 120 → 60 → 30: that is <b>4 half-lives</b> = 4 × 28 = <b>112 years</b>.</p>')+
+  worked('mass remaining','<p>240 g of an isotope has a half-life of 3 hours. How much is left after 12 hours?</p><p>12 ÷ 3 = 4 half-lives: 240 → 120 → 60 → 30 → <b>15 g</b></p>')+
+  tip('<p>Make a table: number of half-lives | amount left. And remember: after 2 half-lives, <b>a quarter</b> is left, not zero.</p>'),
+  quiz:[
+   {q:'What is the half-life?', o:['Half the time for all nuclei to decay','The time for half the nuclei to decay','The time for the count rate to double','Half the mass'], a:1, e:'Or for the count rate to halve.'},
+   {q:'A source has a count rate of 800 count/s and a half-life of 5 min. What is it after 15 min?', o:['400','200','100','0'], a:2, e:'3 half-lives: 800 → 400 → 200 → 100.'},
+   {q:'What fraction remains after 2 half-lives?', o:['1/2','1/4','1/8','0'], a:1, e:'½ × ½ = ¼.'},
+   {q:'Why is a short half-life useful for a medical tracer?', o:['It lasts for ever','It doesn’t stay radioactive in the body for long','It is cheaper','It emits alpha'], a:1, e:'Enough time for the scan, then it fades.'}
+  ]},
+/* ---------- 8 ---------- */
+{ code:'P8.02', title:'Dangers and safety',
+  html:
+  real('<p>In the early 1900s, factory workers painted watch dials with glowing radium paint and licked their brushes to a point. Many became seriously ill. Today, people who work with radiation follow strict safety rules, and wear badges that record how much radiation they receive.</p>')+
+  key('How radiation damages cells','<ul><li>A <b>large dose</b> causes lots of ionisation and can <b>kill cells</b> (radiation burns).</li><li>Damage to <b>DNA</b> can make cells divide uncontrollably, causing <b>cancer</b>.</li><li>Damage to DNA in sperm or egg cells can cause <b>mutations</b> passed on to children.</li></ul>')+
+  F_SAFE+
+  '<div class="tablewrap"><table><tr><th>Precaution</th><th>How it helps</th></tr>'+
+  '<tr><td><b>Shielding</b>: lead-lined boxes, protective suits, screens</td><td>absorbs the radiation</td></tr>'+
+  '<tr><td><b>Distance</b>: handle sources with tongs, never with hands; operate scanners from another room</td><td>less radiation reaches you further away</td></tr>'+
+  '<tr><td><b>Time</b>: keep exposure as short as possible; record who uses sources and for how long</td><td>a smaller total dose</td></tr>'+
+  '<tr><td><b>Warning signs</b> (the trefoil symbol) and secure, labelled storage</td><td>people know to keep away</td></tr>'+
+  '<tr><td><b>Dosimeter badges</b> worn by workers</td><td>record the dose received, so they can be moved if near the limit</td></tr></table></div>'+
+  '<p>In a school lab: keep sources in a lead-lined box, handle them with tongs at arm’s length, point them away from people, never eat or drink nearby, wash hands afterwards, and put them away as soon as you finish.</p>'+
+  '<p>A <b>film badge</b> has windows of different materials (none, aluminium, lead). Which parts of the film darken shows whether the wearer was exposed to beta or gamma. It can’t detect alpha, which can’t get through the badge’s light-proof wrapper.</p>'+
+  tip('<p>Safety answers score well with the <b>three key ideas</b>: shielding, distance and time.</p>'),
+  quiz:[
+   {q:'How can radiation cause cancer?', o:['By heating cells','By damaging DNA so cells divide uncontrollably','By making cells radioactive forever','By stopping blood flow'], a:1, e:'Damaged DNA can lead to tumours.'},
+   {q:'Why are school radioactive sources handled with tongs?', o:['To keep them clean','To increase the distance from your hand','Because they are hot','To stop them breaking'], a:1, e:'Distance reduces exposure.'},
+   {q:'What is a dosimeter badge for?', o:['To identify the worker','To record how much radiation the wearer receives','To block radiation','To detect smoke'], a:1, e:'Monitors exposure.'},
+   {q:'Why are sources stored in lead-lined boxes?', o:['Lead absorbs radiation','Lead is cheap','To keep them warm','Lead makes them decay faster'], a:0, e:'Shielding.'}
+  ]},
+/* ---------- 9 ---------- */
+{ code:'P8.02', title:'Uses of radioactivity',
+  html:
+  real('<p>The Nehru Science Centre in Mumbai has displayed irradiated food: onions and potatoes treated with gamma rays stay fresh far longer because the microbes that make them rot have been killed.</p>')+
+  '<h2>Smoke detectors (alpha)</h2>'+
+  F_SMOKE+
+  '<p>An americium-241 source sends <b>alpha</b> particles across a gap, making a small current. Smoke <b>absorbs</b> the alpha particles, the current stops and the alarm sounds. Alpha is chosen because smoke stops it easily, and it can’t escape from the detector’s case, so the detector is safe. Its long half-life (about 430 years) means it keeps working for years.</p>'+
+  '<h2>Thickness control (beta)</h2>'+
+  F_THICK+
+  '<p><b>Beta</b> is used for paper, plastic sheets and aluminium foil: alpha would be stopped completely, and gamma would pass through almost unaffected. If the sheet gets thicker, less beta reaches the detector and the rollers squeeze closer. Thick sheet steel uses gamma instead.</p>'+
+  '<h2>Gamma rays: killing microbes and treating cancer</h2><ul><li><b>Food irradiation</b>: gamma rays kill microbes, so food stays fresh longer (the food does <b>not</b> become radioactive).</li><li><b>Sterilising</b> medical equipment: syringes are sealed in plastic first, then irradiated; gamma passes through the packaging and kills all microbes.</li><li><b>Tracers</b>: a gamma-emitting isotope with a short half-life is injected; a scanner outside the body follows it, e.g. to find a blocked kidney.</li><li><b>Radiotherapy</b>: a gamma beam aimed at a tumour from many directions kills the cancer cells while healthy tissue gets only a small dose.</li></ul>'+
+  tip('<p>For any “why this radiation?” question, use <b>penetration</b>: alpha (stopped by almost anything), beta (partly absorbed by thin sheets), gamma (passes through most things).</p>'),
+  quiz:[
+   {q:'Which radiation is used in smoke detectors?', o:['Alpha','Beta','Gamma','X-rays'], a:0, e:'Easily absorbed by smoke.'},
+   {q:'Which radiation is used to control the thickness of paper?', o:['Alpha','Beta','Gamma','Infrared'], a:1, e:'Partly absorbed by paper, so changes are detectable.'},
+   {q:'Why is gamma used to sterilise sealed medical equipment?', o:['It is cheap','It penetrates the packaging and kills microbes','It is the most ionising','It makes the syringe radioactive'], a:1, e:'Gamma passes through plastic.'},
+   {q:'Does irradiated food become radioactive?', o:['Yes, always','No','Only meat','Only for a day'], a:1, e:'It is exposed to radiation but doesn’t become radioactive.'}
+  ]}
+];
+
+var INTRO_QUIZ = [
+  {q:'Which particle has a negative charge?', o:['Proton','Neutron','Electron','Nucleus'], a:2, e:'Electrons are negative.'},
+  {q:'What are the three types of nuclear radiation?', o:['Alpha, beta, gamma','Red, green, blue','X, Y, Z','Light, sound, heat'], a:0, e:'Named after the first three Greek letters.'},
+  {q:'Who discovered the nucleus?', o:['Newton','Rutherford','Volta','Ohm'], a:1, e:'Ernest Rutherford, in 1911.'}
+];
+
+var QB = {}; var QB_ORDER = [];
+function reg(prefix, arr, lesson){ arr.forEach(function(it,i){ var id = prefix+'-'+i; it.id=id; it.lesson=lesson; QB[id]=it; QB_ORDER.push(id); }); }
+reg('intro', INTRO_QUIZ, 0);
+LESSONS.forEach(function(l,i){ reg('L'+(i+1), l.quiz, i+1); });
+
+/* ================= P8: chapter settings ================= */
+var CH = { pq:'738–739' };
+var BOOK = {
+ 1:[['P8.03',723,'the nuclear model of the atom'],['','723','Table P8.01: charges and positions of the particles']],
+ 2:[['','723–724','nuclide notation and Worked example P8.01'],['P8.04',724,'the three isotopes of hydrogen'],['','724–725','Tables P8.02 and P8.03: isotopes of helium and uranium']],
+ 3:[['P8.05',725,'a uranium-235 nucleus splitting (fission)']],
+ 4:[['P8.06',726,'sources of background radiation'],['P8.07',727,'a Geiger counter in use']],
+ 5:[['P8.08',727,'how far alpha, beta and gamma penetrate'],['','728','Table P8.05: the three types of radiation']],
+ 6:[['P8.09',728,'alpha, beta and gamma emission'],['','729','decay equations and Worked example P8.02']],
+ 7:[['P8.10',729,'decay graphs and half-life'],['P8.11',730,'random decay of 100 atoms'],['P8.12',731,'finding half-life from a graph (Worked example P8.03, also P8.13–P8.14)'],['P8.16',732,'modelling decay with cubes or dice']],
+ 8:[['P8.01',722,'a radioactive face cream (Science in context: the radium girls)'],['P8.17',733,'safety precautions'],['P8.18',734,'a radiation detection badge']],
+ 9:[['P8.19',734,'inside a smoke detector'],['P8.20',735,'irradiated food'],['P8.21',735,'sterilised syringes'],['P8.22',735,'thickness control with beta'],['P8.23',736,'a tracer scan of the kidneys'],['P8.24',736,'radiotherapy']]
+};
+var PQ_PAGE = {1:738,2:738,3:738,4:738,5:739,6:739,7:739,8:739};
+
+var SHOP = [
+ {i:'Coloured beads or small balls of clay (three colours)', w:'Lessons 1, 2, 6', s:'Craft or stationery shop'},
+ {i:'Index cards and coloured pens', w:'Lessons 2, 6', s:'Stationery shop'},
+ {i:'Dominoes (or small cardboard rectangles)', w:'Lesson 3', s:'Toy shop'},
+ {i:'100 coins (or 100 small cubes with one face marked) and a box', w:'Lesson 7', s:'At home'},
+ {i:'Graph paper', w:'Lesson 7', s:'Stationery shop'},
+ {i:'A torch, a sheet of paper, aluminium foil, a thick book', w:'Lesson 5', s:'At home'}
+];
+var HOME = [
+ {l:1, t:'Build a carbon atom', time:'20 min',
+  need:['Beads or clay balls in three colours','A paper plate','A pencil and string'],
+  steps:['Choose a colour for protons, one for neutrons and a smaller one for electrons.','Stick 6 protons and 6 neutrons together in a tight lump at the centre of the plate: the nucleus.','Draw two rings around it and place 6 electrons on them (2 on the inner ring, 4 on the outer).','Label each particle with its relative charge and mass.'],
+  see:'A model atom: a tiny heavy nucleus surrounded by mostly empty space and light electrons.',
+  idea:'The nuclear model of the atom (Lesson 1).',
+  safe:'No hazards.'},
+ {l:2, t:'Isotope cards', time:'20 min',
+  need:['Index cards','A Periodic Table (in your chemistry book or online)'],
+  steps:['On each card write a nuclide in the form ᴬ_Z X: for example ¹²₆C, ¹⁴₆C, ¹⁶₈O, ¹⁸₈O, ³⁵₁₇Cl, ³⁷₁₇Cl, ²³⁵₉₂U, ²³⁸₉₂U.','On the back write the numbers of protons, neutrons and electrons.','Shuffle and test yourself or a friend.','Sort the cards into groups of isotopes of the same element.'],
+  see:'Isotopes of one element always have the same bottom number but different top numbers.',
+  idea:'Nuclide notation and isotopes (Lesson 2).',
+  safe:'No hazards.'},
+ {l:3, t:'Domino chain reaction', time:'15 min',
+  need:['About 30 dominoes or small card rectangles','A flat table'],
+  steps:['Set up dominoes in a single line and knock the first one: one falls at a time.','Now set them up in a branching tree: each domino knocks over two (or three) more.','Knock the first one and watch.','Remove a few dominoes from the tree (like control rods absorbing neutrons). What changes?'],
+  see:'In the branching tree, more and more dominoes fall at each step: the chain reaction speeds up. Removing some slows it down.',
+  idea:'Each fission releases neutrons that cause more fissions: a chain reaction (Lesson 3).',
+  safe:'No hazards.'},
+ {l:4, t:'Background radiation detective', time:'20 min',
+  need:['A notebook','Internet access (with a parent)'],
+  steps:['List the four natural sources of background radiation and two artificial ones.','Find out where in India natural background radiation is unusually high (search “Kerala monazite sand background radiation”).','Find out what a typical chest X-ray dose is compared with a year of background radiation.','Make a one-page fact sheet.'],
+  see:'Parts of the Kerala coast have high natural background radiation from thorium in the sand; a chest X-ray is a small dose compared with a year of background.',
+  idea:'Background radiation comes from many natural and artificial sources (Lesson 4).',
+  safe:'Search online only with a parent.'},
+ {l:5, t:'Penetration model with a torch', time:'15 min',
+  need:['A torch','A sheet of paper','Aluminium foil','A thick book','A dark room'],
+  steps:['In a dark room, shine a weak torch (alpha) at a sheet of paper. Does any light get through?','Shine a brighter torch through the paper (beta), then through foil.','Use the brightest torch you have (gamma) through the foil, then through the book.','Make a table: which “radiation” is stopped by which material. (Remember: this is only a model; light is not nuclear radiation.)'],
+  see:'Your table matches the real pattern: alpha stopped by paper, beta by aluminium, gamma only reduced by thick, dense material.',
+  idea:'Penetrating power of alpha, beta and gamma (Lesson 5).',
+  safe:'Don’t shine torches into anyone’s eyes.'},
+ {l:6, t:'Decay-equation snap', time:'20 min',
+  need:['Index cards','A Periodic Table'],
+  steps:['Make 10 cards, each with a starting nuclide and a decay type, e.g. “²²⁶₈₈Ra, alpha”, “⁹⁰₃₈Sr, beta”.','Write the full balanced equation for each on the back.','Check top numbers and bottom numbers balance on both sides.','Swap cards with a friend and test each other.'],
+  see:'Alpha always takes 4 off the top and 2 off the bottom; beta adds 1 to the bottom.',
+  idea:'Balanced nuclear decay equations (Lesson 6).',
+  safe:'No hazards.'},
+ {l:7, t:'Coin half-life', time:'30 min',
+  need:['100 coins (or small cubes with one marked face)','A box with a lid','Graph paper'],
+  steps:['Put all 100 coins in the box, shake and tip them out.','Remove every coin showing heads: those nuclei have “decayed”. Count the coins left.','Put the remaining coins back and repeat until none are left. Each shake is one “half-life”.','Plot number remaining against number of shakes.','Repeat and average two runs.'],
+  see:'About half are left after each shake: roughly 100, 50, 25, 12, 6… The curve has the same shape as a decay curve.',
+  idea:'Random decay gives a constant half-life (Lesson 7).',
+  safe:'No hazards.'},
+ {l:8, t:'Radiation safety poster', time:'30 min',
+  need:['Card and coloured pens'],
+  steps:['Draw the radiation warning sign (trefoil).','Write the three ways to reduce exposure: shielding, distance and time, with a picture for each.','Add the three ways radiation damages cells.','Add the school-lab rules for handling a source.'],
+  see:'A clear poster you can use for revision.',
+  idea:'Dangers of radiation and safety precautions (Lesson 8).',
+  safe:'No hazards.'},
+ {l:9, t:'Find radioactivity at work', time:'15 min',
+  need:['A smoke detector (if your home has one; don’t open it)','A notebook'],
+  steps:['Look at the label on the back of a smoke detector (without opening it). Does it mention americium-241 or a radiation symbol? (Many newer detectors are optical and don’t use a source.)','List four uses of radioactivity from the lesson, and for each say which radiation is used and why.','Ask a family member if they have had a scan or radiotherapy (only if they are happy to talk about it).'],
+  see:'Ionisation-type smoke detectors carry a small americium-241 label.',
+  idea:'Uses of alpha, beta and gamma depend on their penetration (Lesson 9).',
+  safe:'<b>Never</b> open a smoke detector or try to remove its source.'}
+];
+var HOME_SAFETY = '<ul><li>None of these activities use real radioactive materials.</li><li><b>Never</b> open a smoke detector or touch anything with a radiation warning sign.</li><li>Do internet research with a parent.</li></ul>';
+
+/* =========================================================
+   PRACTICE QUESTIONS (own-words labels and answers)
+   ========================================================= */
+var PQ_IN = [];
+var PQ_END = [
+ {n:'Q1', l:'Pick the particles in a lead nucleus written in nuclide notation (multiple choice).', m:1, a:'<p><b>D: 82 protons and 111 neutrons.</b> The bottom number (82) is the protons; neutrons = 193 − 82 = 111. A nucleus contains no electrons.</p>', r:[2]},
+ {n:'Q2', l:'Pick what is different between two isotopes of an element (multiple choice).', m:1, a:'<p><b>C: the number of neutrons.</b></p>', r:[2]},
+ {n:'Q3', l:'Give one natural and one artificial source of background radiation.', m:2, a:'<p>Natural (any one): radon gas, rocks/soil/buildings, food and drink, cosmic rays ✔</p><p>Artificial (any one): medical X-rays or gamma rays, nuclear industry/power stations, nuclear weapons tests ✔</p>', r:[4]},
+ {n:'Q4', l:'Put the three radiations in order of ionising power, most first.', m:2, a:'<p><b>alpha → beta → gamma</b> ✔✔</p>', r:[5]},
+ {n:'Q5', l:'Calculate the mass left after 12 hours (half-life 3 hours).', m:1, a:'<p>12 ÷ 3 = 4 half-lives: 240 → 120 → 60 → 30 → <b>15 g</b></p>', r:[7]},
+ {n:'Q6a–d', f:F_BE, l:'Count the protons, nucleons and neutrons in the beryllium atom and write its nuclide notation.', m:4, a:'<ul><li>a: <b>4</b> protons ✔ (equal to the 4 electrons in a neutral atom)</li><li>b: nucleon number <b>9</b> ✔</li><li>c: <b>5</b> neutrons ✔</li><li>d: <b>⁹₄Be</b> ✔</li></ul><p class="hint">Count the particles in the book’s diagram carefully: the proton number of beryllium is always 4.</p>', r:[1,2]},
+ {n:'Q6e–f', l:'Give the protons and neutrons in beryllium-11, and its nuclide notation.', m:3, a:'<p>e: <b>4 protons</b> ✔ and <b>7 neutrons</b> ✔ (11 − 4)</p><p>f: <b>¹¹₄Be</b> ✔</p>', r:[2]},
+ {n:'Q7a', l:'Define half-life.', m:1, a:'<p>The time taken for <b>half</b> the radioactive nuclei in a sample to decay (or for the activity/count rate to halve).</p>', r:[7]},
+ {n:'Q7b', l:'Calculate the mass of radium left after 3200 years.', m:1, a:'<p>3200 ÷ 1600 = 2 half-lives: 20 → 10 → <b>5 mg</b></p>', r:[7]},
+ {n:'Q7c', l:'State how ionising radiation can affect living cells.', m:1, a:'<p>It can <b>damage DNA</b>, causing <b>mutations</b> or <b>cancer</b>, or kill cells (radiation burns).</p>', r:[8]},
+ {n:'Q7d', l:'Describe safety precautions for using radium in a school lab.', m:2, a:'<p>Any two: store in a <b>lead-lined box</b>; handle with <b>tongs</b> at arm’s length; point away from people; keep exposure <b>time short</b>; never eat or drink nearby; wash hands afterwards; record use ✔✔</p>', r:[8]},
+ {n:'Q8a', l:'Describe the structure of an alpha particle.', m:1, a:'<p><b>2 protons and 2 neutrons</b> (a helium nucleus).</p>', r:[5]},
+ {n:'Q8b', l:'Suggest how to test whether a rock emits alpha.', m:2, a:'<ul><li>Measure the count rate near the rock with the Geiger counter, then put a <b>sheet of paper</b> between the rock and the detector ✔</li><li>If the count rate falls to the <b>background</b> level, the radiation is alpha ✔ (alpha is stopped by paper; also, alpha only travels a few cm in air)</li></ul>', r:[5,4]},
+ {n:'Q8c', l:'Complete the decay equation for uranium-238 emitting an alpha particle.', m:3, a:'<p><sup>238</sup><sub>92</sub>U → <sup>234</sup><sub>90</sub>Th + <sup>4</sup><sub>2</sub>α ✔✔✔</p><p>Check: 238 = 234 + 4; 92 = 90 + 2.</p>', r:[6]}
+];
+
+/* =========================================================
+   CHECKLIST (reworded)
+   ========================================================= */
+var CHECK = [
+ {t:'I can name the particles in the nucleus and give their charges.', r:[1]},
+ {t:'I can define proton number (Z) and nucleon number (A).', r:[2]},
+ {t:'I can write nuclei as ᴬ_Z X and work out protons, neutrons and electrons.', r:[2]},
+ {t:'I can explain what isotopes are and how they are alike and different.', r:[2]},
+ {t:'I know the charge of a nucleus equals its proton number.', r:[1]},
+ {t:'I can describe nuclear fission and fusion.', r:[3]},
+ {t:'I can list the main sources of background radiation.', r:[4]},
+ {t:'I can name the unit of count rate and describe how radiation is detected.', r:[4]},
+ {t:'I can explain that radioactive decay is random.', r:[6]},
+ {t:'I can describe alpha, beta and gamma: what they are, how ionising, how penetrating.', r:[5]},
+ {t:'I can write balanced equations for alpha and beta decay.', r:[6]},
+ {t:'I can define half-life and use it in calculations and graphs.', r:[7]},
+ {t:'I can describe how radiation harms living cells and the safety precautions needed.', r:[8]},
+ {t:'I can describe and explain uses of radioactive materials.', r:[9]}
+];
+
+/* =========================================================
+   FINAL REVIEW
+   ========================================================= */
+var FINAL = [
+ { s:'A', title:'A. Multiple choice', ins:'Click the best answer. 1 mark each.', items:[
+   {id:'A1', t:'mcq', q:'How many neutrons are in ⁵⁶₂₆Fe?', o:['26','30','56','82'], a:1, e:'56 − 26 = 30.'},
+   {id:'A2', t:'mcq', q:'Chlorine-35 and chlorine-37 have different numbers of…', o:['protons','electrons','neutrons','chemical properties'], a:2, e:'Isotopes differ only in neutrons.'},
+   {id:'A3', t:'mcq', q:'Which process powers the Sun?', o:['Fission of uranium','Fusion of hydrogen','Burning of gas','Alpha decay'], a:1, e:'Nuclear fusion.'},
+   {id:'A4', t:'mcq', q:'Which radiation is reduced, but not completely stopped, by thick lead?', o:['Alpha','Beta','Gamma','All of them'], a:2, e:'Gamma is the most penetrating.'},
+   {id:'A5', t:'mcq', q:'²¹⁰₈₄Po emits an alpha particle. The new nucleus is…', o:['²¹⁰₈₅At','²⁰⁶₈₂Pb','²⁰⁸₈₂Pb','²⁰⁶₈₀Hg'], a:1, e:'A − 4 = 206; Z − 2 = 82 (lead).'},
+   {id:'A6', t:'mcq', q:'¹⁴₆C emits a beta particle. The new nucleus is…', o:['¹⁴₇N','¹⁴₅B','¹³₆C','¹⁰₄Be'], a:0, e:'Z + 1, A the same.'},
+   {id:'A7', t:'mcq', q:'Which radiation would be best for controlling the thickness of aluminium foil?', o:['Alpha','Beta','Gamma','Radio waves'], a:1, e:'Partly absorbed, so thickness changes show up.'},
+   {id:'A8', t:'mcq', q:'Radioactive decay is described as random. This means…', o:['it happens at a steady rate','you cannot predict which nucleus will decay next','it depends on temperature','it can be speeded up'], a:1, e:'Spontaneous and unpredictable.'}
+ ]},
+ { s:'B', title:'B. Key words and processes', ins:'Type the missing words, or match. 1 mark each (every part must be right).', items:[
+   {id:'B1', t:'blanks', q:'Complete the definition.', parts:['Isotopes have the same number of ',' but a different number of ','.'], ans:[['protons','proton'],['neutrons','neutron']], show:'Isotopes have the same number of protons but a different number of neutrons.'},
+   {id:'B2', t:'blanks', q:'Complete the definition of half-life.', parts:['The time taken for ',' the nuclei in a sample to ','.'], ans:[['half','half of'],['decay']], show:'The time taken for half the nuclei in a sample to decay.'},
+   {id:'B3', t:'match', q:'Match each radiation to what it is.', left:['Alpha','Beta','Gamma'], right:['2 protons + 2 neutrons','a fast electron','an electromagnetic wave'], correct:[0,1,2]},
+   {id:'B4', t:'match', q:'Match each use to the radiation used.', left:['Smoke detector','Paper thickness control','Sterilising syringes','Radiotherapy'], right:['alpha','beta','gamma (penetrates packaging)','gamma (aimed at a tumour)'], correct:[0,1,2,3]},
+   {id:'B5', t:'order', q:'Order the radiations from most penetrating to least penetrating (1 = most).', items:['Alpha','Gamma','Beta'], correct:[3,1,2]}
+ ]},
+ { s:'C', title:'C. Calculations', ins:'Type a number only. Answers within 2% are accepted. 1 mark each.', items:[
+   {id:'C1', t:'num', q:'A sample has 6400 undecayed atoms. How many remain after 3 half-lives?', ans:800, unit:'atoms', w:'6400 → 3200 → 1600 → <b>800</b>.'},
+   {id:'C2', t:'num', q:'Iodine-131 has a half-life of 8 days. What fraction is left after 24 days? Give a decimal.', ans:0.125, unit:'', w:'3 half-lives: ½ × ½ × ½ = 1/8 = <b>0.125</b>.'},
+   {id:'C3', t:'num', q:'Thorium-227 has a half-life of 19 days. How long does it take for its activity to fall by 75%?', ans:38, unit:'days', w:'Falling by 75% leaves 25% = 2 half-lives = <b>38 days</b>.'},
+   {id:'C4', t:'num', q:'A count rate falls from 120 count/min to 15 count/min in 9 hours. What is the half-life?', ans:3, unit:'hours', w:'120 → 60 → 30 → 15: 3 half-lives in 9 h, so <b>3 hours</b>.'},
+   {id:'C5', t:'num', q:'A Geiger counter reads 85 count/min near a source; background is 25 count/min. What is the count rate from the source?', ans:60, unit:'count/min', w:'85 − 25 = <b>60 count/min</b>.'}
+ ]},
+ { s:'D', title:'D. Short answers', ins:'Type one word or term. Spelling must be close to the textbook’s. 1 mark each.', items:[
+   {id:'D1', t:'word', q:'Protons and neutrons together.', acc:['nucleons','nucleon'], show:'nucleons'},
+   {id:'D2', t:'word', q:'The splitting of a large nucleus.', acc:['fission','nuclear fission'], show:'fission'},
+   {id:'D3', t:'word', q:'Radiation that is around us all the time from natural and artificial sources.', acc:['background radiation','background'], show:'background radiation'},
+   {id:'D4', t:'word', q:'The radioactive gas that is the biggest source of background radiation.', acc:['radon','radon gas'], show:'radon'},
+   {id:'D5', t:'word', q:'The instrument used to measure count rate.', acc:['geiger counter','geiger-muller tube','geiger muller tube','gm tube','geiger'], show:'Geiger counter'},
+   {id:'D6', t:'word', q:'A radioactive substance injected so it can be followed inside the body.', acc:['tracer','radioactive tracer','a tracer'], show:'tracer'}
+ ]},
+ { s:'E', title:'E. Explain in one or two sentences', ins:'Write your answer, then click “Show model answer” and mark yourself honestly. 1 mark each.', items:[
+   {id:'E1', t:'explain', q:'Explain why alpha or beta decay changes an atom into a different element, but gamma emission doesn’t.', model:'Alpha and beta decay change the number of protons in the nucleus, and the proton number decides the element; gamma is just energy, so the proton number stays the same.', pts:['alpha/beta change the proton number','gamma doesn’t change the particles']},
+   {id:'E2', t:'explain', q:'Explain why an alpha source in a smoke detector is safe to have at home.', model:'Alpha particles are stopped by a few cm of air or the plastic case, so none reach people in the room.', pts:['alpha has very short range','stopped by the case/air']},
+   {id:'E3', t:'explain', q:'Explain why a medical tracer should have a half-life of a few hours, not years or seconds.', model:'It must last long enough for the scan to be done, but then decay quickly so the patient isn’t exposed to radiation for long.', pts:['long enough to take the scan','short enough to limit the dose to the patient']}
+ ]}
+];
+var FIN_ITEMS = []; FINAL.forEach(function(sec){ sec.items.forEach(function(it){ it.sec=sec.s; FIN_ITEMS.push(it); }); });
+
+/* =========================================================
+   SUMMARY
+   ========================================================= */
+var SUMMARY = {
+ intro:'Everything to remember from the chapter on one page. Use “Hide the equations” to test yourself: cover, recall, then click to check.',
+ formulas:[
+  {n:'Neutrons in a nucleus', eq:'N = A − Z', re:'A = Z + N', u:'A = nucleon number, Z = proton number', r:[2]},
+  {n:'Alpha decay', eq:'ᴬ_Z X → ᴬ⁻⁴_Z₋₂ Y + ⁴₂He', re:'Z − 2, A − 4', u:'new element', r:[6]},
+  {n:'Beta decay', eq:'ᴬ_Z X → ᴬ_Z₊₁ Y + ⁰₋₁e', re:'Z + 1, A same', u:'new element', r:[6]},
+  {n:'Half-life', eq:'amount left = start × (½)ⁿ', re:'n = number of half-lives = time ÷ half-life', u:'same units as the start amount', r:[7]}
+ ],
+ groups:[
+  {h:'⚛️ The atom', items:[
+   {t:'Proton: in nucleus, +1. Neutron: in nucleus, 0. Electron: orbits, −1, almost no mass.', r:[1]},
+   {t:'Isotopes: same protons, different neutrons; same chemistry.', r:[2]},
+   {t:'Fission: a large nucleus splits (power stations). Fusion: small nuclei join (stars).', r:[3]}
+  ]},
+  {h:'☢️ Radiation', items:[
+   {t:'Background radiation: radon, rocks, food, cosmic rays (natural); medical, nuclear industry (artificial).', r:[4]},
+   {t:'Alpha: 2p + 2n, stopped by paper, strongly ionising. Beta: electron, stopped by aluminium. Gamma: EM wave, reduced by thick lead, weakly ionising.', r:[5]},
+   {t:'Decay is random; measured as count rate (count/s) with a Geiger counter.', r:[4,6]},
+   {t:'Radiation can kill cells, cause cancer or mutations. Safety: shielding, distance, time.', r:[8]},
+   {t:'Uses: alpha in smoke detectors; beta for thickness control; gamma for sterilising, food irradiation, tracers and radiotherapy.', r:[9]}
+  ]}
+ ],
+ words:[
+  {w:'Nucleon', d:'A proton or a neutron.', r:[1]},
+  {w:'Proton number (Z)', d:'Number of protons in the nucleus.', r:[2]},
+  {w:'Nucleon number (A)', d:'Number of protons + neutrons.', r:[2]},
+  {w:'Isotope', d:'Atoms of one element with different numbers of neutrons.', r:[2]},
+  {w:'Ionising radiation', d:'Radiation that knocks electrons out of atoms, making ions.', r:[4]},
+  {w:'Count rate', d:'Number of detections per second (or minute).', r:[4]},
+  {w:'Radioactive decay', d:'An unstable nucleus emitting radiation to become more stable.', r:[6]},
+  {w:'Half-life', d:'Time for half the nuclei in a sample to decay.', r:[7]},
+  {w:'Chain reaction', d:'Neutrons from one fission cause more fissions.', r:[3]},
+  {w:'Tracer', d:'A radioactive substance followed inside a body or system.', r:[9]}
+ ]
+};
+function pageStart(){
+  return '<span class="tag">Chapter P8 · pages 721–740</span><h1>How to use this page</h1>'+
+  '<p>Welcome! This page teaches you the whole <b>Nuclear physics</b> chapter in <b>9 short lessons</b>. It covers the nuclear atom, isotopes, fission and fusion, background radiation, alpha, beta and gamma, decay equations, half-life, safety and uses. Work through the tabs from left to right.</p>'+
+  '<h2>In each lesson</h2><ol><li><b>Read</b> the explanation. Key words are in <b>bold</b>.</li><li>Go through each <b>worked example</b> slowly, with a pencil. Try to cover the answer and do it yourself first.</li><li>Do the <b>quick quiz</b> at the bottom. When you get one wrong, <b>read the explanation</b>. That’s where the learning happens!</li></ol>'+
+  '<h2>The boxes you’ll see</h2>'+
+  '<div class="box real"><span class="bh">🌍 In real life</span>Where the idea shows up in everyday life.</div>'+
+  '<div class="box key"><span class="bh">🔑 Key box</span>Definitions, equations (with units) and rules to learn word for word.</div>'+
+  '<div class="box worked"><span class="bh">✏️ Worked example</span>A problem solved step by step.</div>'+
+  '<div class="box tip"><span class="bh">💡 Tip</span>How to dodge the most common mistake, or a good way to learn.</div>'+
+  '<div class="box book"><span class="bh">📖 Look in your book</span>Which figures in your textbook to look at for each lesson, with their page numbers.</div>'+
+  '<details class="deep"><summary>📘 Deeper notes</summary><p>Click to open. Extra detail and the “why” behind the rules, for when you want to go further.</p></details>'+
+  '<h2>The tabs at the end</h2><ul><li><b>Try at home</b>: one safe experiment for each lesson, using cheap, easy-to-find things, with a shopping list and safety rules.</li><li><b>Summary</b>: every formula (with units and rearranged forms), unit conversion, graph rule, key fact and key word on one page, with a “hide” button to test yourself.</li><li><b>Practice Qs</b>: answer the book’s end-of-chapter questions on paper first, then reveal a worked answer.</li><li><b>Checklist</b>: rate how confident you feel about each skill.</li><li><b>Final review</b>: a '+FIN_ITEMS.length+'-mark quiz on the whole chapter, all new questions.</li><li><b>Review my mistakes</b>: every lesson-quiz question you got wrong, ready to try again.</li></ul>'+
+  '<p>Your answers are saved in this browser, so you can stop and come back later.</p>'+
+  tip('<p>Physics is full of calculations, so use the same <b>5 steps every time</b>: (1) write down what you know, with units; (2) make the units match; (3) write the equation; (4) put the numbers in and rearrange if needed; (5) give the answer <b>with its unit</b>.</p>')+
+  key('Must-remember facts (full list in the Summary tab)', '<div class="tablewrap"><table><tr><th></th><th>Alpha α</th><th>Beta β</th><th>Gamma γ</th></tr>'+
+   '<tr><td>What</td><td>2p + 2n</td><td>fast electron</td><td>EM wave</td></tr>'+
+   '<tr><td>Stopped by</td><td>paper</td><td>aluminium</td><td>thick lead (reduced)</td></tr>'+
+   '<tr><td>Ionising</td><td>strongly</td><td>weakly</td><td>very weakly</td></tr>'+
+   '<tr><td>Decay</td><td>Z − 2, A − 4</td><td>Z + 1, A same</td><td>no change</td></tr></table></div>'+
+   '<ul><li>Neutrons = A − Z. Isotopes: same protons, different neutrons.</li><li>Half-life: time for half the nuclei to decay.</li><li>Safety: shielding, distance, time.</li></ul>')+
+  '<div style="margin-top:18px"><button class="btn red" id="resetAll">Reset all answers</button> <span class="hint" id="resetMsg"></span></div>';
+}
+function pageIntro(){
+  return '<span class="tag">Introduction</span><h1>What is nuclear physics, and why should I care?</h1>'+
+  real('<p>India’s nuclear power stations, cancer treatment at hospitals like Tata Memorial in Mumbai, the smoke detector in a hotel corridor and carbon dating of ancient objects all depend on what happens inside the tiny nucleus at the centre of every atom.</p>')+
+  '<h2>The words</h2>'+
+  '<ul><li><b>Nucleus</b> is Latin for a kernel or nut: the hard centre.</li><li><b>Atom</b> comes from the Greek <i>atomos</i> = uncuttable (we now know it can be split!).</li><li><b>Alpha, beta, gamma</b> are the first three letters of the Greek alphabet: α, β, γ.</li><li><b>Isotope</b> comes from the Greek <i>isos topos</i> = same place (in the Periodic Table).</li></ul>'+
+  key('The big question this chapter answers','<p class="center"><b>What is inside the nucleus, why do some nuclei give out radiation, and how can we use that radiation safely?</b></p>')+
+  '<h2>Roadmap</h2>'+
+  '<div class="road"><div class="st"><b>Lessons 1–3</b>The nucleus, isotopes, fission and fusion</div><div class="ar">→</div><div class="st"><b>Lessons 4–6</b>Radiation and decay</div><div class="ar">→</div><div class="st"><b>Lesson 7</b>Half-life</div><div class="ar">→</div><div class="st"><b>Lessons 8–9</b>Dangers and uses</div></div>'+
+  '<h2>Where it’s used in real life</h2>'+
+  '<div class="tablewrap"><table><tr><th>Area</th><th>Example</th><th>Lesson</th></tr>'+
+  '<tr><td>🏺 Archaeology</td><td>Carbon-14 dating of ancient wood</td><td>'+L(2,'Lesson 2')+'</td></tr>'+
+  '<tr><td>⚡ Power</td><td>Kudankulam nuclear power station: fission of uranium</td><td>'+L(3,'Lesson 3')+'</td></tr>'+
+  '<tr><td>☀️ Space</td><td>The Sun shines by fusion</td><td>'+L(3,'Lesson 3')+'</td></tr>'+
+  '<tr><td>🏥 Medicine</td><td>Tracers and radiotherapy with gamma rays</td><td>'+L(9,'Lesson 9')+'</td></tr>'+
+  '<tr><td>🔥 Safety</td><td>Smoke detectors use alpha particles</td><td>'+L(9,'Lesson 9')+'</td></tr></table></div>'+
+  '<h2>Three memory hooks</h2>'+
+  '<ol><li><b>“Paper, aluminium, lead.”</b> What stops alpha, beta and gamma.</li><li><b>“Alpha takes 4 and 2; beta adds 1.”</b> How decay changes A and Z.</li><li><b>“Half, then half of what’s left.”</b> Half-life never reaches zero.</li></ol>'+
+  tip('<p>Keep a Periodic Table handy for this chapter: you’ll need it to name the new element after a decay.</p>')+
+  deep('<p><b>The big ideas the chapter rests on</b></p><ul><li><b>Structure</b>: protons and neutrons in a tiny nucleus.</li><li><b>Instability</b>: some nuclei decay randomly, emitting α, β or γ.</li><li><b>Half-life</b>: a constant time for half to decay.</li><li><b>Risk and benefit</b>: the same radiation can harm or heal.</li></ul>')+
+  quizHTML(INTRO_QUIZ,'Quick quiz');
+}
+
+
+function bookBox(n){
+  var b=BOOK[n]; if(!b||!b.length) return '';
+  return '<div class="box book"><span class="bh">📖 Look in your book</span><p>Open your textbook next to this lesson and look at:</p><ul>'+b.map(function(x){ return x[0] ? '<li><b>Figure '+x[0]+'</b> (page '+x[1]+'): '+x[2]+'</li>' : '<li><b>Pages '+x[1]+'</b>: '+x[2]+'</li>'; }).join('')+'</ul></div>';
+}
+
+/* =========================================================
+   PAGES / NAV
+   ========================================================= */
+/* ===== Past paper questions for this chapter ===== */
+function pagePastPapers(){
+  var L=(typeof PPQ!=='undefined'&&PPQ)?PPQ:[];
+  var h='<span class="tag">Past papers</span><h1>Past paper questions on this chapter</h1>';
+  if(!L.length) return h+'<p>None of the past papers added so far have questions on this chapter. More exam series will appear here as they are added.</p>';
+  h+='<p>These are real Cambridge 0653 questions on this chapter. Open the question paper named (e.g. <i>0653_s26_qp_41.pdf</i> for May/June 2026, <i>0653_m26_qp_42.pdf</i> for February/March 2026), find the question, try it on paper, then tap it here to see the answer. Tip: <b>right-click</b> a blue “📄 Open … question paper” link and choose <b>“Open link in split view”</b> to dock the paper beside this page in Chrome.</p>'+
+    '<div class="box tip"><span class="bh">💡 Tip</span>The full papers, a grade calculator and flashcards are on the past-paper pages: <a href="0653_m26_Past_papers_mark_and_learn.html" target="_blank" rel="noopener">February/March 2026</a> and <a href="0653_s26_Past_papers_mark_and_learn.html" target="_blank" rel="noopener">May/June 2026</a>.</div>';
+  var groups={}, order=[], last='';
+  L.forEach(function(x){ var g=x.ser+' · Paper '+x.ref.split('/')[1][0]+(x.k==='mcq'?' (multiple choice)':''); if(!groups[g]){groups[g]=[];order.push(g);} groups[g].push(x); });
+  order.forEach(function(g){
+    h+='<h2>'+g+'</h2>';
+    var codes={}; groups[g].forEach(function(x){ codes[x.qp]=x.ref.split(' ')[0]; });
+    h+='<p>'+Object.keys(codes).map(function(u){ return '<a href="https://docs.google.com/viewer?url='+encodeURIComponent(u)+'" target="_blank" rel="noopener" style="display:inline-block;margin:2px 6px 2px 0;padding:6px 12px;border-radius:10px;background:#e3f2fd;color:#0d47a1;font-weight:700;text-decoration:none">📄 Open '+codes[u]+' question paper</a>'; }).join('')+'</p>';
+    groups[g].forEach(function(x){
+      h+='<details class="ppq" style="border:1px solid #dfe6e1;border-radius:12px;padding:10px 12px;margin:8px 0;background:#fff"><summary style="cursor:pointer"><b>'+x.ref+'</b> · '+x.t+(x.m?' <span class="hint">['+x.m+' mark'+(x.m>1?'s':'')+']</span>':'')+'</summary>'+
+        '<div style="margin-top:8px;background:#e8f4ec;border-radius:10px;padding:8px 12px">'+x.a+'</div>'+(x.x?'<details style="margin-top:8px;border:1px solid #c5cae9;border-radius:10px;padding:8px 12px;background:#f5f6ff"><summary style="cursor:pointer;font-weight:700;color:#283593">📘 Why? (explanation)</summary><div style="margin-top:6px">'+x.x+'</div></details>':'')+(x.tip?'<div class="box tip" style="margin-top:8px"><span class="bh">💡 Tip</span>'+x.tip+'</div>':'')+'</details>';
+    });
+  });
+  return h+'<p class="hint">'+L.length+' question'+(L.length>1?'s':'')+' so far. Answers are summarised in plain words from Cambridge’s published mark schemes.</p>';
+}
+function ppqOpen(ev,a){ try{ var sw=screen.availWidth||1200, sh=screen.availHeight||800, w=Math.floor(sw/2); var win=window.open(a.href,'qp','popup=yes,left='+(sw-w)+',top=0,width='+w+',height='+sh); if(win){ ev.preventDefault(); try{win.focus();}catch(e){} } }catch(e){} }
+
+var PPQ=[];
+/* CALC-START */
+/* ===== Calculations tab ===== */
+var CALC_KEY='calc:'+document.title, CALC_ST={};
+try{ CALC_ST=JSON.parse(localStorage.getItem(CALC_KEY)||'{}')||{}; }catch(e){ CALC_ST={}; }
+function calcSave(){ try{ localStorage.setItem(CALC_KEY,JSON.stringify(CALC_ST)); }catch(e){} }
+function calcParse(v){ v=String(v||'').trim().replace(/\s/g,'').replace(/,/g,'').replace(/[×x\*]10\^?([-−–]?\d+)/i,'e$1').replace(/[−–]/g,'-'); if(!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(v)) return NaN; return parseFloat(v); }
+function calcOk(got,ans){ if(isNaN(got)) return false; if(ans===0) return Math.abs(got)<1e-9; return Math.abs(got-ans)<=Math.abs(ans)*0.02; }
+function calcFmt(n){ if(Math.abs(n)>=1e5||(Math.abs(n)<1e-3&&n!==0)){ var e=n.toExponential(2).split('e'); return e[0]+' × 10<sup>'+(+e[1])+'</sup>'; } return String(+n.toPrecision(3)); }
+function calcPart(id){ var p=id.split('-'); return CALC[+p[0]].parts[+p[1]]; }
+function calcCheck(id){ var c=calcPart(id), el=document.getElementById('calc-in-'+id), fb=document.getElementById('calc-fb-'+id); var v=calcParse(el.value);
+  if(isNaN(v)){ fb.innerHTML='<span style="color:#c62828">Type a number first (for 3.0 × 10⁸ you can type 3e8).</span>'; return; }
+  var ok=calcOk(v,c.ans); CALC_ST[id]={v:el.value,ok:ok}; calcSave();
+  fb.innerHTML=calcFb(c,ok); calcScore(); }
+function calcFb(c,ok){ return ok?'<span style="color:#1f6b38;font-weight:700">✅ Correct: '+calcFmt(c.ans)+' '+c.u+'</span>':'<span style="color:#c62828;font-weight:700">❌ Not quite. Check your working, try the hint, then try again.</span>'; }
+function calcReset(){ CALC_ST={}; calcSave(); if(typeof show==='function') show('calc'); }
+function calcScore(){ var tot=0,mk=0,n=0; CALC.forEach(function(q,i){ q.parts.forEach(function(p,j){ tot+=p.m; var s=CALC_ST[i+'-'+j]; if(s){ n++; if(s.ok) mk+=p.m; } }); });
+  var e=document.getElementById('calc-score'); if(e) e.innerHTML='Marks: <b>'+mk+'</b> / '+tot+' · Parts answered: '+n; }
+function pageCalc(){
+  var L=(typeof CALC!=='undefined'&&CALC)?CALC:[];
+  var h='<span class="tag">Practice</span><h1>🧮 Calculation practice</h1>';
+  if(!L.length) return h+'<p>Calculation questions for this chapter are coming soon.</p>';
+  h+='<p>Exam-style calculation questions in my own words. Work each part on paper the way the exam wants: write the <b>equation</b>, put in the <b>numbers</b>, then give the <b>answer with its unit</b>. Type your final number and press <b>Check</b> (answers within 2% count). For 3.0 × 10⁸ you can type <b>3e8</b>.</p>'+
+     '<div class="box tip"><span class="bh">💡 Tip</span>🟢 Warm-up = one equation. 🟡 Exam-style = rearrange or convert units first. 🔴 Challenge = several steps. In the real exam, working earns marks even when the final answer is wrong.</div>'+
+     (function(){var t=0;L.forEach(function(q){q.parts.forEach(function(p){t+=p.m;});});var mins=Math.round(t*1.1/5)*5;return '<p id="calc-time" style="font-size:15px">⏱ <b>Estimated time for the whole set: about '+mins+' minutes</b> ('+t+' marks: about 1 minute per mark, plus time to check). Try doing it in one sitting, timed, like a real paper.</p>';})()+(typeof CALC_NOTE!=='undefined'&&CALC_NOTE?'<div class="box key"><span class="bh">📄 In past papers</span>'+CALC_NOTE+'</div>':'')+calcSelBox()+calcPdfBox()+'<p id="calc-score" style="font-size:15px"></p>';
+  var lv={1:'🟢 Warm-up',2:'🟡 Exam-style',3:'🔴 Challenge'}, cur=0;
+  L.forEach(function(q,i){
+    if(q.lv!==cur){ cur=q.lv; h+='<h2>'+lv[cur]+'</h2>'; }
+    var tm=0; q.parts.forEach(function(p){ tm+=p.m; });
+    h+='<div style="border:1px solid #dfe6e1;border-radius:12px;padding:12px 14px;margin:12px 0;background:#fff">'+
+       '<div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div style="font-weight:800;margin-bottom:4px">Question '+(i+1)+(q.t?' · '+q.t:'')+' <span class="hint">['+tm+' marks]</span></div><label style="display:flex;gap:4px;align-items:center;font-size:13.5px;font-weight:700;color:#0d47a1;white-space:nowrap;cursor:pointer"><input type="checkbox" class="calc-sel" data-i="'+i+'" '+(CALC_SEL[i]?'checked':'')+' onchange="calcSel('+i+',this.checked)"> 🖨 Print</label></div>'+(q.pp?'<div style="display:inline-block;background:#e3f2fd;color:#0d47a1;border-radius:8px;padding:3px 10px;font-size:13px;font-weight:700;margin-bottom:6px">📄 '+q.pp+'</div>':'')+
+       '<div style="margin-bottom:8px">'+q.s+'</div>';
+    q.parts.forEach(function(c,j){
+      var id=i+'-'+j, st=CALC_ST[id]||{}, lab=q.parts.length>1?'('+String.fromCharCode(97+j)+') ':'';
+      h+='<div style="border-top:1px dashed #dfe6e1;padding-top:8px;margin-top:8px">'+
+         '<div>'+lab+c.q+' <span class="hint">['+c.m+']</span></div>'+
+         '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px"><input id="calc-in-'+id+'" inputmode="decimal" autocomplete="off" value="'+String(st.v||'').replace(/"/g,'')+'" placeholder="answer" style="width:150px;font-size:16px;padding:8px 10px;border:1px solid #bbb;border-radius:8px" onkeydown="if(event.key===\'Enter\')calcCheck(\''+id+'\')"><span style="font-weight:700">'+c.u+'</span>'+
+         '<button type="button" onclick="calcCheck(\''+id+'\')" style="border:0;border-radius:10px;padding:8px 14px;font-weight:700;background:#1f6b38;color:#fff;cursor:pointer">Check</button></div>'+
+         '<div id="calc-fb-'+id+'" style="margin-top:6px">'+(st.v?calcFb(c,st.ok):'')+'</div>'+
+         '<details style="margin-top:6px"><summary style="cursor:pointer;color:#b26a00;font-weight:700">💡 Hint</summary><div style="margin-top:4px">'+c.h+'</div></details>'+
+         '<details style="margin-top:4px"><summary style="cursor:pointer;color:#283593;font-weight:700">📘 Worked solution (how to get the marks)</summary><div style="margin-top:4px;background:#f5f6ff;border-radius:8px;padding:8px 12px">'+c.w+'<div style="margin-top:6px"><b>Answer: '+calcFmt(c.ans)+' '+c.u+'</b></div></div></details></div>';
+    });
+    h+='</div>';
+  });
+  h+='<p><button type="button" onclick="if(confirmReset())calcReset()" style="border:1px solid #c62828;border-radius:10px;padding:8px 14px;font-weight:700;background:#fff;color:#c62828;cursor:pointer">Clear my answers</button></p>';
+  setTimeout(calcScore,0); setTimeout(calcDlCheck,0);
+  return h;
+}
+var CALC_ARMED=false; function confirmReset(){ if(CALC_ARMED){ CALC_ARMED=false; return true; } CALC_ARMED=true; var e=document.getElementById('calc-score'); if(e) e.innerHTML+=' · <b style="color:#c62828">Press “Clear my answers” again to confirm.</b>'; return false; }
+
+var CALC_BLOBS={};
+function calcPrefetch(){ if(typeof CALC_PDF==='undefined'||!CALC_PDF) return; ['paper','ms'].forEach(function(k){ var it=CALC_PDF[k]; if(!it||CALC_BLOBS[k]) return; try{ fetch(it.url).then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(b){ CALC_BLOBS[k]=b; }).catch(function(){}); }catch(e){} }); }
+function calcDownload(k){ var it=CALC_PDF[k], msg=document.getElementById('calc-dlmsg');
+  function fail(t){ if(msg) msg.innerHTML='<span style="color:#c62828">'+t+'</span> Downloading needs at least a free Claude account. If you have one, press <b>Sign in</b> at the top right of this page and sign in. If not, use <b>Sign in</b> to create a free account. Then come back to this tab (on a computer or in a phone browser, not the Claude app). <b>No account?</b> Use <b>📋 Copy selected questions</b> instead: it works without signing in.'; }
+  if(msg) msg.textContent='Preparing the download…';
+  var go=function(dl,blob){ dl.save({filename:it.name,data:blob}).then(function(){ if(msg) msg.textContent='✅ Saved. Open the PDF and print it (A4).'; }).catch(function(e){ var c=e&&e.code; if(c==='declined'){ if(msg) msg.textContent='Download cancelled.'; } else fail('The download didn’t work here'+(c==='host_unavailable'?' (the Claude phone app can’t save files: try a browser or a computer).':'.')); }); };
+  try{ claude.use('downloads').then(function(dl){ if(!dl){ fail('Downloading isn’t available here.'); return; }
+    if(CALC_BLOBS[k]) go(dl,CALC_BLOBS[k]); else fetch(it.url).then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(b){ CALC_BLOBS[k]=b; go(dl,b); }).catch(function(){ fail('Couldn’t load the file.'); }); });
+  }catch(e){ fail('Downloading isn’t available here.'); }
+}
+function calcPdfBox(){ if(typeof CALC_PDF==='undefined'||!CALC_PDF) return ''; setTimeout(calcPrefetch,0);
+  return '<div style="border:1px solid #90caf9;background:#e3f2fd;border-radius:12px;padding:12px 14px;margin:12px 0"><div style="font-weight:800;margin-bottom:6px">📄 Or download the full paper (all questions)</div><div style="font-size:14.5px;margin-bottom:8px">The same questions laid out like an IGCSE paper (A4, with answer lines and marks), plus a separate mark scheme. Download, print, and take it to school.</div>'+
+  '<div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" onclick="calcDownload(\'paper\')" style="border:0;border-radius:10px;padding:9px 14px;font-weight:700;background:#0d47a1;color:#fff;cursor:pointer">⬇ Question paper (PDF)</button><button type="button" onclick="calcDownload(\'ms\')" style="border:1px solid #0d47a1;border-radius:10px;padding:9px 14px;font-weight:700;background:#fff;color:#0d47a1;cursor:pointer">⬇ Mark scheme (PDF)</button></div><div id="calc-dlmsg" style="font-size:13.5px;margin-top:6px;color:#33415c"></div><div class="calc-dlnote" style="font-size:13px;color:#33415c;margin-top:8px">🔑 Downloading needs at least a free Claude account. If you have one, press <b>Sign in</b> at the top right of this page and sign in. If not, use <b>Sign in</b> to create a free account. Everything else on this page works without signing in.</div></div>'; }
+
+/* selprint */
+var CALC_NODL='<span style="color:#c62828">Downloading isn’t available here.</span> Downloading needs at least a free Claude account. If you have one, press <b>Sign in</b> at the top right of this page and sign in. If not, use <b>Sign in</b> to create a free account. Then come back to this tab (on a computer or in a phone browser, not the Claude app).';
+/* ===== Select questions and print ===== */
+var CALC_SEL={}; try{ CALC_SEL=JSON.parse(localStorage.getItem(CALC_KEY+':sel')||'{}')||{}; }catch(e){ CALC_SEL={}; }
+function calcSelSave(){ try{ localStorage.setItem(CALC_KEY+':sel',JSON.stringify(CALC_SEL)); }catch(e){} calcSelInfo(); }
+function calcSel(i,on){ if(on) CALC_SEL[i]=1; else delete CALC_SEL[i]; calcSelSave(); }
+function calcSelSet(list){ CALC_SEL={}; list.forEach(function(i){ CALC_SEL[i]=1; }); calcSelSave(); document.querySelectorAll('.calc-sel').forEach(function(c){ c.checked=!!CALC_SEL[c.getAttribute('data-i')]; }); }
+function calcSelRange(){ var a=parseInt(document.getElementById('calc-from').value,10), b=parseInt(document.getElementById('calc-to').value,10); if(!(a>=1&&b>=a)) { document.getElementById('calc-selinfo').innerHTML='<span style="color:#c62828">Enter a range like 1 to 5.</span>'; return; } var l=[]; for(var i=a;i<=Math.min(b,CALC.length);i++) l.push(i-1); calcSelSet(l); }
+function calcSelList(){ return CALC.map(function(q,i){return i;}).filter(function(i){ return CALC_SEL[i]; }); }
+function calcMarks(list){ var t=0; list.forEach(function(i){ CALC[i].parts.forEach(function(p){ t+=p.m; }); }); return t; }
+function calcMins(t){ return Math.max(5,Math.round(t*1.1/5)*5); }
+function calcSelInfo(){ var e=document.getElementById('calc-selinfo'); if(!e) return; var l=calcSelList(), t=calcMarks(l);
+  e.innerHTML=l.length?('Selected: <b>'+l.length+'</b> question'+(l.length>1?'s':'')+' (Q'+l.map(function(i){return i+1;}).join(', Q')+') · <b>'+t+' marks</b> · about <b>'+calcMins(t)+' minutes</b>'):'No questions selected yet. Tick the 🖨 box on any question, or use the quick buttons.'; }
+function calcEsc(t){ return String(t); }
+function calcPaperHTML(list,withMs){
+  var t=calcMarks(list), title=(document.title||'').replace(/ · Learn.*$/,'').replace(/ – Learn.*$/,'');
+  var css='.pp{font-family:Arial,Helvetica,sans-serif;font-size:11pt;color:#000;line-height:1.45;width:170mm;background:#fff}.pp .xp-bar{border-top:3px solid #000;border-bottom:1px solid #000;padding:6px 0;margin-bottom:14px;display:flex;justify-content:space-between;font-weight:bold}.pp h1{font-size:20pt;margin:20px 0 4px}.pp .xp-boxes{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin:18px 0}.pp .xp-boxes div{border:1px solid #000;height:30px;padding:3px 6px;font-size:9pt}.pp .xp-ins{border:1px solid #000;padding:8px 14px;margin-top:14px}.pp .xp-ins b.xp-h{display:block;margin:4px 0;text-transform:uppercase;font-size:10pt}.pp ul{margin:0 0 6px 18px;padding:0}.pp .xp-q{margin:0 0 4px}.pp .xp-qn{font-weight:bold;float:left;width:26px}.pp .xp-stem{margin-left:28px;margin-bottom:8px}.pp .xp-part{margin-left:28px;margin-bottom:4px}.pp .xp-pl{font-weight:bold;display:inline-block;width:28px}.pp .xp-work{height:70px}.pp .xp-ansl{text-align:right;margin:2px 0 12px}.pp .xp-dots{display:inline-block;border-bottom:1px dotted #000;width:140px;margin:0 4px}.pp table{border-collapse:collapse;width:100%;font-size:10pt;margin-top:-1px}.pp th,.pp td{border:1px solid #000;padding:5px 7px;vertical-align:top;text-align:left}.pp th{background:#eee}.pp .xp-disc{font-size:8pt;color:#444}.pp .xp-brk{page-break-before:always;break-before:page}.pp .xp-avoid{page-break-inside:avoid;break-inside:avoid}';
+  var h='<style>'+css+'</style><div class="pp"><div class="xp-blk"><div class="xp-bar"><span>Combined Science (0653-style practice)</span><span>Grade 9</span></div><h1>'+title+'</h1><div>Calculation practice paper</div>'+
+  '<div class="xp-boxes"><div>CANDIDATE NAME</div><div>CLASS / SECTION</div><div>DATE</div><div>SCHOOL</div></div>'+
+  '<p><b>Estimated time: '+calcMins(t)+' minutes</b> (about 1 minute per mark, plus time to check)</p>'+
+  '<div class="xp-ins"><b class="xp-h">Instructions</b><ul><li>Answer <b>all</b> questions. Use a black or dark blue pen.</li><li>Write your answer to each question in the space provided.</li><li>Show all your working. Marks are given for working even if the final answer is wrong.</li><li>Give units with your answers. You may use a calculator. g = 9.8 N/kg.</li></ul><b class="xp-h">Information</b><ul><li>The total mark for this paper is <b>'+t+'</b>.</li><li>The number of marks for each question or part question is shown in brackets [ ].</li></ul></div>'+
+  '<p class="xp-disc">Practice paper in the style of Cambridge IGCSE Combined Science. Not an official Cambridge paper.</p></div>';
+  list.forEach(function(i,n){ var q=CALC[i];
+    h+='<div class="xp-q"><div class="xp-blk" data-keep="1"><span class="xp-qn">'+(n+1)+'</span><div class="xp-stem">'+q.s+'</div></div>';
+    q.parts.forEach(function(p,j){ var lab=q.parts.length>1?'('+String.fromCharCode(97+j)+')':'';
+      h+='<div class="xp-part xp-blk"><span class="xp-pl">'+lab+'</span>'+p.q+'<div class="xp-work"></div><div class="xp-ansl">answer = <span class="xp-dots"></span> '+p.u+' &nbsp;<b>['+p.m+']</b></div></div>'; });
+    h+='</div>'; });
+  h+='<p class="xp-blk" style="text-align:center;font-weight:bold;padding-top:6px">END OF PAPER · Total: '+t+' marks</p>';
+  if(withMs){ h+='<div class="xp-blk" data-brk="1"><div class="xp-bar"><span>Mark scheme</span><span>Total '+t+'</span></div></div>';
+    list.forEach(function(i,n){ var q=CALC[i]; q.parts.forEach(function(p,j){ var lab=(n+1)+(q.parts.length>1?'('+String.fromCharCode(97+j)+')':'');
+      h+='<table class="xp-blk"><tr><td style="width:12%"><b>'+lab+'</b></td><td>'+p.w+'<br><b>Answer: '+calcFmt(p.ans)+' '+p.u+'</b></td><td style="width:10%">'+p.m+' mark'+(p.m>1?'s':'')+'</td></tr></table>'; }); });
+    h+='<p class="xp-blk xp-disc">✔ = one mark. Allow answers within 2%. Give marks for correct working carried forward from an earlier wrong answer.</p>'; }
+  return h+'</div>';
+}
+function calcLoadScript(src,ok){ var sc=document.createElement('script'); sc.src=src; sc.onload=function(){ok(true);}; sc.onerror=function(){ok(false);}; document.head.appendChild(sc); }
+function calcLoadLib(cb){ var need=[]; if(!window.html2canvas) need.push('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'); if(!(window.jspdf&&window.jspdf.jsPDF)) need.push('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+  var left=need.length, bad=false; if(!left) return cb(); need.forEach(function(u){ calcLoadScript(u,function(ok){ if(!ok) bad=true; if(--left===0) cb(bad?'lib':null); }); }); }
+function calcMakePdf(){
+  var l=calcSelList(), msg=document.getElementById('calc-pmsg'); if(!l.length){ msg.innerHTML='<span style="color:#c62828">Select at least one question first.</span>'; return; }
+  var ms=document.getElementById('calc-withms').checked;
+  msg.textContent='Making your PDF… (this takes a few seconds)';
+  var dlp; try{ dlp=claude.use('downloads'); }catch(e){ dlp=Promise.resolve(null); }
+  dlp.then(function(dl0){ if(!dl0){ dlp=Promise.resolve(null); } else dlp=Promise.resolve(dl0);
+  if(!dl0){ dlp.then(function(){}); }
+  if(!dl0){ msg.innerHTML=CALC_NODL; return; }
+  calcLoadLib(function(err){
+    if(err){ msg.innerHTML='<span style="color:#c62828">Couldn’t load the PDF maker. Check the internet connection and try again.</span>'; return; }
+    var box=document.createElement('div'); box.style.cssText='position:absolute;left:0;top:0;width:642px;background:#fff;z-index:-5;pointer-events:none'; box.innerHTML=calcPaperHTML(l,ms); document.body.appendChild(box);
+    var el=box.querySelector('.pp'); el.style.width='642px';
+    var title=(document.title||'Paper').split(' ')[0];
+    var rg=[],a0=null,pv=null; l.forEach(function(i){ var n=i+1; if(a0===null){a0=n;pv=n;} else if(n===pv+1){pv=n;} else { rg.push(a0===pv?''+a0:a0+'-'+pv); a0=n;pv=n; } }); rg.push(a0===pv?''+a0:a0+'-'+pv);
+    var name=title+'_Calculations_'+(l.length===CALC.length?'All':'Q'+rg.join('_'))+'.pdf';
+    setTimeout(function(){
+    var elW=el.offsetWidth, elH=el.offsetHeight, top0=el.getBoundingClientRect().top, blks=[].slice.call(el.querySelectorAll('.xp-blk')).map(function(b){ var r=b.getBoundingClientRect(); return {t:r.top-top0,b:r.bottom-top0,brk:b.getAttribute('data-brk'),keep:b.getAttribute('data-keep')}; });
+    window.html2canvas(el,{scale:2,backgroundColor:'#ffffff',windowWidth:900,scrollX:0,scrollY:-window.scrollY}).then(function(cv){
+      document.body.removeChild(box);
+      var JS=window.jspdf.jsPDF, pdf=new JS({unit:'mm',format:'a4',orientation:'portrait'});
+      var mL=20,mT=14,cw=170,ch=264, k=cv.width/elW, pxPerMm=cv.width/cw, pageH=ch*pxPerMm/k;
+      var pages=[], start=0;
+      blks.forEach(function(b,ix){ var nxt=blks[ix+1];
+        var end=b.b; if(b.keep&&nxt) end=nxt.b;
+        if(b.brk&&b.t>start+1){ pages.push([start,b.t]); start=b.t; }
+        else if(end-start>pageH&&b.t>start+1){ pages.push([start,b.t]); start=b.t; } });
+      pages.push([start,elH]);
+      pages.forEach(function(pg,pi){ var y0=Math.floor(pg[0]*k), y1=Math.min(cv.height,Math.ceil(pg[1]*k)), hgt=Math.max(1,y1-y0);
+        var c2=document.createElement('canvas'); c2.width=cv.width; c2.height=hgt; var cx=c2.getContext('2d'); cx.fillStyle='#fff'; cx.fillRect(0,0,c2.width,hgt); cx.drawImage(cv,0,y0,cv.width,hgt,0,0,cv.width,hgt);
+        if(pi>0) pdf.addPage(); pdf.addImage(c2.toDataURL('image/jpeg',0.92),'JPEG',mL,mT,cw,hgt/pxPerMm);
+        pdf.setFontSize(8); pdf.setTextColor(90); pdf.text('Page '+(pi+1)+' of '+pages.length+' · '+title+' calculation practice',105,290,{align:'center'}); });
+      var blob=pdf.output('blob');
+      dlp.then(function(dl){ if(!dl){ msg.innerHTML='<span style="color:#c62828">Downloading isn’t available here.</span> Downloading needs at least a free Claude account. If you have one, press <b>Sign in</b> at the top right of this page and sign in. If not, use <b>Sign in</b> to create a free account. Then come back to this tab (on a computer or in a phone browser, not the Claude app).'; return; }
+        dl.save({filename:name,data:blob}).then(function(){ msg.textContent='✅ Saved: '+name+' ('+pages.length+' pages). Open it and print on A4.'; }).catch(function(e){ var c=e&&e.code; msg.textContent=c==='declined'?'Download cancelled.':(c==='host_unavailable'?'The Claude phone app can’t save files. Open this page in a browser or on a computer.':'The download didn’t work here. Try again in a browser on a computer.'); }); });
+    }).catch(function(e){ try{document.body.removeChild(box);}catch(x){} console.log('PDFERR',e&&e.message,e&&e.stack); msg.innerHTML='<span style="color:#c62828">Something went wrong making the PDF. Try again.</span>'; });
+    },50);
+  });
+  });
+}
+function calcSelBox(){
+  var n=CALC.length, quick='';
+  for(var a=0;a<n;a+=5){ var b=Math.min(n,a+5); quick+='<button type="button" onclick="calcSelSet(['+Array.from({length:b-a},function(_,k){return a+k;}).join(',')+'])" style="border:1px solid #0d47a1;border-radius:10px;padding:6px 10px;font-weight:700;background:#fff;color:#0d47a1;cursor:pointer">Q'+(a+1)+'–Q'+b+'</button>'; }
+  setTimeout(calcSelInfo,0);
+  return '<div style="border:1px solid #90caf9;background:#e3f2fd;border-radius:12px;padding:12px 14px;margin:12px 0"><div style="font-weight:800;margin-bottom:6px">🖨 Make your own printable paper</div>'+
+   '<div style="font-size:14.5px;margin-bottom:8px">Choose the questions for today: tick the <b>🖨 Print</b> box on any question below, or use these quick buttons. Then make a PDF laid out like an IGCSE paper.</div>'+
+   '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px">'+quick+'<button type="button" onclick="calcSelSet(CALC.map(function(q,i){return i;}))" style="border:1px solid #0d47a1;border-radius:10px;padding:6px 10px;font-weight:700;background:#fff;color:#0d47a1;cursor:pointer">All</button><button type="button" onclick="calcSelSet([])" style="border:1px solid #888;border-radius:10px;padding:6px 10px;font-weight:700;background:#fff;color:#555;cursor:pointer">Clear</button></div>'+
+   '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;font-size:14.5px">Or questions <input id="calc-from" type="number" min="1" max="'+n+'" value="1" style="width:60px;font-size:16px;padding:4px 6px;border:1px solid #bbb;border-radius:8px"> to <input id="calc-to" type="number" min="1" max="'+n+'" value="'+Math.min(5,n)+'" style="width:60px;font-size:16px;padding:4px 6px;border:1px solid #bbb;border-radius:8px"> <button type="button" onclick="calcSelRange()" style="border:1px solid #0d47a1;border-radius:10px;padding:6px 10px;font-weight:700;background:#fff;color:#0d47a1;cursor:pointer">Select</button></div>'+
+   '<div id="calc-selinfo" style="font-size:14.5px;margin-bottom:8px"></div>'+
+   '<label style="display:flex;gap:6px;align-items:center;font-size:14.5px;margin-bottom:8px;cursor:pointer"><input type="checkbox" id="calc-withms"> Add the mark scheme at the end (on a new page)</label>'+
+   '<div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" onclick="calcMakePdf()" style="border:0;border-radius:10px;padding:9px 14px;font-weight:700;background:#0d47a1;color:#fff;cursor:pointer">🖨 Make PDF of selected questions</button><button type="button" onclick="calcCopy()" style="border:1px solid #0d47a1;border-radius:10px;padding:9px 14px;font-weight:700;background:#fff;color:#0d47a1;cursor:pointer">📋 Copy selected questions</button></div>'+
+   '<div style="font-size:13.5px;margin-top:6px;color:#33415c">📋 <b>Copy</b> works for everyone, with no sign-in: paste into Google Docs or Word, then print.</div><div id="calc-cmsg" style="font-size:13.5px;margin-top:6px;color:#33415c"></div><div id="calc-pmsg" style="font-size:13.5px;margin-top:6px;color:#33415c"></div><div class="calc-dlnote" style="font-size:13px;color:#33415c;margin-top:8px">🔑 Downloading needs at least a free Claude account. If you have one, press <b>Sign in</b> at the top right of this page and sign in. If not, use <b>Sign in</b> to create a free account. Everything else on this page works without signing in.</div></div>';
+}
+
+var CALC_DLOK=null;
+function calcDlCheck(){ function apply(){ if(CALC_DLOK) document.querySelectorAll('.calc-dlnote').forEach(function(e){ e.style.display='none'; }); }
+  if(CALC_DLOK!==null){ apply(); return; } try{ claude.use('downloads').then(function(dl){ CALC_DLOK=!!dl; apply(); }); }catch(e){ CALC_DLOK=false; } }
+
+/* ===== Copy selected questions (works without signing in) ===== */
+function calcSupSub(t){ var sup={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻','−':'⁻','+':'⁺'}, sub={'0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉'};
+  return t.replace(/<sup>(.*?)<\/sup>/g,function(m,a){ return a.split('').map(function(c){return sup[c]||c;}).join(''); })
+          .replace(/<sub>(.*?)<\/sub>/g,function(m,a){ return /^[0-9]+$/.test(a)?a.split('').map(function(c){return sub[c]||c;}).join(''):'('+a+')'; }); }
+function calcPlain(h){ var d=document.createElement('div'); d.innerHTML=calcSupSub(String(h)).replace(/<br\s*\/?>/g,'\n').replace(/<\/(li|p|div|tr)>/g,'\n'); return (d.textContent||'').replace(/\n{3,}/g,'\n\n').trim(); }
+function calcCopyContent(list,withMs){
+  var t=calcMarks(list), title=(document.title||'').replace(/ · Learn.*$/,'').replace(/ – Learn.*$/,'');
+  var H='<h2 style="font-family:Arial">'+title+' · Calculation practice paper</h2>'+
+    '<p style="font-family:Arial">Name: ______________________ &nbsp; Class: __________ &nbsp; Date: __________</p>'+
+    '<p style="font-family:Arial"><b>Estimated time: '+calcMins(t)+' minutes</b> · <b>Total: '+t+' marks</b></p>'+
+    '<p style="font-family:Arial"><b>INSTRUCTIONS</b><br>Answer all questions. Show all your working: marks are given for working even if the final answer is wrong. Give units with your answers. You may use a calculator. g = 9.8 N/kg. The marks for each part are shown in brackets [ ].</p>';
+  var T=title+' · Calculation practice paper\nName: ____________  Class: ______  Date: ______\nEstimated time: '+calcMins(t)+' minutes · Total: '+t+' marks\n\nINSTRUCTIONS: Answer all questions. Show all your working. Give units with your answers. You may use a calculator. g = 9.8 N/kg. Marks for each part are in brackets [ ].\n';
+  list.forEach(function(i,n){ var q=CALC[i];
+    H+='<p style="font-family:Arial;margin-top:18px"><b>'+(n+1)+'.</b> '+q.s+'</p>'; T+='\n'+(n+1)+'. '+calcPlain(q.s)+'\n';
+    q.parts.forEach(function(p,j){ var lab=q.parts.length>1?'('+String.fromCharCode(97+j)+') ':'';
+      H+='<p style="font-family:Arial;margin-left:24px">'+lab+p.q+'</p><p style="font-family:Arial">&nbsp;</p><p style="font-family:Arial">&nbsp;</p><p style="font-family:Arial;text-align:right">answer = ..................................... '+p.u+' &nbsp;<b>['+p.m+']</b></p>';
+      T+='   '+lab+calcPlain(p.q)+'\n\n\n   answer = ............................ '+p.u+'  ['+p.m+']\n'; }); });
+  H+='<p style="font-family:Arial;text-align:center"><b>END OF PAPER · Total: '+t+' marks</b></p>'; T+='\nEND OF PAPER · Total: '+t+' marks\n';
+  if(withMs){ H+='<br><h3 style="font-family:Arial">Mark scheme</h3>'; T+='\n\nMARK SCHEME\n';
+    list.forEach(function(i,n){ var q=CALC[i]; q.parts.forEach(function(p,j){ var lab=(n+1)+(q.parts.length>1?'('+String.fromCharCode(97+j)+')':'');
+      H+='<p style="font-family:Arial"><b>'+lab+'</b> ['+p.m+'] '+p.w+'<br><b>Answer: '+calcFmt(p.ans)+' '+p.u+'</b></p>';
+      T+=lab+' ['+p.m+']  '+calcPlain(p.w).replace(/\n/g,' ')+'  Answer: '+calcPlain(calcFmt(p.ans))+' '+p.u+'\n'; }); }); }
+  return {html:H,text:T};
+}
+function calcCopy(){
+  var l=calcSelList(), msg=document.getElementById('calc-cmsg'); if(!l.length){ msg.innerHTML='<span style="color:#c62828">Select at least one question first.</span>'; return; }
+  var c=calcCopyContent(l,document.getElementById('calc-withms').checked);
+  var ok=function(){ msg.innerHTML='✅ Copied '+l.length+' question'+(l.length>1?'s':'')+'. Now open <b>Google Docs</b> or <b>Word</b>, paste (<b>Ctrl + V</b>), and print.'; };
+  var manual=function(){ msg.innerHTML='Your browser didn’t allow automatic copying. Click in the box below, press <b>Ctrl + A</b> then <b>Ctrl + C</b>, and paste into Google Docs or Word.<textarea id="calc-ctext" readonly style="width:100%;height:160px;margin-top:6px;font-size:13px;border:1px solid #bbb;border-radius:8px;padding:6px"></textarea>'; var ta=document.getElementById('calc-ctext'); ta.value=c.text; ta.focus(); ta.select(); };
+  try{
+    if(navigator.clipboard&&window.ClipboardItem){
+      navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([c.html],{type:'text/html'}),'text/plain':new Blob([c.text],{type:'text/plain'})})]).then(ok).catch(function(){
+        navigator.clipboard.writeText(c.text).then(ok).catch(manual); });
+    } else if(navigator.clipboard){ navigator.clipboard.writeText(c.text).then(ok).catch(manual); }
+    else manual();
+  }catch(e){ manual(); }
+}
+
+var CALC=[{"lv":1,"t":"Inside a carbon nucleus","s":"A carbon-14 nucleus has proton number 6 and nucleon number 14.","parts":[{"q":"How many neutrons does it have?","u":"neutrons","m":1,"h":"Neutrons = nucleon number − proton number.","w":"14 − 6 = <b>8<\/b>","ans":8}]},{"lv":1,"t":"Sodium nucleus","pp":"Linked to 0653/41 and 42 Oct/Nov 2024 Q2 (nucleon number of sodium)","s":"A sodium nucleus is written ²³₁₁Na.","parts":[{"q":"How many neutrons are in the nucleus?","u":"neutrons","m":1,"h":"Top number − bottom number.","w":"23 − 11 = <b>12<\/b>","ans":12}]},{"lv":1,"t":"One half-life","s":"A sample of iodine-131 has an activity of 800 Bq. Its half-life is 8 days.","parts":[{"q":"What is the activity after 8 days?","u":"Bq","m":1,"h":"After one half-life, the activity halves.","w":"800 ÷ 2 = <b>400 Bq<\/b>","ans":400}]},{"lv":1,"t":"Three half-lives","s":"A radioactive source has a count rate of 640 counts/min. Its half-life is 2 hours.","parts":[{"q":"What is the count rate after 6 hours?","u":"counts/min","m":2,"h":"6 hours = 3 half-lives. Halve 3 times.","w":"6 ÷ 2 = 3 half-lives ✔<br>640 → 320 → 160 → <b>80 counts/min<\/b> ✔","ans":80}]},{"lv":1,"t":"Background count","s":"A Geiger counter reads 65 counts/min near a source. With the source removed it reads 20 counts/min.","parts":[{"q":"Calculate the count rate from the source alone.","u":"counts/min","m":1,"h":"Subtract the background count.","w":"65 − 20 = <b>45 counts/min<\/b>","ans":45}]},{"lv":2,"t":"Finding the half-life","s":"The activity of a sample falls from 1200 Bq to 150 Bq in 36 minutes.","parts":[{"q":"How many half-lives have passed?","u":"half-lives","m":1,"h":"Count the halvings: 1200 → 600 → …","w":"1200 → 600 → 300 → 150: <b>3 half-lives<\/b>","ans":3},{"q":"Calculate the half-life.","u":"min","m":1,"h":"Time ÷ number of half-lives.","w":"36 ÷ 3 = <b>12 min<\/b>","ans":12}]},{"lv":2,"t":"Correcting for background","s":"A source gives 340 counts/min, including a background of 20 counts/min. Its half-life is 5 hours.","parts":[{"q":"Calculate the corrected count rate now.","u":"counts/min","m":1,"h":"Subtract the background first.","w":"340 − 20 = <b>320 counts/min<\/b>","ans":320},{"q":"What will the counter read after 10 hours (including background)?","u":"counts/min","m":2,"h":"Halve the corrected rate twice, then add the background back.","w":"10 h = 2 half-lives: 320 → 160 → 80 ✔<br>Reading = 80 + 20 = <b>100 counts/min<\/b> ✔","ans":100}]},{"lv":2,"t":"Fraction left","s":"Technetium-99m, used in hospital scans, has a half-life of 6 hours.","parts":[{"q":"What fraction of the original is left after 24 hours? Give your answer as a decimal.","u":"","m":2,"h":"24 ÷ 6 = 4 half-lives. Fraction left = (½)⁴.","w":"4 half-lives ✔<br>(½)⁴ = 1/16 = <b>0.0625<\/b> ✔","ans":0.0625}]},{"lv":2,"t":"Alpha decay","s":"Radium-226 (proton number 88) decays by emitting an alpha particle.","parts":[{"q":"What is the nucleon number of the new nucleus?","u":"","m":1,"h":"An alpha particle takes away 4 nucleons (2 protons + 2 neutrons).","w":"226 − 4 = <b>222<\/b>","ans":222},{"q":"What is the proton number of the new nucleus?","u":"","m":1,"h":"Alpha takes away 2 protons.","w":"88 − 2 = <b>86<\/b> (radon)","ans":86}]},{"lv":2,"t":"Beta decay","s":"Strontium-90 (proton number 38) decays by beta emission.","parts":[{"q":"What is the proton number of the new nucleus?","u":"","m":1,"h":"In beta decay a neutron becomes a proton, so the proton number goes up by 1.","w":"38 + 1 = <b>39<\/b> (yttrium). The nucleon number stays 90.","ans":39}]},{"lv":3,"t":"Mass of a sample","s":"A sample contains 48 g of a radioactive isotope with a half-life of 15 years.","parts":[{"q":"What mass of the isotope is left after 60 years?","u":"g","m":2,"h":"60 ÷ 15 = 4 half-lives.","w":"4 half-lives ✔<br>48 → 24 → 12 → 6 → <b>3.0 g<\/b> ✔","ans":3},{"q":"How many years until less than 1 g is left? Give a whole number of half-lives in years.","u":"years","m":2,"h":"Keep halving from 3 g: 1.5, 0.75 …","w":"3 → 1.5 (75 y) → 0.75 (90 y) ✔<br>So after <b>90 years<\/b> ✔","ans":90}]},{"lv":3,"t":"Neutrons in uranium","s":"Uranium-235 has proton number 92. Uranium-238 is another isotope of uranium.","parts":[{"q":"How many neutrons does uranium-238 have?","u":"neutrons","m":1,"h":"Isotopes have the same proton number.","w":"238 − 92 = <b>146<\/b>","ans":146},{"q":"How many more neutrons does it have than uranium-235?","u":"neutrons","m":1,"h":"Compare the nucleon numbers.","w":"238 − 235 = <b>3<\/b>","ans":3}]}];
+var CALC_NOTE="Half-life and decay calculations did not come up in the 0653 papers from 2024 to 2026. The closest was finding a <b>nucleon number</b> (0653/41 and 42 Oct/Nov 2024 Q2). They are still in the syllabus, so these questions cover the methods you are expected to know: counting half-lives, correcting for background radiation, and working out the new proton and nucleon numbers after alpha or beta decay.";
+var CALC_PDF={"paper":{"url":"pdf/P8_Nuclear_physics_Calculation_Practice_Paper.pdf","name":"P8_Nuclear_physics_Calculation_Practice_Paper.pdf"},"ms":{"url":"pdf/P8_Nuclear_physics_Calculation_Mark_Scheme.pdf","name":"P8_Nuclear_physics_Calculation_Mark_Scheme.pdf"}};
+/* CALC-END */
+var PAGES = [{id:'start',label:'Start'},{id:'intro',label:'Intro'}];
+LESSONS.forEach(function(l,i){ PAGES.push({id:'lesson-'+(i+1), label:String(i+1)}); });
+PAGES.push({id:'home',label:'Try at home'},{id:'summary',label:'Summary'},{id:'practice',label:'Practice Qs'},{id:'checklist',label:'Checklist'},{id:'calc',label:'🧮 Calculations'},{id:'final',label:'Final review'},{id:'mistakes',label:'Review my mistakes'},{id:'pastpapers',label:'📝 Past paper Qs'});
+var cur = 'start';
+
+function renderTabs(){
+  var h=''; PAGES.forEach(function(p){
+    var done=false;
+    if(p.id.indexOf('lesson-')===0){ var n=+p.id.split('-')[1]; done = LESSONS[n-1].quiz.every(function(q){return S.q[q.id]!==undefined;}); }
+    if(p.id==='intro') done = INTRO_QUIZ.every(function(q){return S.q[q.id]!==undefined;});
+    h+='<button data-p="'+p.id+'" class="'+(p.id===cur?'on ':'')+(done?'done':'')+'" title="'+(p.id.indexOf('lesson-')===0?'Lesson '+p.label+': '+esc(LESSONS[+p.label-1].title):esc(p.label))+'">'+esc(p.label)+'</button>';
+  });
+  var t=document.getElementById('tabs'); t.innerHTML=h;
+  t.querySelectorAll('button').forEach(function(b){ b.onclick=function(){ go(b.getAttribute('data-p')); }; });
+  var on=t.querySelector('.on'); if(on && on.scrollIntoView){ try{ on.scrollIntoView({block:'nearest',inline:'center'}); }catch(e){} }
+}
+function go(id){ if(location.hash!=='#'+id){ location.hash=id; } else { show(id); } }
+function show(id){
+  if(!PAGES.some(function(p){return p.id===id;})) id='start';
+  cur=id; renderTabs();
+  var m=document.getElementById('main');
+  var html;
+  if(id==='start') html=pageStart();
+  else if(id==='intro') html=pageIntro();
+  else if(id.indexOf('lesson-')===0) html=pageLesson(+id.split('-')[1]);
+  else if(id==='home') html=pageHome();
+  else if(id==='summary') html=pageSummary();
+  else if(id==='practice') html=pagePractice();
+  else if(id==='checklist') html=pageChecklist();
+  else if(id==='final') html=pageFinal();
+  else if(id==='calc') html=pageCalc();
+  else if(id==='pastpapers') html=pagePastPapers();
+  else html=pageMistakes();
+  m.innerHTML='<div class="card">'+html+prevNext(id)+'</div>';
+  wire(id);
+  window.scrollTo(0,0);
+  if(id==='home' && pendingExp){ var t=document.getElementById('exp-'+pendingExp); pendingExp=0; if(t){ try{ t.scrollIntoView({block:'start',behavior:'instant'}); }catch(e){} } }
+  updateProgress();
+}
+var pendingExp=0;
+function prevNext(id){
+  var i=PAGES.findIndex(function(p){return p.id===id;});
+  var pv=PAGES[i-1], nx=PAGES[i+1];
+  function lab(p){ return p.id.indexOf('lesson-')===0 ? 'Lesson '+p.label : p.label; }
+  return '<div class="pn">'+(pv?'<button class="btn ghost" data-go="'+pv.id+'">← '+esc(lab(pv))+'</button>':'<span></span>')+(nx?'<button class="btn" data-go="'+nx.id+'">'+esc(lab(nx))+' →</button>':'<span></span>')+'</div>';
+}
+window.addEventListener('hashchange',function(){ show(location.hash.replace('#','')||'start'); });
+
+/* =========================================================
+   PROGRESS
+   ========================================================= */
+function updateProgress(){
+  var total=QB_ORDER.length+FIN_ITEMS.length, ans=0, ok=0;
+  QB_ORDER.forEach(function(id){ if(S.q[id]!==undefined){ ans++; if(S.q[id]===QB[id].a) ok++; } });
+  FIN_ITEMS.forEach(function(it){ var r=S.f[it.id]; if(r&&r.done){ ans++; if(r.ok) ok++; } });
+  document.getElementById('pAns').style.width=(ans/total*100)+'%';
+  document.getElementById('pOk').style.width=(ok/total*100)+'%';
+  document.getElementById('pLbl').textContent=ans+' of '+total+' questions answered · '+ok+' correct';
+}
+
+/* =========================================================
+   QUIZ RENDERING (lesson + intro)
+   ========================================================= */
+function quizHTML(items, title){
+  var h='<div class="quiz"><h2>🧠 '+(title||'Quick quiz')+'</h2><p class="hint">Click an answer. Read the explanation, especially when you get one wrong.</p>';
+  items.forEach(function(it,i){ h+='<div class="q" id="q-'+it.id+'">'+qInner(it,i)+'</div>'; });
+  h+='<div id="sc-'+items[0].id.split('-')[0]+'"></div></div>';
+  return h;
+}
+function qInner(it,i){
+  var ch=S.q[it.id], answered = ch!==undefined;
+  var h='<div class="qt">'+(i+1)+'. '+tx(it.q)+'</div><div class="opts">';
+  it.o.forEach(function(o,j){
+    var cls='opt'; if(answered){ if(j===it.a) cls+=' right'; else if(j===ch) cls+=' wrong'; }
+    h+='<button class="'+cls+'" data-q="'+it.id+'" data-o="'+j+'"'+(answered?' disabled':'')+'>'+String.fromCharCode(65+j)+'. '+tx(o)+'</button>';
+  });
+  h+='</div>';
+  if(answered){ var r=ch===it.a; h+='<div class="ex '+(r?'ok':'no')+'"><b>'+(r?'✅ Correct!':'❌ Not quite.')+'</b> '+tx(it.e)+'</div>'; }
+  return h;
+}
+function scoreHTML(items){
+  var done=items.filter(function(q){return S.q[q.id]!==undefined;}).length;
+  if(done<items.length) return '';
+  var ok=items.filter(function(q){return S.q[q.id]===q.a;}).length, n=items.length, miss=n-ok, msg;
+  if(miss===0) msg='🌟 Perfect! You got all '+n+'.';
+  else if(ok/n>=0.6) msg='👍 Good, '+ok+' out of '+n+'. Check the '+(miss===1?'one':'ones')+' you missed.';
+  else msg='🔁 '+ok+' out of '+n+'. Re-read the lesson, then try the questions again in “Review my mistakes”.';
+  return '<div class="score">'+msg+'</div>';
+}
+function wireQuiz(items){
+  var box=document.getElementById('sc-'+items[0].id.split('-')[0]);
+  function refreshScore(){ if(box) box.innerHTML=scoreHTML(items); }
+  items.forEach(function(it,i){
+    var el=document.getElementById('q-'+it.id);
+    el.querySelectorAll('.opt').forEach(function(b){ b.onclick=function(){
+      if(S.q[it.id]!==undefined) return;
+      var j=+b.getAttribute('data-o'); S.q[it.id]=j;
+      if(j!==it.a) S.mist[it.id]=1;
+      save(); el.innerHTML=qInner(it,i); refreshScore(); updateProgress(); renderTabs();
+    };});
+  });
+  refreshScore();
+}
+
+/* =========================================================
+   PAGES
+   ========================================================= */
+/* pageStart() and pageIntro() come from the chapter file */
+function pageLesson(n){
+  var l=LESSONS[n-1];
+  var ex=HOME.filter(function(x){return x.l===n;})[0];
+  var hb=ex?'<div class="box home"><span class="bh">🏠 Try it at home</span><p><b>'+esc(ex.t)+'</b> ('+esc(ex.time)+'). '+(S.h[n]?'✅ You have done this one. ':'')+'<a class="lk" href="#home" data-exp="'+n+'">See the experiment →</a></p></div>':'';
+  return '<span class="tag">Lesson '+n+' of '+LESSONS.length+' · '+l.code+'</span><h1>'+esc(l.title)+'</h1>'+l.html+bookBox(n)+hb+quizHTML(l.quiz,'Quick quiz');
+}
+function pageHome(){
+  var done=HOME.filter(function(x){return S.h[x.l];}).length;
+  var h='<span class="tag">Hands-on</span><h1>Try at home: experiments for every lesson</h1>'+
+  '<p>Seeing physics happen with your own hands makes it stick. Each experiment matches one lesson and uses cheap things that are easy to find. Read the lesson first, <b>predict</b> what will happen, then try it.</p>'+
+  '<div class="score">🏠 Done '+done+' of '+HOME.length+' experiments</div>'+
+  '<div class="box warn"><span class="bh">⚠️ Safety first: read before you start</span>'+HOME_SAFETY+'</div>'+
+  '<h2>🛒 Shopping list</h2><p class="hint">Everything is low-cost and easy to find. The same few items are used again and again.</p>'+
+  '<div class="tablewrap"><table><tr><th>Item</th><th>Used in</th><th>Where to get it</th></tr>'+SHOP.map(function(s){return '<tr><td>'+s.i+'</td><td>'+s.w+'</td><td>'+s.s+'</td></tr>';}).join('')+'</table></div>'+
+  tip('<p>Keep a small notebook: for each experiment write your <b>prediction</b>, what you <b>saw</b>, and one sentence using the lesson’s key words. Photos or a short video help too.</p>');
+  HOME.forEach(function(x){
+    h+='<div class="exp" id="exp-'+x.l+'"><span class="tag">Lesson '+x.l+' · '+esc(x.time)+'</span> '+L(x.l,'Lesson '+x.l)+
+    '<h2>'+esc(x.t)+'</h2>'+
+    '<h3>🧰 What you need</h3><ul>'+x.need.map(function(n){return '<li>'+n+'</li>';}).join('')+'</ul>'+
+    '<h3>👣 Steps</h3><ol>'+x.steps.map(function(n){return '<li>'+n+'</li>';}).join('')+'</ol>'+
+    '<div class="box real"><span class="bh">👀 What you should see</span><p>'+x.see+'</p></div>'+
+    '<div class="box key"><span class="bh">🔑 The idea behind it</span><p>'+x.idea+'</p></div>'+
+    '<p class="safe"><b>⚠️ Safety:</b> '+x.safe+'</p>'+
+    '<button class="btn small '+(S.h[x.l]?'':'ghost')+'" data-hd="'+x.l+'">'+(S.h[x.l]?'✅ Done it (tap to undo)':'Mark as done ✓')+'</button></div>';
+  });
+  return h;
+}
+function revLinks(r){ return r.map(function(n){ return L(n,'Revise this: lesson '+n); }).join(' &nbsp; '); }
+function sumLinks(r){ return (r||[]).map(function(n){ return L(n,'L'+n); }).join(' '); }
+function pageSummary(){
+  var h='<span class="tag">Whole chapter</span><h1>Summary: formulas and things to remember</h1><p>'+SUMMARY.intro+'</p>';
+  if(SUMMARY.formulas.length){
+    h+='<h2>🧮 Equations</h2><div class="sumtools"><button class="btn small ghost" id="sumHide">Hide the equations</button><span class="hint" id="sumHint"></span></div>';
+    h+='<div class="tablewrap"><table class="sumf" id="sumF"><tr><th>Quantity</th><th>Equation</th><th>Symbols and units</th><th>Lesson</th></tr>';
+    SUMMARY.formulas.forEach(function(f){ h+='<tr><td>'+f.n+'</td><td class="sq">'+f.eq+(f.re?'<span class="re">'+f.re+'</span>':'')+'</td><td>'+f.u+'</td><td>'+sumLinks(f.r)+'</td></tr>'; });
+    h+='</table></div>';
+  }
+  SUMMARY.groups.forEach(function(g){
+    h+='<div class="box key sumg"><span class="bh">'+g.h+'</span><ul>'+g.items.map(function(it){ return '<li>'+it.t+' '+sumLinks(it.r)+'</li>'; }).join('')+'</ul></div>';
+  });
+  if(SUMMARY.words.length){
+    h+='<h2>📖 Key words</h2><div class="tablewrap"><table><tr><th>Word</th><th>Meaning</th><th>Lesson</th></tr>';
+    SUMMARY.words.forEach(function(w){ h+='<tr><td><b>'+w.w+'</b></td><td>'+w.d+'</td><td>'+sumLinks(w.r)+'</td></tr>'; });
+    h+='</table></div>';
+  }
+  h+=tip('<p>Cover-recall-check: click <b>Hide the equations</b>, say each equation and its units aloud, then click it to check. Then cover the rules boxes with your hand and act out each hand rule. Do this before the Final review.</p>');
+  return h;
+}
+function pagePractice(){
+  var h='<span class="tag">Practice questions</span><h1>Worked answers to the book’s questions</h1>'+
+  '<p><b>Answer each question in your book on paper first.</b> The 📖 tag shows the page it is on. Then click <b>Show answer</b> and compare. If you missed something, follow the “Revise this” link.</p>'+
+  tip('<p>The number in square brackets, like <b>[2]</b>, tells you how many marks a question is worth. That’s roughly how many separate points you need to make. A [4] question needs four clear facts, not one long sentence.</p>');
+  if(PQ_IN.length){ h+='<h2>Questions inside the chapter</h2>'; PQ_IN.forEach(function(p,i){ h+=pqHTML(p,'in'+i); }); }
+  h+='<h2>Practice questions at the end of the chapter (pages '+CH.pq+')</h2>';
+  PQ_END.forEach(function(p,i){ h+=pqHTML(p,'end'+i); });
+  return h;
+}
+function pqHTML(p,k){
+  var qn=parseInt(String(p.n).replace(/^Q/,''),10), pg=PQ_PAGE[qn];
+  return '<div class="pq" id="pq-'+k+'"><div class="pl">'+esc(p.n)+': '+esc(p.l)+(p.m?' <span class="muted">['+p.m+']</span>':'')+(pg?' <span class="pgtag">📖 book p. '+pg+'</span>':'')+'</div><div style="margin-top:6px"><button class="btn small ghost" data-pq="'+k+'">Show answer</button></div><div class="ans">'+(p.f||'')+p.a+'<p style="margin-top:8px">'+revLinks(p.r)+'</p></div></div>';
+}
+function pageChecklist(){
+  var h='<span class="tag">Self-evaluation</span><h1>Checklist: how confident am I?</h1><p>Be honest. For each skill, pick a button. Anything not yet <b>Confident</b> shows a link to the lesson to revise.</p><div id="ckSum" class="score"></div>';
+  CHECK.forEach(function(c,i){ h+='<div class="ck" id="ck-'+i+'">'+ckInner(c,i)+'</div>'; });
+  return h;
+}
+function ckInner(c,i){
+  var v=S.c[i];
+  var h='<div>'+esc(c.t)+' <span class="hint">('+c.r.map(function(n){return 'Lesson '+n;}).join(', ')+')</span></div><div class="cb">'+
+  '<button class="c0'+(v===0?' on':'')+'" data-ck="'+i+'" data-v="0">Needs more work</button>'+
+  '<button class="c1'+(v===1?' on':'')+'" data-ck="'+i+'" data-v="1">Almost there</button>'+
+  '<button class="c2'+(v===2?' on':'')+'" data-ck="'+i+'" data-v="2">Confident</button></div>';
+  if(v!==2) h+='<div class="rv">'+c.r.map(function(n){ return L(n,'Revise lesson '+n); }).join(' &nbsp; ')+'</div>';
+  return h;
+}
+function ckSummary(){ var n=CHECK.filter(function(c,i){return S.c[i]===2;}).length; return '✅ Confident in '+n+' of '+CHECK.length+' skills'+(n===CHECK.length?'. Brilliant! Try the Final review.':''); }
+
+/* ---------- Final review ---------- */
+function tx(s){ return (typeof RAWQ!=='undefined'&&RAWQ)?String(s):esc(s); }
+function norm(s){ return String(s||'').toLowerCase().replace(/[₀-₉]/g,function(d){return String('₀₁₂₃₄₅₆₇₈₉'.indexOf(d));}).replace(/[.,!;:]+$/,'').replace(/\s+/g,' ').trim(); }
+function numParse(s){ var t=String(s||'').replace(/,/g,'').replace(/\s/g,'').replace(/[^0-9.\-]/g,''); if(t===''||t==='-'||t==='.') return NaN; return parseFloat(t); }
+function pageFinal(){
+  var h='<span class="tag">Whole chapter</span><h1>Final review</h1><p>'+FIN_ITEMS.length+' marks, all new questions. Take your time and use what you learned in the lessons.</p><div class="fscore" id="fScore"></div>';
+  FINAL.forEach(function(sec){
+    h+='<div class="sec"><h2>'+tx(sec.title)+'</h2><p>'+tx(sec.ins)+'</p></div>';
+    if(sec.s==='C' && typeof GRAPHS_C!=='undefined') h+=GRAPHS_C;
+    sec.items.forEach(function(it,i){ h+='<div class="fq" id="f-'+it.id+'">'+fInner(it)+'</div>'; });
+  });
+  h+='<div id="fDone"></div>';
+  return h;
+}
+function fInner(it){
+  var r=S.f[it.id]||{}, done=!!r.done, dis=done?' disabled':'';
+  var h='<span class="mk">[1]</span><div class="qt">'+it.id+'. '+tx(it.q)+'</div>';
+  if(it.t==='mcq'){
+    h+='<div class="opts">'; it.o.forEach(function(o,j){ var c='opt'; if(done){ if(j===it.a)c+=' right'; else if(j===r.v)c+=' wrong'; } h+='<button class="'+c+'" data-fo="'+j+'"'+dis+'>'+String.fromCharCode(65+j)+'. '+tx(o)+'</button>'; }); h+='</div>';
+    if(done) h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ Correct.':'❌ Not this time.')+'</b> '+tx(it.e)+'</div>';
+  } else if(it.t==='blanks'){
+    var v=r.v||[]; h+='<div class="eqline">';
+    it.parts.forEach(function(p,j){ h+='<span>'+tx(p)+'</span>'; if(j<it.ans.length) h+='<input type="text" style="width:'+(it.w||(it.id==='B2'?70:130))+'px" data-bl="'+j+'" value="'+esc(v[j]||'')+'"'+dis+' aria-label="blank '+(j+1)+'">'; });
+    h+='</div>';
+    if(!done) h+='<div class="row"><button class="btn small" data-chk="1">Check</button></div>';
+    else h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ Correct.':'❌ Not quite.')+'</b> '+(r.ok?'':'Correct answer: <b>'+tx(it.show)+'</b>')+'</div>';
+  } else if(it.t==='order'){
+    var vv=r.v||[];
+    it.items.forEach(function(s,j){
+      h+='<div class="row"><select data-or="'+j+'"'+dis+' aria-label="position"><option value="">–</option>';
+      for(var k=1;k<=it.items.length;k++) h+='<option'+(String(vv[j])===String(k)?' selected':'')+'>'+k+'</option>';
+      h+='</select><span>'+tx(s)+'</span>'+(done&&!r.ok?' <span class="ok-t">→ '+it.correct[j]+'</span>':'')+'</div>';
+    });
+    if(!done) h+='<div class="row"><button class="btn small" data-chk="1">Check</button></div>';
+    else h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ All in the right order.':'❌ Not quite.')+'</b> '+(r.ok?'':'The correct position is shown in green after each step.')+'</div>';
+  } else if(it.t==='match'){
+    var mv=r.v||[];
+    it.left.forEach(function(s,j){
+      h+='<div class="row"><b style="min-width:150px">'+tx(s)+'</b><select data-mt="'+j+'"'+dis+'><option value="">choose…</option>';
+      var order=it.right.map(function(x,k){return k;}); order.sort(function(a,b){ return it.right[a].localeCompare(it.right[b]); });
+      order.forEach(function(k){ h+='<option value="'+k+'"'+(String(mv[j])===String(k)?' selected':'')+'>'+tx(it.right[k])+'</option>'; });
+      h+='</select>'+(done&&!r.ok&&String(mv[j])!==String(it.correct[j])?' <span class="ok-t">→ '+tx(it.right[it.correct[j]])+'</span>':'')+'</div>';
+    });
+    if(!done) h+='<div class="row"><button class="btn small" data-chk="1">Check</button></div>';
+    else h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ All matched.':'❌ Not quite.')+'</b> '+(r.ok?'':'Correct matches are shown in green.')+'</div>';
+  } else if(it.t==='num'){
+    h+='<div class="row"><input type="text" inputmode="decimal" data-num="1" value="'+esc(r.v||'')+'"'+dis+' aria-label="answer"> <span class="muted">'+esc(it.unit)+'</span>'+(!done?' <button class="btn small" data-chk="1">Check</button>':'')+'</div>';
+    if(done) h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ Correct.':'❌ Not quite. The answer is '+it.ans+'.')+'</b> Working: '+it.w+'</div>';
+  } else if(it.t==='word'){
+    h+='<div class="row"><input type="text" class="wide" data-wd="1" value="'+esc(r.v||'')+'"'+dis+' aria-label="answer">'+(!done?' <button class="btn small" data-chk="1">Check</button>':'')+'</div>';
+    if(done) h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ Correct.':'❌ Not quite.')+'</b> Answer: <b>'+tx(it.show)+'</b></div>';
+  } else if(it.t==='explain'){
+    h+='<textarea data-tx="1"'+(r.shown?' disabled':'')+' aria-label="your answer">'+esc(r.v||'')+'</textarea>';
+    if(!r.shown) h+='<div class="row"><button class="btn small" data-show="1">Show model answer</button></div>';
+    else {
+      h+='<div class="res mod"><b>Model answer:</b> '+tx(it.model)+'<br><b>Key points needed for the mark:</b><ul>'+it.pts.map(function(p){return '<li>'+tx(p)+'</li>';}).join('')+'</ul>';
+      if(!done) h+='Did your answer include these points? <button class="btn small" data-self="1">✓ Yes, 1 mark</button> <button class="btn small red" data-self="0">✗ Not yet</button>';
+      else h+=(r.ok?'<span class="ok-t">✓ You gave yourself the mark.</span>':'<span class="no-t">✗ No mark this time. Compare your answer with the key points.</span>');
+      h+='</div>';
+    }
+  }
+  return h;
+}
+function finalScoreText(){
+  var ans=0, ok=0; FIN_ITEMS.forEach(function(it){ var r=S.f[it.id]; if(r&&r.done){ans++; if(r.ok)ok++;} });
+  return {ans:ans, ok:ok, txt:'Score: '+ok+' / '+FIN_ITEMS.length+' · answered '+ans+' of '+FIN_ITEMS.length};
+}
+function finalDoneHTML(){
+  var f=finalScoreText(); if(f.ans<FIN_ITEMS.length) return '';
+  var h='<div class="score" style="background:var(--leaf-l)"><div class="center big">🎉</div><p class="center">You finished the Final review with <b>'+f.ok+' out of '+FIN_ITEMS.length+'</b>.</p><table><tr><th>Section</th><th>Marks</th></tr>';
+  FINAL.forEach(function(sec){ var o=sec.items.filter(function(it){return S.f[it.id]&&S.f[it.id].ok;}).length; h+='<tr><td>'+esc(sec.title)+'</td><td>'+o+' / '+sec.items.length+'</td></tr>'; });
+  var pc=f.ok/FIN_ITEMS.length, msg = pc>=0.85?'Outstanding! You really know this chapter.':pc>=0.65?'Great work! Look back at the sections where you dropped marks.':pc>=0.4?'Good effort. Revisit the lessons linked to the questions you missed, then try again.':'Keep going: work back through the lessons and quizzes, then come back and try again. You will improve.';
+  h+='</table><p class="center"><b>'+msg+'</b></p><p class="center"><button class="btn" id="fRestart">Start the final review again</button></p></div>';
+  return h;
+}
+function checkFinal(it, el){
+  var r=S.f[it.id]||{};
+  if(it.t==='blanks'){
+    var v=[].map.call(el.querySelectorAll('[data-bl]'),function(x){return x.value;});
+    if(v.some(function(x){return !x.trim();})) return flash(el,'Fill in every box first.');
+    r.v=v; r.ok=it.ans.every(function(acc,j){ return acc.indexOf(norm(v[j]))>=0; });
+  } else if(it.t==='order'){
+    var o=[].map.call(el.querySelectorAll('[data-or]'),function(x){return x.value;});
+    if(o.some(function(x){return !x;})) return flash(el,'Give every step a number first.');
+    r.v=o; r.ok=o.every(function(x,j){ return +x===it.correct[j]; });
+  } else if(it.t==='match'){
+    var m=[].map.call(el.querySelectorAll('[data-mt]'),function(x){return x.value;});
+    if(m.some(function(x){return x==='';})) return flash(el,'Choose a match for every row first.');
+    r.v=m; r.ok=m.every(function(x,j){ return +x===it.correct[j]; });
+  } else if(it.t==='num'){
+    var s=el.querySelector('[data-num]').value, n=numParse(s);
+    if(isNaN(n)) return flash(el,'Type a number.');
+    r.v=s; r.ok = it.ans===0 ? n===0 : Math.abs(n-it.ans) <= Math.abs(it.ans)*0.02 + 1e-9;
+  } else if(it.t==='word'){
+    var w=el.querySelector('[data-wd]').value; if(!w.trim()) return flash(el,'Type an answer first.');
+    r.v=w;
+    if(it.ion){ var nI=String(w).replace(/\s+/g,'').replace(/\((aq|l|s|g)\)/gi,'').replace(/→|=+>|=/g,'->').replace(/[−–]/g,'-').replace(/⁺/g,'+').replace(/⁻/g,'-').replace(/₂/g,'2'); r.ok=it.acc.indexOf(nI)>=0; }
+    else if(it.cs||it.contains){ var nC=String(w).replace(/\s+/g,'').replace(/[₀-₉]/g,function(c){return '0123456789'[c.charCodeAt(0)-8320];}); r.ok = it.contains ? nC.toLowerCase().indexOf(it.acc[0])>=0 : it.acc.some(function(a){ return it.cs ? nC===a : nC.toLowerCase()===a.toLowerCase(); }); }
+    else r.ok = it.acc.indexOf(norm(w))>=0;
+  }
+  r.done=true; S.f[it.id]=r; save(); el.innerHTML=fInner(it); wireF(it); finalRefresh();
+}
+function flash(el,msg){ var d=el.querySelector('.res.no.tmp'); if(!d){ d=document.createElement('div'); d.className='res no tmp'; el.appendChild(d);} d.textContent=msg; }
+function finalRefresh(){
+  var s=document.getElementById('fScore'); if(s){ s.textContent=finalScoreText().txt; var hd=document.querySelector('header'); if(hd) s.style.top=(hd.offsetHeight+6)+'px'; }
+  var d=document.getElementById('fDone'); if(d){ d.innerHTML=finalDoneHTML(); var b=document.getElementById('fRestart'); if(b) b.onclick=function(){ S.f={}; save(); show('final'); }; }
+  updateProgress();
+}
+function wireF(it){
+  var el=document.getElementById('f-'+it.id);
+  el.querySelectorAll('[data-fo]').forEach(function(b){ b.onclick=function(){ if(S.f[it.id]&&S.f[it.id].done) return; var j=+b.getAttribute('data-fo'); S.f[it.id]={v:j, ok:j===it.a, done:true}; save(); el.innerHTML=fInner(it); wireF(it); finalRefresh(); }; });
+  var c=el.querySelector('[data-chk]'); if(c) c.onclick=function(){ checkFinal(it,el); };
+  el.querySelectorAll('input[type=text]').forEach(function(inp){ inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ var b=el.querySelector('[data-chk]'); if(b) b.click(); } }); });
+  var sh=el.querySelector('[data-show]'); if(sh) sh.onclick=function(){ var r=S.f[it.id]||{}; r.v=el.querySelector('[data-tx]').value; r.shown=true; S.f[it.id]=r; save(); el.innerHTML=fInner(it); wireF(it); };
+  el.querySelectorAll('[data-self]').forEach(function(b){ b.onclick=function(){ var r=S.f[it.id]||{}; r.ok=b.getAttribute('data-self')==='1'; r.done=true; S.f[it.id]=r; save(); el.innerHTML=fInner(it); wireF(it); finalRefresh(); }; });
+  var tx=el.querySelector('[data-tx]'); if(tx && !tx.disabled) tx.addEventListener('input',function(){ var r=S.f[it.id]||{}; r.v=tx.value; S.f[it.id]=r; save(); });
+}
+
+/* ---------- Mistakes ---------- */
+function pageMistakes(){
+  var ids=QB_ORDER.filter(function(id){return S.mist[id];});
+  var h='<span class="tag">Review</span><h1>Review my mistakes</h1>';
+  if(!ids.length){
+    var any=Object.keys(S.q).length;
+    return h+'<div class="score center"><div class="big">🌟</div>'+(any?'No mistakes to review. Every question you got wrong has been cleared. Well done!':'Nothing here yet. Questions you get wrong in the lesson quizzes will appear here so you can try them again.')+'</div>';
+  }
+  h+='<p>Here are the lesson-quiz questions you got wrong. Try each one again. A correct answer clears it from the list.</p><div id="mList">';
+  ids.forEach(function(id){ h+='<div class="q" id="m-'+id+'">'+mInner(QB[id])+'</div>'; });
+  return h+'</div>';
+}
+function mInner(it, picked){
+  var where = it.lesson===0 ? 'Intro' : 'Lesson '+it.lesson;
+  var h='<div class="hint">'+where+' · '+(it.lesson?L(it.lesson,'Revise lesson '+it.lesson):'<a class="lk" href="#intro">Revise the intro →</a>')+'</div><div class="qt">'+tx(it.q)+'</div><div class="opts">';
+  it.o.forEach(function(o,j){ var c='opt'; if(picked!==undefined){ if(j===picked) c+= (j===it.a?' right':' wrong'); } h+='<button class="'+c+'" data-m="'+j+'"'+(picked!==undefined?' disabled':'')+'>'+String.fromCharCode(65+j)+'. '+tx(o)+'</button>'; });
+  h+='</div>';
+  if(picked!==undefined){
+    if(picked===it.a) h+='<div class="ex ok"><b>✅ Cleared!</b> '+tx(it.e)+'</div>';
+    else h+='<div class="ex no"><b>❌ Not yet.</b> Have another look at the lesson, then try again.</div><div style="margin-top:8px"><button class="btn small" data-again="1">Try again</button></div>';
+  }
+  return h;
+}
+function wireMistakes(){
+  QB_ORDER.filter(function(id){return S.mist[id];}).forEach(function(id){
+    var it=QB[id], el=document.getElementById('m-'+id);
+    function bind(){
+      el.querySelectorAll('[data-m]').forEach(function(b){ b.onclick=function(){
+        var j=+b.getAttribute('data-m');
+        if(j===it.a){ delete S.mist[id]; save(); }
+        el.innerHTML=mInner(it,j); bind();
+      };});
+      var a=el.querySelector('[data-again]'); if(a) a.onclick=function(){ el.innerHTML=mInner(it); bind(); };
+    }
+    bind();
+  });
+}
+
+/* =========================================================
+   WIRING
+   ========================================================= */
+function wire(id){
+  document.querySelectorAll('[data-exp]').forEach(function(a){ a.addEventListener('click',function(){ pendingExp=+a.getAttribute('data-exp'); if(cur==='home'){ var t=document.getElementById('exp-'+pendingExp); pendingExp=0; if(t) t.scrollIntoView({behavior:'instant'}); } }); });
+  if(id==='home') document.querySelectorAll('[data-hd]').forEach(function(b){ b.onclick=function(){ var n=+b.getAttribute('data-hd'); if(S.h[n]) delete S.h[n]; else S.h[n]=1; save(); var y=window.scrollY; show('home'); window.scrollTo(0,y); }; });
+  document.querySelectorAll('[data-go]').forEach(function(b){ b.onclick=function(){ go(b.getAttribute('data-go')); }; });
+  if(id==='start'){
+    var b=document.getElementById('resetAll'), armed=false;
+    b.onclick=function(){
+      if(!armed){ armed=true; b.textContent='Tap again to confirm reset'; document.getElementById('resetMsg').textContent='This clears every quiz answer, checklist rating, final review answer and Try at home tick.'; return; }
+      S={q:{},mist:{},c:{},f:{},h:{}}; save(); armed=false; b.textContent='Reset all answers'; document.getElementById('resetMsg').textContent='✔ All answers cleared.'; updateProgress(); renderTabs();
+    };
+  }
+  if(id==='intro') wireQuiz(INTRO_QUIZ);
+  if(id.indexOf('lesson-')===0) wireQuiz(LESSONS[+id.split('-')[1]-1].quiz);
+  if(typeof CH.wire==='function') CH.wire(id);
+  if(id==='summary'){
+    var sb=document.getElementById('sumHide'), tb=document.getElementById('sumF');
+    if(sb&&tb){
+      sb.onclick=function(){ var on=tb.classList.toggle('hideq'); tb.querySelectorAll('.sq').forEach(function(c){ c.classList.remove('show'); }); sb.textContent=on?'Show all equations':'Hide the equations'; document.getElementById('sumHint').textContent=on?'Click an equation to reveal it.':''; };
+      tb.querySelectorAll('.sq').forEach(function(c){ c.onclick=function(){ if(tb.classList.contains('hideq')) c.classList.toggle('show'); }; });
+    }
+  }
+  if(id==='practice') document.querySelectorAll('[data-pq]').forEach(function(b){ b.onclick=function(){ var p=document.getElementById('pq-'+b.getAttribute('data-pq')); var o=p.classList.toggle('open'); b.textContent=o?'Hide answer':'Show answer'; }; });
+  if(id==='checklist'){
+    document.getElementById('ckSum').textContent=ckSummary();
+    function bindCk(){ document.querySelectorAll('[data-ck]').forEach(function(b){ b.onclick=function(){ var i=+b.getAttribute('data-ck'); S.c[i]=+b.getAttribute('data-v'); save(); document.getElementById('ck-'+i).innerHTML=ckInner(CHECK[i],i); document.getElementById('ckSum').textContent=ckSummary(); bindCk(); }; }); }
+    bindCk();
+  }
+  if(id==='final'){ FIN_ITEMS.forEach(wireF); finalRefresh(); }
+  if(id==='mistakes') wireMistakes();
+}
+
+show((location.hash||'#start').replace('#',''));
+</script>
+</body>
+</html>

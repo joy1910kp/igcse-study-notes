@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>/* GitHub Pages: downloads without Claude */
+if(typeof window.claude==='undefined'){window.claude={use:function(n){return Promise.resolve(n==='downloads'?{save:function(o){return new Promise(function(res){var u=URL.createObjectURL(o.data instanceof Blob?o.data:new Blob([o.data]));var a=document.createElement('a');a.href=u;a.download=o.filename||'file';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},4000);res();});}}:null);}};}
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IGCSE Study notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap">
+<style>
+/* VOICE: friendly school notebook, calm and clear for a 14-year-old
+   IDEA: a ring-binder with coloured subject dividers
+   PICTURE: big coloured divider cards for each subject, then chapter cards
+   COLOUR and TYPE: paper white, deep ink green, one colour per subject; Nunito
+   LAYOUT: breadcrumb, title, grid of large tappable cards; stacks on phones */
+:root{color-scheme:light;--bg:#f6faf7;--ink:#1d2a22;--muted:#5d6b62;--line:#d8e2db;--leaf:#2f8f4e;--leaf-d:#1f6b38;
+ --maths:#6b4fa0;--art:#d1495b;--econ:#d48a00;--sci:#2f8f4e;--bio:#3c9a4a;--chem:#c0392b;--phys:#2a7ab8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,"Segoe UI",system-ui,Arial,sans-serif;overflow-x:clip}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.top{max-width:980px;margin:0 auto;padding:14px 18px;display:flex;align-items:center;gap:12px}
+.logo{width:42px;height:42px;border-radius:12px;background:var(--leaf);color:#fff;display:grid;place-items:center;font-weight:900;font-size:16px}
+.brand{font-weight:900;font-size:20px;color:var(--leaf-d)}
+.brand small{display:block;font-weight:700;font-size:13px;color:var(--muted)}
+main{max-width:980px;margin:0 auto;padding:22px 18px 60px}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:15px;margin-bottom:6px}
+.crumbs a{color:var(--leaf-d);font-weight:800;text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.crumbs span{color:var(--muted)}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.1;margin:6px 0 6px;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 20px;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
+.card{display:block;position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 20px 18px 26px;text-decoration:none;color:var(--ink);overflow:hidden;min-height:130px;transition:transform .15s, box-shadow .15s}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--c)}
+a.card:hover,a.card:focus-visible{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.08);outline:none}
+a.card:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.card .code{display:inline-block;font-weight:900;font-size:13px;color:#fff;background:var(--c);border-radius:99px;padding:2px 10px}
+.card h2{font-size:22px;margin:8px 0 4px;line-height:1.2}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.card .go{position:absolute;right:16px;bottom:14px;font-weight:900;color:var(--c);font-size:20px}
+.card.soon{background:#fafbfa;border-style:dashed;min-height:110px}
+.card.soon h2{color:var(--muted);font-size:19px}
+.big .card{min-height:170px}
+.big .card h2{font-size:26px}
+.icon{font-size:34px;line-height:1;vertical-align:middle}
+.hcode{font-size:.5em;font-weight:800;color:var(--muted);vertical-align:middle}
+.note{margin-top:26px;padding:12px 16px;border-radius:14px;background:#eef5f0;border:1px solid #cfe3d5;font-size:15px;color:var(--muted)}
+.disc{max-width:980px;margin:0 auto;padding:0 18px 40px;font-size:13px;line-height:1.5;color:var(--muted);text-align:center}
+@media (prefers-reduced-motion:reduce){.card{transition:none}a.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="logo">IG</div><div class="brand">IGCSE Study notes<small>Cambridge IGCSE · Grades 9 and 10</small></div></div></header>
+<main id="main"></main>
+<footer class="disc">Personal study notes written to accompany the Cambridge IGCSE™ coursebooks for each subject. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment. Explanations, quizzes and diagrams are original; textbook figures and questions are referred to by number, not reproduced. Use alongside your own copies of the textbooks.</footer>
+<script>
+{
+/* Chapter links. Add a new chapter by adding a line here. */
+var DATA = {
+ subjects:[
+  {id:'art', code:'0400', name:'Art & Design', icon:'🎨', c:'var(--art)', blurb:'Chapters will appear here as they are made.', chapters:[]},
+  {id:'economics', code:'0455', name:'Economics', icon:'📊', c:'var(--econ)', blurb:'Chapters will appear here as they are made.', chapters:[]},
+  {id:'maths', code:'0580', name:'Mathematics', icon:'📐', c:'var(--maths)', blurb:'Chapters will appear here as they are made.', chapters:[]},
+  {id:'science', code:'0653', name:'Combined Sciences', icon:'🔬', c:'var(--sci)', blurb:'Biology, Chemistry and Physics (Cambridge IGCSE Combined Science 0653).', parts:['biology','chemistry','physics','papers']}
+ ],
+ parts:{
+  biology:{name:'Biology', icon:'🌿', c:'var(--bio)', chapters:[
+   {code:'B5', name:'Plant nutrition', about:'Photosynthesis, leaves and the starch test', url:'B5_Plant_Nutrition_Learn_and_Quiz.html'}
+  ]},
+  chemistry:{name:'Chemistry', icon:'⚗️', c:'var(--chem)', chapters:[
+   {code:'C3', name:'Stoichiometry', about:'Formulae, equations, moles and reacting masses', url:'C3_Stoichiometry_Learn_and_Quiz.html'}
+  ]},
+  papers:{name:'Past papers', icon:'📝', c:'var(--sci)', chapters:[
+   {code:'m26', name:'February/March 2026', about:'The India series: Papers 2, 4, 5 and 6, with examiner-report warnings, flashcards and a grade estimate', url:'0653_m26_Past_papers_mark_and_learn.html'},
+   {code:'s26', name:'May/June 2026', about:'Papers 2, 4, 5 and 6 (all variants): mark them, read explanations, revise with 177 flashcards, get a grade estimate', url:'0653_s26_Past_papers_mark_and_learn.html'}
+  ]},
+  physics:{name:'Physics', icon:'⚡', c:'var(--phys)', chapters:[
+   {code:'P1', name:'Motion', about:'Measuring, speed, forces, moments and pressure', url:'P1_Motion_Learn_and_Quiz.html'},
+   {code:'P2', name:'Energy, work and power', about:'Energy stores, efficiency, energy resources, work and power', url:'P2_Energy_work_and_power_Learn_and_Quiz.html'},
+   {code:'P3', name:'Thermal physics', about:'Particles, gas pressure, expansion, conduction, convection and radiation', url:'P3_Thermal_physics_Learn_and_Quiz.html'},
+   {code:'P4', name:'Properties of waves', about:'Waves, mirrors, refraction, lenses, the electromagnetic spectrum and sound', url:'P4_Properties_of_waves_Learn_and_Quiz.html'},
+   {code:'P5', name:'Electricity and magnetism', about:'Charge, current, voltage, resistance, power, magnets and electromagnets', url:'P5_Electricity_and_magnetism_Learn_and_Quiz.html'},
+   {code:'P6', name:'Electric circuits', about:'Series and parallel circuits, combining resistors and electrical safety', url:'P6_Electric_circuits_Learn_and_Quiz.html'},
+   {code:'P7', name:'Electromagnetic effects', about:'Motors, generators and transformers', url:'P7_Electromagnetic_effects_Learn_and_Quiz.html'},
+   {code:'P8', name:'Nuclear physics', about:'Atoms, isotopes, alpha, beta and gamma, half-life, safety and uses', url:'P8_Nuclear_physics_Learn_and_Quiz.html'},
+   {code:'P9', name:'Space physics', about:'The Solar System, the Sun, light-years, orbital speed, life cycle of stars, galaxies and the Big Bang', url:'P9_Space_physics_Learn_and_Quiz.html'},
+  ]}
+ }
+};
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+function crumbs(list){ return '<nav class="crumbs" aria-label="You are here">'+list.map(function(x,i){ return (i?'<span>›</span>':'')+(x[1]?'<a href="#'+x[1]+'">'+esc(x[0])+'</a>':'<span>'+esc(x[0])+'</span>'); }).join('')+'</nav>'; }
+function navCard(href,c,code,title,text){ return '<a class="card" href="#'+href+'" style="--c:'+c+'">'+code+'<h2>'+esc(title)+'</h2><p>'+esc(text)+'</p><span class="go" aria-hidden="true">→</span></a>'; }
+function chapterCards(p){
+  var h=p.chapters.map(function(ch){ return '<a class="card" href="'+esc(ch.url)+'" style="--c:'+p.c+'"><span class="code">'+esc(ch.code)+'</span><h2>'+esc(ch.name)+'</h2><p>'+esc(ch.about)+'</p><span class="go" aria-hidden="true">↗</span></a>'; }).join('');
+  return h+'<div class="card soon" style="--c:#c9d3cc"><h2>More coming soon</h2><p>New pages are added here as they are made.</p></div>';
+}
+function render(){
+  var id=(location.hash||'#home').slice(1), m=document.getElementById('main'), h='';
+  var subj=DATA.subjects.filter(function(s){return s.id===id;})[0], part=DATA.parts[id];
+  if(subj && subj.parts){
+    h=crumbs([['IGCSE','home'],[subj.name]])+'<h1>'+subj.icon+' '+esc(subj.name)+' <span class="hcode">'+subj.code+'</span></h1><p class="lead">'+'Pick a subject.</p><div class="grid big">';
+    subj.parts.forEach(function(k){ var p=DATA.parts[k], n=p.chapters.length; h+=navCard(k,p.c,'<span class="icon">'+p.icon+'</span>',p.name,(k==='papers'?n+' exam series':n+' chapter'+(n===1?'':'s')+' so far')); });
+    h+='</div>';
+  } else if(subj){
+    h=crumbs([['IGCSE','home'],[subj.name]])+'<h1>'+subj.icon+' '+esc(subj.name)+' <span class="hcode">'+subj.code+'</span></h1><p class="lead">'+esc(subj.blurb)+'</p><div class="grid">'+chapterCards({chapters:subj.chapters,c:subj.c})+'</div>';
+  } else if(part){
+    h=crumbs([['IGCSE','home'],['Combined Sciences','science'],[part.name]])+'<h1>'+part.icon+' '+esc(part.name)+'</h1>'+(id==='papers'?'<p class="lead">Do each paper on paper first, timed, then open the page to mark it, read the explanations and see your grade.</p>':'<p class="lead">Each chapter opens its own study page: short lessons with quizzes, experiments to try at home, a summary, the book’s practice questions with worked answers, and a final review.</p>')+'<div class="grid">'+chapterCards(part)+'</div>';
+  } else {
+    h='<h1>What would you like to study?</h1><p class="lead">Choose a subject, then a chapter. Your answers are saved on the device you use.</p><div class="grid big">';
+    DATA.subjects.forEach(function(s){ var n=s.parts?s.parts.reduce(function(a,k){return a+DATA.parts[k].chapters.length;},0):s.chapters.length; h+=navCard(s.id,s.c,'<span class="icon">'+s.icon+'</span> <span class="code">'+s.code+'</span>',s.name,n?n+' chapter'+(n===1?'':'s')+' so far':'Coming soon'); });
+    h+='</div><div class="note">Tip: each chapter page remembers your quiz answers and checklist on the phone or laptop you use. A different device starts fresh.</div>';
+  }
+  m.innerHTML=h; window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',render);
+render();
+}
+</script>
+</body>
+</html>

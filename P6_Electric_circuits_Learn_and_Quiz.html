@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>/* GitHub Pages: downloads without Claude */
+if(typeof window.claude==='undefined'){window.claude={use:function(n){return Promise.resolve(n==='downloads'?{save:function(o){return new Promise(function(res){var u=URL.createObjectURL(o.data instanceof Blob?o.data:new Blob([o.data]));var a=document.createElement('a');a.href=u;a.download=o.filename||'file';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},4000);res();});}}:null);}};}
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P6 Electric circuits · Learn &amp; Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{
+  --leaf:#2f8f4e; --leaf-d:#1f6b38; --leaf-l:#e6f4ea; --sun:#f5b301; --sun-l:#fff6d9;
+  --sky:#2a7ab8; --sky-l:#e5f1fa; --rose:#c94a4a; --rose-l:#fbe9e9; --amber:#d48a00; --amber-l:#fff1d6;
+  --ink:#1d2a22; --muted:#5d6b62; --line:#d8e2db; --bg:#f6faf7; --card:#fff; --purple:#6b4fa0; --purple-l:#f0ebf8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Nunito,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:17px;line-height:1.6}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.top{max-width:960px;margin:0 auto;padding:10px 14px 6px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:18px;color:var(--leaf-d);white-space:nowrap}
+.brand span{color:var(--sun)}
+.prog{flex:1;min-width:200px}
+.prog .bar{height:10px;background:#e9efe9;border-radius:99px;overflow:hidden;position:relative}
+.prog .fill{position:absolute;left:0;top:0;bottom:0;background:#9fd3ae;border-radius:99px;transition:width .3s}
+.prog .fill2{position:absolute;left:0;top:0;bottom:0;background:var(--leaf);border-radius:99px;transition:width .3s}
+.prog .lbl{font-size:13px;color:var(--muted);margin-top:2px}
+nav.tabs{max-width:960px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:4px 14px 10px;scrollbar-width:thin}
+nav.tabs button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:14px;font-weight:700;padding:6px 12px;border-radius:99px;cursor:pointer}
+nav.tabs button:hover{border-color:var(--leaf)}
+nav.tabs button.on{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+nav.tabs button.done{box-shadow:inset 0 -3px 0 #9fd3ae}
+main{max-width:860px;margin:0 auto;padding:18px 14px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px;box-shadow:0 2px 10px rgba(0,0,0,.03)}
+.tag{display:inline-block;background:var(--leaf-l);color:var(--leaf-d);font-weight:800;font-size:13px;padding:3px 10px;border-radius:99px;letter-spacing:.2px}
+h1{font-size:28px;line-height:1.25;margin:8px 0 14px}
+h2{font-size:21px;margin:26px 0 8px;color:var(--leaf-d)}
+h3{font-size:18px;margin:18px 0 6px}
+p{margin:8px 0}
+ul,ol{margin:6px 0 10px;padding-left:24px}
+li{margin:3px 0}
+.box{border-radius:14px;padding:12px 16px;margin:14px 0;border:1px solid}
+.box > :first-child{margin-top:0}.box > :last-child{margin-bottom:0}
+.box .bh{font-weight:800;display:block;margin-bottom:4px}
+.real{background:var(--sky-l);border-color:#bcd9ef}
+.real .bh{color:var(--sky)}
+.key{background:var(--sun-l);border-color:#f1d77d}
+.key .bh{color:#8a6400}
+.tip{background:var(--leaf-l);border-color:#b9dfc4}
+.tip .bh{color:var(--leaf-d)}
+.worked{background:var(--purple-l);border-color:#d5c9ea}
+.worked .bh{color:var(--purple)}
+.eq{font-size:18px;text-align:center;padding:8px 4px;font-weight:700;line-height:1.3}
+.arrow{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 6px;font-size:12px;font-weight:600;color:var(--muted);line-height:1.1}
+.arrow b{font-size:22px;color:var(--ink);line-height:.9}
+details.deep{border:1px dashed #9db8a6;border-radius:14px;padding:10px 16px;margin:16px 0;background:#fbfdfb}
+details.deep summary{cursor:pointer;font-weight:800;color:var(--leaf-d)}
+details.deep[open] summary{margin-bottom:6px}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15.5px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef5f0}
+.tablewrap{overflow-x:auto}
+.quiz{margin-top:26px;border-top:2px solid var(--line);padding-top:8px}
+.q{margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fcfdfc}
+.q .qt{font-weight:700;margin-bottom:8px}
+.opts{display:grid;gap:7px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:16px;background:#fff;border:2px solid var(--line);border-radius:11px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+.opt:hover:not([disabled]){border-color:var(--leaf)}
+.opt[disabled]{cursor:default}
+.opt.right{background:#e3f5e8;border-color:var(--leaf);font-weight:700}
+.opt.wrong{background:var(--rose-l);border-color:var(--rose)}
+.ex{margin-top:9px;padding:9px 12px;border-radius:10px;font-size:15.5px}
+.ex.ok{background:#e3f5e8}.ex.no{background:var(--rose-l)}
+.score{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--sun-l);font-weight:800;font-size:17px}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
+.btn{font:inherit;font-weight:800;font-size:15px;border:none;border-radius:11px;padding:10px 16px;cursor:pointer;background:var(--leaf);color:#fff}
+.btn:hover{background:var(--leaf-d)}
+.btn.ghost{background:#fff;color:var(--leaf-d);border:2px solid var(--leaf)}
+.btn.small{padding:6px 11px;font-size:14px}
+.btn.red{background:var(--rose)}
+.btn[disabled]{opacity:.5;cursor:default}
+a.lk,button.lk{color:var(--sky);font-weight:700;text-decoration:none;cursor:pointer;background:none;border:none;font:inherit;font-weight:700;padding:0}
+a.lk:hover,button.lk:hover{text-decoration:underline}
+.road{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:12px 0}
+.road .st{flex:1 1 120px;background:var(--leaf-l);border:1px solid #b9dfc4;border-radius:12px;padding:8px 10px;font-size:14.5px}
+.road .st b{display:block;color:var(--leaf-d);font-size:13px}
+.road .ar{align-self:center;font-size:22px;color:var(--leaf);font-weight:800}
+.leafdia{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:12px 0;font-size:14.5px}
+.leafdia div{padding:6px 12px;display:flex;justify-content:space-between;gap:10px}
+.leafdia div span:last-child{color:#33463a;text-align:right}
+.l-cut{background:#fff9d9}.l-ue{background:#eef3ff}.l-pal{background:#c9ebcf;min-height:70px;align-items:center}
+.l-spo{background:#e3f6e6;min-height:70px;align-items:center;background-image:radial-gradient(circle,#fff 18%,transparent 19%);background-size:28px 28px}
+.l-vb{background:#f7e2cf}.l-le{background:#eef3ff}
+.pq{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:#fcfdfc}
+.pq .pl{font-weight:700}
+.pq .ans{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:#f2f8f3;border-left:4px solid var(--leaf)}
+.pq.open .ans{display:block}
+.ck{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;background:#fff}
+.ck .cb{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ck .cb button{font:inherit;font-size:13.5px;font-weight:700;border-radius:9px;padding:6px 9px;cursor:pointer;border:2px solid}
+.c0{border-color:var(--rose)!important;color:var(--rose);background:#fff}.c0.on{background:var(--rose);color:#fff}
+.c1{border-color:var(--amber)!important;color:var(--amber);background:#fff}.c1.on{background:var(--amber);color:#fff}
+.c2{border-color:var(--leaf)!important;color:var(--leaf);background:#fff}.c2.on{background:var(--leaf);color:#fff}
+.ck .rv{grid-column:1/-1;font-size:14.5px}
+@media (max-width:620px){.ck{grid-template-columns:1fr}.ck .cb{justify-content:flex-start}h1{font-size:24px}.card{padding:16px 14px}}
+.sec{margin:26px 0 8px;padding:10px 14px;border-radius:12px;background:var(--leaf-l)}
+.sec h2{margin:0}
+.sec p{margin:4px 0 0;font-size:15px;color:var(--muted)}
+.fq{margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.fq .qt{font-weight:700;margin-bottom:8px}
+.fq input[type=text],.fq textarea,.fq select{font:inherit;font-size:16px;border:2px solid var(--line);border-radius:9px;padding:6px 9px;background:#fff;color:var(--ink)}
+.fq input[type=text]{width:160px}
+.fq input.wide{width:260px;max-width:100%}
+.fq textarea{width:100%;min-height:70px}
+.fq select{max-width:100%}
+.fq .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.fq .res{margin-top:9px;padding:9px 12px;border-radius:10px;font-size:15.5px}
+.fq .res.ok{background:#e3f5e8}.fq .res.no{background:var(--rose-l)}.fq .res.mod{background:var(--sun-l)}
+.mk{float:right;font-size:13px;font-weight:800;color:var(--muted)}
+.fscore{position:sticky;top:96px;z-index:5;background:var(--sun-l);border:1px solid #f1d77d;border-radius:12px;padding:8px 14px;font-weight:800;margin-bottom:10px}
+.ok-t{color:var(--leaf-d);font-weight:800}.no-t{color:var(--rose);font-weight:800}
+.eqline{font-size:17px;font-weight:700;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.muted{color:var(--muted)}
+.center{text-align:center}
+.big{font-size:40px}
+.hint{font-size:14px;color:var(--muted)}
+.sumf td:nth-child(2){font-weight:700}
+.sumf .re{display:block;font-weight:600;color:var(--muted);font-size:14.5px;margin-top:2px}
+.sumf.hideq .sq{filter:blur(6px);cursor:pointer;user-select:none}
+.sumf.hideq .sq.show{filter:none}
+.sumg ul{margin:4px 0 0}.sumg li{margin:5px 0}
+.sumg .lk{font-size:13.5px;white-space:nowrap}
+.sumtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 4px}
+.home{background:#fff3e8;border-color:#f3cfa8}.home .bh{color:#a85a12}
+.warn{background:var(--rose-l);border-color:#efc2c2}.warn .bh{color:var(--rose)}
+.exp{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:18px 0;background:#fcfdfc;scroll-margin-top:110px}
+.exp h2{margin-top:10px}.exp h3{font-size:16.5px;color:var(--leaf-d)}
+.safe{background:#fff8ef;border-left:4px solid var(--amber);padding:8px 12px;border-radius:8px;font-size:15.5px}
+.book{background:#f3effa;border-color:#d5c9ea}.book .bh{color:var(--purple)}.book ul{margin-bottom:0}
+.pgtag{display:inline-block;font-size:12.5px;font-weight:700;color:var(--purple);background:#f3effa;border-radius:99px;padding:1px 8px;margin-left:4px}
+.figrow{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:10px 0}.figrow figure{flex:1 1 220px;margin:0;text-align:center;max-width:340px}.figrow figcaption{font-size:14px;font-weight:700;color:var(--muted);margin-top:-4px}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.15}
+.frac span:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+.frac span:last-child{padding:0 4px}
+@media (max-width:620px){.brand{white-space:normal;font-size:16px}}
+.stgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:12px 0}.stc{border:2px solid var(--c);border-radius:12px;padding:10px 12px;background:#fff}.stc b{display:block;color:var(--c);font-size:15px}.stc span{font-size:14px;color:#444}.sti{font-size:26px}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand">🔌 P6 Electric circuits <span>·</span> Learn &amp; Quiz</div>
+    <div class="prog">
+      <div class="bar"><div class="fill" id="pAns"></div><div class="fill2" id="pOk"></div></div>
+      <div class="lbl" id="pLbl">0 answered · 0 correct</div>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+</header>
+<main id="main"></main>
+<footer style="max-width:860px;margin:0 auto;padding:0 14px 40px;font-size:13px;line-height:1.5;color:#5d6b62;text-align:center">Personal study notes written to accompany the Cambridge IGCSE™ Combined and Co-ordinated Sciences coursebook. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment. Explanations, quizzes and diagrams are original; textbook figures and questions are referred to by number, not reproduced. Use alongside your own copy of the textbook.</footer>
+
+<script>
+/* =========================================================
+   Storage (safe)
+   ========================================================= */
+var KEY = 'p6-circuits-v1';
+var S = {q:{}, mist:{}, c:{}, f:{}, h:{}};
+function load(){ try{ var t = localStorage.getItem(KEY); if(t){ var o = JSON.parse(t); S.q=o.q||{}; S.mist=o.mist||{}; S.c=o.c||{}; S.f=o.f||{}; S.h=o.h||{}; } }catch(e){} }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+load();
+
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+/* Helpers for content */
+function real(t){ return '<div class="box real"><span class="bh">🌍 In real life</span>'+t+'</div>'; }
+function key(h,t){ return '<div class="box key"><span class="bh">🔑 '+h+'</span>'+t+'</div>'; }
+function tip(t){ return '<div class="box tip"><span class="bh">💡 Tip</span>'+t+'</div>'; }
+function worked(h,t){ return '<div class="box worked"><span class="bh">✏️ Worked example: '+h+'</span>'+t+'</div>'; }
+function deep(t){ return '<details class="deep"><summary>📘 Deeper notes</summary>'+t+'</details>'; }
+function L(n,txt){ return '<a class="lk" href="#lesson-'+n+'">'+(txt||('lesson '+n))+' →</a>'; }
+
+/* =========================================================
+   LESSONS
+   ========================================================= */
+/* Physics helpers */
+function fm(word, sym){ return '<div class="eq">'+word+(sym?'<br><span style="font-weight:600;color:var(--muted)">'+sym+'</span>':'')+'</div>'; }
+function units(t){ return '<p class="center hint" style="margin-top:0">'+t+'</p>'; }
+
+/* ---- shared drawing helpers ---- */
+var SVGF = 'font-family="Nunito,Arial,sans-serif"';
+function arrowHead(x,y,ang,col,sz){ sz=sz||8; var a=ang*Math.PI/180, c=Math.cos(a), s=Math.sin(a);
+  function P(px,py){ return (x+px*c-py*s).toFixed(1)+','+(y+px*s+py*c).toFixed(1); }
+  return '<polygon points="'+P(sz,0)+' '+P(-sz*0.7,-sz*0.7)+' '+P(-sz*0.7,sz*0.7)+'" fill="'+col+'"/>'; }
+function svgO(w,h,max,label){ return '<svg viewBox="0 0 '+w+' '+h+'" width="100%" style="max-width:'+max+'px;display:block;margin:10px auto" role="img" aria-label="'+label+'"><g '+SVGF+' font-size="13" fill="#333">'; }
+var SVGC='</g></svg>';
+function Tx(x,y,t,o){ o=o||{}; return '<text x="'+x+'" y="'+y+'"'+(o.a?' text-anchor="'+o.a+'"':'')+(o.w?' font-weight="'+o.w+'"':'')+(o.f?' fill="'+o.f+'"':'')+(o.s?' font-size="'+o.s+'"':'')+'>'+t+'</text>'; }
+function arw(x1,y1,x2,y2,col,w,dash){ w=w||2.4; var a=Math.atan2(y2-y1,x2-x1), sz=w*3.2, d=a*180/Math.PI;
+  var ex=x2-Math.cos(a)*sz*0.9, ey=y2-Math.sin(a)*sz*0.9;
+  return '<line x1="'+x1+'" y1="'+y1+'" x2="'+ex.toFixed(1)+'" y2="'+ey.toFixed(1)+'" stroke="'+col+'" stroke-width="'+w+'"'+(dash?' stroke-dasharray="5 4"':'')+'/>'+arrowHead(x2-Math.cos(a)*sz,y2-Math.sin(a)*sz,d,col,sz); }
+function dotC(x,y,r,col){ return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#fff" stroke="'+col+'" stroke-width="2.4"/><circle cx="'+x+'" cy="'+y+'" r="'+(r/3.2)+'" fill="'+col+'"/>'; }
+function crossC(x,y,r,col){ var k=r*0.55; return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#fff" stroke="'+col+'" stroke-width="2.4"/><path d="M '+(x-k)+' '+(y-k)+' L '+(x+k)+' '+(y+k)+' M '+(x+k)+' '+(y-k)+' L '+(x-k)+' '+(y+k)+'" stroke="'+col+'" stroke-width="2.4"/>'; }
+function pole(x,y,w,h,lab){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6" fill="'+(lab==='N'?'#c94a4a':'#2a7ab8')+'"/>'+Tx(x+w/2,y+h/2+9,lab,{a:'middle',w:800,f:'#fff',s:26}); }
+function figrow(items){ return '<div class="figrow">'+items.map(function(it){ return '<figure>'+it[0]+'<figcaption>'+it[1]+'</figcaption></figure>'; }).join('')+'</div>'; }
+var CR='#c94a4a', CG='#2f8f4e', CB='#2a7ab8', CP='#6b4fa0', CW='#b8732f';
+
+
+/* ================= P5 explanatory figures (own drawings) ================= */
+function rnd(seed){ var s=seed; return function(){ s=(s*9301+49297)%233280; return s/233280; }; }
+/* circuit symbol helpers: each draws a component centred on (x,y), horizontal */
+function cwire(pts){ return '<polyline points="'+pts.map(function(p){return p.join(',');}).join(' ')+'" fill="none" stroke="#333" stroke-width="2.2"/>'; }
+function symCell(x,y,lab){ return '<rect x="'+(x-8)+'" y="'+(y-20)+'" width="16" height="40" fill="#fff"/><line x1="'+(x-5)+'" y1="'+(y-18)+'" x2="'+(x-5)+'" y2="'+(y+18)+'" stroke="#333" stroke-width="2.4"/><line x1="'+(x+5)+'" y1="'+(y-9)+'" x2="'+(x+5)+'" y2="'+(y+9)+'" stroke="#333" stroke-width="5"/>'+(lab?Tx(x,y-24,lab,{a:'middle',s:11,w:800}):'')+Tx(x-12,y-10,'+',{a:'middle',s:12,w:900,f:CR})+Tx(x+14,y-8,'−',{a:'middle',s:12,w:900,f:CB}); }
+function symLamp(x,y){ return '<circle cx="'+x+'" cy="'+y+'" r="12" fill="#fff" stroke="#333" stroke-width="2.2"/><path d="M '+(x-8.5)+' '+(y-8.5)+' L '+(x+8.5)+' '+(y+8.5)+' M '+(x-8.5)+' '+(y+8.5)+' L '+(x+8.5)+' '+(y-8.5)+'" stroke="#333" stroke-width="2"/>'; }
+function symMeter(x,y,l){ return '<circle cx="'+x+'" cy="'+y+'" r="13" fill="#fff" stroke="#333" stroke-width="2.2"/>'+Tx(x,y+5,l,{a:'middle',s:14,w:900}); }
+function symRes(x,y){ return '<rect x="'+(x-18)+'" y="'+(y-7)+'" width="36" height="14" fill="#fff" stroke="#333" stroke-width="2.2"/>'; }
+function symVarRes(x,y){ return symRes(x,y)+arw(x-20,y+14,x+20,y-14,'#333',1.6); }
+function symMotor(x,y){ return symMeter(x,y,'M'); }
+function symCellV(x,y){ return '<rect x="'+(x-12)+'" y="'+(y-12)+'" width="24" height="24" fill="#fff"/><line x1="'+(x-12)+'" y1="'+(y-5)+'" x2="'+(x+12)+'" y2="'+(y-5)+'" stroke="#333" stroke-width="2.4"/><line x1="'+(x-6)+'" y1="'+(y+5)+'" x2="'+(x+6)+'" y2="'+(y+5)+'" stroke="#333" stroke-width="5"/>'; }
+function symCellH(x,y){ return '<rect x="'+(x-12)+'" y="'+(y-12)+'" width="24" height="24" fill="#fff"/><line x1="'+(x-5)+'" y1="'+(y-12)+'" x2="'+(x-5)+'" y2="'+(y+12)+'" stroke="#333" stroke-width="2.4"/><line x1="'+(x+5)+'" y1="'+(y-6)+'" x2="'+(x+5)+'" y2="'+(y+6)+'" stroke="#333" stroke-width="5"/>'; }
+function dot(x,y){ return '<circle cx="'+x+'" cy="'+y+'" r="4" fill="#333"/>'; }
+function symFuse(x,y){ return '<rect x="'+(x-18)+'" y="'+(y-7)+'" width="36" height="14" fill="#fff" stroke="#333" stroke-width="2.2"/><line x1="'+(x-24)+'" y1="'+y+'" x2="'+(x+24)+'" y2="'+y+'" stroke="#333" stroke-width="1.6"/>'; }
+function symSwitch(x,y){ return '<rect x="'+(x-18)+'" y="'+(y-14)+'" width="36" height="18" fill="#fff"/><circle cx="'+(x-14)+'" cy="'+y+'" r="3" fill="#fff" stroke="#333" stroke-width="2"/><circle cx="'+(x+14)+'" cy="'+y+'" r="3" fill="#fff" stroke="#333" stroke-width="2"/><line x1="'+(x-12)+'" y1="'+(y-2)+'" x2="'+(x+12)+'" y2="'+(y-12)+'" stroke="#333" stroke-width="2.2"/>'; }
+function symLED(x,y){ return '<polygon points="'+(x-10)+','+(y-10)+' '+(x-10)+','+(y+10)+' '+(x+8)+','+y+'" fill="#fff" stroke="#333" stroke-width="2"/><line x1="'+(x+8)+'" y1="'+(y-10)+'" x2="'+(x+8)+'" y2="'+(y+10)+'" stroke="#333" stroke-width="2.4"/>'+arw(x,y-12,x+8,y-22,'#333',1.2)+arw(x+6,y-10,x+14,y-20,'#333',1.2); }
+function symHeater(x,y){ return '<rect x="'+(x-22)+'" y="'+(y-8)+'" width="44" height="16" fill="#fff" stroke="#333" stroke-width="2.2"/>'+[-11,0,11].map(function(d){return '<line x1="'+(x+d)+'" y1="'+(y-8)+'" x2="'+(x+d)+'" y2="'+(y+8)+'" stroke="#333" stroke-width="1.6"/>';}).join(''); }
+/* L1 symbols table */
+var F_SYMBOLS = (function(){
+  var items=[['cell',symCellH],['lamp',symLamp],['switch (open)',symSwitch],['fixed resistor',symRes],['variable resistor',symVarRes],['ammeter',function(x,y){return symMeter(x,y,'A');}],['voltmeter',function(x,y){return symMeter(x,y,'V');}],['motor',symMotor],['fuse',symFuse],['heater',symHeater],['LED',symLED],['junction',function(x,y){return dot(x,y);}]];
+  var s=svgO(460,300,460,'Circuit symbols: cell, lamp, open switch, fixed resistor, variable resistor, ammeter, voltmeter, motor, fuse, heater, light-emitting diode and a junction dot.');
+  items.forEach(function(it,i){ var col=i%4, row=Math.floor(i/4), x=60+col*113, y=50+row*95; s+='<line x1="'+(x-40)+'" y1="'+y+'" x2="'+(x+40)+'" y2="'+y+'" stroke="#333" stroke-width="2.2"/>'+it[1](x,y)+Tx(x,y+42,it[0],{a:'middle',s:11.5,w:800}); });
+  return s+SVGC;
+})();
+/* L2 series and parallel */
+var F_SERPAR = (function(){
+  var a=svgO(220,190,230,'Series circuit: one cell and two lamps in a single loop. The same current flows through both; if one lamp breaks, both go out.');
+  a+=cwire([[30,40],[190,40],[190,140],[30,140],[30,40]])+symCellH(110,40)+symLamp(70,140)+symLamp(150,140)+Tx(110,176,'one loop: same current everywhere',{a:'middle',s:11,w:800});
+  var b=svgO(220,190,230,'Parallel circuit: two lamps on separate branches. Each lamp gets the full cell voltage; if one breaks, the other stays lit.');
+  b+=cwire([[30,30],[190,30],[190,140],[30,140],[30,30]])+cwire([[30,90],[190,90]])+symCellH(110,30)+symLamp(110,90)+symLamp(110,140)+dot(30,90)+dot(190,90)+Tx(110,176,'two branches: each lamp independent',{a:'middle',s:11,w:800});
+  return figrow([[a+SVGC,'Series'],[b+SVGC,'Parallel']]);
+})();
+/* L3 series resistors */
+var F_SERIESR = (function(){
+  var s=svgO(440,190,440,'Three resistors in series, 10 Ω, 20 Ω and 20 Ω, with a 10 V supply. Total resistance is 50 Ω and the current is 0.2 A.');
+  s+=cwire([[40,40],[400,40],[400,130],[40,130],[40,40]])+symCellH(220,40)+Tx(220,22,'10 V',{a:'middle',s:12,w:900});
+  [[110,'10 Ω'],[220,'20 Ω'],[330,'20 Ω']].forEach(function(r){ s+=symRes(r[0],130)+Tx(r[0],156,r[1],{a:'middle',s:12,w:800}); });
+  s+=Tx(220,182,'R = 10 + 20 + 20 = 50 Ω   ·   I = V ÷ R = 10 ÷ 50 = 0.2 A',{a:'middle',s:12,w:800,f:'#1f6b38'});
+  return s+SVGC;
+})();
+var F_RHEO = (function(){
+  var s=svgO(380,170,380,'Variable resistor as a dimmer: a cell, a lamp and a variable resistor in series. More resistance means less current and a dimmer lamp.');
+  s+=cwire([[40,40],[340,40],[340,120],[40,120],[40,40]])+symCellH(190,40)+symVarRes(120,120)+symLamp(260,120);
+  s+=Tx(120,150,'turn up the resistance…',{a:'middle',s:11,w:800})+Tx(260,150,'…lamp gets dimmer',{a:'middle',s:11,w:800,f:CB});
+  return s+SVGC;
+})();
+/* L4 parallel resistors */
+var F_PARR = (function(){
+  var s=svgO(440,240,440,'A 10 Ω and a 30 Ω resistor in parallel across 12 V. Currents: 1.2 A and 0.4 A; total 1.6 A. Effective resistance 7.5 Ω, less than either resistor.');
+  s+=cwire([[60,40],[380,40],[380,170],[60,170],[60,40]])+cwire([[150,110],[290,110]])+symCellH(220,40)+Tx(220,22,'12 V',{a:'middle',s:12,w:900});
+  s+='<line x1="150" y1="110" x2="150" y2="170" stroke="#333" stroke-width="2.2"/><line x1="290" y1="110" x2="290" y2="170" stroke="#333" stroke-width="2.2"/>';
+  s+='<rect x="150" y="104" width="140" height="0"/>';
+  s+=symRes(220,110)+symRes(220,170)+Tx(220,96,'10 Ω: 1.2 A',{a:'middle',s:12,w:800,f:CR})+Tx(220,198,'30 Ω: 0.4 A',{a:'middle',s:12,w:800,f:CB})+dot(150,170)+dot(290,170)+dot(150,110)+dot(290,110);
+  s+='<line x1="60" y1="170" x2="150" y2="170" stroke="#333" stroke-width="2.2"/>'+Tx(100,160,'1.6 A',{a:'middle',s:12,w:900,f:'#1f6b38'});
+  s+=Tx(220,232,'1/R = 1/10 + 1/30 → R = 7.5 Ω',{a:'middle',s:12,w:800,f:'#1f6b38'});
+  return s+SVGC;
+})();
+/* L5 voltages */
+var F_VSER = (function(){
+  var s=svgO(440,180,440,'Series: 10 V shared as 2 V, 4 V and 4 V across 10, 20 and 20 ohm resistors. Parallel: each branch gets the full supply voltage.');
+  s+=cwire([[30,40],[210,40],[210,130],[30,130],[30,40]])+symCellH(120,40)+Tx(120,22,'10 V',{a:'middle',s:12,w:900});
+  [[60,'2 V'],[120,'4 V'],[180,'4 V']].forEach(function(r){ s+=symRes(r[0],130)+Tx(r[0],156,r[1],{a:'middle',s:12,w:900,f:CP}); });
+  s+=Tx(120,176,'series: voltages ADD to the supply',{a:'middle',s:11,w:800});
+  s+=cwire([[250,30],[420,30],[420,140],[250,140],[250,30]])+cwire([[250,85],[420,85]])+symCellH(335,30)+Tx(335,14,'6 V',{a:'middle',s:12,w:900})+symLamp(335,85)+symLamp(335,140)+dot(250,85)+dot(420,85);
+  s+=Tx(380,78,'6 V',{s:12,w:900,f:CP})+Tx(380,133,'6 V',{s:12,w:900,f:CP})+Tx(335,176,'parallel: each branch gets 6 V',{a:'middle',s:11,w:800});
+  return s+SVGC;
+})();
+/* L6 junction */
+var F_JUNC = (function(){
+  var s=svgO(400,200,400,'At a junction, 0.7 A comes in and splits into 0.5 A and 0.2 A; the branches rejoin to give 0.7 A again.');
+  s+=cwire([[30,100],[140,100]])+dot(140,100)+cwire([[140,100],[140,50],[260,50],[260,100]])+cwire([[140,100],[140,150],[260,150],[260,100]])+dot(260,100)+cwire([[260,100],[370,100]]);
+  s+=symRes(200,50)+symRes(200,150)+Tx(200,34,'10 Ω',{a:'middle',s:11,w:800})+Tx(200,176,'25 Ω',{a:'middle',s:11,w:800});
+  s+=arw(50,90,110,90,CR,2.2)+Tx(80,82,'0.7 A',{a:'middle',s:12,w:900,f:CR})+arw(150,40,180,40,CR,2)+Tx(160,34,'0.5 A',{a:'end',s:12,w:900,f:CR})+arw(150,162,180,162,CR,2)+Tx(150,180,'0.2 A',{s:12,w:900,f:CR})+arw(290,90,350,90,CR,2.2)+Tx(320,82,'0.7 A',{a:'middle',s:12,w:900,f:CR});
+  s+=Tx(200,198,'current in = current out: 0.5 + 0.2 = 0.7 A',{a:'middle',s:12,w:800,f:'#1f6b38'});
+  return s+SVGC;
+})();
+/* L7 fuse */
+var F_FUSE = (function(){
+  var a=svgO(220,150,230,'A cartridge fuse: a thin wire inside a glass or ceramic tube with metal caps.');
+  a+='<rect x="40" y="50" width="140" height="40" rx="10" fill="#eceff1" stroke="#90a4ae"/><rect x="30" y="52" width="24" height="36" rx="4" fill="#b0bec5"/><rect x="166" y="52" width="24" height="36" rx="4" fill="#b0bec5"/><path d="M 54 70 Q 80 60 110 70 T 166 70" fill="none" stroke="#c62828" stroke-width="1.6"/>'+Tx(110,118,'thin wire inside',{a:'middle',s:11,w:800})+Tx(110,136,'(normal current: stays whole)',{a:'middle',s:11,w:700});
+  var b=svgO(220,150,230,'If the current is too big, the thin wire heats up, melts and breaks, cutting off the current.');
+  b+='<rect x="40" y="50" width="140" height="40" rx="10" fill="#eceff1" stroke="#90a4ae"/><rect x="30" y="52" width="24" height="36" rx="4" fill="#b0bec5"/><rect x="166" y="52" width="24" height="36" rx="4" fill="#b0bec5"/><path d="M 54 70 Q 80 60 100 68" fill="none" stroke="#c62828" stroke-width="1.6"/><path d="M 122 70 Q 140 76 166 70" fill="none" stroke="#c62828" stroke-width="1.6"/>'+Tx(111,66,'✶',{a:'middle',s:16,f:'#ff6f00'})+Tx(110,118,'too much current: wire melts',{a:'middle',s:11,w:800,f:CR})+Tx(110,136,'circuit broken, current stops',{a:'middle',s:11,w:700});
+  return figrow([[a+SVGC,'Fuse working normally'],[b+SVGC,'Fuse blown']]);
+})();
+/* L8 earthing */
+var F_EARTH = (function(){
+  function pan(fault,lab,t){ var s=svgO(230,210,240,lab);
+    s+='<rect x="110" y="30" width="110" height="140" rx="8" fill="#eceff1" stroke="#607d8b" stroke-width="3"/>'+Tx(165,22,'metal case',{a:'middle',s:11,w:800});
+    s+='<rect x="135" y="80" width="60" height="40" rx="4" fill="#fff" stroke="#999"/>'+Tx(165,104,'heater',{a:'middle',s:10.5,w:800});
+    s+='<polyline points="10,70 135,70 135,90" fill="none" stroke="#8d4a1e" stroke-width="3"/>'+Tx(12,64,'live (brown)',{s:10,w:800,f:'#8d4a1e'})+symFuse(100,70);
+    s+='<polyline points="10,140 150,140 150,120" fill="none" stroke="#1565c0" stroke-width="3"/>'+Tx(12,134,'neutral (blue)',{s:10,w:800,f:'#1565c0'});
+    s+='<polyline points="10,190 112,190 112,165" fill="none" stroke="#2e7d32" stroke-width="3" stroke-dasharray="6 3"/>'+Tx(12,184,'earth (green-yellow)',{s:10,w:800,f:'#2e7d32'});
+    if(fault){ s+='<line x1="135" y1="70" x2="135" y2="40" stroke="#8d4a1e" stroke-width="3"/>'+Tx(140,52,'⚡ fault',{s:11,w:900,f:CR})+arw(100,196,30,196,CR,2.2); }
+    s+=Tx(115,208,t,{a:'middle',s:10.5,w:800,f:fault?CR:'#333'}); return s+SVGC; }
+  return figrow([[pan(false,'Normal: current flows along the live wire, through the heater and back along the neutral; the earth wire joins the metal case to the ground.','normal: no current in the earth wire'),'No fault'],[pan(true,'Fault: the live wire touches the metal case. A big current flows to earth through the low-resistance earth wire, the fuse melts and the supply is cut off.','fault: big current to earth → fuse blows'),'Live wire touches the case']]);
+})();
+/* Practice sketches */
+var F_Q1 = (function(){
+  var s=svgO(260,190,240,'A cell; ammeter A1 in the main line; two parallel branches, each with a lamp and its own ammeter, A2 and A3.');
+  s+=cwire([[30,30],[220,30],[220,150],[30,150],[30,30]])+cwire([[30,100],[220,100]])+symCellH(110,30)+symMeter(30,65,'A₁')+symLamp(100,100)+symMeter(160,100,'A₂')+symLamp(100,150)+symMeter(160,150,'A₃')+dot(30,100)+dot(220,100);
+  return s+SVGC;
+})();
+var F_Q3 = (function(){
+  var s=svgO(240,200,220,'A cell, meter 1 in series with a lamp, and meter 2 connected in parallel across the lamp.');
+  s+=cwire([[40,30],[200,30],[200,110],[40,110],[40,30]])+symCellH(120,30)+symMeter(40,70,'1')+symLamp(120,110)+cwire([[90,110],[90,160],[105,160]])+cwire([[135,160],[150,160],[150,110]])+'<circle cx="120" cy="160" r="13" fill="#fff" stroke="#333" stroke-width="2.2"/>'+Tx(120,165,'2',{a:'middle',s:14,w:900});
+  return s+SVGC;
+})();
+var F_Q4 = (function(){
+  var s=svgO(260,150,240,'A 12 V cell with a 20 ohm and a 40 ohm resistor in series; current I.');
+  s+=cwire([[30,30],[230,30],[230,100],[30,100],[30,30]])+symCellH(130,30)+Tx(130,14,'12 V',{a:'middle',s:12,w:900})+symRes(90,100)+symRes(170,100)+Tx(90,126,'20 Ω',{a:'middle',s:12,w:800})+Tx(170,126,'40 Ω',{a:'middle',s:12,w:800})+arw(44,50,44,80,CR,2)+Tx(52,70,'I',{s:12,w:900,f:CR});
+  return s+SVGC;
+})();
+var F_Q5 = (function(){
+  var s=svgO(360,200,340,'Two cells; one lamp in the main line; then two parallel branches: the top branch has a lamp and ammeter 2, the bottom branch has lamp X. Ammeter 1 is in the main line on the right.');
+  s+=cwire([[30,30],[260,30],[260,90]])+cwire([[30,30],[30,90],[110,90]])+cwire([[110,90],[230,90],[260,90]])+cwire([[110,90],[110,150],[260,150],[260,90]]);
+  s+='<rect x="100" y="18" width="40" height="24" fill="#fff"/><line x1="105" y1="18" x2="105" y2="42" stroke="#333" stroke-width="2.4"/><line x1="113" y1="24" x2="113" y2="36" stroke="#333" stroke-width="5"/><line x1="125" y1="18" x2="125" y2="42" stroke="#333" stroke-width="2.4"/><line x1="133" y1="24" x2="133" y2="36" stroke="#333" stroke-width="5"/>';
+  s+=symLamp(70,90)+symLamp(165,90)+symMeter(215,90,'A')+symMeter(260,55,'A')+symLamp(185,150)+dot(110,90)+dot(260,90);
+  s+=Tx(278,60,'ammeter 1',{s:11,w:800})+Tx(215,74,'ammeter 2',{a:'middle',s:11,w:800})+Tx(185,180,'lamp X',{a:'middle',s:11,w:800});
+  return s+SVGC;
+})();
+var F_Q6 = (function(){
+  var s=svgO(280,160,260,'A cell, a variable resistor and a lamp in series.');
+  s+=cwire([[30,30],[240,30],[240,110],[30,110],[30,30]])+symCellH(130,30)+symVarRes(100,110)+symLamp(190,110);
+  return s+SVGC;
+})();
+var F_Q7 = (function(){
+  var s=svgO(380,240,360,'Three lamps in parallel, each in a vertical branch with its own ammeter: A3 on the left branch, A2 the middle, A1 the right. Along the top wire, A4 sits between the middle and right branches, and A5 between the right branch and the battery. A voltmeter is across the battery.');
+  s+=cwire([[40,30],[300,30],[300,90]])+cwire([[300,150],[300,210],[40,210],[40,30]])+cwire([[120,30],[120,210]])+cwire([[220,30],[220,210]]);
+  s+='<rect x="288" y="105" width="24" height="30" fill="#fff"/><line x1="288" y1="112" x2="312" y2="112" stroke="#333" stroke-width="2.4"/><line x1="294" y1="122" x2="306" y2="122" stroke="#333" stroke-width="5"/>'+cwire([[300,90],[300,105]])+cwire([[300,135],[300,150]]);
+  s+=cwire([[300,90],[340,90],[340,150],[300,150]])+symMeter(340,120,'V');
+  [[40,'A₃'],[120,'A₂'],[220,'A₁']].forEach(function(b){ s+=symMeter(b[0],80,b[1])+symLamp(b[0],160); });
+  s+=symMeter(170,30,'A₄')+symMeter(260,30,'A₅');
+  return s+SVGC;
+})();
+
+/* =========================================================
+   LESSONS (P6 Electric circuits)
+   ========================================================= */
+var LESSONS = [
+/* ---------- 1 ---------- */
+{ code:'P6.01', title:'Circuit symbols and components',
+  html:
+  real('<p>An electrician in Kolkata and one in Chennai may speak different languages, but they can both read the same circuit diagram. Circuit symbols are understood all over the world.</p>')+
+  '<p>A <b>circuit diagram</b> uses standard symbols, joined by <b>straight lines</b> for wires. Learn these:</p>'+
+  F_SYMBOLS+
+  '<div class="tablewrap"><table><tr><th>Component</th><th>What it does</th></tr>'+
+  '<tr><td>cell / battery</td><td>supplies the voltage (e.m.f.) that pushes current round; a battery is two or more cells</td></tr>'+
+  '<tr><td>power supply</td><td>plugs into the mains and gives a safe, adjustable d.c. or a.c. voltage</td></tr>'+
+  '<tr><td>switch</td><td>open: no current; closed: current flows</td></tr>'+
+  '<tr><td>lamp</td><td>electrical energy → light (and heat)</td></tr>'+
+  '<tr><td>fixed resistor</td><td>limits the current</td></tr>'+
+  '<tr><td>variable resistor</td><td>resistance can be changed, to control the current</td></tr>'+
+  '<tr><td>heater</td><td>electrical energy → heat</td></tr>'+
+  '<tr><td>motor / generator</td><td>electrical → kinetic energy / kinetic → electrical energy</td></tr>'+
+  '<tr><td>LED (light-emitting diode)</td><td>lets current flow one way only, and gives out light</td></tr>'+
+  '<tr><td>fuse</td><td>melts and breaks the circuit if the current is too big</td></tr>'+
+  '<tr><td>ammeter / voltmeter</td><td>measure current (in series) / voltage (in parallel)</td></tr>'+
+  '<tr><td>transformer</td><td>changes the voltage of an a.c. supply (step up or step down)</td></tr>'+
+  '<tr><td>magnetising coil</td><td>a coil (usually with an iron core) that becomes a magnet when current flows</td></tr></table></div>'+
+  tip('<p>Draw circuits with a <b>ruler</b>, square corners, and a <b>dot</b> wherever wires join (a junction). No dot means the wires just cross.</p>')+
+  deep('<ul><li>Alessandro Volta built the first battery and electric circuit in 1800. Today, a smartphone contains billions of tiny transistors, each a switch in a microscopic circuit.</li></ul>'),
+  quiz:[
+   {q:'What does a circle with an A inside mean?', o:['Amplifier','Ammeter','A cell','A switch'], a:1, e:'An ammeter measures current.'},
+   {q:'A rectangle with an arrow through it is…', o:['a fuse','a variable resistor','a heater','a lamp'], a:1, e:'The arrow shows the resistance can be changed.'},
+   {q:'Which component only lets current flow one way and gives out light?', o:['Lamp','LED','Fuse','Motor'], a:1, e:'A light-emitting diode.'},
+   {q:'What does a dot where wires meet show?', o:['A broken wire','A junction where wires are joined','A lamp','A switch'], a:1, e:'Dots mark joined wires.'}
+  ]},
+/* ---------- 2 ---------- */
+{ code:'P6.01', title:'Series and parallel circuits',
+  html:
+  real('<p>In your home, you can switch off the bedroom light while the kitchen light stays on. House lights are wired in <b>parallel</b>. An old string of festival lights where one dead bulb makes the whole string go dark is wired in <b>series</b>.</p>')+
+  F_SERPAR+
+  '<div class="tablewrap"><table><tr><th>Series</th><th>Parallel</th></tr>'+
+  '<tr><td>one loop</td><td>more than one loop (branches)</td></tr>'+
+  '<tr><td>the current is the <b>same</b> everywhere</td><td>the current <b>splits</b> at a junction; the current from the source is bigger than the current in any one branch</td></tr>'+
+  '<tr><td>the supply voltage is <b>shared</b> between components</td><td>each branch gets the <b>full</b> supply voltage</td></tr>'+
+  '<tr><td>one switch anywhere controls everything</td><td>each branch can have its <b>own switch</b></td></tr>'+
+  '<tr><td>if one lamp breaks, <b>all</b> go out</td><td>if one lamp breaks, the <b>others stay on</b></td></tr>'+
+  '<tr><td>combined resistance = sum of the resistances</td><td>combined resistance is <b>less</b> than the smallest one</td></tr></table></div>'+
+  key('Why houses use parallel circuits','<ul><li>Each appliance gets the full mains voltage (230 V).</li><li>Each can be switched on and off on its own.</li><li>If one appliance fails, the others keep working.</li></ul>')+
+  tip('<p>To spot a parallel circuit, trace the current from the cell with your finger. If you ever have a <b>choice</b> of path, it’s parallel.</p>'),
+  quiz:[
+   {q:'In a series circuit, if one lamp breaks…', o:['the others get brighter','all the lamps go out','nothing happens','only that lamp goes out'], a:1, e:'There is only one path, so the circuit is broken.'},
+   {q:'Why are house lights connected in parallel?', o:['To use less wire','So each light can be switched separately and gets the full voltage','So they share the voltage','To make them dimmer'], a:1, e:'Independent control and full voltage.'},
+   {q:'In a series circuit, the current is…', o:['bigger near the cell','the same everywhere','zero after a lamp','shared between lamps'], a:1, e:'One loop, so one current.'},
+   {q:'In a parallel circuit, the current from the cell is…', o:['equal to the current in one branch','the sum of the branch currents','zero','smaller than any branch current'], a:1, e:'It splits at the junction and adds back up.'}
+  ]},
+/* ---------- 3 ---------- */
+{ code:'P6.02', title:'Resistors in series',
+  html:
+  real('<p>The fan regulator on the wall is a variable resistor (or an electronic version of one). Turning it changes the resistance in series with the fan motor, changing the current and so the speed.</p>')+
+  '<p>A <b>resistor</b> controls the current in a circuit. Resistors are made from an alloy wire or from carbon (like pencil graphite). Many have coloured stripes showing their value.</p>'+
+  '<p>A <b>variable resistor</b> (rheostat) has a sliding contact on a coil of wire: moving it changes the length of wire the current flows through, and so its resistance. Used as a <b>dimmer</b>:</p>'+
+  F_RHEO+
+  '<h2>Adding resistors in series</h2>'+
+  key('Resistors in series',fm('combined resistance = sum of the separate resistances','R = R₁ + R₂ + R₃')+units('The current has to go through each one in turn, so the resistances add up.'))+
+  F_SERIESR+
+  worked('three resistors and the current','<p>10 Ω, 20 Ω and 20 Ω are in series with a 10 V supply. Find the combined resistance and the current.</p><p><b>Step 1</b> R = 10 + 20 + 20 = <b>50 Ω</b></p><p><b>Step 2</b> I = V ÷ R = 10 ÷ 50 = <b>0.2 A</b> (the same all round the circuit)</p>')+
+  tip('<p>Adding a resistor in series always <b>increases</b> the total resistance, so the current <b>decreases</b>. This is like the P5 idea that a longer wire has more resistance: a long wire is like many short pieces in series.</p>'),
+  quiz:[
+   {q:'What is the combined resistance of three 30 Ω resistors in series?', o:['10 Ω','30 Ω','60 Ω','90 Ω'], a:3, e:'30 + 30 + 30 = 90 Ω.'},
+   {q:'A 6 V cell is connected to 4 Ω and 8 Ω in series. What is the current?', o:['0.5 A','2 A','1.5 A','72 A'], a:0, e:'R = 12 Ω; I = 6 ÷ 12 = 0.5 A.'},
+   {q:'The variable resistor in a dimmer is turned up. The lamp…', o:['gets brighter','gets dimmer','stays the same','blows'], a:1, e:'More resistance → less current.'},
+   {q:'Adding another resistor in series makes the current…', o:['bigger','smaller','the same','reverse'], a:1, e:'Total resistance goes up.'}
+  ]},
+/* ---------- 4 ---------- */
+{ code:'P6.02', title:'Resistors in parallel',
+  html:
+  real('<p>At a toll plaza, opening more booths lets more cars through each minute. Adding resistors in parallel works the same way: every extra path lets more current flow, so the total resistance goes <b>down</b>.</p>')+
+  key('Resistors in parallel','<p>The combined (effective) resistance of resistors in parallel is <b>less than the smallest</b> of them.</p>'+fm('1 ÷ R = 1 ÷ R₁ + 1 ÷ R₂','1/R = 1/R₁ + 1/R₂'))+
+  F_PARR+
+  worked('10 Ω and 30 Ω in parallel across 12 V','<p><b>Step 1</b> 1/R = 1/10 + 1/30 = 3/30 + 1/30 = 4/30, so R = 30 ÷ 4 = <b>7.5 Ω</b></p><p><b>Step 2</b> Each resistor has the full 12 V across it: I₁ = 12 ÷ 10 = <b>1.2 A</b>; I₂ = 12 ÷ 30 = <b>0.4 A</b></p><p><b>Step 3</b> Current from the supply = 1.2 + 0.4 = <b>1.6 A</b>. Check: 12 ÷ 7.5 = 1.6 A ✔</p>')+
+  worked('two equal resistors','<p>Two 20 Ω resistors in parallel: 1/R = 1/20 + 1/20 = 2/20, so R = <b>10 Ω</b>. Two equal resistors in parallel give <b>half</b> of one.</p>')+
+  '<p>The <b>smaller</b> resistor carries the <b>bigger</b> current.</p>'+
+  tip('<p>Don’t forget the last step: 1/R = 0.133 is <b>not</b> the answer. Turn it upside down: R = 1 ÷ 0.133 = 7.5 Ω. Check your answer is smaller than the smallest resistor.</p>')+
+  deep('<ul><li>A thick wire is like many thin wires side by side in parallel, which is why a thicker wire has less resistance.</li></ul>'),
+  quiz:[
+   {q:'Two 10 Ω resistors are in parallel. The combined resistance is…', o:['20 Ω','10 Ω','5 Ω','0.2 Ω'], a:2, e:'1/R = 1/10 + 1/10 = 0.2, so R = 5 Ω.'},
+   {q:'A 6 Ω and a 3 Ω resistor are in parallel. The combined resistance is…', o:['9 Ω','2 Ω','4.5 Ω','18 Ω'], a:1, e:'1/R = 1/6 + 2/6 = 3/6, so R = 2 Ω.'},
+   {q:'Adding another resistor in parallel makes the total resistance…', o:['bigger','smaller','the same','zero'], a:1, e:'An extra path makes it easier for current to flow.'},
+   {q:'Which resistor in a parallel pair carries the bigger current?', o:['The bigger one','The smaller one','They are always equal','Neither'], a:1, e:'Same voltage, less resistance → more current.'}
+  ]},
+/* ---------- 5 ---------- */
+{ code:'P6.03', title:'Voltage in circuits',
+  html:
+  real('<p>Old festival light strings were wired in <b>series</b>: each tiny bulb needs only a few volts, so dozens of them share the mains voltage between them. But if one bulb fails, they all go out.</p>')+
+  F_VSER+
+  key('The voltage rules','<ul><li><b>Series</b>: the supply p.d. is <b>shared</b>. The p.d.s across the components <b>add up</b> to the supply p.d.: V = V₁ + V₂ + V₃.</li><li>The bigger resistor gets the bigger share (V = I R, same I).</li><li><b>Parallel</b>: every branch has the <b>same</b> p.d. as the supply.</li></ul>')+
+  worked('three equal resistors','<p>Three 5.0 Ω resistors in series with a 12 V supply. Find the current and the p.d. across each.</p><p><b>Step 1</b> R = 5 + 5 + 5 = 15 Ω</p><p><b>Step 2</b> I = 12 ÷ 15 = <b>0.8 A</b></p><p><b>Step 3</b> V across each = I R = 0.8 × 5.0 = <b>4.0 V</b>. Check: 4 + 4 + 4 = 12 V ✔</p>')+
+  worked('unequal resistors','<p>A 15 Ω and a 30 Ω resistor in series with 15 V. Find the current and the p.d.s.</p><p>R = 45 Ω; I = 15 ÷ 45 = 0.33 A. V₁ = 0.33 × 15 = <b>5 V</b>; V₂ = 0.33 × 30 = <b>10 V</b>. The 30 Ω resistor gets the larger share.</p>')+
+  tip('<p>Always check: in series, the p.d.s must add up to the supply. In parallel, every branch has the supply voltage.</p>'),
+  quiz:[
+   {q:'A 9 V battery is connected to two equal lamps in series. The p.d. across each lamp is…', o:['9 V','4.5 V','18 V','3 V'], a:1, e:'Shared equally: 9 ÷ 2.'},
+   {q:'Two lamps are in parallel with a 6 V battery. The p.d. across each is…', o:['3 V','6 V','12 V','0 V'], a:1, e:'Each branch gets the full supply p.d.'},
+   {q:'In series, which resistor gets the bigger share of the voltage?', o:['The smaller one','The bigger one','They always share equally','The one nearest the cell'], a:1, e:'V = IR with the same I.'},
+   {q:'A 12 V supply has 5 V across one resistor in series with another. What is across the other?', o:['5 V','7 V','12 V','17 V'], a:1, e:'12 − 5 = 7 V.'}
+  ]},
+/* ---------- 6 ---------- */
+{ code:'P6.03', title:'Current in circuits',
+  html:
+  real('<p>Think of cars at a traffic junction in Bengaluru: the number of cars driving into the junction each minute must equal the number driving out. Electric charge at a junction behaves the same way.</p>')+
+  F_JUNC+
+  key('The current rules','<ul><li><b>Series</b>: the current is the <b>same</b> everywhere.</li><li><b>Parallel</b>: the current from the supply <b>splits</b> at a junction. The total current going into a junction = the total current coming out: I = I₁ + I₂ + I₃.</li><li>Charge is not used up or created; it just flows round.</li></ul>')+
+  worked('ammeters in parallel branches','<p>Three lamps are in parallel. The branch currents are 0.7 A, 1.2 A and 0.7 A. What is the current from the battery?</p><p>I = 0.7 + 1.2 + 0.7 = <b>2.6 A</b></p><p>If the 1.2 A lamp breaks, the other two branches still get the full voltage, so they still carry 0.7 A each; the battery current falls to <b>1.4 A</b>.</p>')+
+  worked('lamp in series with a parallel pair','<p>One lamp is in the main line, followed by two identical lamps in parallel. If one of the parallel lamps breaks, the total resistance <b>goes up</b>, so the main current <b>falls</b>; but the remaining parallel lamp now gets a bigger share of the voltage, so its current <b>rises</b>.</p>')+
+  tip('<p>Mark the current on every wire of a circuit diagram. At every junction check: in = out.</p>'),
+  quiz:[
+   {q:'2.0 A enters a junction. One branch carries 0.5 A. The other carries…', o:['0.5 A','1.5 A','2.5 A','4.0 A'], a:1, e:'2.0 − 0.5 = 1.5 A.'},
+   {q:'In a series circuit, ammeters before and after a resistor read…', o:['different values','the same value','zero after the resistor','double after'], a:1, e:'Current isn’t used up.'},
+   {q:'Branch currents are 0.3 A, 0.3 A and 0.4 A. The supply current is…', o:['0.4 A','0.3 A','1.0 A','0.33 A'], a:2, e:'Add them: 1.0 A.'},
+   {q:'One branch of a parallel circuit breaks. The current from the supply…', o:['increases','decreases','stays the same','reverses'], a:1, e:'One fewer path, so less total current.'}
+  ]},
+/* ---------- 7 ---------- */
+{ code:'P6.04', title:'Electrical hazards and fuses',
+  html:
+  real('<p>In Indian homes, the mains is <b>230 V</b>. That is enough to kill. Most fires that start from electricity come from overloaded sockets and wires that get too hot. Knowing why keeps you and your family safe.</p>')+
+  '<p>There are two main dangers: <b>electric shock</b> and <b>fire</b>.</p>'+
+  '<div class="tablewrap"><table><tr><th>Hazard</th><th>Why it’s dangerous</th></tr>'+
+  '<tr><td><b>Damaged insulation</b></td><td>you could touch the bare wire and get a shock; bare wires touching can cause a short circuit</td></tr>'+
+  '<tr><td><b>Overheating cables</b></td><td>too much current heats wires; the insulation can melt, give off poisonous fumes and catch fire</td></tr>'+
+  '<tr><td><b>Damp conditions</b></td><td>water conducts; wet hands give the current an easy path through you to earth</td></tr>'+
+  '<tr><td><b>Overloaded multi-plug adapters</b></td><td>too many appliances on one socket draw too much current; the socket and plug overheat</td></tr></table></div>'+
+  '<p>Cables are chosen for the current they will carry: thin cable for lighting circuits (small currents), thick cable for a cooker, geyser or air-conditioner (big currents).</p>'+
+  '<h2>Fuses</h2>'+
+  F_FUSE+
+  key('How a fuse works','<p>A fuse contains a <b>thin wire</b> that <b>heats up and melts</b> if the current goes above its rating. This <b>breaks the circuit</b> and stops the current before the cables overheat and cause a fire.</p>')+
+  '<p><b>Choosing a fuse</b>: pick the rating <b>just above</b> the normal working current.</p>'+
+  worked('choose a fuse','<p>A 2 kW heater on 230 V takes about 8.7 A. Which fuse: 3 A, 13 A or 30 A?</p><ul><li>3 A: too low, it would blow as soon as the heater is switched on.</li><li>30 A: wouldn’t blow until a dangerously big current flowed.</li><li><b>13 A</b>: the lowest rating above 8.7 A ✔</li></ul>')+
+  '<h2>Trip switches (circuit breakers)</h2><p>A <b>trip switch</b> does the same job as a fuse but can be <b>reset</b> instead of replaced. Most Indian homes have a box of <b>MCBs</b> (miniature circuit breakers) near the meter: one for each circuit.</p>'+
+  tip('<p>The fuse is a deliberate <b>weak link</b>: it’s far better for a cheap fuse to melt than for the wiring inside your walls to catch fire.</p>'),
+  quiz:[
+   {q:'What does a fuse do when the current is too high?', o:['Increases the voltage','Melts and breaks the circuit','Stores charge','Turns into a magnet'], a:1, e:'The thin wire melts.'},
+   {q:'A hair dryer takes 3.5 A. Which fuse is best: 3 A, 5 A, 13 A or 30 A?', o:['3 A','5 A','13 A','30 A'], a:1, e:'The lowest rating above 3.5 A.'},
+   {q:'Why is touching a switch with wet hands dangerous?', o:['Water is an insulator','Water conducts, giving current a path through you','The switch gets slippery','It makes the fuse blow'], a:1, e:'Water provides a conducting path.'},
+   {q:'What can replace fuses in a home’s fuse box?', o:['Resistors','Trip switches (circuit breakers)','Lamps','Batteries'], a:1, e:'MCBs trip and can be reset.'}
+  ]},
+/* ---------- 8 ---------- */
+{ code:'P6.04', title:'Plugs, earthing and double insulation',
+  html:
+  real('<p>Look at the plug of an electric iron: it has three pins. A phone charger has only two. The third pin is the <b>earth</b>, and the reason some appliances don’t need it is <b>double insulation</b>.</p>')+
+  '<p>Mains cables have three wires. The colours are international on new cables (as in the book); older Indian wiring may use red, black and green instead.</p>'+
+  '<div class="tablewrap"><table><tr><th>Wire</th><th>Colour (new / older Indian)</th><th>Job</th></tr><tr><td><b>Live</b></td><td>brown / red</td><td>carries current to the appliance at high voltage; the fuse and switch go here</td></tr><tr><td><b>Neutral</b></td><td>blue / black</td><td>carries current back</td></tr><tr><td><b>Earth</b></td><td>green-and-yellow / green</td><td>safety wire connected to the metal case</td></tr></table></div>'+
+  F_EARTH+
+  key('How the earth wire protects you','<ol><li>If a fault makes the live wire touch the <b>metal case</b>, the case becomes live (230 V).</li><li>The earth wire gives a <b>low-resistance path</b> to the ground, so a <b>very large current</b> flows through it.</li><li>This big current <b>melts the fuse</b> (or trips the circuit breaker) almost instantly, cutting off the supply.</li><li>So the case is no longer dangerous to touch.</li></ol>')+
+  '<p>The fuse must be in the <b>live</b> wire: if it were in the neutral, a blown fuse would leave the appliance still connected to the live voltage.</p>'+
+  '<h2>Double insulation</h2><p>Appliances with a plastic outer case, or with all live parts sealed inside an insulating inner case, are <b>double insulated</b> (marked with a square inside a square, ⧈). No live wire can touch anything you hold, so they don’t need an earth wire.</p>'+
+  '<h2>Multi-plug adapters</h2><ul><li>A <b>fused extension board</b> is the safer choice.</li><li><b>Block adapters</b> that plug straight into the wall often have <b>no fuse</b>, so they can easily overload the socket.</li><li>Never plug one adapter into another, and never use more than the board’s rating (e.g. a 10 A board: no more than three 3 A appliances).</li></ul>'+
+  tip('<p>Earth wire + fuse work as a <b>team</b>: the earth wire makes a big current flow when there’s a fault; the fuse then melts to cut it off.</p>'),
+  quiz:[
+   {q:'Which wire is the fuse connected to?', o:['Neutral','Earth','Live','Any of them'], a:2, e:'So a blown fuse disconnects the live voltage.'},
+   {q:'What is the earth wire connected to inside an appliance?', o:['The switch','The metal case','The neutral wire','The fuse'], a:1, e:'So a live case sends a big current to earth.'},
+   {q:'Why doesn’t a double-insulated appliance need an earth wire?', o:['It uses less current','No live part can touch the outer casing','It has no fuse','It runs on d.c.'], a:1, e:'Insulated outer casing.'},
+   {q:'Why are block adapters more dangerous than fused extension boards?', o:['They often have no fuse','They are bigger','They use d.c.','They have an earth pin'], a:0, e:'Without a fuse, an overloaded socket can overheat.'}
+  ]}
+];
+
+var INTRO_QUIZ = [
+  {q:'In which type of circuit does each lamp get the full supply voltage?', o:['Series','Parallel','Neither','Both'], a:1, e:'Parallel branches each have the supply voltage.'},
+  {q:'What is the mains voltage in India?', o:['12 V','110 V','230 V','1000 V'], a:2, e:'230 V a.c. at 50 Hz.'},
+  {q:'What does a fuse protect against?', o:['Too much voltage','Too much current','Too little current','Magnetism'], a:1, e:'It melts if the current is too high.'}
+];
+
+var QB = {}; var QB_ORDER = [];
+function reg(prefix, arr, lesson){ arr.forEach(function(it,i){ var id = prefix+'-'+i; it.id=id; it.lesson=lesson; QB[id]=it; QB_ORDER.push(id); }); }
+reg('intro', INTRO_QUIZ, 0);
+LESSONS.forEach(function(l,i){ reg('L'+(i+1), l.quiz, i+1); });
+
+/* ================= P6: chapter settings ================= */
+var CH = { pq:'693–696' };
+var BOOK = {
+ 1:[['','681','Table P6.01: what each component does'],['P6.02',682,'circuit symbols']],
+ 2:[['P6.03',683,'a series circuit and its diagram'],['P6.04',683,'a parallel circuit and its diagram'],['','685','Table P6.02: series and parallel circuits compared']],
+ 3:[['P6.05',683,'a selection of resistors'],['P6.06',684,'a dimmer switch and a rheostat'],['P6.07',684,'resistors in series'],['P6.08',684,'Worked example P6.01']],
+ 4:[['P6.09',684,'two resistors in parallel'],['P6.15',687,'Worked example P6.03: resistors in parallel']],
+ 5:[['P6.11',685,'p.d.s in a series circuit'],['P6.12',686,'Worked example P6.02'],['P6.13',686,'lamps in parallel with the full voltage']],
+ 6:[['P6.14',687,'current splitting at a junction']],
+ 7:[['P6.16',688,'a hot filament lamp'],['P6.17',689,'cables of different thickness'],['P6.18',689,'cartridge fuses and fuse wire'],['','689–690','Worked example P6.04: choosing a fuse'],['P6.19',690,'an extension board and a block adapter'],['P6.20',690,'the meter and trip switches']],
+ 8:[['P6.21',691,'inside a plug'],['P6.22',691,'how the earth wire works in a fault'],['P6.23',691,'the double-insulation symbol']]
+};
+var PQ_PAGE = {1:693,2:694,3:694,4:694,5:695,6:695,7:695,8:696};
+
+var SHOP = [
+ {i:'AA cells and a 2- or 3-cell battery holder with clip wires', w:'Lessons 1–6', s:'Electrical shop or Amazon'},
+ {i:'Two or three torch bulbs (2.5 V) with holders', w:'Lessons 1, 2, 3, 5, 6', s:'Electrical shop or Amazon'},
+ {i:'Crocodile-clip leads (a pack of 10)', w:'Lessons 1–6', s:'Electrical shop or Amazon'},
+ {i:'A cheap digital multimeter', w:'Lessons 4, 5, 6', s:'Hardware shop or Amazon'},
+ {i:'Paper clips, drawing pins, a scrap of cardboard', w:'Lesson 1', s:'At home'},
+ {i:'A 0.5 mm pencil lead (refill) and a soft 6B pencil', w:'Lessons 3, 4', s:'Stationery shop'},
+ {i:'Card, coloured pens', w:'Lessons 1, 7, 8', s:'Stationery shop'}
+];
+var HOME = [
+ {l:1, t:'Make a switch and draw the diagram', time:'25 min',
+  need:['A 2-cell battery holder','A torch bulb in a holder','Crocodile-clip leads','A piece of cardboard, two drawing pins and a paper clip','Card for flashcards'],
+  steps:['Push two drawing pins into the cardboard about 3 cm apart. Hook a paper clip round one pin so it can swing to touch the other: this is your switch.','Connect the battery, bulb and switch in one loop.','Open and close the switch.','Draw the circuit diagram with proper symbols.','Make flashcards: symbol on one side, name and job on the other.'],
+  see:'The bulb lights only when the paper clip touches both pins.',
+  idea:'A switch completes or breaks the circuit; circuit symbols (Lesson 1).',
+  safe:'Cells only, never the mains. Take care with drawing pins.'},
+ {l:2, t:'Series versus parallel bulbs', time:'25 min',
+  need:['A 2-cell battery holder','Two identical torch bulbs in holders','Crocodile-clip leads'],
+  steps:['Connect one bulb to the battery and note its brightness.','Connect two bulbs in series. Compare their brightness. Unscrew one: what happens to the other?','Connect the two bulbs in parallel. Compare their brightness. Unscrew one again.','Draw both circuit diagrams.'],
+  see:'In series both bulbs are dim and both go out if one is removed. In parallel both are as bright as a single bulb, and one stays on when the other is removed.',
+  idea:'Series: voltage shared, one path. Parallel: full voltage to each branch, independent (Lesson 2).',
+  safe:'Cells only. Disconnect when finished so the cells don’t run down.'},
+ {l:3, t:'Pencil-lead dimmer', time:'20 min',
+  need:['A 3-cell battery holder','A torch bulb in a holder','Two crocodile leads','A 0.5 mm pencil lead (refill)'],
+  steps:['Connect the battery and bulb in series with a gap between two crocodile clips.','Clip one clip to one end of the pencil lead.','Slide the other clip along the lead, closer and further away.','Watch the brightness of the bulb.'],
+  see:'The bulb is brightest when the clips are close together and dims as you slide them apart.',
+  idea:'A variable resistor: more length of resistor in series means more resistance and less current (Lesson 3).',
+  safe:'The pencil lead can get warm; don’t leave it connected for long. Cells only.'},
+ {l:4, t:'Parallel pencil lines', time:'20 min',
+  need:['A soft 6B pencil','Paper','A multimeter on the ohms (Ω) setting','A ruler'],
+  steps:['Draw a dark pencil line 8 cm long and 3 mm wide. Measure its resistance end to end.','Draw a second, identical line just next to it, and join their ends with a short pencil line at each end.','Measure the resistance of the pair (from one joined end to the other).','Add a third line in parallel and measure again.'],
+  see:'Two lines in parallel have roughly half the resistance of one; three have about a third.',
+  idea:'Adding paths in parallel lowers the total resistance (Lesson 4).',
+  safe:'No hazards.'},
+ {l:5, t:'Where does the voltage go?', time:'20 min',
+  need:['A 3-cell battery holder','Two or three torch bulbs','A multimeter on the 20 V DC range','Leads'],
+  steps:['Measure the voltage of the battery.','Connect two bulbs in series. Measure the p.d. across each bulb and add them.','Connect the two bulbs in parallel. Measure the p.d. across each.','Compare with the battery voltage.'],
+  see:'In series, the two p.d.s add up to the battery voltage. In parallel, each bulb has the full battery voltage.',
+  idea:'Voltage rules for series and parallel circuits (Lesson 5).',
+  safe:'Cells only.'},
+ {l:6, t:'Current at a junction', time:'25 min',
+  need:['A 2-cell battery holder','Two different bulbs (or a bulb and a resistor)','A multimeter on the current range','Leads'],
+  steps:['Connect the two bulbs in parallel with the battery.','Put the multimeter in series in the main wire next to the battery and read the current.','Move it into each branch in turn and read the branch currents.','Add the two branch currents.'],
+  see:'The two branch currents add up to the main current.',
+  idea:'Current into a junction = current out (Lesson 6).',
+  safe:'Cells only. Never connect a multimeter on its current setting directly across the battery.'},
+ {l:7, t:'Home electrical safety check', time:'20 min',
+  need:['A notebook','An adult to go round with you'],
+  steps:['With an adult, find the MCB (circuit breaker) box near the meter. Read the labels: how many circuits? What current is each rated for?','Look (don’t touch) for any damaged cables, cracked plugs or sockets, or overloaded adapters with lots of plugs.','Check whether any adapters are plugged into other adapters.','Make a short safety poster for your family with three rules.'],
+  see:'Each circuit has its own breaker (often 6 A or 10 A for lights, 16 A or more for power, 32 A for an AC or cooker).',
+  idea:'Fuses and trip switches protect wiring from too much current (Lesson 7).',
+  safe:'<b>Look only.</b> Never open the MCB box, touch switches with wet hands, or unplug anything without an adult.'},
+ {l:8, t:'Three pins or two?', time:'15 min',
+  need:['A notebook','An adult to check the appliances are switched off and unplugged'],
+  steps:['With an adult, look at the plugs of six appliances (switched off and unplugged): iron, kettle, phone charger, mixer, hair dryer, lamp.','Record whether each plug has three pins or two.','Look on the appliance for the double-insulation symbol (a square inside a square).','Which appliances have metal cases? Which have three-pin plugs?'],
+  see:'Metal-cased appliances (iron, kettle, mixer) usually have three-pin plugs with an earth; plastic, double-insulated ones (chargers, hair dryers) often have two pins.',
+  idea:'The earth wire protects metal-cased appliances; double-insulated ones don’t need it (Lesson 8).',
+  safe:'Only handle plugs that are unplugged, with an adult. Never take a plug or appliance apart.'}
+];
+var HOME_SAFETY = '<ul><li><b>Never</b> use mains electricity for experiments. Use only AA cells.</li><li>The two home-survey activities are <b>look-only</b>, with an adult: never open the MCB box or appliances.</li><li>Don’t connect the two ends of a battery directly with a wire.</li><li>Keep water away from all electrical things.</li></ul>';
+
+/* =========================================================
+   PRACTICE QUESTIONS (own-words labels and answers)
+   ========================================================= */
+var PQ_IN = [];
+var PQ_END = [
+ {n:'Q1', f:F_Q1, l:'Pick the correct statement about three ammeter readings in a parallel circuit (multiple choice).', m:1, a:'<p><b>B: A₁ has the highest reading.</b> A₁ is in the main line, so it carries the total current, which is the sum of the branch currents through A₂ and A₃.</p>', r:[6]},
+ {n:'Q2', l:'Pick the correct statement about two resistors in series, one twice the other (multiple choice).', m:1, a:'<p><b>A: the p.d. across R₁ is twice that across R₂</b> (same current, V = IR). Also true: <b>C</b>, the current is the same in both. If only one answer is allowed, check the exact wording in your book.</p>', r:[5,6]},
+ {n:'Q3', f:F_Q3, l:'Name the two meters, what they measure and their units.', m:6, a:'<div class="tablewrap"><table><tr><th></th><th>Name</th><th>Measures</th><th>Unit</th></tr><tr><td>1 (in series)</td><td><b>ammeter</b> ✔</td><td><b>current</b> ✔</td><td><b>amps (A)</b> ✔</td></tr><tr><td>2 (across the lamp)</td><td><b>voltmeter</b> ✔</td><td><b>potential difference</b> ✔</td><td><b>volts (V)</b> ✔</td></tr></table></div>', r:[1]},
+ {n:'Q4', f:F_Q4, l:'Calculate the current in a 12 V circuit with 20 Ω and 40 Ω in series.', m:1, a:'<p>R = 20 + 40 = 60 Ω; I = V ÷ R = 12 ÷ 60 = <b>0.2 A</b></p>', r:[3]},
+ {n:'Q5', f:F_Q5, l:'Say what happens to two ammeter readings and the total resistance when lamp X breaks.', m:3, a:'<ul><li>a: ammeter 1 (main current) <b>decreases</b> ✔</li><li>b: ammeter 2 <b>increases</b> ✔: with X gone, the remaining lamp in that part of the circuit gets a bigger share of the voltage</li><li>c: the total resistance <b>increases</b> ✔ (one fewer parallel path)</li></ul>', r:[4,6]},
+ {n:'Q6a', f:F_Q6, l:'Add an ammeter and a voltmeter to the lamp circuit.', m:2, a:'<p><b>Ammeter in series</b> anywhere in the loop ✔; <b>voltmeter in parallel across the lamp</b> ✔.</p>', r:[1]},
+ {n:'Q6b', l:'Say what happens to the lamp when the variable resistance is increased.', m:1, a:'<p>The lamp gets <b>dimmer</b>: more resistance, less current.</p>', r:[3]},
+ {n:'Q6c', l:'Calculate the lamp’s resistance from 0.3 A and 4 V.', m:2, a:'<p>R = V ÷ I ✔ = 4 ÷ 0.3 = <b>13 Ω</b> (13.3 Ω) ✔</p>', r:[3]},
+ {n:'Q7a', f:F_Q7, l:'Work out the readings on A₄ and A₅ from the three branch currents.', m:2, a:'<p>A₄ carries the current for the two left-hand branches: 1.2 + 0.7 = <b>1.9 A</b> ✔</p><p>A₅ carries the total: 0.7 + 1.2 + 0.7 = <b>2.6 A</b> ✔</p>', r:[6]},
+ {n:'Q7b', l:'Deduce the readings after the middle lamp breaks.', m:3, a:'<ul><li>A₃ = <b>0.7 A</b> (unchanged: same voltage across it) ✔</li><li>A₄ = 0 + 0.7 = <b>0.7 A</b> ✔</li><li>A₅ = 0.7 + 0 + 0.7 = <b>1.4 A</b> ✔</li></ul>', r:[6]},
+ {n:'Q8a', l:'State why a fuse is used.', m:1, a:'<p>To <b>break the circuit if the current gets too big</b>, preventing the wires overheating and causing a fire.</p>', r:[7]},
+ {n:'Q8b', l:'Choose the fuse for a lamp taking 6.2 A.', m:1, a:'<p><b>C: 7 A</b>, the lowest rating just above the normal 6.2 A.</p>', r:[7]},
+ {n:'Q8c', l:'Explain how a fuse works.', m:2, a:'<ul><li>The fuse has a thin wire that <b>heats up and melts</b> when the current exceeds its rating ✔</li><li>This <b>breaks the circuit</b>, so the current stops ✔</li></ul>', r:[7]},
+ {n:'Q8d', l:'Explain why wet hands and electrical appliances are dangerous together.', m:1, a:'<p>Water <b>conducts</b>, so it can give the current a path from a live part <b>through your body</b> to earth: a possibly fatal shock.</p>', r:[7]}
+];
+
+/* =========================================================
+   CHECKLIST (reworded)
+   ========================================================= */
+var CHECK = [
+ {t:'I can draw and read circuit diagrams with the standard symbols.', r:[1]},
+ {t:'I can tell series and parallel circuits apart.', r:[2]},
+ {t:'I know the current is the same all round a series circuit.', r:[2,6]},
+ {t:'I know the current from the source is bigger than the current in any one branch of a parallel circuit.', r:[6]},
+ {t:'I can give the advantages of wiring lamps in parallel.', r:[2]},
+ {t:'I can use the rule that the p.d.s in series add up to the supply p.d.', r:[5]},
+ {t:'I can use the rule that the branch currents add up to the source current.', r:[6]},
+ {t:'I know two resistors in parallel have less resistance than either one.', r:[4]},
+ {t:'I can calculate the combined resistance of resistors in series.', r:[3]},
+ {t:'I can calculate the effective resistance of two resistors in parallel.', r:[4]},
+ {t:'I can say what a fuse is for, explain how it works and choose a fuse rating.', r:[7]},
+ {t:'I can describe the dangers of damp conditions, overheating cables and damaged insulation.', r:[7]},
+ {t:'I can describe the dangers of multi-plug adapters.', r:[8]},
+ {t:'I can explain how the earth wire and double insulation protect people.', r:[8]}
+];
+
+/* =========================================================
+   FINAL REVIEW
+   ========================================================= */
+var FINAL = [
+ { s:'A', title:'A. Multiple choice', ins:'Click the best answer. 1 mark each.', items:[
+   {id:'A1', t:'mcq', q:'Which is an advantage of a parallel lighting circuit?', o:['It uses only one switch','Each lamp can be switched on and off separately','The lamps share the voltage','It has a higher resistance'], a:1, e:'Each branch is independent.'},
+   {id:'A2', t:'mcq', q:'A 4 Ω and a 6 Ω resistor are in series. The combined resistance is…', o:['2.4 Ω','10 Ω','24 Ω','2 Ω'], a:1, e:'Add them: 10 Ω.'},
+   {id:'A3', t:'mcq', q:'Two 12 Ω resistors are connected in parallel. The effective resistance is…', o:['24 Ω','12 Ω','6 Ω','144 Ω'], a:2, e:'Two equal resistors in parallel → half.'},
+   {id:'A4', t:'mcq', q:'Three lamps are in series with a 12 V battery. Two have 3 V each across them. The third has…', o:['3 V','6 V','12 V','0 V'], a:1, e:'12 − 3 − 3 = 6 V.'},
+   {id:'A5', t:'mcq', q:'A kettle takes 9 A. Which fuse should it have?', o:['3 A','5 A','13 A','30 A'], a:2, e:'Lowest rating above 9 A.'},
+   {id:'A6', t:'mcq', q:'Where is the fuse connected in a plug?', o:['Earth wire','Neutral wire','Live wire','Across all three'], a:2, e:'Live: so a blown fuse cuts off the high voltage.'},
+   {id:'A7', t:'mcq', q:'A metal-cased iron develops a fault and its case becomes live. What happens if it is correctly earthed?', o:['Nothing','A large current flows to earth and the fuse melts','The iron gets colder','The neutral wire melts'], a:1, e:'Low-resistance earth path → big current → fuse blows.'},
+   {id:'A8', t:'mcq', q:'Which is the safest way to plug several appliances into one wall socket?', o:['Plug block adapters into each other','Use a fused extension board within its rating','Use a block adapter with no fuse','Use any adapter as long as it fits'], a:1, e:'Fused, and never overloaded.'}
+ ]},
+ { s:'B', title:'B. Rules and key words', ins:'Type the missing words, or match. 1 mark each (every part must be right).', items:[
+   {id:'B1', t:'blanks', q:'Complete the rule for series circuits.', parts:['The current is the ',' everywhere, and the p.d.s across the components ',' up to the supply p.d.'], ans:[['same'],['add','adds','sum']], show:'The current is the same everywhere, and the p.d.s add up to the supply p.d.'},
+   {id:'B2', t:'blanks', q:'Complete the rule for a junction.', parts:['The total current going ',' a junction equals the total current coming ',' of it.'], ans:[['into','in to','in'],['out']], show:'The current going into a junction equals the current coming out.'},
+   {id:'B3', t:'match', q:'Match each component to its job.', left:['Fuse','Variable resistor','LED','Earth wire','Trip switch','Voltmeter'], right:['melts if the current is too big','changes the current, e.g. a dimmer','gives light, current one way only','connects a metal case to the ground','breaks the circuit and can be reset','measures p.d. across a component'], correct:[0,1,2,3,4,5]},
+   {id:'B4', t:'match', q:'Match each wire to its colour on new cables.', left:['Live','Neutral','Earth'], right:['brown','blue','green and yellow stripes'], correct:[0,1,2]},
+   {id:'B5', t:'order', q:'Put the steps of how earthing protects you in order (1 = first).', items:['A large current flows through the low-resistance earth wire','The fuse melts and cuts off the supply','The live wire touches the metal case','The case is now safe to touch'], correct:[2,3,1,4]}
+ ]},
+ { s:'C', title:'C. Calculations', ins:'Type a number only. Answers within 2% are accepted. 1 mark each.', items:[
+   {id:'C1', t:'num', q:'5 Ω, 10 Ω and 15 Ω are in series with a 6 V battery. What is the current?', ans:0.2, unit:'A', w:'R = 30 Ω; I = 6 ÷ 30 = <b>0.2 A</b>.'},
+   {id:'C2', t:'num', q:'In that circuit, what is the p.d. across the 15 Ω resistor?', ans:3, unit:'V', w:'V = IR = 0.2 × 15 = <b>3 V</b>.'},
+   {id:'C3', t:'num', q:'A 6 Ω and a 3 Ω resistor are in parallel. What is the effective resistance?', ans:2, unit:'Ω', w:'1/R = 1/6 + 1/3 = 1/2, so R = <b>2 Ω</b>.'},
+   {id:'C4', t:'num', q:'A 6 Ω and a 4 Ω resistor are in parallel across 6 V. What is the current through the 4 Ω resistor?', ans:1.5, unit:'A', w:'Full 6 V across it: 6 ÷ 4 = <b>1.5 A</b>.'},
+   {id:'C5', t:'num', q:'In that circuit, what is the total current from the supply?', ans:2.5, unit:'A', w:'6 ÷ 6 = 1 A plus 1.5 A = <b>2.5 A</b>.'},
+   {id:'C6', t:'num', q:'Branch currents of 0.4 A, 0.6 A and 1.0 A flow in a parallel circuit. What is the supply current?', ans:2, unit:'A', w:'0.4 + 0.6 + 1.0 = <b>2.0 A</b>.'},
+   {id:'C7', t:'num', q:'A 1.2 kW microwave runs on 230 V. What current does it take? (Give 2 significant figures.)', ans:5.2, unit:'A', w:'I = P ÷ V = 1200 ÷ 230 = <b>5.2 A</b> (so a 13 A fuse, not 5 A).'}
+ ]},
+ { s:'D', title:'D. Short answers', ins:'Type one word or term. Spelling must be close to the textbook’s. 1 mark each.', items:[
+   {id:'D1', t:'word', q:'A circuit with more than one loop or branch.', acc:['parallel','parallel circuit'], show:'parallel'},
+   {id:'D2', t:'word', q:'The wire that carries current to an appliance at high voltage.', acc:['live','live wire','line','line wire'], show:'live'},
+   {id:'D3', t:'word', q:'A safety device that can be reset instead of replaced (two words).', acc:['trip switch','circuit breaker','mcb','trip switches','miniature circuit breaker'], show:'trip switch (circuit breaker)'},
+   {id:'D4', t:'word', q:'An appliance whose live parts can’t touch the outer case doesn’t need an earth because it is…', acc:['double insulated','double-insulated','double insulation'], show:'double insulated'},
+   {id:'D5', t:'word', q:'A resistor whose resistance can be changed (two words).', acc:['variable resistor','rheostat','a variable resistor','potentiometer'], show:'variable resistor (rheostat)'},
+   {id:'D6', t:'word', q:'The place where a wire splits into two or more wires.', acc:['junction','a junction','node'], show:'junction'}
+ ]},
+ { s:'E', title:'E. Explain in one or two sentences', ins:'Write your answer, then click “Show model answer” and mark yourself honestly. 1 mark each.', items:[
+   {id:'E1', t:'explain', q:'Explain why adding a second resistor in parallel decreases the total resistance.', model:'It gives the current an extra path, so more current can flow from the same voltage; more current for the same voltage means less resistance.', pts:['extra path for current','more current for same voltage → lower resistance']},
+   {id:'E2', t:'explain', q:'Explain why a 30 A fuse would be a poor choice for a 2 A lamp.', model:'The fuse would only melt at 30 A, so a dangerously large fault current could flow and overheat the lamp’s wiring before it blew.', pts:['fuse rating far above normal current','large current could overheat wiring/cause fire before it blows']},
+   {id:'E3', t:'explain', q:'Explain why overloading a multi-plug adapter is dangerous.', model:'Too many appliances draw a total current bigger than the socket and cable are rated for, so they overheat, which can melt insulation and start a fire.', pts:['total current too big for the socket/cable','overheating → fire risk']}
+ ]}
+];
+var FIN_ITEMS = []; FINAL.forEach(function(sec){ sec.items.forEach(function(it){ it.sec=sec.s; FIN_ITEMS.push(it); }); });
+
+/* =========================================================
+   SUMMARY
+   ========================================================= */
+var SUMMARY = {
+ intro:'Everything to remember from the chapter on one page. Use “Hide the equations” to test yourself: cover, recall, then click to check.',
+ formulas:[
+  {n:'Resistors in series', eq:'R = R₁ + R₂ + R₃', re:'total is bigger than any one', u:'Ω', r:[3]},
+  {n:'Two resistors in parallel', eq:'1/R = 1/R₁ + 1/R₂', re:'R = (R₁ × R₂) ÷ (R₁ + R₂) · total is smaller than either', u:'Ω', r:[4]},
+  {n:'Series p.d.s', eq:'V = V₁ + V₂ + V₃', re:'bigger resistor → bigger share', u:'V', r:[5]},
+  {n:'Parallel currents', eq:'I = I₁ + I₂ + I₃', re:'each branch has the supply p.d.', u:'A', r:[6]},
+  {n:'Ohm’s relationship (from P5)', eq:'V = I R', re:'I = V ÷ R · R = V ÷ I', u:'V, A, Ω', r:[3,5]},
+  {n:'Current for a fuse (from P5)', eq:'I = P ÷ V', re:'choose the fuse just above this', u:'A', r:[7]}
+ ],
+ groups:[
+  {h:'🔌 Series vs parallel', items:[
+   {t:'Series: one loop; same current everywhere; p.d. shared; one break stops everything.', r:[2,5,6]},
+   {t:'Parallel: branches; current splits and adds up; full p.d. on each branch; independent switching.', r:[2,5,6]},
+   {t:'House lights and sockets are wired in parallel.', r:[2]}
+  ]},
+  {h:'🛡️ Safety', items:[
+   {t:'Hazards: damaged insulation, overheating cables, damp conditions, overloaded adapters.', r:[7]},
+   {t:'Fuse: thin wire melts if the current is too big; choose the rating just above the normal current; fit it in the live wire.', r:[7,8]},
+   {t:'Trip switch (MCB): does the same job and can be reset.', r:[7]},
+   {t:'Earth wire: joins the metal case to ground; in a fault a big current flows and the fuse blows.', r:[8]},
+   {t:'Double insulation (⧈): no earth needed.', r:[8]},
+   {t:'Use fused extension boards within their rating; never join adapters together.', r:[8]}
+  ]}
+ ],
+ words:[
+  {w:'Circuit diagram', d:'A drawing of a circuit using standard symbols and straight wires.', r:[1]},
+  {w:'Series', d:'Components connected one after another in a single loop.', r:[2]},
+  {w:'Parallel', d:'Components on separate branches between the same two points.', r:[2]},
+  {w:'Junction', d:'A point where the current splits or joins.', r:[6]},
+  {w:'Variable resistor', d:'A resistor whose resistance can be changed (rheostat, dimmer).', r:[3]},
+  {w:'Effective resistance', d:'The single resistance that would have the same effect as a combination.', r:[4]},
+  {w:'Fuse', d:'A thin wire that melts to break the circuit when the current is too large.', r:[7]},
+  {w:'Trip switch', d:'A switch that breaks the circuit when the current is too large; can be reset.', r:[7]},
+  {w:'Live / neutral / earth', d:'Wire carrying current in at high voltage / wire carrying current back / safety wire to the case.', r:[8]},
+  {w:'Double insulation', d:'Design where live parts can’t touch the outer casing, so no earth wire is needed.', r:[8]}
+ ]
+};
+function pageStart(){
+  return '<span class="tag">Chapter P6 · pages 680–696</span><h1>How to use this page</h1>'+
+  '<p>Welcome! This page teaches you the whole <b>Electric circuits</b> chapter in <b>8 short lessons</b>. It covers circuit symbols, series and parallel circuits, combining resistors, the voltage and current rules, and electrical safety. Work through the tabs from left to right.</p>'+
+  '<h2>In each lesson</h2><ol><li><b>Read</b> the explanation. Key words are in <b>bold</b>.</li><li>Go through each <b>worked example</b> slowly, with a pencil. Try to cover the answer and do it yourself first.</li><li>Do the <b>quick quiz</b> at the bottom. When you get one wrong, <b>read the explanation</b>. That’s where the learning happens!</li></ol>'+
+  '<h2>The boxes you’ll see</h2>'+
+  '<div class="box real"><span class="bh">🌍 In real life</span>Where the idea shows up in everyday life.</div>'+
+  '<div class="box key"><span class="bh">🔑 Key box</span>Definitions, equations (with units) and rules to learn word for word.</div>'+
+  '<div class="box worked"><span class="bh">✏️ Worked example</span>A problem solved step by step.</div>'+
+  '<div class="box tip"><span class="bh">💡 Tip</span>How to dodge the most common mistake, or a good way to learn.</div>'+
+  '<div class="box book"><span class="bh">📖 Look in your book</span>Which figures in your textbook to look at for each lesson, with their page numbers.</div>'+
+  '<details class="deep"><summary>📘 Deeper notes</summary><p>Click to open. Extra detail and the “why” behind the rules, for when you want to go further.</p></details>'+
+  '<h2>The tabs at the end</h2><ul><li><b>Try at home</b>: one safe experiment for each lesson, using cheap, easy-to-find things, with a shopping list and safety rules.</li><li><b>Summary</b>: every formula (with units and rearranged forms), unit conversion, graph rule, key fact and key word on one page, with a “hide” button to test yourself.</li><li><b>Practice Qs</b>: answer the book’s end-of-chapter questions on paper first, then reveal a worked answer.</li><li><b>Checklist</b>: rate how confident you feel about each skill.</li><li><b>Final review</b>: a '+FIN_ITEMS.length+'-mark quiz on the whole chapter, all new questions.</li><li><b>Review my mistakes</b>: every lesson-quiz question you got wrong, ready to try again.</li></ul>'+
+  '<p>Your answers are saved in this browser, so you can stop and come back later.</p>'+
+  tip('<p>Physics is full of calculations, so use the same <b>5 steps every time</b>: (1) write down what you know, with units; (2) make the units match; (3) write the equation; (4) put the numbers in and rearrange if needed; (5) give the answer <b>with its unit</b>.</p>')+
+  key('Must-remember equations and facts (full list in the Summary tab)', '<div class="tablewrap"><table><tr><th>Rule</th><th>Series</th><th>Parallel</th></tr>'+
+   '<tr><td>Current</td><td>same everywhere</td><td>I = I₁ + I₂ (splits at junctions)</td></tr>'+
+   '<tr><td>Voltage</td><td>V = V₁ + V₂ (shared)</td><td>each branch has the full V</td></tr>'+
+   '<tr><td>Resistance</td><td>R = R₁ + R₂</td><td>1/R = 1/R₁ + 1/R₂ (smaller than either)</td></tr></table></div>'+
+   '<ul><li>V = I R still applies to every component.</li><li>Fuse: just above the normal current, in the <b>live</b> wire.</li><li>Earth wire + fuse protect metal-cased appliances.</li></ul>')+
+  '<div style="margin-top:18px"><button class="btn red" id="resetAll">Reset all answers</button> <span class="hint" id="resetMsg"></span></div>';
+}
+function pageIntro(){
+  return '<span class="tag">Introduction</span><h1>What are electric circuits, and why should I care?</h1>'+
+  real('<p>Every switch in your home, every phone and laptop, every traffic signal is built from circuits. Knowing how current and voltage behave in <b>series</b> and <b>parallel</b> lets you understand why your lights don’t all go off together, and why a fuse or MCB can save your home from a fire.</p>')+
+  '<h2>The words</h2>'+
+  '<ul><li><b>Circuit</b> comes from the Latin <i>circuitus</i> = going round: current flows round a loop.</li><li><b>Series</b>: one after another, like beads on a string.</li><li><b>Parallel</b>: side by side, like the lanes of a highway.</li><li><b>Fuse</b> comes from the Latin <i>fusus</i> = melted.</li></ul>'+
+  key('The big question this chapter answers','<p class="center"><b>How do current and voltage share out in different circuits, and how do we use electricity safely?</b></p>')+
+  '<h2>Roadmap</h2>'+
+  '<div class="road"><div class="st"><b>Lessons 1–2</b>Symbols, series and parallel</div><div class="ar">→</div><div class="st"><b>Lessons 3–4</b>Combining resistors</div><div class="ar">→</div><div class="st"><b>Lessons 5–6</b>Voltage and current rules</div><div class="ar">→</div><div class="st"><b>Lessons 7–8</b>Electrical safety</div></div>'+
+  '<h2>Where it’s used in real life</h2>'+
+  '<div class="tablewrap"><table><tr><th>Area</th><th>Example</th><th>Lesson</th></tr>'+
+  '<tr><td>🏠 Home</td><td>Lights wired in parallel, each with its own switch</td><td>'+L(2,'Lesson 2')+'</td></tr>'+
+  '<tr><td>🌀 Fan regulator</td><td>A variable resistance controls the speed</td><td>'+L(3,'Lesson 3')+'</td></tr>'+
+  '<tr><td>🪔 Festival lights</td><td>Old strings were wired in series and shared the voltage</td><td>'+L(5,'Lesson 5')+'</td></tr>'+
+  '<tr><td>⚡ MCB box</td><td>Circuit breakers trip when the current is too big</td><td>'+L(7,'Lesson 7')+'</td></tr>'+
+  '<tr><td>🔌 Plugs</td><td>Three-pin plugs and the earth wire</td><td>'+L(8,'Lesson 8')+'</td></tr></table></div>'+
+  '<h2>Three memory hooks</h2>'+
+  '<ol><li><b>“Series shares voltage; parallel shares current.”</b></li><li><b>“More paths, less resistance.”</b> Parallel resistors always give a smaller total.</li><li><b>“Earth makes the fuse blow.”</b> The earth wire and fuse work together.</li></ol>'+
+  tip('<p>This chapter builds on P5: keep V = I R and the meter rules (ammeter in series, voltmeter in parallel) at your fingertips.</p>')+
+  deep('<p><b>The big ideas the chapter rests on</b></p><ul><li><b>Charge is conserved</b>: current in = current out at a junction.</li><li><b>Energy is shared</b>: p.d.s round a series loop add up to the supply.</li><li><b>Paths matter</b>: series adds resistance, parallel reduces it.</li><li><b>Safety devices</b> cut the current before damage is done.</li></ul>')+
+  quizHTML(INTRO_QUIZ,'Quick quiz');
+}
+
+
+function bookBox(n){
+  var b=BOOK[n]; if(!b||!b.length) return '';
+  return '<div class="box book"><span class="bh">📖 Look in your book</span><p>Open your textbook next to this lesson and look at:</p><ul>'+b.map(function(x){ return x[0] ? '<li><b>Figure '+x[0]+'</b> (page '+x[1]+'): '+x[2]+'</li>' : '<li><b>Pages '+x[1]+'</b>: '+x[2]+'</li>'; }).join('')+'</ul></div>';
+}
+
+/* =========================================================
+   PAGES / NAV
+   ========================================================= */
+/* ===== Past paper questions for this chapter ===== */
+function pagePastPapers(){
+  var L=(typeof PPQ!=='undefined'&&PPQ)?PPQ:[];
+  var h='<span class="tag">Past papers</span><h1>Past paper questions on this chapter</h1>';
+  if(!L.length) return h+'<p>None of the past papers added so far have questions on this chapter. More exam series will appear here as they are added.</p>';
+  h+='<p>These are real Cambridge 0653 questions on this chapter. Open the question paper named (e.g. <i>0653_s26_qp_41.pdf</i> for May/June 2026, <i>0653_m26_qp_42.pdf</i> for February/March 2026), find the question, try it on paper, then tap it here to see the answer. Tip: <b>right-click</b> a blue “📄 Open … question paper” link and choose <b>“Open link in split view”</b> to dock the paper beside this page in Chrome.</p>'+
+    '<div class="box tip"><span class="bh">💡 Tip</span>The full papers, a grade calculator and flashcards are on the past-paper pages: <a href="0653_m26_Past_papers_mark_and_learn.html" target="_blank" rel="noopener">February/March 2026</a> and <a href="0653_s26_Past_papers_mark_and_learn.html" target="_blank" rel="noopener">May/June 2026</a>.</div>';
+  var groups={}, order=[], last='';
+  L.forEach(function(x){ var g=x.ser+' · Paper '+x.ref.split('/')[1][0]+(x.k==='mcq'?' (multiple choice)':''); if(!groups[g]){groups[g]=[];order.push(g);} groups[g].push(x); });
+  order.forEach(function(g){
+    h+='<h2>'+g+'</h2>';
+    var codes={}; groups[g].forEach(function(x){ codes[x.qp]=x.ref.split(' ')[0]; });
+    h+='<p>'+Object.keys(codes).map(function(u){ return '<a href="https://docs.google.com/viewer?url='+encodeURIComponent(u)+'" target="_blank" rel="noopener" style="display:inline-block;margin:2px 6px 2px 0;padding:6px 12px;border-radius:10px;background:#e3f2fd;color:#0d47a1;font-weight:700;text-decoration:none">📄 Open '+codes[u]+' question paper</a>'; }).join('')+'</p>';
+    groups[g].forEach(function(x){
+      h+='<details class="ppq" style="border:1px solid #dfe6e1;border-radius:12px;padding:10px 12px;margin:8px 0;background:#fff"><summary style="cursor:pointer"><b>'+x.ref+'</b> · '+x.t+(x.m?' <span class="hint">['+x.m+' mark'+(x.m>1?'s':'')+']</span>':'')+'</summary>'+
+        '<div style="margin-top:8px;background:#e8f4ec;border-radius:10px;padding:8px 12px">'+x.a+'</div>'+(x.x?'<details style="margin-top:8px;border:1px solid #c5cae9;border-radius:10px;padding:8px 12px;background:#f5f6ff"><summary style="cursor:pointer;font-weight:700;color:#283593">📘 Why? (explanation)</summary><div style="margin-top:6px">'+x.x+'</div></details>':'')+(x.tip?'<div class="box tip" style="margin-top:8px"><span class="bh">💡 Tip</span>'+x.tip+'</div>':'')+'</details>';
+    });
+  });
+  return h+'<p class="hint">'+L.length+' question'+(L.length>1?'s':'')+' so far. Answers are summarised in plain words from Cambridge’s published mark schemes.</p>';
+}
+function ppqOpen(ev,a){ try{ var sw=screen.availWidth||1200, sh=screen.availHeight||800, w=Math.floor(sw/2); var win=window.open(a.href,'qp','popup=yes,left='+(sw-w)+',top=0,width='+w+',height='+sh); if(win){ ev.preventDefault(); try{win.focus();}catch(e){} } }catch(e){} }
+
+var PPQ=[{"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_21.pdf", "ref": "0653/21 Q38", "k": "mcq", "t": "Resistors in series and parallel", "a": "Answer <b>B<\/b>. Series: R + R = 2R (<b>more<\/b> than R). Parallel: the combined resistance is <b>less<\/b> than the smallest resistor (R/2 here)."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_22.pdf", "ref": "0653/22 Q38", "k": "mcq", "t": "Series circuits", "a": "Answer <b>A<\/b>. In series the voltages add up to the supply: 60 − 40 = <b>20 V<\/b> across the resistor."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_23.pdf", "ref": "0653/23 Q38", "k": "mcq", "t": "Parallel circuits", "a": "Answer <b>A<\/b>. The current in the main wire splits between the two branches, so the main current is bigger than the current in one branch."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_41.pdf", "ref": "0653/41 Q9(b)(i)", "k": "w", "t": "Circuits: Show p.d. = 4.8 V", "m": 1, "a": "1.2 × 4.0 = 4.8 V", "tip": "", "x": "Use V = IR for the resistor: 1.2 A × 4.0 Ω = 4.8 V."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_41.pdf", "ref": "0653/41 Q9(b)(ii)", "k": "w", "t": "Circuits: p.d. across 3.0 Ω", "m": 1, "a": "<b>4.8 V<\/b> (parallel branches share the same p.d.)", "tip": "", "x": "Components in parallel are connected between the same two points, so they always have the same p.d. across them."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_41.pdf", "ref": "0653/41 Q9(b)(iii)", "k": "w", "t": "Circuits: e.m.f. of the source", "m": 4, "a": "I₃ = 4.8 ÷ 3.0 = <b>1.6 A<\/b> ✔; total I = 1.2 + 1.6 = <b>2.8 A<\/b> ✔; V across 2 Ω = 2.8 × 2.0 = <b>5.6 V<\/b> ✔; e.m.f. = 4.8 + 5.6 = <b>10.4 V<\/b> ✔", "tip": "Error carried forward is allowed at every step, so always show working.", "x": "Work step by step: find the current in the 3.0 Ω branch (I = V ÷ R); add the branch currents to get the total; find the p.d. across the series 2.0 Ω resistor; then add the p.d.s around the loop to get the e.m.f."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_41.pdf", "ref": "0653/41 Q9(c)", "k": "w", "t": "Circuits: Find R_B", "m": 2, "a": "1/R = 1/R_A + 1/R_B ✔ → 1/15 = 1/20 + 1/R_B → <b>R_B = 60 Ω<\/b> ✔", "tip": "", "x": "For resistors in parallel, 1/R_total = 1/R_A + 1/R_B. So 1/R_B = 1/15 − 1/20 = 4/60 − 3/60 = 1/60, which gives R_B = 60 Ω."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_42.pdf", "ref": "0653/42 Q7(a)(iii)", "k": "w", "t": "Circuits and charge: Relationship between currents", "m": 1, "a": "<b>I₁ = I₂ + I₃<\/b>", "tip": "", "x": "Charge is conserved: at a junction, the current going in equals the total current coming out."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_43.pdf", "ref": "0653/43 Q9(b)(ii)", "k": "w", "t": "Electric kettle: Advantage of parallel heaters", "m": 1, "a": "If one heater breaks, the <b>other still works<\/b> (each gets the full mains voltage).", "tip": "", "x": "In parallel each heater is on its own branch, connected directly across the supply. If one breaks, the other still has a complete circuit."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_43.pdf", "ref": "0653/43 Q9(b)(iii)", "k": "w", "t": "Electric kettle: Resistance of heater B", "m": 3, "a": "Total I = P ÷ V = 2200 ÷ 230 = <b>9.6 A<\/b> ✔; I_B = 9.6 − 4.2 = <b>5.4 A<\/b> ✔; R = V ÷ I = 230 ÷ 5.4 = <b>43 Ω<\/b> ✔", "tip": "", "x": "Find the total current (I = P ÷ V). The parallel currents add up, so heater B’s current = total − heater A’s. Then R = V ÷ I, using the full 230 V because it is in parallel."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_63.pdf", "ref": "0653/63 Q3(a)", "k": "w", "t": "Resistors in parallel: Read ammeter I₁ (nearest 0.05 A)", "m": 1, "a": "<b>0.55 A<\/b>", "tip": "", "x": "The ammeter scale goes up in 0.05 A steps. Read where the needle points: 0.55 A."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_63.pdf", "ref": "0653/63 Q3(b)", "k": "w", "t": "Resistors in parallel: Draw resistor 2 in parallel", "m": 1, "a": "Second resistor drawn correctly <b>in parallel<\/b> with resistor 1.", "tip": "Plain rectangle: no arrow.", "x": "Parallel means a separate branch: connect resistor 2 across the same two points as resistor 1."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_63.pdf", "ref": "0653/63 Q3(c)", "k": "w", "t": "Resistors in parallel: Read I₂", "m": 1, "a": "<b>1.20 A<\/b>", "tip": "1.2 is not accepted: the scale reads to 0.05 A, so write 2 d.p.", "x": "Read to the scale’s precision: 1.20 A, keeping two decimal places."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_63.pdf", "ref": "0653/63 Q3(d)", "k": "w", "t": "Resistors in parallel: Do the values support I₂ = 2 × I₁ (within 10%)?", "m": 2, "a": "<ul><li>Calculation: e.g. (1.20 − 1.10) ÷ 1.20 × 100 = <b>8.3%<\/b> (or ÷ 1.10 = 9.1%) ✔<\/li><li><b>Yes<\/b>, within 10% ✔<\/li><\/ul>", "tip": "No calculation = no marks.", "x": "Predicted value = 2 × 0.55 = 1.10 A. Percentage difference = (1.20 − 1.10) ÷ 1.20 × 100 ≈ 8.3%. That is under 10%, so the results support the idea."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_63.pdf", "ref": "0653/63 Q3(e)", "k": "w", "t": "Resistors in parallel: Current with three resistors", "m": 1, "a": "<b>1.65 A<\/b> (3 × I₁; 1.7 accepted)", "tip": "", "x": "Each identical resistor in parallel draws the same current, so three draw 3 × 0.55 = 1.65 A."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_63.pdf", "ref": "0653/63 Q3(f)", "k": "w", "t": "Resistors in parallel: Why the reading keeps falling", "m": 1, "a": "The student <b>left the switch closed<\/b>: the circuit <b>heats up<\/b> (resistance rises) or the battery runs down.", "tip": "Both the error and the reason are needed.", "x": "Leaving the switch closed lets current flow all the time, so the resistors heat up (their resistance rises) and the cell runs down, and the current keeps dropping."}, {"ser": "February/March 2026", "url": "0653_m26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_m26_qp_22.pdf", "ref": "0653/22 Q39", "k": "mcq", "t": "Series and parallel", "a": "Answer <b>C<\/b>. The greatest resistance is when the resistors are <b>all in series<\/b>. Any parallel part lowers the total."}, {"ser": "February/March 2026", "url": "0653_m26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_m26_qp_42.pdf", "ref": "0653/42 Q8(c)(i)", "k": "w", "t": "Cars, LEDs and light: LED symbol", "m": 1, "a": "Diode symbol (triangle with a bar) in a circle is optional; with <b>two arrows pointing outwards<\/b> (light given out).", "tip": "Arrows OUT = LED; arrows IN = LDR.", "x": "An LED is a diode that gives out light, so its symbol is the diode symbol (triangle pointing at a bar) with two arrows pointing away. Arrows pointing in would mean a light-dependent resistor (LDR)."}];
+/* CALC-START */
+/* ===== Calculations tab ===== */
+var CALC_KEY='calc:'+document.title, CALC_ST={};
+try{ CALC_ST=JSON.parse(localStorage.getItem(CALC_KEY)||'{}')||{}; }catch(e){ CALC_ST={}; }
+function calcSave(){ try{ localStorage.setItem(CALC_KEY,JSON.stringify(CALC_ST)); }catch(e){} }
+function calcParse(v){ v=String(v||'').trim().replace(/\s/g,'').replace(/,/g,'').replace(/[×x\*]10\^?([-−–]?\d+)/i,'e$1').replace(/[−–]/g,'-'); if(!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(v)) return NaN; return parseFloat(v); }
+function calcOk(got,ans){ if(isNaN(got)) return false; if(ans===0) return Math.abs(got)<1e-9; return Math.abs(got-ans)<=Math.abs(ans)*0.02; }
+function calcFmt(n){ if(Math.abs(n)>=1e5||(Math.abs(n)<1e-3&&n!==0)){ var e=n.toExponential(2).split('e'); return e[0]+' × 10<sup>'+(+e[1])+'</sup>'; } return String(+n.toPrecision(3)); }
+function calcPart(id){ var p=id.split('-'); return CALC[+p[0]].parts[+p[1]]; }
+function calcCheck(id){ var c=calcPart(id), el=document.getElementById('calc-in-'+id), fb=document.getElementById('calc-fb-'+id); var v=calcParse(el.value);
+  if(isNaN(v)){ fb.innerHTML='<span style="color:#c62828">Type a number first (for 3.0 × 10⁸ you can type 3e8).</span>'; return; }
+  var ok=calcOk(v,c.ans); CALC_ST[id]={v:el.value,ok:ok}; calcSave();
+  fb.innerHTML=calcFb(c,ok); calcScore(); }
+function calcFb(c,ok){ return ok?'<span style="color:#1f6b38;font-weight:700">✅ Correct: '+calcFmt(c.ans)+' '+c.u+'</span>':'<span style="color:#c62828;font-weight:700">❌ Not quite. Check your working, try the hint, then try again.</span>'; }
+function calcReset(){ CALC_ST={}; calcSave(); if(typeof show==='function') show('calc'); }
+function calcScore(){ var tot=0,mk=0,n=0; CALC.forEach(function(q,i){ q.parts.forEach(function(p,j){ tot+=p.m; var s=CALC_ST[i+'-'+j]; if(s){ n++; if(s.ok) mk+=p.m; } }); });
+  var e=document.getElementById('calc-score'); if(e) e.innerHTML='Marks: <b>'+mk+'</b> / '+tot+' · Parts answered: '+n; }
+function pageCalc(){
+  var L=(typeof CALC!=='undefined'&&CALC)?CALC:[];
+  var h='<span class="tag">Practice</span><h1>🧮 Calculation practice</h1>';
+  if(!L.length) return h+'<p>Calculation questions for this chapter are coming soon.</p>';
+  h+='<p>Exam-style calculation questions in my own words. Work each part on paper the way the exam wants: write the <b>equation</b>, put in the <b>numbers</b>, then give the <b>answer with its unit</b>. Type your final number and press <b>Check</b> (answers within 2% count). For 3.0 × 10⁸ you can type <b>3e8</b>.</p>'+
+     '<div class="box tip"><span class="bh">💡 Tip</span>🟢 Warm-up = one equation. 🟡 Exam-style = rearrange or convert units first. 🔴 Challenge = several steps. In the real exam, working earns marks even when the final answer is wrong.</div>'+
+     (function(){var t=0;L.forEach(function(q){q.parts.forEach(function(p){t+=p.m;});});var mins=Math.round(t*1.1/5)*5;return '<p id="calc-time" style="font-size:15px">⏱ <b>Estimated time for the whole set: about '+mins+' minutes</b> ('+t+' marks: about 1 minute per mark, plus time to check). Try doing it in one sitting, timed, like a real paper.</p>';})()+(typeof CALC_NOTE!=='undefined'&&CALC_NOTE?'<div class="box key"><span class="bh">📄 In past papers</span>'+CALC_NOTE+'</div>':'')+calcSelBox()+calcPdfBox()+'<p id="calc-score" style="font-size:15px"></p>';
+  var lv={1:'🟢 Warm-up',2:'🟡 Exam-style',3:'🔴 Challenge'}, cur=0;
+  L.forEach(function(q,i){
+    if(q.lv!==cur){ cur=q.lv; h+='<h2>'+lv[cur]+'</h2>'; }
+    var tm=0; q.parts.forEach(function(p){ tm+=p.m; });
+    h+='<div style="border:1px solid #dfe6e1;border-radius:12px;padding:12px 14px;margin:12px 0;background:#fff">'+
+       '<div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div style="font-weight:800;margin-bottom:4px">Question '+(i+1)+(q.t?' · '+q.t:'')+' <span class="hint">['+tm+' marks]</span></div><label style="display:flex;gap:4px;align-items:center;font-size:13.5px;font-weight:700;color:#0d47a1;white-space:nowrap;cursor:pointer"><input type="checkbox" class="calc-sel" data-i="'+i+'" '+(CALC_SEL[i]?'checked':'')+' onchange="calcSel('+i+',this.checked)"> 🖨 Print</label></div>'+(q.pp?'<div style="display:inline-block;background:#e3f2fd;color:#0d47a1;border-radius:8px;padding:3px 10px;font-size:13px;font-weight:700;margin-bottom:6px">📄 '+q.pp+'</div>':'')+
+       '<div style="margin-bottom:8px">'+q.s+'</div>';
+    q.parts.forEach(function(c,j){
+      var id=i+'-'+j, st=CALC_ST[id]||{}, lab=q.parts.length>1?'('+String.fromCharCode(97+j)+') ':'';
+      h+='<div style="border-top:1px dashed #dfe6e1;padding-top:8px;margin-top:8px">'+
+         '<div>'+lab+c.q+' <span class="hint">['+c.m+']</span></div>'+
+         '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px"><input id="calc-in-'+id+'" inputmode="decimal" autocomplete="off" value="'+String(st.v||'').replace(/"/g,'')+'" placeholder="answer" style="width:150px;font-size:16px;padding:8px 10px;border:1px solid #bbb;border-radius:8px" onkeydown="if(event.key===\'Enter\')calcCheck(\''+id+'\')"><span style="font-weight:700">'+c.u+'</span>'+
+         '<button type="button" onclick="calcCheck(\''+id+'\')" style="border:0;border-radius:10px;padding:8px 14px;font-weight:700;background:#1f6b38;color:#fff;cursor:pointer">Check</button></div>'+
+         '<div id="calc-fb-'+id+'" style="margin-top:6px">'+(st.v?calcFb(c,st.ok):'')+'</div>'+
+         '<details style="margin-top:6px"><summary style="cursor:pointer;color:#b26a00;font-weight:700">💡 Hint</summary><div style="margin-top:4px">'+c.h+'</div></details>'+
+         '<details style="margin-top:4px"><summary style="cursor:pointer;color:#283593;font-weight:700">📘 Worked solution (how to get the marks)</summary><div style="margin-top:4px;background:#f5f6ff;border-radius:8px;padding:8px 12px">'+c.w+'<div style="margin-top:6px"><b>Answer: '+calcFmt(c.ans)+' '+c.u+'</b></div></div></details></div>';
+    });
+    h+='</div>';
+  });
+  h+='<p><button type="button" onclick="if(confirmReset())calcReset()" style="border:1px solid #c62828;border-radius:10px;padding:8px 14px;font-weight:700;background:#fff;color:#c62828;cursor:pointer">Clear my answers</button></p>';
+  setTimeout(calcScore,0); setTimeout(calcDlCheck,0);
+  return h;
+}
+var CALC_ARMED=false; function confirmReset(){ if(CALC_ARMED){ CALC_ARMED=false; return true; } CALC_ARMED=true; var e=document.getElementById('calc-score'); if(e) e.innerHTML+=' · <b style="color:#c62828">Press “Clear my answers” again to confirm.</b>'; return false; }
+
+var CALC_BLOBS={};
+function calcPrefetch(){ if(typeof CALC_PDF==='undefined'||!CALC_PDF) return; ['paper','ms'].forEach(function(k){ var it=CALC_PDF[k]; if(!it||CALC_BLOBS[k]) return; try{ fetch(it.url).then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(b){ CALC_BLOBS[k]=b; }).catch(function(){}); }catch(e){} }); }
+function calcDownload(k){ var it=CALC_PDF[k], msg=document.getElementById('calc-dlmsg');
+  function fail(t){ if(msg) msg.innerHTML='<span style="color:#c62828">'+t+'</span> Downloading needs at least a free Claude account. If you have one, press <b>Sign in</b> at the top right of this page and sign in. If not, use <b>Sign in</b> to create a free account. Then come back to this tab (on a computer or in a phone browser, not the Claude app). <b>No account?</b> Use <b>📋 Copy selected questions</b> instead: it works without signing in.'; }
+  if(msg) msg.textContent='Preparing the download…';
+  var go=function(dl,blob){ dl.save({filename:it.name,data:blob}).then(function(){ if(msg) msg.textContent='✅ Saved. Open the PDF and print it (A4).'; }).catch(function(e){ var c=e&&e.code; if(c==='declined'){ if(msg) msg.textContent='Download cancelled.'; } else fail('The download didn’t work here'+(c==='host_unavailable'?' (the Claude phone app can’t save files: try a browser or a computer).':'.')); }); };
+  try{ claude.use('downloads').then(function(dl){ if(!dl){ fail('Downloading isn’t available here.'); return; }
+    if(CALC_BLOBS[k]) go(dl,CALC_BLOBS[k]); else fetch(it.url).then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(b){ CALC_BLOBS[k]=b; go(dl,b); }).catch(function(){ fail('Couldn’t load the file.'); }); });
+  }catch(e){ fail('Downloading isn’t available here.'); }
+}
+function calcPdfBox(){ if(typeof CALC_PDF==='undefined'||!CALC_PDF) return ''; setTimeout(calcPrefetch,0);
+  return '<div style="border:1px solid #90caf9;background:#e3f2fd;border-radius:12px;padding:12px 14px;margin:12px 0"><div style="font-weight:800;margin-bottom:6px">📄 Or download the full paper (all questions)</div><div style="font-size:14.5px;margin-bottom:8px">The same questions laid out like an IGCSE paper (A4, with answer lines and marks), plus a separate mark scheme. Download, print, and take it to school.</div>'+
+  '<div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" onclick="calcDownload(\'paper\')" style="border:0;border-radius:10px;padding:9px 14px;font-weight:700;background:#0d47a1;color:#fff;cursor:pointer">⬇ Question paper (PDF)</button><button type="button" onclick="calcDownload(\'ms\')" style="border:1px solid #0d47a1;border-radius:10px;padding:9px 14px;font-weight:700;background:#fff;color:#0d47a1;cursor:pointer">⬇ Mark scheme (PDF)</button></div><div id="calc-dlmsg" style="font-size:13.5px;margin-top:6px;color:#33415c"></div><div class="calc-dlnote" style="font-size:13px;color:#33415c;margin-top:8px">🔑 Downloading needs at least a free Claude account. If you have one, press <b>Sign in</b> at the top right of this page and sign in. If not, use <b>Sign in</b> to create a free account. Everything else on this page works without signing in.</div></div>'; }
+
+/* selprint */
+var CALC_NODL='<span style="color:#c62828">Downloading isn’t available here.</span> Downloading needs at least a free Claude account. If you have one, press <b>Sign in</b> at the top right of this page and sign in. If not, use <b>Sign in</b> to create a free account. Then come back to this tab (on a computer or in a phone browser, not the Claude app).';
+/* ===== Select questions and print ===== */
+var CALC_SEL={}; try{ CALC_SEL=JSON.parse(localStorage.getItem(CALC_KEY+':sel')||'{}')||{}; }catch(e){ CALC_SEL={}; }
+function calcSelSave(){ try{ localStorage.setItem(CALC_KEY+':sel',JSON.stringify(CALC_SEL)); }catch(e){} calcSelInfo(); }
+function calcSel(i,on){ if(on) CALC_SEL[i]=1; else delete CALC_SEL[i]; calcSelSave(); }
+function calcSelSet(list){ CALC_SEL={}; list.forEach(function(i){ CALC_SEL[i]=1; }); calcSelSave(); document.querySelectorAll('.calc-sel').forEach(function(c){ c.checked=!!CALC_SEL[c.getAttribute('data-i')]; }); }
+function calcSelRange(){ var a=parseInt(document.getElementById('calc-from').value,10), b=parseInt(document.getElementById('calc-to').value,10); if(!(a>=1&&b>=a)) { document.getElementById('calc-selinfo').innerHTML='<span style="color:#c62828">Enter a range like 1 to 5.</span>'; return; } var l=[]; for(var i=a;i<=Math.min(b,CALC.length);i++) l.push(i-1); calcSelSet(l); }
+function calcSelList(){ return CALC.map(function(q,i){return i;}).filter(function(i){ return CALC_SEL[i]; }); }
+function calcMarks(list){ var t=0; list.forEach(function(i){ CALC[i].parts.forEach(function(p){ t+=p.m; }); }); return t; }
+function calcMins(t){ return Math.max(5,Math.round(t*1.1/5)*5); }
+function calcSelInfo(){ var e=document.getElementById('calc-selinfo'); if(!e) return; var l=calcSelList(), t=calcMarks(l);
+  e.innerHTML=l.length?('Selected: <b>'+l.length+'</b> question'+(l.length>1?'s':'')+' (Q'+l.map(function(i){return i+1;}).join(', Q')+') · <b>'+t+' marks</b> · about <b>'+calcMins(t)+' minutes</b>'):'No questions selected yet. Tick the 🖨 box on any question, or use the quick buttons.'; }
+function calcEsc(t){ return String(t); }
+function calcPaperHTML(list,withMs){
+  var t=calcMarks(list), title=(document.title||'').replace(/ · Learn.*$/,'').replace(/ – Learn.*$/,'');
+  var css='.pp{font-family:Arial,Helvetica,sans-serif;font-size:11pt;color:#000;line-height:1.45;width:170mm;background:#fff}.pp .xp-bar{border-top:3px solid #000;border-bottom:1px solid #000;padding:6px 0;margin-bottom:14px;display:flex;justify-content:space-between;font-weight:bold}.pp h1{font-size:20pt;margin:20px 0 4px}.pp .xp-boxes{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin:18px 0}.pp .xp-boxes div{border:1px solid #000;height:30px;padding:3px 6px;font-size:9pt}.pp .xp-ins{border:1px solid #000;padding:8px 14px;margin-top:14px}.pp .xp-ins b.xp-h{display:block;margin:4px 0;text-transform:uppercase;font-size:10pt}.pp ul{margin:0 0 6px 18px;padding:0}.pp .xp-q{margin:0 0 4px}.pp .xp-qn{font-weight:bold;float:left;width:26px}.pp .xp-stem{margin-left:28px;margin-bottom:8px}.pp .xp-part{margin-left:28px;margin-bottom:4px}.pp .xp-pl{font-weight:bold;display:inline-block;width:28px}.pp .xp-work{height:70px}.pp .xp-ansl{text-align:right;margin:2px 0 12px}.pp .xp-dots{display:inline-block;border-bottom:1px dotted #000;width:140px;margin:0 4px}.pp table{border-collapse:collapse;width:100%;font-size:10pt;margin-top:-1px}.pp th,.pp td{border:1px solid #000;padding:5px 7px;vertical-align:top;text-align:left}.pp th{background:#eee}.pp .xp-disc{font-size:8pt;color:#444}.pp .xp-brk{page-break-before:always;break-before:page}.pp .xp-avoid{page-break-inside:avoid;break-inside:avoid}';
+  var h='<style>'+css+'</style><div class="pp"><div class="xp-blk"><div class="xp-bar"><span>Combined Science (0653-style practice)</span><span>Grade 9</span></div><h1>'+title+'</h1><div>Calculation practice paper</div>'+
+  '<div class="xp-boxes"><div>CANDIDATE NAME</div><div>CLASS / SECTION</div><div>DATE</div><div>SCHOOL</div></div>'+
+  '<p><b>Estimated time: '+calcMins(t)+' minutes</b> (about 1 minute per mark, plus time to check)</p>'+
+  '<div class="xp-ins"><b class="xp-h">Instructions</b><ul><li>Answer <b>all</b> questions. Use a black or dark blue pen.</li><li>Write your answer to each question in the space provided.</li><li>Show all your working. Marks are given for working even if the final answer is wrong.</li><li>Give units with your answers. You may use a calculator. g = 9.8 N/kg.</li></ul><b class="xp-h">Information</b><ul><li>The total mark for this paper is <b>'+t+'</b>.</li><li>The number of marks for each question or part question is shown in brackets [ ].</li></ul></div>'+
+  '<p class="xp-disc">Practice paper in the style of Cambridge IGCSE Combined Science. Not an official Cambridge paper.</p></div>';
+  list.forEach(function(i,n){ var q=CALC[i];
+    h+='<div class="xp-q"><div class="xp-blk" data-keep="1"><span class="xp-qn">'+(n+1)+'</span><div class="xp-stem">'+q.s+'</div></div>';
+    q.parts.forEach(function(p,j){ var lab=q.parts.length>1?'('+String.fromCharCode(97+j)+')':'';
+      h+='<div class="xp-part xp-blk"><span class="xp-pl">'+lab+'</span>'+p.q+'<div class="xp-work"></div><div class="xp-ansl">answer = <span class="xp-dots"></span> '+p.u+' &nbsp;<b>['+p.m+']</b></div></div>'; });
+    h+='</div>'; });
+  h+='<p class="xp-blk" style="text-align:center;font-weight:bold;padding-top:6px">END OF PAPER · Total: '+t+' marks</p>';
+  if(withMs){ h+='<div class="xp-blk" data-brk="1"><div class="xp-bar"><span>Mark scheme</span><span>Total '+t+'</span></div></div>';
+    list.forEach(function(i,n){ var q=CALC[i]; q.parts.forEach(function(p,j){ var lab=(n+1)+(q.parts.length>1?'('+String.fromCharCode(97+j)+')':'');
+      h+='<table class="xp-blk"><tr><td style="width:12%"><b>'+lab+'</b></td><td>'+p.w+'<br><b>Answer: '+calcFmt(p.ans)+' '+p.u+'</b></td><td style="width:10%">'+p.m+' mark'+(p.m>1?'s':'')+'</td></tr></table>'; }); });
+    h+='<p class="xp-blk xp-disc">✔ = one mark. Allow answers within 2%. Give marks for correct working carried forward from an earlier wrong answer.</p>'; }
+  return h+'</div>';
+}
+function calcLoadScript(src,ok){ var sc=document.createElement('script'); sc.src=src; sc.onload=function(){ok(true);}; sc.onerror=function(){ok(false);}; document.head.appendChild(sc); }
+function calcLoadLib(cb){ var need=[]; if(!window.html2canvas) need.push('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'); if(!(window.jspdf&&window.jspdf.jsPDF)) need.push('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+  var left=need.length, bad=false; if(!left) return cb(); need.forEach(function(u){ calcLoadScript(u,function(ok){ if(!ok) bad=true; if(--left===0) cb(bad?'lib':null); }); }); }
+function calcMakePdf(){
+  var l=calcSelList(), msg=document.getElementById('calc-pmsg'); if(!l.length){ msg.innerHTML='<span style="color:#c62828">Select at least one question first.</span>'; return; }
+  var ms=document.getElementById('calc-withms').checked;
+  msg.textContent='Making your PDF… (this takes a few seconds)';
+  var dlp; try{ dlp=claude.use('downloads'); }catch(e){ dlp=Promise.resolve(null); }
+  dlp.then(function(dl0){ if(!dl0){ dlp=Promise.resolve(null); } else dlp=Promise.resolve(dl0);
+  if(!dl0){ dlp.then(function(){}); }
+  if(!dl0){ msg.innerHTML=CALC_NODL; return; }
+  calcLoadLib(function(err){
+    if(err){ msg.innerHTML='<span style="color:#c62828">Couldn’t load the PDF maker. Check the internet connection and try again.</span>'; return; }
+    var box=document.createElement('div'); box.style.cssText='position:absolute;left:0;top:0;width:642px;background:#fff;z-index:-5;pointer-events:none'; box.innerHTML=calcPaperHTML(l,ms); document.body.appendChild(box);
+    var el=box.querySelector('.pp'); el.style.width='642px';
+    var title=(document.title||'Paper').split(' ')[0];
+    var rg=[],a0=null,pv=null; l.forEach(function(i){ var n=i+1; if(a0===null){a0=n;pv=n;} else if(n===pv+1){pv=n;} else { rg.push(a0===pv?''+a0:a0+'-'+pv); a0=n;pv=n; } }); rg.push(a0===pv?''+a0:a0+'-'+pv);
+    var name=title+'_Calculations_'+(l.length===CALC.length?'All':'Q'+rg.join('_'))+'.pdf';
+    setTimeout(function(){
+    var elW=el.offsetWidth, elH=el.offsetHeight, top0=el.getBoundingClientRect().top, blks=[].slice.call(el.querySelectorAll('.xp-blk')).map(function(b){ var r=b.getBoundingClientRect(); return {t:r.top-top0,b:r.bottom-top0,brk:b.getAttribute('data-brk'),keep:b.getAttribute('data-keep')}; });
+    window.html2canvas(el,{scale:2,backgroundColor:'#ffffff',windowWidth:900,scrollX:0,scrollY:-window.scrollY}).then(function(cv){
+      document.body.removeChild(box);
+      var JS=window.jspdf.jsPDF, pdf=new JS({unit:'mm',format:'a4',orientation:'portrait'});
+      var mL=20,mT=14,cw=170,ch=264, k=cv.width/elW, pxPerMm=cv.width/cw, pageH=ch*pxPerMm/k;
+      var pages=[], start=0;
+      blks.forEach(function(b,ix){ var nxt=blks[ix+1];
+        var end=b.b; if(b.keep&&nxt) end=nxt.b;
+        if(b.brk&&b.t>start+1){ pages.push([start,b.t]); start=b.t; }
+        else if(end-start>pageH&&b.t>start+1){ pages.push([start,b.t]); start=b.t; } });
+      pages.push([start,elH]);
+      pages.forEach(function(pg,pi){ var y0=Math.floor(pg[0]*k), y1=Math.min(cv.height,Math.ceil(pg[1]*k)), hgt=Math.max(1,y1-y0);
+        var c2=document.createElement('canvas'); c2.width=cv.width; c2.height=hgt; var cx=c2.getContext('2d'); cx.fillStyle='#fff'; cx.fillRect(0,0,c2.width,hgt); cx.drawImage(cv,0,y0,cv.width,hgt,0,0,cv.width,hgt);
+        if(pi>0) pdf.addPage(); pdf.addImage(c2.toDataURL('image/jpeg',0.92),'JPEG',mL,mT,cw,hgt/pxPerMm);
+        pdf.setFontSize(8); pdf.setTextColor(90); pdf.text('Page '+(pi+1)+' of '+pages.length+' · '+title+' calculation practice',105,290,{align:'center'}); });
+      var blob=pdf.output('blob');
+      dlp.then(function(dl){ if(!dl){ msg.innerHTML='<span style="color:#c62828">Downloading isn’t available here.</span> Downloading needs at least a free Claude account. If you have one, press <b>Sign in</b> at the top right of this page and sign in. If not, use <b>Sign in</b> to create a free account. Then come back to this tab (on a computer or in a phone browser, not the Claude app).'; return; }
+        dl.save({filename:name,data:blob}).then(function(){ msg.textContent='✅ Saved: '+name+' ('+pages.length+' pages). Open it and print on A4.'; }).catch(function(e){ var c=e&&e.code; msg.textContent=c==='declined'?'Download cancelled.':(c==='host_unavailable'?'The Claude phone app can’t save files. Open this page in a browser or on a computer.':'The download didn’t work here. Try again in a browser on a computer.'); }); });
+    }).catch(function(e){ try{document.body.removeChild(box);}catch(x){} console.log('PDFERR',e&&e.message,e&&e.stack); msg.innerHTML='<span style="color:#c62828">Something went wrong making the PDF. Try again.</span>'; });
+    },50);
+  });
+  });
+}
+function calcSelBox(){
+  var n=CALC.length, quick='';
+  for(var a=0;a<n;a+=5){ var b=Math.min(n,a+5); quick+='<button type="button" onclick="calcSelSet(['+Array.from({length:b-a},function(_,k){return a+k;}).join(',')+'])" style="border:1px solid #0d47a1;border-radius:10px;padding:6px 10px;font-weight:700;background:#fff;color:#0d47a1;cursor:pointer">Q'+(a+1)+'–Q'+b+'</button>'; }
+  setTimeout(calcSelInfo,0);
+  return '<div style="border:1px solid #90caf9;background:#e3f2fd;border-radius:12px;padding:12px 14px;margin:12px 0"><div style="font-weight:800;margin-bottom:6px">🖨 Make your own printable paper</div>'+
+   '<div style="font-size:14.5px;margin-bottom:8px">Choose the questions for today: tick the <b>🖨 Print</b> box on any question below, or use these quick buttons. Then make a PDF laid out like an IGCSE paper.</div>'+
+   '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px">'+quick+'<button type="button" onclick="calcSelSet(CALC.map(function(q,i){return i;}))" style="border:1px solid #0d47a1;border-radius:10px;padding:6px 10px;font-weight:700;background:#fff;color:#0d47a1;cursor:pointer">All</button><button type="button" onclick="calcSelSet([])" style="border:1px solid #888;border-radius:10px;padding:6px 10px;font-weight:700;background:#fff;color:#555;cursor:pointer">Clear</button></div>'+
+   '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;font-size:14.5px">Or questions <input id="calc-from" type="number" min="1" max="'+n+'" value="1" style="width:60px;font-size:16px;padding:4px 6px;border:1px solid #bbb;border-radius:8px"> to <input id="calc-to" type="number" min="1" max="'+n+'" value="'+Math.min(5,n)+'" style="width:60px;font-size:16px;padding:4px 6px;border:1px solid #bbb;border-radius:8px"> <button type="button" onclick="calcSelRange()" style="border:1px solid #0d47a1;border-radius:10px;padding:6px 10px;font-weight:700;background:#fff;color:#0d47a1;cursor:pointer">Select</button></div>'+
+   '<div id="calc-selinfo" style="font-size:14.5px;margin-bottom:8px"></div>'+
+   '<label style="display:flex;gap:6px;align-items:center;font-size:14.5px;margin-bottom:8px;cursor:pointer"><input type="checkbox" id="calc-withms"> Add the mark scheme at the end (on a new page)</label>'+
+   '<div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" onclick="calcMakePdf()" style="border:0;border-radius:10px;padding:9px 14px;font-weight:700;background:#0d47a1;color:#fff;cursor:pointer">🖨 Make PDF of selected questions</button><button type="button" onclick="calcCopy()" style="border:1px solid #0d47a1;border-radius:10px;padding:9px 14px;font-weight:700;background:#fff;color:#0d47a1;cursor:pointer">📋 Copy selected questions</button></div>'+
+   '<div style="font-size:13.5px;margin-top:6px;color:#33415c">📋 <b>Copy</b> works for everyone, with no sign-in: paste into Google Docs or Word, then print.</div><div id="calc-cmsg" style="font-size:13.5px;margin-top:6px;color:#33415c"></div><div id="calc-pmsg" style="font-size:13.5px;margin-top:6px;color:#33415c"></div><div class="calc-dlnote" style="font-size:13px;color:#33415c;margin-top:8px">🔑 Downloading needs at least a free Claude account. If you have one, press <b>Sign in</b> at the top right of this page and sign in. If not, use <b>Sign in</b> to create a free account. Everything else on this page works without signing in.</div></div>';
+}
+
+var CALC_DLOK=null;
+function calcDlCheck(){ function apply(){ if(CALC_DLOK) document.querySelectorAll('.calc-dlnote').forEach(function(e){ e.style.display='none'; }); }
+  if(CALC_DLOK!==null){ apply(); return; } try{ claude.use('downloads').then(function(dl){ CALC_DLOK=!!dl; apply(); }); }catch(e){ CALC_DLOK=false; } }
+
+/* ===== Copy selected questions (works without signing in) ===== */
+function calcSupSub(t){ var sup={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻','−':'⁻','+':'⁺'}, sub={'0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉'};
+  return t.replace(/<sup>(.*?)<\/sup>/g,function(m,a){ return a.split('').map(function(c){return sup[c]||c;}).join(''); })
+          .replace(/<sub>(.*?)<\/sub>/g,function(m,a){ return /^[0-9]+$/.test(a)?a.split('').map(function(c){return sub[c]||c;}).join(''):'('+a+')'; }); }
+function calcPlain(h){ var d=document.createElement('div'); d.innerHTML=calcSupSub(String(h)).replace(/<br\s*\/?>/g,'\n').replace(/<\/(li|p|div|tr)>/g,'\n'); return (d.textContent||'').replace(/\n{3,}/g,'\n\n').trim(); }
+function calcCopyContent(list,withMs){
+  var t=calcMarks(list), title=(document.title||'').replace(/ · Learn.*$/,'').replace(/ – Learn.*$/,'');
+  var H='<h2 style="font-family:Arial">'+title+' · Calculation practice paper</h2>'+
+    '<p style="font-family:Arial">Name: ______________________ &nbsp; Class: __________ &nbsp; Date: __________</p>'+
+    '<p style="font-family:Arial"><b>Estimated time: '+calcMins(t)+' minutes</b> · <b>Total: '+t+' marks</b></p>'+
+    '<p style="font-family:Arial"><b>INSTRUCTIONS</b><br>Answer all questions. Show all your working: marks are given for working even if the final answer is wrong. Give units with your answers. You may use a calculator. g = 9.8 N/kg. The marks for each part are shown in brackets [ ].</p>';
+  var T=title+' · Calculation practice paper\nName: ____________  Class: ______  Date: ______\nEstimated time: '+calcMins(t)+' minutes · Total: '+t+' marks\n\nINSTRUCTIONS: Answer all questions. Show all your working. Give units with your answers. You may use a calculator. g = 9.8 N/kg. Marks for each part are in brackets [ ].\n';
+  list.forEach(function(i,n){ var q=CALC[i];
+    H+='<p style="font-family:Arial;margin-top:18px"><b>'+(n+1)+'.</b> '+q.s+'</p>'; T+='\n'+(n+1)+'. '+calcPlain(q.s)+'\n';
+    q.parts.forEach(function(p,j){ var lab=q.parts.length>1?'('+String.fromCharCode(97+j)+') ':'';
+      H+='<p style="font-family:Arial;margin-left:24px">'+lab+p.q+'</p><p style="font-family:Arial">&nbsp;</p><p style="font-family:Arial">&nbsp;</p><p style="font-family:Arial;text-align:right">answer = ..................................... '+p.u+' &nbsp;<b>['+p.m+']</b></p>';
+      T+='   '+lab+calcPlain(p.q)+'\n\n\n   answer = ............................ '+p.u+'  ['+p.m+']\n'; }); });
+  H+='<p style="font-family:Arial;text-align:center"><b>END OF PAPER · Total: '+t+' marks</b></p>'; T+='\nEND OF PAPER · Total: '+t+' marks\n';
+  if(withMs){ H+='<br><h3 style="font-family:Arial">Mark scheme</h3>'; T+='\n\nMARK SCHEME\n';
+    list.forEach(function(i,n){ var q=CALC[i]; q.parts.forEach(function(p,j){ var lab=(n+1)+(q.parts.length>1?'('+String.fromCharCode(97+j)+')':'');
+      H+='<p style="font-family:Arial"><b>'+lab+'</b> ['+p.m+'] '+p.w+'<br><b>Answer: '+calcFmt(p.ans)+' '+p.u+'</b></p>';
+      T+=lab+' ['+p.m+']  '+calcPlain(p.w).replace(/\n/g,' ')+'  Answer: '+calcPlain(calcFmt(p.ans))+' '+p.u+'\n'; }); }); }
+  return {html:H,text:T};
+}
+function calcCopy(){
+  var l=calcSelList(), msg=document.getElementById('calc-cmsg'); if(!l.length){ msg.innerHTML='<span style="color:#c62828">Select at least one question first.</span>'; return; }
+  var c=calcCopyContent(l,document.getElementById('calc-withms').checked);
+  var ok=function(){ msg.innerHTML='✅ Copied '+l.length+' question'+(l.length>1?'s':'')+'. Now open <b>Google Docs</b> or <b>Word</b>, paste (<b>Ctrl + V</b>), and print.'; };
+  var manual=function(){ msg.innerHTML='Your browser didn’t allow automatic copying. Click in the box below, press <b>Ctrl + A</b> then <b>Ctrl + C</b>, and paste into Google Docs or Word.<textarea id="calc-ctext" readonly style="width:100%;height:160px;margin-top:6px;font-size:13px;border:1px solid #bbb;border-radius:8px;padding:6px"></textarea>'; var ta=document.getElementById('calc-ctext'); ta.value=c.text; ta.focus(); ta.select(); };
+  try{
+    if(navigator.clipboard&&window.ClipboardItem){
+      navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([c.html],{type:'text/html'}),'text/plain':new Blob([c.text],{type:'text/plain'})})]).then(ok).catch(function(){
+        navigator.clipboard.writeText(c.text).then(ok).catch(manual); });
+    } else if(navigator.clipboard){ navigator.clipboard.writeText(c.text).then(ok).catch(manual); }
+    else manual();
+  }catch(e){ manual(); }
+}
+
+var CALC=[{"lv":1,"t":"Two resistors in series","s":"A 4.0 Ω resistor and an 8.0 Ω resistor are connected in series.","parts":[{"q":"Calculate their combined resistance.","u":"Ω","m":1,"h":"In series, resistances add: R = R₁ + R₂.","w":"R = 4.0 + 8.0 = <b>12 Ω<\/b>","ans":12}]},{"lv":1,"t":"Series current","s":"A 6.0 V battery is connected to a 10 Ω and a 20 Ω resistor in series.","parts":[{"q":"Calculate the total resistance.","u":"Ω","m":1,"h":"Add them.","w":"10 + 20 = <b>30 Ω<\/b>","ans":30},{"q":"Calculate the current in the circuit.","u":"A","m":2,"h":"I = V ÷ R (total).","w":"I = 6.0 ÷ 30 ✔ = <b>0.20 A<\/b> ✔","ans":0.2}]},{"lv":1,"t":"Branch currents","s":"In a parallel circuit, the current in one branch is 0.35 A and in the other branch is 0.45 A.","parts":[{"q":"Calculate the current from the supply.","u":"A","m":1,"h":"Branch currents add up to the supply current.","w":"0.35 + 0.45 = <b>0.80 A<\/b>","ans":0.8}]},{"lv":1,"t":"Fairy lights","s":"A string of 20 identical fairy lights is connected in series to the 230 V mains.","parts":[{"q":"Calculate the p.d. across each light.","u":"V","m":1,"h":"In series, the p.d. is shared equally between identical lamps.","w":"230 ÷ 20 = <b>11.5 V<\/b>","ans":11.5}]},{"lv":1,"t":"Two equal resistors in parallel","s":"Two 12 Ω resistors are connected in parallel.","parts":[{"q":"Calculate the combined resistance.","u":"Ω","m":2,"h":"1/R = 1/R₁ + 1/R₂. Two equal resistors in parallel give half of one.","w":"1/R = 1/12 + 1/12 = 2/12 ✔ → R = <b>6.0 Ω<\/b> ✔","ans":6}]},{"lv":2,"t":"Total resistance of a circuit","pp":"Same style as 0653/41 Oct/Nov 2024 Q9","s":"A 6.0 V battery, a lamp and a 15 Ω fixed resistor are in series. The ammeter reads 0.25 A.","parts":[{"q":"Calculate the total resistance of the circuit.","u":"Ω","m":2,"h":"R = V ÷ I using the battery voltage.","w":"R = 6.0 ÷ 0.25 ✔ = <b>24 Ω<\/b> ✔","ans":24},{"q":"Use your answer to calculate the resistance of the lamp.","u":"Ω","m":1,"h":"Series: total = lamp + resistor.","w":"24 − 15 = <b>9.0 Ω<\/b>","ans":9}]},{"lv":2,"t":"Parallel resistors","pp":"Same style as 0653/42 Oct/Nov 2024 Q6","s":"A 20 Ω resistor F and a 30 Ω resistor G are connected in parallel.","parts":[{"q":"Calculate their combined resistance.","u":"Ω","m":2,"h":"1/R = 1/R₁ + 1/R₂ — remember to flip the answer at the end.","w":"1/R = 1/20 + 1/30 = 5/60 ✔ → R = <b>12 Ω<\/b> ✔","ans":11.999999999999998}]},{"lv":2,"t":"Finding the missing resistor","pp":"Same style as 0653/41 May/June 2026 Q9","s":"Resistors RA and RB are in parallel. RA is 30 Ω. Their combined resistance is 20 Ω.","parts":[{"q":"Determine the resistance of RB.","u":"Ω","m":2,"h":"1/RB = 1/R(total) − 1/RA.","w":"1/RB = 1/20 − 1/30 = 1/60 ✔ → RB = <b>60 Ω<\/b> ✔","ans":59.999999999999986}]},{"lv":2,"t":"Lamps in parallel","pp":"Same style as 0653/41 May/June 2024 Q9","s":"Two identical lamps are connected in parallel to a 3.0 V cell. The ammeter in the main circuit reads 0.60 A.","parts":[{"q":"Calculate the current in one lamp.","u":"A","m":1,"h":"Identical branches share the current equally.","w":"0.60 ÷ 2 = <b>0.30 A<\/b>","ans":0.3},{"q":"Calculate the resistance of one lamp.","u":"Ω","m":2,"h":"Each lamp has the full 3.0 V across it. R = V ÷ I.","w":"R = 3.0 ÷ 0.30 ✔ = <b>10 Ω<\/b> ✔","ans":10}]},{"lv":2,"t":"Sharing the voltage","s":"A 9.0 V battery is connected to a 2.0 kΩ and a 1.0 kΩ resistor in series.","parts":[{"q":"Calculate the p.d. across the 2.0 kΩ resistor.","u":"V","m":2,"h":"The p.d. divides in the same ratio as the resistances.","w":"Share = 2.0 ÷ (2.0 + 1.0) = 2/3 ✔<br>V = 2/3 × 9.0 = <b>6.0 V<\/b> ✔","ans":6}]},{"lv":2,"t":"Two methods for resistor W","pp":"Same style as 0653/51, 52 and 61 Oct/Nov 2025 Q4","s":"A student measures the p.d. across resistor W as 2.4 V when the current is 0.16 A. Then W is put in series with a 10 Ω resistor and a 3.0 V supply; the current is 0.12 A.","parts":[{"q":"Calculate R from the first readings.","u":"Ω","m":1,"h":"R = V ÷ I.","w":"2.4 ÷ 0.16 = <b>15 Ω<\/b>","ans":15},{"q":"Calculate R from the second method.","u":"Ω","m":2,"h":"Find the total resistance, then subtract the 10 Ω.","w":"Total = 3.0 ÷ 0.12 = 25 Ω ✔<br>R = 25 − 10 = <b>15 Ω<\/b> ✔","ans":15}]},{"lv":3,"t":"Three resistors","pp":"Same style as 0653/42 Oct/Nov 2025 Q9","s":"A 4.0 Ω resistor is in series with a parallel pair of 6.0 Ω and 12 Ω resistors. The supply is 12 V.","parts":[{"q":"Calculate the combined resistance of the three resistors.","u":"Ω","m":2,"h":"Work out the parallel pair first, then add the series one.","w":"Parallel: 1/R = 1/6 + 1/12 = 3/12 → 4.0 Ω ✔<br>Total = 4.0 + 4.0 = <b>8.0 Ω<\/b> ✔","ans":8},{"q":"Calculate the current in the 4.0 Ω resistor.","u":"A","m":1,"h":"All the current goes through the series resistor.","w":"I = 12 ÷ 8.0 = <b>1.5 A<\/b>","ans":1.5},{"q":"Calculate the current in the 12 Ω resistor.","u":"A","m":2,"h":"P.d. across the pair = 1.5 × 4.0. Then I = V ÷ R.","w":"V = 1.5 × 4.0 = 6.0 V ✔<br>I = 6.0 ÷ 12 = <b>0.50 A<\/b> ✔","ans":0.5}]},{"lv":3,"t":"Thermistor sensor","s":"A thermistor and a 2.0 kΩ fixed resistor are in series with a 6.0 V supply. When it is hot, the thermistor resistance is 1.0 kΩ.","parts":[{"q":"Calculate the p.d. across the fixed resistor when hot.","u":"V","m":2,"h":"Share the 6.0 V in the ratio of the resistances.","w":"2.0 ÷ (2.0 + 1.0) × 6.0 ✔ = <b>4.0 V<\/b> ✔","ans":4},{"q":"When cold, the p.d. across the fixed resistor drops to 1.5 V. Calculate the thermistor resistance then, in kΩ.","u":"kΩ","m":3,"h":"Current = 1.5 V ÷ 2.0 kΩ. The thermistor has the other 4.5 V.","w":"I = 1.5 ÷ 2.0 = 0.75 mA ✔<br>V thermistor = 6.0 − 1.5 = 4.5 V ✔<br>R = 4.5 ÷ 0.75 = <b>6.0 kΩ<\/b> ✔","ans":6}]},{"lv":3,"t":"House lighting circuit","s":"Six 40 W bulbs and one 60 W fan are connected in parallel to the 230 V mains.","parts":[{"q":"Calculate the total current from the mains.","u":"A","m":2,"h":"Add all the powers, then I = P ÷ V.","w":"P = 6 × 40 + 60 = 300 W ✔<br>I = 300 ÷ 230 = <b>1.3 A<\/b> ✔","ans":1.3043478260869565},{"q":"Calculate the resistance of one bulb.","u":"Ω","m":2,"h":"Current in one bulb = 40 ÷ 230. Then R = V ÷ I.","w":"I = 40 ÷ 230 = 0.174 A ✔<br>R = 230 ÷ 0.174 = <b>1300 Ω<\/b> ✔ (1320 Ω)","ans":1322.5}]},{"lv":3,"t":"Fuse rating","s":"An iron rated 1.0 kW and a 1.2 kW heater are plugged into one extension board on the 230 V mains. The board has a 10 A fuse.","parts":[{"q":"Calculate the total current drawn.","u":"A","m":2,"h":"Add the powers (in W), then I = P ÷ V.","w":"P = 2200 W ✔<br>I = 2200 ÷ 230 = <b>9.6 A<\/b> ✔ (below 10 A, so the fuse does not melt)","ans":9.565217391304348}]}];
+var CALC_NOTE="Circuit calculations come up in most Paper 4s (2024–2026): <b>total resistance in series</b> (0653/41 Oct/Nov 2024 Q9), <b>combined resistance in parallel</b> (0653/42 Oct/Nov 2024 Q6, 0653/42 Oct/Nov 2025 Q9), <b>working back to a missing resistor</b> (0653/41 May/June 2026 Q9) and <b>currents in parallel branches</b> (0653/41 May/June 2024 Q9). In the practical papers, finding a resistance <b>two ways</b> appeared in 0653/51, 52 and 61 Oct/Nov 2025 Q4. Questions with a blue 📄 label are written in those styles.";
+var CALC_PDF={"paper":{"url":"pdf/P6_Electric_circuits_Calculation_Practice_Paper.pdf","name":"P6_Electric_circuits_Calculation_Practice_Paper.pdf"},"ms":{"url":"pdf/P6_Electric_circuits_Calculation_Mark_Scheme.pdf","name":"P6_Electric_circuits_Calculation_Mark_Scheme.pdf"}};
+/* CALC-END */
+var PAGES = [{id:'start',label:'Start'},{id:'intro',label:'Intro'}];
+LESSONS.forEach(function(l,i){ PAGES.push({id:'lesson-'+(i+1), label:String(i+1)}); });
+PAGES.push({id:'home',label:'Try at home'},{id:'summary',label:'Summary'},{id:'practice',label:'Practice Qs'},{id:'checklist',label:'Checklist'},{id:'calc',label:'🧮 Calculations'},{id:'final',label:'Final review'},{id:'mistakes',label:'Review my mistakes'},{id:'pastpapers',label:'📝 Past paper Qs'});
+var cur = 'start';
+
+function renderTabs(){
+  var h=''; PAGES.forEach(function(p){
+    var done=false;
+    if(p.id.indexOf('lesson-')===0){ var n=+p.id.split('-')[1]; done = LESSONS[n-1].quiz.every(function(q){return S.q[q.id]!==undefined;}); }
+    if(p.id==='intro') done = INTRO_QUIZ.every(function(q){return S.q[q.id]!==undefined;});
+    h+='<button data-p="'+p.id+'" class="'+(p.id===cur?'on ':'')+(done?'done':'')+'" title="'+(p.id.indexOf('lesson-')===0?'Lesson '+p.label+': '+esc(LESSONS[+p.label-1].title):esc(p.label))+'">'+esc(p.label)+'</button>';
+  });
+  var t=document.getElementById('tabs'); t.innerHTML=h;
+  t.querySelectorAll('button').forEach(function(b){ b.onclick=function(){ go(b.getAttribute('data-p')); }; });
+  var on=t.querySelector('.on'); if(on && on.scrollIntoView){ try{ on.scrollIntoView({block:'nearest',inline:'center'}); }catch(e){} }
+}
+function go(id){ if(location.hash!=='#'+id){ location.hash=id; } else { show(id); } }
+function show(id){
+  if(!PAGES.some(function(p){return p.id===id;})) id='start';
+  cur=id; renderTabs();
+  var m=document.getElementById('main');
+  var html;
+  if(id==='start') html=pageStart();
+  else if(id==='intro') html=pageIntro();
+  else if(id.indexOf('lesson-')===0) html=pageLesson(+id.split('-')[1]);
+  else if(id==='home') html=pageHome();
+  else if(id==='summary') html=pageSummary();
+  else if(id==='practice') html=pagePractice();
+  else if(id==='checklist') html=pageChecklist();
+  else if(id==='final') html=pageFinal();
+  else if(id==='calc') html=pageCalc();
+  else if(id==='pastpapers') html=pagePastPapers();
+  else html=pageMistakes();
+  m.innerHTML='<div class="card">'+html+prevNext(id)+'</div>';
+  wire(id);
+  window.scrollTo(0,0);
+  if(id==='home' && pendingExp){ var t=document.getElementById('exp-'+pendingExp); pendingExp=0; if(t){ try{ t.scrollIntoView({block:'start',behavior:'instant'}); }catch(e){} } }
+  updateProgress();
+}
+var pendingExp=0;
+function prevNext(id){
+  var i=PAGES.findIndex(function(p){return p.id===id;});
+  var pv=PAGES[i-1], nx=PAGES[i+1];
+  function lab(p){ return p.id.indexOf('lesson-')===0 ? 'Lesson '+p.label : p.label; }
+  return '<div class="pn">'+(pv?'<button class="btn ghost" data-go="'+pv.id+'">← '+esc(lab(pv))+'</button>':'<span></span>')+(nx?'<button class="btn" data-go="'+nx.id+'">'+esc(lab(nx))+' →</button>':'<span></span>')+'</div>';
+}
+window.addEventListener('hashchange',function(){ show(location.hash.replace('#','')||'start'); });
+
+/* =========================================================
+   PROGRESS
+   ========================================================= */
+function updateProgress(){
+  var total=QB_ORDER.length+FIN_ITEMS.length, ans=0, ok=0;
+  QB_ORDER.forEach(function(id){ if(S.q[id]!==undefined){ ans++; if(S.q[id]===QB[id].a) ok++; } });
+  FIN_ITEMS.forEach(function(it){ var r=S.f[it.id]; if(r&&r.done){ ans++; if(r.ok) ok++; } });
+  document.getElementById('pAns').style.width=(ans/total*100)+'%';
+  document.getElementById('pOk').style.width=(ok/total*100)+'%';
+  document.getElementById('pLbl').textContent=ans+' of '+total+' questions answered · '+ok+' correct';
+}
+
+/* =========================================================
+   QUIZ RENDERING (lesson + intro)
+   ========================================================= */
+function quizHTML(items, title){
+  var h='<div class="quiz"><h2>🧠 '+(title||'Quick quiz')+'</h2><p class="hint">Click an answer. Read the explanation, especially when you get one wrong.</p>';
+  items.forEach(function(it,i){ h+='<div class="q" id="q-'+it.id+'">'+qInner(it,i)+'</div>'; });
+  h+='<div id="sc-'+items[0].id.split('-')[0]+'"></div></div>';
+  return h;
+}
+function qInner(it,i){
+  var ch=S.q[it.id], answered = ch!==undefined;
+  var h='<div class="qt">'+(i+1)+'. '+tx(it.q)+'</div><div class="opts">';
+  it.o.forEach(function(o,j){
+    var cls='opt'; if(answered){ if(j===it.a) cls+=' right'; else if(j===ch) cls+=' wrong'; }
+    h+='<button class="'+cls+'" data-q="'+it.id+'" data-o="'+j+'"'+(answered?' disabled':'')+'>'+String.fromCharCode(65+j)+'. '+tx(o)+'</button>';
+  });
+  h+='</div>';
+  if(answered){ var r=ch===it.a; h+='<div class="ex '+(r?'ok':'no')+'"><b>'+(r?'✅ Correct!':'❌ Not quite.')+'</b> '+tx(it.e)+'</div>'; }
+  return h;
+}
+function scoreHTML(items){
+  var done=items.filter(function(q){return S.q[q.id]!==undefined;}).length;
+  if(done<items.length) return '';
+  var ok=items.filter(function(q){return S.q[q.id]===q.a;}).length, n=items.length, miss=n-ok, msg;
+  if(miss===0) msg='🌟 Perfect! You got all '+n+'.';
+  else if(ok/n>=0.6) msg='👍 Good, '+ok+' out of '+n+'. Check the '+(miss===1?'one':'ones')+' you missed.';
+  else msg='🔁 '+ok+' out of '+n+'. Re-read the lesson, then try the questions again in “Review my mistakes”.';
+  return '<div class="score">'+msg+'</div>';
+}
+function wireQuiz(items){
+  var box=document.getElementById('sc-'+items[0].id.split('-')[0]);
+  function refreshScore(){ if(box) box.innerHTML=scoreHTML(items); }
+  items.forEach(function(it,i){
+    var el=document.getElementById('q-'+it.id);
+    el.querySelectorAll('.opt').forEach(function(b){ b.onclick=function(){
+      if(S.q[it.id]!==undefined) return;
+      var j=+b.getAttribute('data-o'); S.q[it.id]=j;
+      if(j!==it.a) S.mist[it.id]=1;
+      save(); el.innerHTML=qInner(it,i); refreshScore(); updateProgress(); renderTabs();
+    };});
+  });
+  refreshScore();
+}
+
+/* =========================================================
+   PAGES
+   ========================================================= */
+/* pageStart() and pageIntro() come from the chapter file */
+function pageLesson(n){
+  var l=LESSONS[n-1];
+  var ex=HOME.filter(function(x){return x.l===n;})[0];
+  var hb=ex?'<div class="box home"><span class="bh">🏠 Try it at home</span><p><b>'+esc(ex.t)+'</b> ('+esc(ex.time)+'). '+(S.h[n]?'✅ You have done this one. ':'')+'<a class="lk" href="#home" data-exp="'+n+'">See the experiment →</a></p></div>':'';
+  return '<span class="tag">Lesson '+n+' of '+LESSONS.length+' · '+l.code+'</span><h1>'+esc(l.title)+'</h1>'+l.html+bookBox(n)+hb+quizHTML(l.quiz,'Quick quiz');
+}
+function pageHome(){
+  var done=HOME.filter(function(x){return S.h[x.l];}).length;
+  var h='<span class="tag">Hands-on</span><h1>Try at home: experiments for every lesson</h1>'+
+  '<p>Seeing physics happen with your own hands makes it stick. Each experiment matches one lesson and uses cheap things that are easy to find. Read the lesson first, <b>predict</b> what will happen, then try it.</p>'+
+  '<div class="score">🏠 Done '+done+' of '+HOME.length+' experiments</div>'+
+  '<div class="box warn"><span class="bh">⚠️ Safety first: read before you start</span>'+HOME_SAFETY+'</div>'+
+  '<h2>🛒 Shopping list</h2><p class="hint">Everything is low-cost and easy to find. The same few items are used again and again.</p>'+
+  '<div class="tablewrap"><table><tr><th>Item</th><th>Used in</th><th>Where to get it</th></tr>'+SHOP.map(function(s){return '<tr><td>'+s.i+'</td><td>'+s.w+'</td><td>'+s.s+'</td></tr>';}).join('')+'</table></div>'+
+  tip('<p>Keep a small notebook: for each experiment write your <b>prediction</b>, what you <b>saw</b>, and one sentence using the lesson’s key words. Photos or a short video help too.</p>');
+  HOME.forEach(function(x){
+    h+='<div class="exp" id="exp-'+x.l+'"><span class="tag">Lesson '+x.l+' · '+esc(x.time)+'</span> '+L(x.l,'Lesson '+x.l)+
+    '<h2>'+esc(x.t)+'</h2>'+
+    '<h3>🧰 What you need</h3><ul>'+x.need.map(function(n){return '<li>'+n+'</li>';}).join('')+'</ul>'+
+    '<h3>👣 Steps</h3><ol>'+x.steps.map(function(n){return '<li>'+n+'</li>';}).join('')+'</ol>'+
+    '<div class="box real"><span class="bh">👀 What you should see</span><p>'+x.see+'</p></div>'+
+    '<div class="box key"><span class="bh">🔑 The idea behind it</span><p>'+x.idea+'</p></div>'+
+    '<p class="safe"><b>⚠️ Safety:</b> '+x.safe+'</p>'+
+    '<button class="btn small '+(S.h[x.l]?'':'ghost')+'" data-hd="'+x.l+'">'+(S.h[x.l]?'✅ Done it (tap to undo)':'Mark as done ✓')+'</button></div>';
+  });
+  return h;
+}
+function revLinks(r){ return r.map(function(n){ return L(n,'Revise this: lesson '+n); }).join(' &nbsp; '); }
+function sumLinks(r){ return (r||[]).map(function(n){ return L(n,'L'+n); }).join(' '); }
+function pageSummary(){
+  var h='<span class="tag">Whole chapter</span><h1>Summary: formulas and things to remember</h1><p>'+SUMMARY.intro+'</p>';
+  if(SUMMARY.formulas.length){
+    h+='<h2>🧮 Equations</h2><div class="sumtools"><button class="btn small ghost" id="sumHide">Hide the equations</button><span class="hint" id="sumHint"></span></div>';
+    h+='<div class="tablewrap"><table class="sumf" id="sumF"><tr><th>Quantity</th><th>Equation</th><th>Symbols and units</th><th>Lesson</th></tr>';
+    SUMMARY.formulas.forEach(function(f){ h+='<tr><td>'+f.n+'</td><td class="sq">'+f.eq+(f.re?'<span class="re">'+f.re+'</span>':'')+'</td><td>'+f.u+'</td><td>'+sumLinks(f.r)+'</td></tr>'; });
+    h+='</table></div>';
+  }
+  SUMMARY.groups.forEach(function(g){
+    h+='<div class="box key sumg"><span class="bh">'+g.h+'</span><ul>'+g.items.map(function(it){ return '<li>'+it.t+' '+sumLinks(it.r)+'</li>'; }).join('')+'</ul></div>';
+  });
+  if(SUMMARY.words.length){
+    h+='<h2>📖 Key words</h2><div class="tablewrap"><table><tr><th>Word</th><th>Meaning</th><th>Lesson</th></tr>';
+    SUMMARY.words.forEach(function(w){ h+='<tr><td><b>'+w.w+'</b></td><td>'+w.d+'</td><td>'+sumLinks(w.r)+'</td></tr>'; });
+    h+='</table></div>';
+  }
+  h+=tip('<p>Cover-recall-check: click <b>Hide the equations</b>, say each equation and its units aloud, then click it to check. Then cover the rules boxes with your hand and act out each hand rule. Do this before the Final review.</p>');
+  return h;
+}
+function pagePractice(){
+  var h='<span class="tag">Practice questions</span><h1>Worked answers to the book’s questions</h1>'+
+  '<p><b>Answer each question in your book on paper first.</b> The 📖 tag shows the page it is on. Then click <b>Show answer</b> and compare. If you missed something, follow the “Revise this” link.</p>'+
+  tip('<p>The number in square brackets, like <b>[2]</b>, tells you how many marks a question is worth. That’s roughly how many separate points you need to make. A [4] question needs four clear facts, not one long sentence.</p>');
+  if(PQ_IN.length){ h+='<h2>Questions inside the chapter</h2>'; PQ_IN.forEach(function(p,i){ h+=pqHTML(p,'in'+i); }); }
+  h+='<h2>Practice questions at the end of the chapter (pages '+CH.pq+')</h2>';
+  PQ_END.forEach(function(p,i){ h+=pqHTML(p,'end'+i); });
+  return h;
+}
+function pqHTML(p,k){
+  var qn=parseInt(String(p.n).replace(/^Q/,''),10), pg=PQ_PAGE[qn];
+  return '<div class="pq" id="pq-'+k+'"><div class="pl">'+esc(p.n)+': '+esc(p.l)+(p.m?' <span class="muted">['+p.m+']</span>':'')+(pg?' <span class="pgtag">📖 book p. '+pg+'</span>':'')+'</div><div style="margin-top:6px"><button class="btn small ghost" data-pq="'+k+'">Show answer</button></div><div class="ans">'+(p.f||'')+p.a+'<p style="margin-top:8px">'+revLinks(p.r)+'</p></div></div>';
+}
+function pageChecklist(){
+  var h='<span class="tag">Self-evaluation</span><h1>Checklist: how confident am I?</h1><p>Be honest. For each skill, pick a button. Anything not yet <b>Confident</b> shows a link to the lesson to revise.</p><div id="ckSum" class="score"></div>';
+  CHECK.forEach(function(c,i){ h+='<div class="ck" id="ck-'+i+'">'+ckInner(c,i)+'</div>'; });
+  return h;
+}
+function ckInner(c,i){
+  var v=S.c[i];
+  var h='<div>'+esc(c.t)+' <span class="hint">('+c.r.map(function(n){return 'Lesson '+n;}).join(', ')+')</span></div><div class="cb">'+
+  '<button class="c0'+(v===0?' on':'')+'" data-ck="'+i+'" data-v="0">Needs more work</button>'+
+  '<button class="c1'+(v===1?' on':'')+'" data-ck="'+i+'" data-v="1">Almost there</button>'+
+  '<button class="c2'+(v===2?' on':'')+'" data-ck="'+i+'" data-v="2">Confident</button></div>';
+  if(v!==2) h+='<div class="rv">'+c.r.map(function(n){ return L(n,'Revise lesson '+n); }).join(' &nbsp; ')+'</div>';
+  return h;
+}
+function ckSummary(){ var n=CHECK.filter(function(c,i){return S.c[i]===2;}).length; return '✅ Confident in '+n+' of '+CHECK.length+' skills'+(n===CHECK.length?'. Brilliant! Try the Final review.':''); }
+
+/* ---------- Final review ---------- */
+function tx(s){ return (typeof RAWQ!=='undefined'&&RAWQ)?String(s):esc(s); }
+function norm(s){ return String(s||'').toLowerCase().replace(/[₀-₉]/g,function(d){return String('₀₁₂₃₄₅₆₇₈₉'.indexOf(d));}).replace(/[.,!;:]+$/,'').replace(/\s+/g,' ').trim(); }
+function numParse(s){ var t=String(s||'').replace(/,/g,'').replace(/\s/g,'').replace(/[^0-9.\-]/g,''); if(t===''||t==='-'||t==='.') return NaN; return parseFloat(t); }
+function pageFinal(){
+  var h='<span class="tag">Whole chapter</span><h1>Final review</h1><p>'+FIN_ITEMS.length+' marks, all new questions. Take your time and use what you learned in the lessons.</p><div class="fscore" id="fScore"></div>';
+  FINAL.forEach(function(sec){
+    h+='<div class="sec"><h2>'+tx(sec.title)+'</h2><p>'+tx(sec.ins)+'</p></div>';
+    if(sec.s==='C' && typeof GRAPHS_C!=='undefined') h+=GRAPHS_C;
+    sec.items.forEach(function(it,i){ h+='<div class="fq" id="f-'+it.id+'">'+fInner(it)+'</div>'; });
+  });
+  h+='<div id="fDone"></div>';
+  return h;
+}
+function fInner(it){
+  var r=S.f[it.id]||{}, done=!!r.done, dis=done?' disabled':'';
+  var h='<span class="mk">[1]</span><div class="qt">'+it.id+'. '+tx(it.q)+'</div>';
+  if(it.t==='mcq'){
+    h+='<div class="opts">'; it.o.forEach(function(o,j){ var c='opt'; if(done){ if(j===it.a)c+=' right'; else if(j===r.v)c+=' wrong'; } h+='<button class="'+c+'" data-fo="'+j+'"'+dis+'>'+String.fromCharCode(65+j)+'. '+tx(o)+'</button>'; }); h+='</div>';
+    if(done) h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ Correct.':'❌ Not this time.')+'</b> '+tx(it.e)+'</div>';
+  } else if(it.t==='blanks'){
+    var v=r.v||[]; h+='<div class="eqline">';
+    it.parts.forEach(function(p,j){ h+='<span>'+tx(p)+'</span>'; if(j<it.ans.length) h+='<input type="text" style="width:'+(it.w||(it.id==='B2'?70:130))+'px" data-bl="'+j+'" value="'+esc(v[j]||'')+'"'+dis+' aria-label="blank '+(j+1)+'">'; });
+    h+='</div>';
+    if(!done) h+='<div class="row"><button class="btn small" data-chk="1">Check</button></div>';
+    else h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ Correct.':'❌ Not quite.')+'</b> '+(r.ok?'':'Correct answer: <b>'+tx(it.show)+'</b>')+'</div>';
+  } else if(it.t==='order'){
+    var vv=r.v||[];
+    it.items.forEach(function(s,j){
+      h+='<div class="row"><select data-or="'+j+'"'+dis+' aria-label="position"><option value="">–</option>';
+      for(var k=1;k<=it.items.length;k++) h+='<option'+(String(vv[j])===String(k)?' selected':'')+'>'+k+'</option>';
+      h+='</select><span>'+tx(s)+'</span>'+(done&&!r.ok?' <span class="ok-t">→ '+it.correct[j]+'</span>':'')+'</div>';
+    });
+    if(!done) h+='<div class="row"><button class="btn small" data-chk="1">Check</button></div>';
+    else h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ All in the right order.':'❌ Not quite.')+'</b> '+(r.ok?'':'The correct position is shown in green after each step.')+'</div>';
+  } else if(it.t==='match'){
+    var mv=r.v||[];
+    it.left.forEach(function(s,j){
+      h+='<div class="row"><b style="min-width:150px">'+tx(s)+'</b><select data-mt="'+j+'"'+dis+'><option value="">choose…</option>';
+      var order=it.right.map(function(x,k){return k;}); order.sort(function(a,b){ return it.right[a].localeCompare(it.right[b]); });
+      order.forEach(function(k){ h+='<option value="'+k+'"'+(String(mv[j])===String(k)?' selected':'')+'>'+tx(it.right[k])+'</option>'; });
+      h+='</select>'+(done&&!r.ok&&String(mv[j])!==String(it.correct[j])?' <span class="ok-t">→ '+tx(it.right[it.correct[j]])+'</span>':'')+'</div>';
+    });
+    if(!done) h+='<div class="row"><button class="btn small" data-chk="1">Check</button></div>';
+    else h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ All matched.':'❌ Not quite.')+'</b> '+(r.ok?'':'Correct matches are shown in green.')+'</div>';
+  } else if(it.t==='num'){
+    h+='<div class="row"><input type="text" inputmode="decimal" data-num="1" value="'+esc(r.v||'')+'"'+dis+' aria-label="answer"> <span class="muted">'+esc(it.unit)+'</span>'+(!done?' <button class="btn small" data-chk="1">Check</button>':'')+'</div>';
+    if(done) h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ Correct.':'❌ Not quite. The answer is '+it.ans+'.')+'</b> Working: '+it.w+'</div>';
+  } else if(it.t==='word'){
+    h+='<div class="row"><input type="text" class="wide" data-wd="1" value="'+esc(r.v||'')+'"'+dis+' aria-label="answer">'+(!done?' <button class="btn small" data-chk="1">Check</button>':'')+'</div>';
+    if(done) h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ Correct.':'❌ Not quite.')+'</b> Answer: <b>'+tx(it.show)+'</b></div>';
+  } else if(it.t==='explain'){
+    h+='<textarea data-tx="1"'+(r.shown?' disabled':'')+' aria-label="your answer">'+esc(r.v||'')+'</textarea>';
+    if(!r.shown) h+='<div class="row"><button class="btn small" data-show="1">Show model answer</button></div>';
+    else {
+      h+='<div class="res mod"><b>Model answer:</b> '+tx(it.model)+'<br><b>Key points needed for the mark:</b><ul>'+it.pts.map(function(p){return '<li>'+tx(p)+'</li>';}).join('')+'</ul>';
+      if(!done) h+='Did your answer include these points? <button class="btn small" data-self="1">✓ Yes, 1 mark</button> <button class="btn small red" data-self="0">✗ Not yet</button>';
+      else h+=(r.ok?'<span class="ok-t">✓ You gave yourself the mark.</span>':'<span class="no-t">✗ No mark this time. Compare your answer with the key points.</span>');
+      h+='</div>';
+    }
+  }
+  return h;
+}
+function finalScoreText(){
+  var ans=0, ok=0; FIN_ITEMS.forEach(function(it){ var r=S.f[it.id]; if(r&&r.done){ans++; if(r.ok)ok++;} });
+  return {ans:ans, ok:ok, txt:'Score: '+ok+' / '+FIN_ITEMS.length+' · answered '+ans+' of '+FIN_ITEMS.length};
+}
+function finalDoneHTML(){
+  var f=finalScoreText(); if(f.ans<FIN_ITEMS.length) return '';
+  var h='<div class="score" style="background:var(--leaf-l)"><div class="center big">🎉</div><p class="center">You finished the Final review with <b>'+f.ok+' out of '+FIN_ITEMS.length+'</b>.</p><table><tr><th>Section</th><th>Marks</th></tr>';
+  FINAL.forEach(function(sec){ var o=sec.items.filter(function(it){return S.f[it.id]&&S.f[it.id].ok;}).length; h+='<tr><td>'+esc(sec.title)+'</td><td>'+o+' / '+sec.items.length+'</td></tr>'; });
+  var pc=f.ok/FIN_ITEMS.length, msg = pc>=0.85?'Outstanding! You really know this chapter.':pc>=0.65?'Great work! Look back at the sections where you dropped marks.':pc>=0.4?'Good effort. Revisit the lessons linked to the questions you missed, then try again.':'Keep going: work back through the lessons and quizzes, then come back and try again. You will improve.';
+  h+='</table><p class="center"><b>'+msg+'</b></p><p class="center"><button class="btn" id="fRestart">Start the final review again</button></p></div>';
+  return h;
+}
+function checkFinal(it, el){
+  var r=S.f[it.id]||{};
+  if(it.t==='blanks'){
+    var v=[].map.call(el.querySelectorAll('[data-bl]'),function(x){return x.value;});
+    if(v.some(function(x){return !x.trim();})) return flash(el,'Fill in every box first.');
+    r.v=v; r.ok=it.ans.every(function(acc,j){ return acc.indexOf(norm(v[j]))>=0; });
+  } else if(it.t==='order'){
+    var o=[].map.call(el.querySelectorAll('[data-or]'),function(x){return x.value;});
+    if(o.some(function(x){return !x;})) return flash(el,'Give every step a number first.');
+    r.v=o; r.ok=o.every(function(x,j){ return +x===it.correct[j]; });
+  } else if(it.t==='match'){
+    var m=[].map.call(el.querySelectorAll('[data-mt]'),function(x){return x.value;});
+    if(m.some(function(x){return x==='';})) return flash(el,'Choose a match for every row first.');
+    r.v=m; r.ok=m.every(function(x,j){ return +x===it.correct[j]; });
+  } else if(it.t==='num'){
+    var s=el.querySelector('[data-num]').value, n=numParse(s);
+    if(isNaN(n)) return flash(el,'Type a number.');
+    r.v=s; r.ok = it.ans===0 ? n===0 : Math.abs(n-it.ans) <= Math.abs(it.ans)*0.02 + 1e-9;
+  } else if(it.t==='word'){
+    var w=el.querySelector('[data-wd]').value; if(!w.trim()) return flash(el,'Type an answer first.');
+    r.v=w;
+    if(it.ion){ var nI=String(w).replace(/\s+/g,'').replace(/\((aq|l|s|g)\)/gi,'').replace(/→|=+>|=/g,'->').replace(/[−–]/g,'-').replace(/⁺/g,'+').replace(/⁻/g,'-').replace(/₂/g,'2'); r.ok=it.acc.indexOf(nI)>=0; }
+    else if(it.cs||it.contains){ var nC=String(w).replace(/\s+/g,'').replace(/[₀-₉]/g,function(c){return '0123456789'[c.charCodeAt(0)-8320];}); r.ok = it.contains ? nC.toLowerCase().indexOf(it.acc[0])>=0 : it.acc.some(function(a){ return it.cs ? nC===a : nC.toLowerCase()===a.toLowerCase(); }); }
+    else r.ok = it.acc.indexOf(norm(w))>=0;
+  }
+  r.done=true; S.f[it.id]=r; save(); el.innerHTML=fInner(it); wireF(it); finalRefresh();
+}
+function flash(el,msg){ var d=el.querySelector('.res.no.tmp'); if(!d){ d=document.createElement('div'); d.className='res no tmp'; el.appendChild(d);} d.textContent=msg; }
+function finalRefresh(){
+  var s=document.getElementById('fScore'); if(s){ s.textContent=finalScoreText().txt; var hd=document.querySelector('header'); if(hd) s.style.top=(hd.offsetHeight+6)+'px'; }
+  var d=document.getElementById('fDone'); if(d){ d.innerHTML=finalDoneHTML(); var b=document.getElementById('fRestart'); if(b) b.onclick=function(){ S.f={}; save(); show('final'); }; }
+  updateProgress();
+}
+function wireF(it){
+  var el=document.getElementById('f-'+it.id);
+  el.querySelectorAll('[data-fo]').forEach(function(b){ b.onclick=function(){ if(S.f[it.id]&&S.f[it.id].done) return; var j=+b.getAttribute('data-fo'); S.f[it.id]={v:j, ok:j===it.a, done:true}; save(); el.innerHTML=fInner(it); wireF(it); finalRefresh(); }; });
+  var c=el.querySelector('[data-chk]'); if(c) c.onclick=function(){ checkFinal(it,el); };
+  el.querySelectorAll('input[type=text]').forEach(function(inp){ inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ var b=el.querySelector('[data-chk]'); if(b) b.click(); } }); });
+  var sh=el.querySelector('[data-show]'); if(sh) sh.onclick=function(){ var r=S.f[it.id]||{}; r.v=el.querySelector('[data-tx]').value; r.shown=true; S.f[it.id]=r; save(); el.innerHTML=fInner(it); wireF(it); };
+  el.querySelectorAll('[data-self]').forEach(function(b){ b.onclick=function(){ var r=S.f[it.id]||{}; r.ok=b.getAttribute('data-self')==='1'; r.done=true; S.f[it.id]=r; save(); el.innerHTML=fInner(it); wireF(it); finalRefresh(); }; });
+  var tx=el.querySelector('[data-tx]'); if(tx && !tx.disabled) tx.addEventListener('input',function(){ var r=S.f[it.id]||{}; r.v=tx.value; S.f[it.id]=r; save(); });
+}
+
+/* ---------- Mistakes ---------- */
+function pageMistakes(){
+  var ids=QB_ORDER.filter(function(id){return S.mist[id];});
+  var h='<span class="tag">Review</span><h1>Review my mistakes</h1>';
+  if(!ids.length){
+    var any=Object.keys(S.q).length;
+    return h+'<div class="score center"><div class="big">🌟</div>'+(any?'No mistakes to review. Every question you got wrong has been cleared. Well done!':'Nothing here yet. Questions you get wrong in the lesson quizzes will appear here so you can try them again.')+'</div>';
+  }
+  h+='<p>Here are the lesson-quiz questions you got wrong. Try each one again. A correct answer clears it from the list.</p><div id="mList">';
+  ids.forEach(function(id){ h+='<div class="q" id="m-'+id+'">'+mInner(QB[id])+'</div>'; });
+  return h+'</div>';
+}
+function mInner(it, picked){
+  var where = it.lesson===0 ? 'Intro' : 'Lesson '+it.lesson;
+  var h='<div class="hint">'+where+' · '+(it.lesson?L(it.lesson,'Revise lesson '+it.lesson):'<a class="lk" href="#intro">Revise the intro →</a>')+'</div><div class="qt">'+tx(it.q)+'</div><div class="opts">';
+  it.o.forEach(function(o,j){ var c='opt'; if(picked!==undefined){ if(j===picked) c+= (j===it.a?' right':' wrong'); } h+='<button class="'+c+'" data-m="'+j+'"'+(picked!==undefined?' disabled':'')+'>'+String.fromCharCode(65+j)+'. '+tx(o)+'</button>'; });
+  h+='</div>';
+  if(picked!==undefined){
+    if(picked===it.a) h+='<div class="ex ok"><b>✅ Cleared!</b> '+tx(it.e)+'</div>';
+    else h+='<div class="ex no"><b>❌ Not yet.</b> Have another look at the lesson, then try again.</div><div style="margin-top:8px"><button class="btn small" data-again="1">Try again</button></div>';
+  }
+  return h;
+}
+function wireMistakes(){
+  QB_ORDER.filter(function(id){return S.mist[id];}).forEach(function(id){
+    var it=QB[id], el=document.getElementById('m-'+id);
+    function bind(){
+      el.querySelectorAll('[data-m]').forEach(function(b){ b.onclick=function(){
+        var j=+b.getAttribute('data-m');
+        if(j===it.a){ delete S.mist[id]; save(); }
+        el.innerHTML=mInner(it,j); bind();
+      };});
+      var a=el.querySelector('[data-again]'); if(a) a.onclick=function(){ el.innerHTML=mInner(it); bind(); };
+    }
+    bind();
+  });
+}
+
+/* =========================================================
+   WIRING
+   ========================================================= */
+function wire(id){
+  document.querySelectorAll('[data-exp]').forEach(function(a){ a.addEventListener('click',function(){ pendingExp=+a.getAttribute('data-exp'); if(cur==='home'){ var t=document.getElementById('exp-'+pendingExp); pendingExp=0; if(t) t.scrollIntoView({behavior:'instant'}); } }); });
+  if(id==='home') document.querySelectorAll('[data-hd]').forEach(function(b){ b.onclick=function(){ var n=+b.getAttribute('data-hd'); if(S.h[n]) delete S.h[n]; else S.h[n]=1; save(); var y=window.scrollY; show('home'); window.scrollTo(0,y); }; });
+  document.querySelectorAll('[data-go]').forEach(function(b){ b.onclick=function(){ go(b.getAttribute('data-go')); }; });
+  if(id==='start'){
+    var b=document.getElementById('resetAll'), armed=false;
+    b.onclick=function(){
+      if(!armed){ armed=true; b.textContent='Tap again to confirm reset'; document.getElementById('resetMsg').textContent='This clears every quiz answer, checklist rating, final review answer and Try at home tick.'; return; }
+      S={q:{},mist:{},c:{},f:{},h:{}}; save(); armed=false; b.textContent='Reset all answers'; document.getElementById('resetMsg').textContent='✔ All answers cleared.'; updateProgress(); renderTabs();
+    };
+  }
+  if(id==='intro') wireQuiz(INTRO_QUIZ);
+  if(id.indexOf('lesson-')===0) wireQuiz(LESSONS[+id.split('-')[1]-1].quiz);
+  if(typeof CH.wire==='function') CH.wire(id);
+  if(id==='summary'){
+    var sb=document.getElementById('sumHide'), tb=document.getElementById('sumF');
+    if(sb&&tb){
+      sb.onclick=function(){ var on=tb.classList.toggle('hideq'); tb.querySelectorAll('.sq').forEach(function(c){ c.classList.remove('show'); }); sb.textContent=on?'Show all equations':'Hide the equations'; document.getElementById('sumHint').textContent=on?'Click an equation to reveal it.':''; };
+      tb.querySelectorAll('.sq').forEach(function(c){ c.onclick=function(){ if(tb.classList.contains('hideq')) c.classList.toggle('show'); }; });
+    }
+  }
+  if(id==='practice') document.querySelectorAll('[data-pq]').forEach(function(b){ b.onclick=function(){ var p=document.getElementById('pq-'+b.getAttribute('data-pq')); var o=p.classList.toggle('open'); b.textContent=o?'Hide answer':'Show answer'; }; });
+  if(id==='checklist'){
+    document.getElementById('ckSum').textContent=ckSummary();
+    function bindCk(){ document.querySelectorAll('[data-ck]').forEach(function(b){ b.onclick=function(){ var i=+b.getAttribute('data-ck'); S.c[i]=+b.getAttribute('data-v'); save(); document.getElementById('ck-'+i).innerHTML=ckInner(CHECK[i],i); document.getElementById('ckSum').textContent=ckSummary(); bindCk(); }; }); }
+    bindCk();
+  }
+  if(id==='final'){ FIN_ITEMS.forEach(wireF); finalRefresh(); }
+  if(id==='mistakes') wireMistakes();
+}
+
+show((location.hash||'#start').replace('#',''));
+</script>
+</body>
+</html>

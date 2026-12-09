@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>/* GitHub Pages: downloads without Claude */
+if(typeof window.claude==='undefined'){window.claude={use:function(n){return Promise.resolve(n==='downloads'?{save:function(o){return new Promise(function(res){var u=URL.createObjectURL(o.data instanceof Blob?o.data:new Blob([o.data]));var a=document.createElement('a');a.href=u;a.download=o.filename||'file';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},4000);res();});}}:null);}};}
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P4 Properties of waves · Learn &amp; Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{
+  --leaf:#2f8f4e; --leaf-d:#1f6b38; --leaf-l:#e6f4ea; --sun:#f5b301; --sun-l:#fff6d9;
+  --sky:#2a7ab8; --sky-l:#e5f1fa; --rose:#c94a4a; --rose-l:#fbe9e9; --amber:#d48a00; --amber-l:#fff1d6;
+  --ink:#1d2a22; --muted:#5d6b62; --line:#d8e2db; --bg:#f6faf7; --card:#fff; --purple:#6b4fa0; --purple-l:#f0ebf8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Nunito,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:17px;line-height:1.6}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.top{max-width:960px;margin:0 auto;padding:10px 14px 6px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:18px;color:var(--leaf-d);white-space:nowrap}
+.brand span{color:var(--sun)}
+.prog{flex:1;min-width:200px}
+.prog .bar{height:10px;background:#e9efe9;border-radius:99px;overflow:hidden;position:relative}
+.prog .fill{position:absolute;left:0;top:0;bottom:0;background:#9fd3ae;border-radius:99px;transition:width .3s}
+.prog .fill2{position:absolute;left:0;top:0;bottom:0;background:var(--leaf);border-radius:99px;transition:width .3s}
+.prog .lbl{font-size:13px;color:var(--muted);margin-top:2px}
+nav.tabs{max-width:960px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:4px 14px 10px;scrollbar-width:thin}
+nav.tabs button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:14px;font-weight:700;padding:6px 12px;border-radius:99px;cursor:pointer}
+nav.tabs button:hover{border-color:var(--leaf)}
+nav.tabs button.on{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+nav.tabs button.done{box-shadow:inset 0 -3px 0 #9fd3ae}
+main{max-width:860px;margin:0 auto;padding:18px 14px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px;box-shadow:0 2px 10px rgba(0,0,0,.03)}
+.tag{display:inline-block;background:var(--leaf-l);color:var(--leaf-d);font-weight:800;font-size:13px;padding:3px 10px;border-radius:99px;letter-spacing:.2px}
+h1{font-size:28px;line-height:1.25;margin:8px 0 14px}
+h2{font-size:21px;margin:26px 0 8px;color:var(--leaf-d)}
+h3{font-size:18px;margin:18px 0 6px}
+p{margin:8px 0}
+ul,ol{margin:6px 0 10px;padding-left:24px}
+li{margin:3px 0}
+.box{border-radius:14px;padding:12px 16px;margin:14px 0;border:1px solid}
+.box > :first-child{margin-top:0}.box > :last-child{margin-bottom:0}
+.box .bh{font-weight:800;display:block;margin-bottom:4px}
+.real{background:var(--sky-l);border-color:#bcd9ef}
+.real .bh{color:var(--sky)}
+.key{background:var(--sun-l);border-color:#f1d77d}
+.key .bh{color:#8a6400}
+.tip{background:var(--leaf-l);border-color:#b9dfc4}
+.tip .bh{color:var(--leaf-d)}
+.worked{background:var(--purple-l);border-color:#d5c9ea}
+.worked .bh{color:var(--purple)}
+.eq{font-size:18px;text-align:center;padding:8px 4px;font-weight:700;line-height:1.3}
+.arrow{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 6px;font-size:12px;font-weight:600;color:var(--muted);line-height:1.1}
+.arrow b{font-size:22px;color:var(--ink);line-height:.9}
+details.deep{border:1px dashed #9db8a6;border-radius:14px;padding:10px 16px;margin:16px 0;background:#fbfdfb}
+details.deep summary{cursor:pointer;font-weight:800;color:var(--leaf-d)}
+details.deep[open] summary{margin-bottom:6px}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15.5px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef5f0}
+.tablewrap{overflow-x:auto}
+.quiz{margin-top:26px;border-top:2px solid var(--line);padding-top:8px}
+.q{margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fcfdfc}
+.q .qt{font-weight:700;margin-bottom:8px}
+.opts{display:grid;gap:7px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:16px;background:#fff;border:2px solid var(--line);border-radius:11px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+.opt:hover:not([disabled]){border-color:var(--leaf)}
+.opt[disabled]{cursor:default}
+.opt.right{background:#e3f5e8;border-color:var(--leaf);font-weight:700}
+.opt.wrong{background:var(--rose-l);border-color:var(--rose)}
+.ex{margin-top:9px;padding:9px 12px;border-radius:10px;font-size:15.5px}
+.ex.ok{background:#e3f5e8}.ex.no{background:var(--rose-l)}
+.score{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--sun-l);font-weight:800;font-size:17px}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
+.btn{font:inherit;font-weight:800;font-size:15px;border:none;border-radius:11px;padding:10px 16px;cursor:pointer;background:var(--leaf);color:#fff}
+.btn:hover{background:var(--leaf-d)}
+.btn.ghost{background:#fff;color:var(--leaf-d);border:2px solid var(--leaf)}
+.btn.small{padding:6px 11px;font-size:14px}
+.btn.red{background:var(--rose)}
+.btn[disabled]{opacity:.5;cursor:default}
+a.lk,button.lk{color:var(--sky);font-weight:700;text-decoration:none;cursor:pointer;background:none;border:none;font:inherit;font-weight:700;padding:0}
+a.lk:hover,button.lk:hover{text-decoration:underline}
+.road{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:12px 0}
+.road .st{flex:1 1 120px;background:var(--leaf-l);border:1px solid #b9dfc4;border-radius:12px;padding:8px 10px;font-size:14.5px}
+.road .st b{display:block;color:var(--leaf-d);font-size:13px}
+.road .ar{align-self:center;font-size:22px;color:var(--leaf);font-weight:800}
+.leafdia{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:12px 0;font-size:14.5px}
+.leafdia div{padding:6px 12px;display:flex;justify-content:space-between;gap:10px}
+.leafdia div span:last-child{color:#33463a;text-align:right}
+.l-cut{background:#fff9d9}.l-ue{background:#eef3ff}.l-pal{background:#c9ebcf;min-height:70px;align-items:center}
+.l-spo{background:#e3f6e6;min-height:70px;align-items:center;background-image:radial-gradient(circle,#fff 18%,transparent 19%);background-size:28px 28px}
+.l-vb{background:#f7e2cf}.l-le{background:#eef3ff}
+.pq{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:#fcfdfc}
+.pq .pl{font-weight:700}
+.pq .ans{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:#f2f8f3;border-left:4px solid var(--leaf)}
+.pq.open .ans{display:block}
+.ck{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;background:#fff}
+.ck .cb{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ck .cb button{font:inherit;font-size:13.5px;font-weight:700;border-radius:9px;padding:6px 9px;cursor:pointer;border:2px solid}
+.c0{border-color:var(--rose)!important;color:var(--rose);background:#fff}.c0.on{background:var(--rose);color:#fff}
+.c1{border-color:var(--amber)!important;color:var(--amber);background:#fff}.c1.on{background:var(--amber);color:#fff}
+.c2{border-color:var(--leaf)!important;color:var(--leaf);background:#fff}.c2.on{background:var(--leaf);color:#fff}
+.ck .rv{grid-column:1/-1;font-size:14.5px}
+@media (max-width:620px){.ck{grid-template-columns:1fr}.ck .cb{justify-content:flex-start}h1{font-size:24px}.card{padding:16px 14px}}
+.sec{margin:26px 0 8px;padding:10px 14px;border-radius:12px;background:var(--leaf-l)}
+.sec h2{margin:0}
+.sec p{margin:4px 0 0;font-size:15px;color:var(--muted)}
+.fq{margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.fq .qt{font-weight:700;margin-bottom:8px}
+.fq input[type=text],.fq textarea,.fq select{font:inherit;font-size:16px;border:2px solid var(--line);border-radius:9px;padding:6px 9px;background:#fff;color:var(--ink)}
+.fq input[type=text]{width:160px}
+.fq input.wide{width:260px;max-width:100%}
+.fq textarea{width:100%;min-height:70px}
+.fq select{max-width:100%}
+.fq .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.fq .res{margin-top:9px;padding:9px 12px;border-radius:10px;font-size:15.5px}
+.fq .res.ok{background:#e3f5e8}.fq .res.no{background:var(--rose-l)}.fq .res.mod{background:var(--sun-l)}
+.mk{float:right;font-size:13px;font-weight:800;color:var(--muted)}
+.fscore{position:sticky;top:96px;z-index:5;background:var(--sun-l);border:1px solid #f1d77d;border-radius:12px;padding:8px 14px;font-weight:800;margin-bottom:10px}
+.ok-t{color:var(--leaf-d);font-weight:800}.no-t{color:var(--rose);font-weight:800}
+.eqline{font-size:17px;font-weight:700;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.muted{color:var(--muted)}
+.center{text-align:center}
+.big{font-size:40px}
+.hint{font-size:14px;color:var(--muted)}
+.sumf td:nth-child(2){font-weight:700}
+.sumf .re{display:block;font-weight:600;color:var(--muted);font-size:14.5px;margin-top:2px}
+.sumf.hideq .sq{filter:blur(6px);cursor:pointer;user-select:none}
+.sumf.hideq .sq.show{filter:none}
+.sumg ul{margin:4px 0 0}.sumg li{margin:5px 0}
+.sumg .lk{font-size:13.5px;white-space:nowrap}
+.sumtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 4px}
+.home{background:#fff3e8;border-color:#f3cfa8}.home .bh{color:#a85a12}
+.warn{background:var(--rose-l);border-color:#efc2c2}.warn .bh{color:var(--rose)}
+.exp{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:18px 0;background:#fcfdfc;scroll-margin-top:110px}
+.exp h2{margin-top:10px}.exp h3{font-size:16.5px;color:var(--leaf-d)}
+.safe{background:#fff8ef;border-left:4px solid var(--amber);padding:8px 12px;border-radius:8px;font-size:15.5px}
+.book{background:#f3effa;border-color:#d5c9ea}.book .bh{color:var(--purple)}.book ul{margin-bottom:0}
+.pgtag{display:inline-block;font-size:12.5px;font-weight:700;color:var(--purple);background:#f3effa;border-radius:99px;padding:1px 8px;margin-left:4px}
+.figrow{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:10px 0}.figrow figure{flex:1 1 220px;margin:0;text-align:center;max-width:340px}.figrow figcaption{font-size:14px;font-weight:700;color:var(--muted);margin-top:-4px}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.15}
+.frac span:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+.frac span:last-child{padding:0 4px}
+@media (max-width:620px){.brand{white-space:normal;font-size:16px}}
+.stgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:12px 0}.stc{border:2px solid var(--c);border-radius:12px;padding:10px 12px;background:#fff}.stc b{display:block;color:var(--c);font-size:15px}.stc span{font-size:14px;color:#444}.sti{font-size:26px}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand">🌊 P4 Properties of waves <span>·</span> Learn &amp; Quiz</div>
+    <div class="prog">
+      <div class="bar"><div class="fill" id="pAns"></div><div class="fill2" id="pOk"></div></div>
+      <div class="lbl" id="pLbl">0 answered · 0 correct</div>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+</header>
+<main id="main"></main>
+<footer style="max-width:860px;margin:0 auto;padding:0 14px 40px;font-size:13px;line-height:1.5;color:#5d6b62;text-align:center">Personal study notes written to accompany the Cambridge IGCSE™ Combined and Co-ordinated Sciences coursebook. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment. Explanations, quizzes and diagrams are original; textbook figures and questions are referred to by number, not reproduced. Use alongside your own copy of the textbook.</footer>
+
+<script>
+/* =========================================================
+   Storage (safe)
+   ========================================================= */
+var KEY = 'p4-waves-v1';
+var S = {q:{}, mist:{}, c:{}, f:{}, h:{}};
+function load(){ try{ var t = localStorage.getItem(KEY); if(t){ var o = JSON.parse(t); S.q=o.q||{}; S.mist=o.mist||{}; S.c=o.c||{}; S.f=o.f||{}; S.h=o.h||{}; } }catch(e){} }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+load();
+
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+/* Helpers for content */
+function real(t){ return '<div class="box real"><span class="bh">🌍 In real life</span>'+t+'</div>'; }
+function key(h,t){ return '<div class="box key"><span class="bh">🔑 '+h+'</span>'+t+'</div>'; }
+function tip(t){ return '<div class="box tip"><span class="bh">💡 Tip</span>'+t+'</div>'; }
+function worked(h,t){ return '<div class="box worked"><span class="bh">✏️ Worked example: '+h+'</span>'+t+'</div>'; }
+function deep(t){ return '<details class="deep"><summary>📘 Deeper notes</summary>'+t+'</details>'; }
+function L(n,txt){ return '<a class="lk" href="#lesson-'+n+'">'+(txt||('lesson '+n))+' →</a>'; }
+
+/* =========================================================
+   LESSONS
+   ========================================================= */
+/* Physics helpers */
+function fm(word, sym){ return '<div class="eq">'+word+(sym?'<br><span style="font-weight:600;color:var(--muted)">'+sym+'</span>':'')+'</div>'; }
+function units(t){ return '<p class="center hint" style="margin-top:0">'+t+'</p>'; }
+
+/* ---- shared drawing helpers ---- */
+var SVGF = 'font-family="Nunito,Arial,sans-serif"';
+function arrowHead(x,y,ang,col,sz){ sz=sz||8; var a=ang*Math.PI/180, c=Math.cos(a), s=Math.sin(a);
+  function P(px,py){ return (x+px*c-py*s).toFixed(1)+','+(y+px*s+py*c).toFixed(1); }
+  return '<polygon points="'+P(sz,0)+' '+P(-sz*0.7,-sz*0.7)+' '+P(-sz*0.7,sz*0.7)+'" fill="'+col+'"/>'; }
+function svgO(w,h,max,label){ return '<svg viewBox="0 0 '+w+' '+h+'" width="100%" style="max-width:'+max+'px;display:block;margin:10px auto" role="img" aria-label="'+label+'"><g '+SVGF+' font-size="13" fill="#333">'; }
+var SVGC='</g></svg>';
+function Tx(x,y,t,o){ o=o||{}; return '<text x="'+x+'" y="'+y+'"'+(o.a?' text-anchor="'+o.a+'"':'')+(o.w?' font-weight="'+o.w+'"':'')+(o.f?' fill="'+o.f+'"':'')+(o.s?' font-size="'+o.s+'"':'')+'>'+t+'</text>'; }
+function arw(x1,y1,x2,y2,col,w,dash){ w=w||2.4; var a=Math.atan2(y2-y1,x2-x1), sz=w*3.2, d=a*180/Math.PI;
+  var ex=x2-Math.cos(a)*sz*0.9, ey=y2-Math.sin(a)*sz*0.9;
+  return '<line x1="'+x1+'" y1="'+y1+'" x2="'+ex.toFixed(1)+'" y2="'+ey.toFixed(1)+'" stroke="'+col+'" stroke-width="'+w+'"'+(dash?' stroke-dasharray="5 4"':'')+'/>'+arrowHead(x2-Math.cos(a)*sz,y2-Math.sin(a)*sz,d,col,sz); }
+function dotC(x,y,r,col){ return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#fff" stroke="'+col+'" stroke-width="2.4"/><circle cx="'+x+'" cy="'+y+'" r="'+(r/3.2)+'" fill="'+col+'"/>'; }
+function crossC(x,y,r,col){ var k=r*0.55; return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#fff" stroke="'+col+'" stroke-width="2.4"/><path d="M '+(x-k)+' '+(y-k)+' L '+(x+k)+' '+(y+k)+' M '+(x+k)+' '+(y-k)+' L '+(x-k)+' '+(y+k)+'" stroke="'+col+'" stroke-width="2.4"/>'; }
+function pole(x,y,w,h,lab){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6" fill="'+(lab==='N'?'#c94a4a':'#2a7ab8')+'"/>'+Tx(x+w/2,y+h/2+9,lab,{a:'middle',w:800,f:'#fff',s:26}); }
+function figrow(items){ return '<div class="figrow">'+items.map(function(it){ return '<figure>'+it[0]+'<figcaption>'+it[1]+'</figcaption></figure>'; }).join('')+'</div>'; }
+var CR='#c94a4a', CG='#2f8f4e', CB='#2a7ab8', CP='#6b4fa0', CW='#b8732f';
+
+
+function rnd(seed){ var s=seed; return function(){ s=(s*9301+49297)%233280; return s/233280; }; }
+/* ================= P4 explanatory figures (own drawings) ================= */
+function sinePath(x0,x1,y0,amp,lam,ph){ var p='M '+x0+' '+(y0-amp*Math.sin(ph||0)).toFixed(1); for(var x=x0+2;x<=x1;x+=2) p+=' L '+x+' '+(y0-amp*Math.sin(2*Math.PI*(x-x0)/lam+(ph||0))).toFixed(1); return p; }
+function dimV(x,y1,y2,t,col){ return arw(x,(y1+y2)/2,x,y1,col,1.6)+arw(x,(y1+y2)/2,x,y2,col,1.6)+Tx(x+6,(y1+y2)/2+4,t,{s:12,w:800,f:col}); }
+function dimH(x1,x2,y,t,col){ return arw((x1+x2)/2,y,x1,y,col,1.6)+arw((x1+x2)/2,y,x2,y,col,1.6)+Tx((x1+x2)/2,y-6,t,{a:'middle',s:12,w:800,f:col}); }
+var RAD=Math.PI/180;
+/* L1 wave words */
+var F_WAVE = (function(){
+  var s=svgO(460,200,460,'A transverse wave drawn as a wavy line: crests at the top, troughs at the bottom; the wavelength is from one crest to the next; the amplitude is the height of a crest above the middle line.');
+  s+='<line x1="20" y1="100" x2="440" y2="100" stroke="#bbb" stroke-dasharray="4 3"/>'+'<path d="'+sinePath(20,440,100,50,160,0)+'" fill="none" stroke="'+CB+'" stroke-width="3"/>';
+  s+=Tx(42,46,'crest',{a:'end',w:800,s:12})+Tx(140,172,'trough',{a:'middle',w:800,s:12});
+  s+='<line x1="60" y1="50" x2="60" y2="22" stroke="#999"/><line x1="220" y1="50" x2="220" y2="22" stroke="#999"/>'+dimH(60,220,26,'wavelength λ',CR);
+  s+=arw(380,75,380,50,CP,1.6)+arw(380,75,380,100,CP,1.6)+Tx(380,124,'amplitude A',{a:'middle',s:12,w:800,f:CP});
+  s+=Tx(240,196,'distance along the wave →',{a:'middle',s:11,f:'#5d6b62'});
+  return s+SVGC;
+})();
+var F_TRLONG = (function(){
+  var a=svgO(460,120,460,'Transverse wave on a spring: the coils move side to side, at right angles to the direction the wave travels.');
+  a+='<path d="'+sinePath(20,440,60,26,140,0)+'" fill="none" stroke="#6d4c41" stroke-width="3"/>'+arw(300,98,420,98,'#1f6b38',2.2)+Tx(250,102,'wave travels',{a:'end',s:11,w:800,f:'#1f6b38'})+'<line x1="55" y1="22" x2="55" y2="98" stroke="'+CR+'" stroke-width="2"/>'+arrowHead(55,22,-90,CR,7)+arrowHead(55,98,90,CR,7)+Tx(64,28,'coils move up and down',{s:11,w:800,f:CR});
+  var b=svgO(460,130,460,'Longitudinal wave on a spring: the coils move back and forth along the direction of travel, making compressions (coils close together) and rarefactions (coils spread out).');
+  var x=20, k=0; while(x<440){ var gap=8+6*Math.cos(2*Math.PI*x/140); b+='<line x1="'+x.toFixed(1)+'" y1="40" x2="'+x.toFixed(1)+'" y2="80" stroke="#6d4c41" stroke-width="2"/>'; x+=gap; }
+  b+=Tx(90,30,'compression',{a:'middle',s:11,w:800,f:CR})+Tx(160,30,'rarefaction',{a:'middle',s:11,w:800,f:CB});
+  b+='<line x1="300" y1="96" x2="360" y2="96" stroke="'+CR+'" stroke-width="2"/>'+arrowHead(300,96,180,CR,7)+arrowHead(360,96,0,CR,7)+Tx(330,116,'coils move back and forth',{a:'middle',s:11,w:800,f:CR});
+  b+=arw(20,108,120,108,'#1f6b38',2.2)+Tx(20,124,'wave travels',{s:11,w:800,f:'#1f6b38'});
+  return figrow([[a+SVGC,'Transverse: vibrations at right angles to the travel'],[b+SVGC,'Longitudinal: vibrations along the travel']]);
+})();
+/* L2 frequency vs wavelength */
+var F_FREQ = (function(){
+  var s=svgO(460,170,460,'Two waves on the same string travel at the same speed. The low-frequency wave has a long wavelength; the high-frequency wave has a short wavelength.');
+  s+='<path d="'+sinePath(20,440,45,22,200,0)+'" fill="none" stroke="'+CB+'" stroke-width="3"/>'+Tx(20,84,'low frequency → long wavelength',{s:12,w:800,f:CB});
+  s+='<path d="'+sinePath(20,440,125,22,60,0)+'" fill="none" stroke="'+CR+'" stroke-width="3"/>'+Tx(20,164,'high frequency → short wavelength',{s:12,w:800,f:CR});
+  return s+SVGC;
+})();
+/* L3 ripple tank behaviours */
+function tankPanel(kind,lab){
+  var s=svgO(200,200,210,lab), i;
+  s+='<rect x="5" y="5" width="190" height="190" rx="6" fill="#e3f2fd" stroke="#90a4ae"/>';
+  if(kind==='refl'){ s+='<line x1="30" y1="190" x2="190" y2="30" stroke="#455a64" stroke-width="6"/>';
+    for(i=0;i<4;i++){ var x=20+i*24; s+='<line x1="'+x+'" y1="120" x2="'+x+'" y2="'+(214-x)+'" stroke="'+CB+'" stroke-width="2"/>'; }
+    for(i=0;i<4;i++){ var y=20+i*24; s+='<line x1="70" y1="'+y+'" x2="'+(214-y)+'" y2="'+y+'" stroke="'+CB+'" stroke-width="2"/>'; }
+    s+=arw(20,170,80,170,CR,2.4)+arw(110,90,110,20,CR,2.4)+Tx(14,186,'in',{s:11,w:800,f:CR})+Tx(118,60,'out',{s:11,w:800,f:CR}); }
+  if(kind==='refr'){ s+='<rect x="5" y="100" width="190" height="95" fill="#b3e5fc"/>'+Tx(186,190,'shallow',{a:'end',s:11,w:800})+Tx(186,18,'deep',{a:'end',s:11,w:800});
+    for(i=0;i<4;i++){ var y1=20+i*22; s+='<line x1="10" y1="'+y1+'" x2="190" y2="'+(y1-30)+'" stroke="'+CB+'" stroke-width="2"/>'; }
+    for(i=0;i<6;i++){ var y2=104+i*14; s+='<line x1="10" y1="'+y2+'" x2="190" y2="'+(y2-14)+'" stroke="'+CB+'" stroke-width="2"/>'; }
+    s+=arw(60,90,74,40,CR,2.4)+arw(140,180,148,130,CR,2.4); }
+  if(kind==='diffN'){ s+='<rect x="5" y="96" width="82" height="10" fill="#455a64"/><rect x="113" y="96" width="82" height="10" fill="#455a64"/>';
+    for(i=0;i<4;i++) s+='<line x1="10" y1="'+(20+i*20)+'" x2="190" y2="'+(20+i*20)+'" stroke="'+CB+'" stroke-width="2"/>';
+    for(i=1;i<5;i++) s+='<path d="M '+(100-i*20)+' 106 A '+(i*20)+' '+(i*20)+' 0 0 0 '+(100+i*20)+' 106" fill="none" stroke="'+CB+'" stroke-width="2"/>'; }
+  if(kind==='diffW'){ s+='<rect x="5" y="96" width="30" height="10" fill="#455a64"/><rect x="165" y="96" width="30" height="10" fill="#455a64"/>';
+    for(i=0;i<4;i++) s+='<line x1="10" y1="'+(20+i*20)+'" x2="190" y2="'+(20+i*20)+'" stroke="'+CB+'" stroke-width="2"/>';
+    for(i=1;i<5;i++){ var y3=106+i*20; s+='<path d="M '+(35-i*8)+' '+(y3-10)+' Q 40 '+y3+' 60 '+y3+' L 140 '+y3+' Q 160 '+y3+' '+(165+i*8)+' '+(y3-10)+'" fill="none" stroke="'+CB+'" stroke-width="2"/>'; } }
+  return s+SVGC;
+}
+var F_RIPPLE = figrow([[tankPanel('refl','Reflection: straight ripples hit a barrier at an angle and bounce off in a new direction.'),'Reflection at a barrier'],[tankPanel('refr','Refraction: ripples slow down in shallow water, get closer together and change direction.'),'Refraction: slower in shallow water']]);
+var F_DIFF = figrow([[tankPanel('diffN','Narrow gap about one wavelength wide: the waves spread out a lot behind it.'),'Gap ≈ wavelength: lots of spreading'],[tankPanel('diffW','Wide gap: the waves go straight through and only bend a little at the edges.'),'Wide gap: little spreading']]);
+/* L4 law of reflection */
+function reflDiagram(lab,ang,labels){
+  var s=svgO(360,210,360,lab), cx=180, cy=170, L=140, a=ang*RAD;
+  s+='<line x1="30" y1="'+cy+'" x2="330" y2="'+cy+'" stroke="#455a64" stroke-width="4"/>'; for(var h=36;h<330;h+=14) s+='<line x1="'+h+'" y1="'+(cy+2)+'" x2="'+(h-8)+'" y2="'+(cy+10)+'" stroke="#90a4ae"/>';
+  s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+cx+'" y2="20" stroke="#888" stroke-dasharray="5 4"/>';
+  var x1=cx-L*Math.sin(a), y1=cy-L*Math.cos(a), x2=cx+L*Math.sin(a);
+  s+='<line x1="'+x1+'" y1="'+y1+'" x2="'+cx+'" y2="'+cy+'" stroke="'+CR+'" stroke-width="2.6"/>'+arrowHead((x1+cx)/2,(y1+cy)/2,90-ang,CR,8);
+  s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+x2+'" y2="'+y1+'" stroke="'+CR+'" stroke-width="2.6"/>'+arrowHead((x2+cx)/2,(y1+cy)/2,-90+ang,CR,8);
+  var r=40; s+='<path d="M '+(cx-r*Math.sin(a))+' '+(cy-r*Math.cos(a))+' A '+r+' '+r+' 0 0 1 '+cx+' '+(cy-r)+'" fill="none" stroke="'+CP+'" stroke-width="1.8"/><path d="M '+cx+' '+(cy-r)+' A '+r+' '+r+' 0 0 1 '+(cx+r*Math.sin(a))+' '+(cy-r*Math.cos(a))+'" fill="none" stroke="'+CG+'" stroke-width="1.8"/>';
+  s+=Tx(cx-48,cy-8,labels[0],{a:'end',s:12,w:800,f:CP})+Tx(cx+48,cy-8,labels[1],{s:12,w:800,f:CG});
+  s+=Tx(x1-4,y1-6,labels[2],{a:'middle',s:12,w:800,f:CR})+Tx(x2+4,y1-6,labels[3],{a:'middle',s:12,w:800,f:CR})+Tx(cx,14,labels[4],{a:'middle',s:12,w:800,f:'#555'})+Tx(320,cy+26,'mirror',{a:'end',s:12,w:800});
+  return s+SVGC;
+}
+var F_REFL = reflDiagram('Law of reflection: the incident ray and reflected ray make equal angles with the normal, which is drawn at 90° to the mirror.',40,['angle of incidence i','angle of reflection r','incident ray','reflected ray','normal']);
+/* L5 plane mirror image */
+var F_MIRROR = (function(){
+  var s=svgO(420,240,420,'Image in a plane mirror: rays from object O reflect off the mirror into the eye. Traced back with dashed lines, they appear to come from image I, the same distance behind the mirror as O is in front.');
+  var mx=210, O=[110,120], I=[310,120], E=[40,40];
+  s+='<line x1="'+mx+'" y1="20" x2="'+mx+'" y2="220" stroke="#455a64" stroke-width="4"/>'; for(var y=26;y<220;y+=14) s+='<line x1="'+(mx+2)+'" y1="'+y+'" x2="'+(mx+10)+'" y2="'+(y+8)+'" stroke="#90a4ae"/>';
+  [[60,mx],[170,mx]].forEach(function(p){ var py=p[0], mxp=p[1];
+    s+='<line x1="'+O[0]+'" y1="'+O[1]+'" x2="'+mxp+'" y2="'+py+'" stroke="'+CR+'" stroke-width="2.2"/>';
+    var dx=mxp-I[0], dy=py-I[1], t=(E[0]-mxp)/dx; s+='<line x1="'+mxp+'" y1="'+py+'" x2="'+(mxp+dx*0.7)+'" y2="'+(py+dy*0.7)+'" stroke="'+CR+'" stroke-width="2.2"/>'+arrowHead(mxp+dx*0.45,py+dy*0.45,Math.atan2(dy,dx)/RAD,CR,7);
+    s+='<line x1="'+mxp+'" y1="'+py+'" x2="'+I[0]+'" y2="'+I[1]+'" stroke="'+CR+'" stroke-width="1.6" stroke-dasharray="5 4" opacity=".7"/>'; });
+  s+='<circle cx="'+O[0]+'" cy="'+O[1]+'" r="6" fill="#f5c518" stroke="#a87b00"/>'+Tx(O[0],O[1]+24,'object O',{a:'middle',s:12,w:800});
+  s+='<circle cx="'+I[0]+'" cy="'+I[1]+'" r="6" fill="none" stroke="#a87b00" stroke-dasharray="3 2"/>'+Tx(I[0]+24,I[1]+28,'image I (virtual)',{a:'middle',s:12,w:800,f:'#8a6400'});
+  s+='<line x1="'+O[0]+'" y1="232" x2="'+mx+'" y2="232" stroke="#999"/><line x1="'+mx+'" y1="232" x2="'+I[0]+'" y2="232" stroke="#999"/>'+Tx(160,228,'d',{a:'middle',s:12,w:800})+Tx(260,228,'d',{a:'middle',s:12,w:800});
+  return s+SVGC;
+})();
+var F_PERI = (function(){
+  var s=svgO(220,280,220,'Periscope: light enters the top opening, reflects off a mirror at 45° straight down the tube, reflects off a second 45° mirror and comes out horizontally into the eye.');
+  s+='<path d="M 70 30 H 150 V 70 H 110 V 230 H 30 V 190 H 70 Z" fill="#eceff1" stroke="#555" stroke-width="2"/>';
+  s+='<line x1="110" y1="70" x2="150" y2="30" stroke="#455a64" stroke-width="5"/><line x1="30" y1="230" x2="70" y2="190" stroke="#455a64" stroke-width="5"/>';
+  s+='<polyline points="210,50 130,50 130,210 50,210 0,210" fill="none" stroke="'+CR+'" stroke-width="2.4"/>'+arrowHead(170,50,180,CR,8)+arrowHead(130,130,90,CR,8)+arrowHead(20,210,180,CR,8);
+  s+=Tx(160,24,'mirror at 45°',{a:'middle',s:11,w:800})+Tx(60,256,'mirror at 45°',{a:'middle',s:11,w:800})+Tx(4,200,'eye',{s:11,w:800});
+  return s+SVGC;
+})();
+/* L6 refraction in a block */
+var F_BLOCK = (function(){
+  var s=svgO(420,280,420,'A ray enters a glass block at an angle, bends towards the normal inside the glass, then bends away from the normal as it leaves, coming out parallel to its original direction.');
+  s+='<rect x="100" y="80" width="220" height="120" fill="#e0f7fa" stroke="#4dd0e1" stroke-width="2"/>'+Tx(310,194,'glass',{a:'end',s:12,w:800,f:'#00838f'});
+  var A=[170,80], i=50*RAD, r=30.7*RAD; var P0=[A[0]-100*Math.tan(i),A[1]-100];
+  var B=[A[0]+120*Math.tan(r),200], P3=[B[0]+80*Math.tan(i),280];
+  s+='<line x1="'+A[0]+'" y1="20" x2="'+A[0]+'" y2="140" stroke="#888" stroke-dasharray="5 4"/><line x1="'+B[0]+'" y1="140" x2="'+B[0]+'" y2="270" stroke="#888" stroke-dasharray="5 4"/>';
+  s+='<polyline points="'+P0.join(',')+' '+A.join(',')+' '+B.join(',')+' '+P3.join(',')+'" fill="none" stroke="'+CR+'" stroke-width="2.6"/>'+arrowHead((P0[0]+A[0])/2,(P0[1]+A[1])/2,90-50,CR,8)+arrowHead((A[0]+B[0])/2,(A[1]+B[1])/2,90-30.7,CR,8)+arrowHead((B[0]+P3[0])/2,(B[1]+P3[1])/2,90-50,CR,8);
+  s+='<line x1="'+(P0[0]+60)+'" y1="'+(P0[1])+'" x2="'+(P3[0]+60)+'" y2="'+(P3[1]-60*0)+'" stroke="none"/>';
+  s+=Tx(A[0]+8,40,'normal',{s:11,w:700,f:'#666'})+Tx(A[0]-60,70,'i',{s:13,w:900,f:CP})+Tx(A[0]+14,118,'r',{s:13,w:900,f:CG});
+  s+=Tx(30,140,'air → glass:',{s:11,w:800})+Tx(30,154,'bends TOWARDS',{s:11,w:800,f:CG})+Tx(30,168,'the normal',{s:11,w:800,f:CG});
+  s+=Tx(330,236,'glass → air:',{s:11,w:800})+Tx(330,250,'bends AWAY',{s:11,w:800,f:CP})+Tx(330,264,'from the normal',{s:11,w:800,f:CP});
+  return s+SVGC;
+})();
+var F_STRAW = (function(){
+  var s=svgO(220,220,230,'A straw in a glass of water looks bent at the surface because light from the underwater part refracts as it leaves the water.');
+  s+='<path d="M 50 40 L 60 200 H 160 L 170 40" fill="none" stroke="#90a4ae" stroke-width="3"/><path d="M 54 100 L 60 198 H 160 L 166 100 Z" fill="#b3e5fc" opacity=".8"/>';
+  s+='<line x1="40" y1="20" x2="110" y2="100" stroke="#ef6c00" stroke-width="7"/><line x1="110" y1="100" x2="150" y2="170" stroke="#ef6c00" stroke-width="7" opacity=".85"/><line x1="110" y1="100" x2="170" y2="168" stroke="#ef6c00" stroke-width="3" stroke-dasharray="4 3" opacity=".5"/>';
+  s+=Tx(110,214,'looks bent at the surface',{a:'middle',s:11,w:800});
+  return s+SVGC;
+})();
+/* L8 TIR */
+function tirPanel(iDeg,lab,t){
+  var s=svgO(170,170,180,lab), cx=85, cy=80, R=62, a=iDeg*RAD;
+  s+='<path d="M 23 80 A 62 62 0 0 0 147 80 Z" fill="#e0f7fa" stroke="#4dd0e1" stroke-width="2"/><line x1="'+cx+'" y1="20" x2="'+cx+'" y2="150" stroke="#888" stroke-dasharray="4 3"/>';
+  var sx=cx-R*Math.sin(a), sy=cy+R*Math.cos(a); s+='<line x1="'+(sx-20*Math.sin(a))+'" y1="'+(sy+20*Math.cos(a))+'" x2="'+cx+'" y2="'+cy+'" stroke="'+CR+'" stroke-width="2.4"/>';
+  var reflOp = iDeg>42?1:(iDeg>35?0.6:0.3);
+  s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+R*Math.sin(a))+'" y2="'+(cy+R*Math.cos(a))+'" stroke="'+CR+'" stroke-width="2.4" opacity="'+reflOp+'"/>';
+  if(iDeg<42){ var sr=Math.min(1,1.5*Math.sin(a)), rr=Math.asin(sr); s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+70*Math.sin(rr))+'" y2="'+(cy-70*Math.cos(rr))+'" stroke="'+CR+'" stroke-width="2.4"/>'; }
+  else if(Math.abs(iDeg-42)<0.5){ s+='<line x1="'+cx+'" y1="'+cy+'" x2="160" y2="'+cy+'" stroke="'+CR+'" stroke-width="2.4"/>'; }
+  s+=Tx(cx,166,t,{a:'middle',s:11,w:800});
+  return s+SVGC;
+}
+var F_TIR = figrow([[tirPanel(25,'Angle of incidence smaller than the critical angle: most light refracts out, bending away from the normal; a little reflects.','i < c: refracts out'),'Small angle'],[tirPanel(42,'At the critical angle: the refracted ray runs along the surface.','i = c (about 42°)'),'Critical angle'],[tirPanel(55,'Bigger than the critical angle: all the light reflects back inside: total internal reflection.','i > c: total internal reflection'),'Total internal reflection']]);
+var F_FIBRE = (function(){
+  var s=svgO(460,140,460,'Optical fibre: light enters one end and zigzags along inside the glass by total internal reflection, even when the fibre curves.');
+  s+='<path d="M 20 40 H 300 Q 440 40 440 120" fill="none" stroke="#b2ebf2" stroke-width="44"/>';
+  s+='<polyline points="20,30 70,58 120,22 170,58 220,22 270,58 320,24 362,56 400,40 426,76 430,100 446,124" fill="none" stroke="'+CR+'" stroke-width="2.2"/>';
+  s+=arrowHead(95,40,-36,CR,7)+arrowHead(195,40,-36,CR,7)+Tx(20,100,'each time it hits the side, i > critical angle → TIR',{s:12,w:800});
+  return s+SVGC;
+})();
+/* L9 lens */
+function lensShape(x,cy,h,w){ return '<path d="M '+x+' '+(cy-h)+' Q '+(x+w)+' '+cy+' '+x+' '+(cy+h)+' Q '+(x-w)+' '+cy+' '+x+' '+(cy-h)+' Z" fill="#e0f7fa" stroke="#4dd0e1" stroke-width="2"/>'; }
+function lensFocus(f,lab,t){
+  var s=svgO(260,170,270,lab), lx=110, cy=80;
+  s+='<line x1="10" y1="'+cy+'" x2="250" y2="'+cy+'" stroke="#888"/>'+lensShape(lx,cy,60,f<60?26:12);
+  [-40,-20,0,20,40].forEach(function(h){ s+='<line x1="10" y1="'+(cy+h)+'" x2="'+lx+'" y2="'+(cy+h)+'" stroke="'+CR+'" stroke-width="2"/><line x1="'+lx+'" y1="'+(cy+h)+'" x2="'+(lx+f*1.6)+'" y2="'+(cy-h*0.6)+'" stroke="'+CR+'" stroke-width="2"/>'; });
+  s+='<circle cx="'+(lx+f)+'" cy="'+cy+'" r="4" fill="#1d2a22"/>'+Tx(lx+f,cy+18,'F',{a:'middle',s:13,w:900});
+  s+=dimH(lx,lx+f,cy+44,'f',CP)+Tx(130,164,t,{a:'middle',s:11,w:800});
+  return s+SVGC;
+}
+var F_LENS = (function(){
+  var s=svgO(460,200,460,'A converging lens bends parallel rays so they meet at the principal focus F. The distance from the lens centre to F is the focal length.');
+  var lx=200, cy=100, f=110;
+  s+='<line x1="10" y1="'+cy+'" x2="450" y2="'+cy+'" stroke="#888"/>'+Tx(20,cy+40,'principal axis',{s:11,w:700,f:'#666'})+lensShape(lx,cy,75,22);
+  [-50,-25,25,50].forEach(function(h){ s+='<line x1="10" y1="'+(cy+h)+'" x2="'+lx+'" y2="'+(cy+h)+'" stroke="'+CR+'" stroke-width="2"/>'+arrowHead(100,cy+h,0,CR,7)+'<line x1="'+lx+'" y1="'+(cy+h)+'" x2="'+(lx+f*2)+'" y2="'+(cy-h)+'" stroke="'+CR+'" stroke-width="2"/>'; });
+  s+='<line x1="10" y1="'+cy+'" x2="450" y2="'+cy+'" stroke="'+CR+'" stroke-width="2" opacity=".6"/>';
+  s+='<circle cx="'+(lx+f)+'" cy="'+cy+'" r="5" fill="#1d2a22"/>'+Tx(lx+f,cy-60,'principal focus F',{a:'middle',s:12,w:900})+'<line x1="'+(lx+f)+'" y1="'+(cy-56)+'" x2="'+(lx+f)+'" y2="'+(cy-8)+'" stroke="#999" stroke-dasharray="2 2"/>'+'<circle cx="'+(lx-f)+'" cy="'+cy+'" r="4" fill="#1d2a22"/>'+Tx(lx-f,cy-10,'F',{a:'middle',s:12,w:900});
+  s+=dimH(lx,lx+f,cy+58,'focal length f',CP)+Tx(60,20,'parallel rays',{a:'middle',s:12,w:800,f:CR});
+  return s+SVGC;
+})();
+var F_FAT = figrow([[lensFocus(50,'A fat lens bends light more, so its focal length is short.','fat lens: short focal length'),'Fatter = stronger'],[lensFocus(95,'A thin lens bends light less, so its focal length is long.','thin lens: long focal length'),'Thinner = weaker']]);
+/* L10 ray diagrams */
+function rayDiagram(u,h,f,lab,real){
+  var W=480, H=240, lx=260, cy=130, k=14; var s=svgO(W,H,W,lab);
+  s+='<line x1="10" y1="'+cy+'" x2="'+(W-10)+'" y2="'+cy+'" stroke="#888"/>'+lensShape(lx,cy,95,16);
+  s+='<circle cx="'+(lx-f*k)+'" cy="'+cy+'" r="4" fill="#1d2a22"/><circle cx="'+(lx+f*k)+'" cy="'+cy+'" r="4" fill="#1d2a22"/>'+Tx(lx-f*k,cy+18,'F',{a:'middle',s:12,w:900})+Tx(lx+f*k,cy+18,'F',{a:'middle',s:12,w:900});
+  var ox=lx-u*k, oy=cy-h*k; s+='<line x1="'+ox+'" y1="'+cy+'" x2="'+ox+'" y2="'+oy+'" stroke="'+CG+'" stroke-width="4"/>'+arrowHead(ox,oy+2,-90,CG,9)+Tx(ox,cy+(real?18:36),'object',{a:'middle',s:12,w:800,f:CG});
+  var v=1/(1/f-1/u); // real if u>f
+  var ix=lx+v*k, ih=-h*v/u, iy=cy-ih*k;
+  // ray 1 through centre
+  var ext = real? Math.max(ix+30,lx+60) : W-10;
+  var slope1=(cy-oy)/(lx-ox); s+='<line x1="'+ox+'" y1="'+oy+'" x2="'+ext+'" y2="'+(oy+slope1*(ext-ox))+'" stroke="'+CR+'" stroke-width="2.2"/>'+arrowHead((ox+lx)/2,(oy+cy)/2,Math.atan(slope1)/RAD,CR,7);
+  // ray 2 parallel then through F
+  var fx=lx+f*k, slope2=(cy-oy)/(fx-lx); s+='<line x1="'+ox+'" y1="'+oy+'" x2="'+lx+'" y2="'+oy+'" stroke="'+CB+'" stroke-width="2.2"/>'+arrowHead((ox+lx)/2,oy,0,CB,7)+'<line x1="'+lx+'" y1="'+oy+'" x2="'+ext+'" y2="'+(oy+slope2*(ext-lx))+'" stroke="'+CB+'" stroke-width="2.2"/>';
+  if(real){ s+='<line x1="'+ix+'" y1="'+cy+'" x2="'+ix+'" y2="'+iy+'" stroke="'+CP+'" stroke-width="4"/>'+arrowHead(ix,iy-2,90,CP,9)+Tx(ix,cy-10,'image',{a:'middle',s:12,w:800,f:CP}); }
+  else { s+='<line x1="'+lx+'" y1="'+oy+'" x2="'+ix+'" y2="'+iy+'" stroke="'+CB+'" stroke-width="1.6" stroke-dasharray="5 4"/><line x1="'+ox+'" y1="'+oy+'" x2="'+ix+'" y2="'+iy+'" stroke="'+CR+'" stroke-width="1.6" stroke-dasharray="5 4"/>';
+    s+='<line x1="'+ix+'" y1="'+cy+'" x2="'+ix+'" y2="'+iy+'" stroke="'+CP+'" stroke-width="3" stroke-dasharray="6 4"/>'+arrowHead(ix,iy+2,-90,CP,9)+Tx(ix-6,iy-8,'virtual image',{a:'middle',s:12,w:800,f:CP}); }
+  return s+SVGC;
+}
+var F_REAL = rayDiagram(12,3,5,'Ray diagram: an object 12 cm from a lens of focal length 5 cm. Ray 1 goes straight through the centre; ray 2 goes parallel to the axis then through F. They cross to form a real, inverted, smaller image on the other side.',true);
+var F_MAG = rayDiagram(3,2,5,'Magnifying glass: object closer to the lens than F. The two rays spread apart after the lens; traced back (dashed) they meet behind the object, giving a virtual, upright, enlarged image.',false);
+/* L11 dispersion */
+var F_PRISM = (function(){
+  var s=svgO(440,220,440,'A narrow beam of white light enters a triangular glass prism and spreads out into the colours of the spectrum: red bends least and violet bends most.');
+  s+='<polygon points="200,30 290,190 110,190" fill="#e0f7fa" stroke="#4dd0e1" stroke-width="2"/>';
+  s+='<line x1="10" y1="140" x2="160" y2="110" stroke="#fff" stroke-width="6"/><line x1="10" y1="140" x2="160" y2="110" stroke="#9e9e9e" stroke-width="3"/>'+Tx(14,160,'white light',{s:12,w:800});
+  var cols=['#e53935','#fb8c00','#fdd835','#43a047','#1e88e5','#3949ab','#8e24aa'], names=['red','orange','yellow','green','blue','indigo','violet'];
+  cols.forEach(function(c,i){ var ey=104+i*6, ex=200+(ey-30)*0.5625; s+='<line x1="160" y1="110" x2="'+ex+'" y2="'+ey+'" stroke="'+c+'" stroke-width="2"/><line x1="'+ex+'" y1="'+ey+'" x2="380" y2="'+(118+i*14)+'" stroke="'+c+'" stroke-width="3"/>'+Tx(384,122+i*14,names[i],{s:10.5,w:800,f:c}); });
+  return s+SVGC;
+})();
+/* L12 EM spectrum */
+var F_EMS = (function(){
+  var n=['radio','micro-\nwaves','infrared','visible','ultra-\nviolet','X-rays','gamma'], c=['#8d6e63','#a1887f','#e57373','url(#vis)','#9575cd','#7986cb','#5c6bc0'];
+  var s=svgO(480,200,480,'The electromagnetic spectrum in order of increasing frequency and decreasing wavelength: radio waves, microwaves, infrared, visible light, ultraviolet, X-rays, gamma rays.');
+  s+='<defs><linearGradient id="vis"><stop offset="0" stop-color="#e53935"/><stop offset=".33" stop-color="#fdd835"/><stop offset=".66" stop-color="#43a047"/><stop offset="1" stop-color="#8e24aa"/></linearGradient></defs>';
+  n.forEach(function(t,i){ var x=10+i*66; s+='<rect x="'+x+'" y="60" width="64" height="50" fill="'+c[i]+'" stroke="#fff"/>'; t.split('\n').forEach(function(l,j,arr){ s+=Tx(x+32,88+(j-(arr.length-1)/2)*14,l,{a:'middle',s:11,w:900,f:'#fff'}); }); });
+  s+='<path d="'+sinePath(10,120,30,10,70,0)+'" fill="none" stroke="#555" stroke-width="2"/><path d="'+sinePath(360,470,30,10,12,0)+'" fill="none" stroke="#555" stroke-width="2"/>'+Tx(240,34,'long wavelength … short wavelength',{a:'middle',s:11,w:700,f:'#555'});
+  s+=arw(20,136,460,136,CR,2.4)+Tx(240,130,'increasing frequency (and energy)',{a:'middle',s:12,w:800,f:CR});
+  s+=arw(460,166,20,166,CB,2.4)+Tx(240,160,'increasing wavelength',{a:'middle',s:12,w:800,f:CB});
+  s+=Tx(240,194,'all travel at 3 × 10⁸ m/s in a vacuum',{a:'middle',s:12,w:800,f:'#1f6b38'});
+  return s+SVGC;
+})();
+/* L14 sound */
+var F_SOUND = (function(){
+  var s=svgO(460,170,460,'A vibrating tuning fork pushes air particles together (compressions) and pulls them apart (rarefactions); these travel outwards as a longitudinal sound wave.');
+  s+='<rect x="30" y="40" width="10" height="80" fill="#90a4ae"/><rect x="52" y="40" width="10" height="80" fill="#90a4ae"/><rect x="30" y="118" width="32" height="10" fill="#90a4ae"/><rect x="42" y="126" width="8" height="30" fill="#90a4ae"/>';
+  s+='<path d="M 26 60 h -10 M 66 60 h 10" stroke="'+CR+'" stroke-width="2"/>';
+  var R=rnd(21); for(var x=90;x<450;x+=4){ var d=0.55+0.45*Math.cos(2*Math.PI*(x-90)/90); if(R()<d*0.9) for(var y=0;y<6;y++) s+='<circle cx="'+(x+R()*3).toFixed(1)+'" cy="'+(36+y*16+R()*10).toFixed(1)+'" r="2" fill="#546e7a"/>'; }
+  s+=Tx(100,30,'C',{a:'middle',s:12,w:900,f:CR})+Tx(145,30,'R',{a:'middle',s:12,w:900,f:CB})+Tx(190,30,'C',{a:'middle',s:12,w:900,f:CR})+Tx(235,30,'R',{a:'middle',s:12,w:900,f:CB});
+  s+=Tx(330,160,'C = compression · R = rarefaction',{a:'middle',s:11,w:800})+dimH(100,190,150,'wavelength','#555');
+  return s+SVGC;
+})();
+var F_BELLJAR = (function(){
+  var s=svgO(260,220,260,'Bell in a jar: with air in the jar the ringing is heard. As a pump removes the air, the sound fades away, even though the bell can still be seen vibrating. Sound needs a medium.');
+  s+='<path d="M 50 190 V 60 Q 50 20 130 20 Q 210 20 210 60 V 190" fill="#eef6fb" stroke="#78909c" stroke-width="3"/><rect x="30" y="190" width="200" height="10" fill="#78909c"/>';
+  s+='<line x1="130" y1="20" x2="130" y2="60" stroke="#555" stroke-width="2"/><path d="M 110 90 Q 110 64 130 64 Q 150 64 150 90 Z" fill="#fdd835" stroke="#a87b00"/><circle cx="130" cy="96" r="5" fill="#a87b00"/>';
+  s+='<line x1="230" y1="195" x2="250" y2="195" stroke="#555" stroke-width="4"/>'+Tx(246,186,'to pump',{a:'end',s:11,w:800});
+  s+=Tx(130,140,'air removed →',{a:'middle',s:11,w:800})+Tx(130,156,'bell seen but not heard',{a:'middle',s:11,w:800,f:CR});
+  return s+SVGC;
+})();
+/* L15 echo */
+var F_ECHO = (function(){
+  var s=svgO(460,150,460,'Echo method: a student claps wooden blocks 50 m from a large wall. The sound travels to the wall and back, so it covers 100 m before the echo is heard.');
+  s+='<rect x="420" y="20" width="24" height="120" fill="#bcaaa4" stroke="#6d4c41"/>'+Tx(432,14,'wall',{a:'middle',s:11,w:800});
+  s+='<circle cx="40" cy="70" r="10" fill="#f3c9a2" stroke="#a8714a"/><rect x="32" y="82" width="16" height="34" rx="5" fill="'+CB+'"/>';
+  s+=arw(60,64,414,64,CR,2.2)+arw(414,92,60,92,CB,2.2,true)+Tx(240,58,'sound to the wall',{a:'middle',s:11,w:800,f:CR})+Tx(240,108,'echo back',{a:'middle',s:11,w:800,f:CB});
+  s+=dimH(40,420,136,'50 m (so the sound travels 100 m)','#555');
+  return s+SVGC;
+})();
+var F_SPEEDS = (function(){
+  var d=[['air',340],['water',1500],['brick',3600],['iron',5100]];
+  var s=svgO(420,200,420,'Approximate speed of sound: air about 340 m/s, water about 1500 m/s, brick about 3600 m/s, iron about 5100 m/s. Fastest in solids, slowest in gases.');
+  d.forEach(function(r,i){ var y=20+i*40, w=r[1]/5100*230; s+=Tx(80,y+20,r[0],{a:'end',s:12,w:800})+'<rect x="90" y="'+y+'" width="'+w+'" height="26" rx="4" fill="'+(i===0?'#90caf9':i===1?'#4fc3f7':'#8d6e63')+'"/>'+Tx(96+w,y+18,'≈ '+r[1]+' m/s',{s:11,w:800}); });
+  s+=Tx(210,192,'gases slowest, solids fastest',{a:'middle',s:12,w:800,f:'#1f6b38'});
+  return s+SVGC;
+})();
+/* L16 oscilloscope traces */
+function scope(amp,lam,lab,t){
+  var s=svgO(210,150,220,lab);
+  s+='<rect x="10" y="10" width="190" height="110" rx="6" fill="#102a1a" stroke="#555"/>';
+  for(var x=10;x<=200;x+=19) s+='<line x1="'+x+'" y1="10" x2="'+x+'" y2="120" stroke="#1f4d2e"/>'; for(var y=10;y<=120;y+=22) s+='<line x1="10" y1="'+y+'" x2="200" y2="'+y+'" stroke="#1f4d2e"/>';
+  s+='<path d="'+sinePath(12,198,65,amp,lam,0)+'" fill="none" stroke="#69f0ae" stroke-width="2.4"/>';
+  s+=Tx(105,142,t,{a:'middle',s:11,w:800});
+  return s+SVGC;
+}
+var F_SCOPE = figrow([[scope(20,76,'Reference sound: medium amplitude, medium number of waves.','starting sound'),'Reference'],[scope(42,76,'Louder: same frequency, larger amplitude (taller waves).','taller = louder'),'Louder (bigger amplitude)'],[scope(20,38,'Higher pitch: same amplitude, more waves on the screen.','more waves = higher pitch'),'Higher pitch (higher frequency)']]);
+
+/* Practice sketches */
+var F_Q1 = (function(){ return reflDiagram('Ray hitting a plane mirror, with three lines labelled: X along the normal, Y on the incoming ray, Z on the outgoing ray.',45,['i','r','Y','Z','X']); })();
+var F_Q3 = (function(){
+  var n=['radio waves','microwaves','P','visible light','ultraviolet','Q','gamma rays'];
+  var s=svgO(480,110,480,'Part of the electromagnetic spectrum in a row of boxes: radio waves, microwaves, P, visible light, ultraviolet, Q, gamma rays, with an arrow labelled increasing R.');
+  n.forEach(function(t,i){ var x=10+i*66; s+='<rect x="'+x+'" y="10" width="64" height="40" fill="#fff" stroke="#555"/>'+Tx(x+32,35,t,{a:'middle',s:t.length>8?9.5:13,w:800}); });
+  s+=arw(20,72,460,72,'#00838f',4)+Tx(240,100,'increasing R',{a:'middle',s:13,w:800});
+  return s+SVGC;
+})();
+var F_Q7 = (function(){
+  var s=svgO(420,170,420,'Converging lens with its axis: an upright object arrow stands on the axis to the left, further from the lens than F (more than twice the focal length away). One ray from the top of the object goes straight through the centre of the lens.');
+  var lx=240, cy=100, f=80, ox=lx-190;
+  s+='<line x1="10" y1="'+cy+'" x2="410" y2="'+cy+'" stroke="#333" stroke-width="2"/>'+lensShape(lx,cy,70,14);
+  s+='<circle cx="'+(lx-f)+'" cy="'+cy+'" r="4" fill="#333"/><circle cx="'+(lx+f)+'" cy="'+cy+'" r="4" fill="#333"/>'+Tx(lx-f,cy+20,'F',{a:'middle',s:13,w:900})+Tx(lx+f,cy-10,'F',{a:'middle',s:13,w:900});
+  s+='<line x1="'+ox+'" y1="'+cy+'" x2="'+ox+'" y2="'+(cy-50)+'" stroke="'+CG+'" stroke-width="3"/>'+arrowHead(ox,cy-48,-90,CG,8)+Tx(ox,cy+20,'object',{a:'middle',s:12,w:800,f:CG});
+  var sl=50/190; s+='<line x1="'+ox+'" y1="'+(cy-50)+'" x2="400" y2="'+(cy-50+sl*(400-ox))+'" stroke="'+CR+'" stroke-width="2"/>';
+  return s+SVGC;
+})();
+var F_Q8 = (function(){
+  var s=svgO(300,230,280,'Right-angled glass prism with two 45° angles. A horizontal ray enters the vertical face at 90° and travels to the sloping face.');
+  s+='<polygon points="100,20 100,200 280,200" fill="#e0f7fa" stroke="#4dd0e1" stroke-width="2"/><rect x="100" y="186" width="14" height="14" fill="none" stroke="#555"/>';
+  s+=Tx(112,60,'45°',{s:12,w:800})+Tx(232,192,'45°',{s:12,w:800});
+  s+='<line x1="10" y1="100" x2="180" y2="100" stroke="'+CR+'" stroke-width="2.4"/>'+arrowHead(60,100,0,CR,8)+Tx(10,214,'critical angle of the glass: 42°',{s:11,w:800});
+  return s+SVGC;
+})();
+var F_Q9 = (function(){
+  var s=svgO(440,170,420,'Ripple tank side view: water waves travel from deep water on the left into shallow water above a Perspex block on the right.');
+  s+='<path d="M 20 30 V 150 H 420 V 30" fill="none" stroke="#555" stroke-width="3"/><rect x="22" y="70" width="396" height="78" fill="#e3f2fd"/><rect x="220" y="110" width="198" height="38" fill="#90a4ae"/>'+Tx(320,134,'Perspex',{a:'middle',s:12,w:800,f:'#fff'});
+  s+='<path d="'+sinePath(22,220,70,8,60,0)+'" fill="none" stroke="'+CB+'" stroke-width="2.4"/><path d="'+sinePath(220,418,70,8,30,0)+'" fill="none" stroke="'+CB+'" stroke-width="2.4"/>';
+  s+=Tx(110,50,'deep',{a:'middle',s:12,w:800})+Tx(320,50,'shallow',{a:'middle',s:12,w:800})+arw(160,20,280,20,'#1f6b38',2)+Tx(150,24,'waves travel',{a:'end',s:11,w:800,f:'#1f6b38'});
+  return s+SVGC;
+})();
+/* L7 compare materials */
+function nPanel(n,name,lab){
+  var s=svgO(170,190,180,lab), cx=85, cy=80, i=50*RAD, r=Math.asin(Math.sin(i)/n);
+  s+='<rect x="5" y="'+cy+'" width="160" height="100" fill="#e0f7fa" stroke="#4dd0e1"/><line x1="'+cx+'" y1="10" x2="'+cx+'" y2="175" stroke="#888" stroke-dasharray="4 3"/>';
+  s+='<line x1="'+(cx-70*Math.sin(i))+'" y1="'+(cy-70*Math.cos(i))+'" x2="'+cx+'" y2="'+cy+'" stroke="'+CR+'" stroke-width="2.4"/>';
+  s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+90*Math.sin(r))+'" y2="'+(cy+90*Math.cos(r))+'" stroke="'+CR+'" stroke-width="2.4"/>';
+  s+=Tx(cx-8,cy+40,'r = '+(Math.asin(Math.sin(i)/n)/RAD).toFixed(0)+'°',{a:'end',s:11,w:800,f:CG})+Tx(20,26,'i = 50°',{s:11,w:800,f:CP})+Tx(10,172,name+' (n = '+n+')',{s:11,w:800,f:'#00838f'});
+  return s+SVGC;
+}
+var F_NCOMP = figrow([[nPanel(1.33,'water','Ray entering water at 50°: refracted at about 35°.'),'Water: bends a little'],[nPanel(1.5,'glass','Ray entering glass at 50°: refracted at about 31°.'),'Glass: bends more'],[nPanel(2.4,'diamond','Ray entering diamond at 50°: refracted at about 19°.'),'Diamond: bends most']]);
+/* L13 X-ray shadow */
+var F_XRAY = (function(){
+  var s=svgO(440,200,440,'X-rays from a source on the left pass through soft tissue of an arm but are absorbed more by the bone, so the bone shows up as a light shadow on the detector on the right.');
+  s+='<rect x="10" y="80" width="40" height="40" rx="6" fill="#5c6bc0"/>'+Tx(8,140,'X-ray source',{s:11,w:800});
+  for(var y=40;y<=160;y+=20) s+=arw(52,100+(y-100)*0.15,370,y,'#7986cb',1.4);
+  s+='<rect x="180" y="40" width="70" height="120" rx="30" fill="#f3c9a2" opacity=".85"/><rect x="204" y="44" width="22" height="112" rx="10" fill="#fafafa" stroke="#bdbdbd"/>'+Tx(215,30,'arm: flesh + bone',{a:'middle',s:11,w:800});
+  s+='<rect x="380" y="30" width="30" height="140" fill="#263238"/><rect x="380" y="85" width="30" height="34" fill="#eceff1"/>'+Tx(395,22,'detector',{a:'middle',s:11,w:800})+Tx(395,190,'bone = shadow',{a:'middle',s:11,w:800});
+  return s+SVGC;
+})();
+
+/* =========================================================
+   LESSONS (P4 Properties of waves)
+   ========================================================= */
+var LESSONS = [
+/* ---------- 1 ---------- */
+{ code:'P4.01', title:'Describing waves',
+  html:
+  real('<p>At a cricket match, the crowd does a “Mexican wave”. The wave travels all the way round the stadium, but nobody leaves their seat: each person just stands up and sits down. A wave carries <b>energy</b> from place to place without carrying the <b>material</b> along with it.</p>')+
+  key('What a wave does','<p class="center">A wave transfers <b>energy</b> without transferring <b>matter</b>.</p>')+
+  '<p>Drop a stone in a pond: ripples spread out, but the water itself only bobs up and down. A leaf on the pond stays in roughly the same place as the ripples pass.</p>'+
+  '<h2>Words for describing a wave</h2>'+
+  F_WAVE+
+  '<div class="tablewrap"><table><tr><th>Word</th><th>Meaning</th><th>Unit</th></tr>'+
+  '<tr><td><b>Crest</b> (peak) / <b>trough</b></td><td>the top / bottom of the wave</td><td>—</td></tr>'+
+  '<tr><td><b>Wavelength</b>, λ (lambda)</td><td>the distance from one crest to the next (or trough to trough)</td><td>m</td></tr>'+
+  '<tr><td><b>Amplitude</b>, A</td><td>the height of a crest (or depth of a trough) from the middle line</td><td>m</td></tr>'+
+  '<tr><td><b>Frequency</b>, f</td><td>the number of waves (oscillations) each second</td><td><b>hertz (Hz)</b></td></tr>'+
+  '<tr><td><b>Wave speed</b>, v</td><td>how fast a crest moves along</td><td>m/s</td></tr></table></div>'+
+  '<p>A bigger amplitude carries more energy: a <b>brighter</b> light or a <b>louder</b> sound.</p>'+
+  '<h2>Transverse and longitudinal waves</h2>'+
+  F_TRLONG+
+  '<div class="tablewrap"><table><tr><th>Transverse</th><th>Longitudinal</th></tr><tr><td>vibrations at <b>right angles</b> to the direction the wave travels</td><td>vibrations <b>along</b> (parallel to) the direction the wave travels</td></tr><tr><td>crests and troughs</td><td><b>compressions</b> (squashed together) and <b>rarefactions</b> (spread out)</td></tr><tr><td>ripples on water, light and all electromagnetic waves, seismic S waves</td><td>sound, seismic P waves</td></tr></table></div>'+
+  tip('<p>Remember with your arm: wave your hand <b>up and down</b> while moving it forward = transverse. Push it <b>back and forth</b> along the direction of travel = longitudinal.</p>')+
+  deep('<ul><li>A ripple tank shows water waves clearly: a vibrating bar makes ripples, and a lamp above casts their shadows onto a screen. A bar dipping 4 times a second gives a frequency of 4 Hz.</li><li>Earthquakes make both types: P (primary) waves are longitudinal; S (secondary) waves are transverse.</li></ul>'),
+  quiz:[
+   {q:'What does a wave transfer?', o:['Energy and matter','Energy only','Matter only','Neither'], a:1, e:'Waves transfer energy, not matter.'},
+   {q:'What is the wavelength of a wave?', o:['The height of a crest','The distance from one crest to the next','The number of waves per second','The speed of the wave'], a:1, e:'Crest to crest (or trough to trough).'},
+   {q:'Which is a longitudinal wave?', o:['Light','Ripples on water','Sound','Radio waves'], a:2, e:'Sound vibrates along the direction it travels.'},
+   {q:'What is the unit of frequency?', o:['metre','hertz','second','m/s'], a:1, e:'Frequency is measured in hertz (Hz): waves per second.'}
+  ]},
+/* ---------- 2 ---------- */
+{ code:'P4.01', title:'The wave equation',
+  html:
+  real('<p>Your FM radio station, say 91.1 MHz, sends out radio waves 91 100 000 times every second. Because all radio waves travel at the same speed, a higher frequency means a shorter wavelength.</p>')+
+  '<p>If 100 waves pass you every second and each is 4 m long, then 400 m of wave passes every second. The wave speed is 400 m/s.</p>'+
+  key('The wave equation',fm('wave speed = frequency × wavelength','v = f λ')+units('v in <b>m/s</b>; f in <b>Hz</b>; λ in <b>m</b>'))+
+  F_FREQ+
+  '<p>For waves travelling at the <b>same speed</b> (in the same material): <b>higher frequency → shorter wavelength</b>. The speed depends on the material the wave travels through.</p>'+
+  worked('radio waves','<p>A radio station broadcasts at a frequency of 100 MHz with a wavelength of 3.0 m. What is the wave speed?</p><p><b>Step 1</b> f = 100 MHz = 100 000 000 Hz = 1.0 × 10⁸ Hz; λ = 3.0 m</p><p><b>Step 2</b> v = f λ = 1.0 × 10⁸ × 3.0 = <b>3.0 × 10⁸ m/s</b> (the speed of light!)</p>')+
+  worked('rearrange: find the wavelength','<p>A sound has frequency 680 Hz and travels at 340 m/s. What is its wavelength?</p><p>λ = v ÷ f = 340 ÷ 680 = <b>0.5 m</b></p>')+
+  worked('water waves','<p>A girl counts 10 water waves in a length of 6 m. They travel at 3 m/s. Find (a) the wavelength, (b) the frequency.</p><p>(a) λ = 6 m ÷ 10 = <b>0.6 m</b>; (b) f = v ÷ λ = 3 ÷ 0.6 = <b>5 Hz</b></p>')+
+  '<div class="tablewrap"><table><tr><th>Prefix</th><th>Means</th></tr><tr><td>kHz (kilohertz)</td><td>× 1000</td></tr><tr><td>MHz (megahertz)</td><td>× 1 000 000</td></tr><tr><td>GHz (gigahertz)</td><td>× 1 000 000 000</td></tr></table></div>'+
+  tip('<p>Change kHz and MHz into <b>Hz</b> before using v = fλ. Use a formula triangle: v on top, f and λ below.</p>'),
+  quiz:[
+   {q:'A wave has frequency 50 Hz and wavelength 4 m. What is its speed?', o:['12.5 m/s','46 m/s','54 m/s','200 m/s'], a:3, e:'v = fλ = 50 × 4 = 200 m/s.'},
+   {q:'A sound wave travels at 340 m/s with frequency 170 Hz. What is its wavelength?', o:['0.5 m','2 m','170 m','57 800 m'], a:1, e:'λ = v ÷ f = 340 ÷ 170 = 2 m.'},
+   {q:'Two waves travel at the same speed. Wave B has double the frequency of wave A. Its wavelength is…', o:['double','the same','half','four times'], a:2, e:'v is fixed, so doubling f halves λ.'},
+   {q:'Write 2 MHz in Hz.', o:['2000 Hz','200 000 Hz','2 000 000 Hz','0.002 Hz'], a:2, e:'1 MHz = 1 000 000 Hz.'}
+  ]},
+/* ---------- 3 ---------- */
+{ code:'P4.01', title:'Reflection, refraction and diffraction of waves',
+  html:
+  real('<p>You can hear a friend calling from around the corner of a building even though you can’t see them. Sound waves spread round the corner (diffraction), but light waves hardly do. Their wavelengths are very different.</p>')+
+  '<p>A <b>ripple tank</b> shows three things that <b>all</b> waves do.</p>'+
+  F_RIPPLE+
+  '<h2>Reflection</h2><p>Waves hitting a barrier bounce off. The angle they leave at equals the angle they arrive at, just like light from a mirror.</p>'+
+  '<h2>Refraction</h2><p>When water waves go from deep to <b>shallow</b> water they <b>slow down</b>. Their <b>wavelength gets shorter</b>, but their <b>frequency stays the same</b>. If they arrive at an angle, the part that reaches the shallow water first slows first, so the waves <b>change direction</b>. This change of direction caused by a change of speed is <b>refraction</b>.</p>'+
+  '<h2>Diffraction</h2>'+
+  F_DIFF+
+  '<p>When waves pass through a <b>gap</b> (or round an edge) they <b>spread out</b>. This is <b>diffraction</b>. The spreading is <b>greatest</b> when the gap is about the <b>same size as the wavelength</b>. Through a gap much wider than the wavelength, the waves only bend a little at the edges.</p>'+
+  key('What changes and what doesn’t','<div class="tablewrap"><table><tr><th></th><th>Speed</th><th>Wavelength</th><th>Frequency</th><th>Direction</th></tr><tr><td>Reflection</td><td>same</td><td>same</td><td>same</td><td>changes</td></tr><tr><td>Refraction (into shallow)</td><td>decreases</td><td>decreases</td><td><b>same</b></td><td>changes (if at an angle)</td></tr><tr><td>Diffraction</td><td>same</td><td>same</td><td>same</td><td>spreads out</td></tr></table></div>')+
+  tip('<p>In diffraction diagrams, keep the <b>wavelength the same</b> after the gap. Only the shape changes (curved), not the spacing.</p>')+
+  deep('<ul><li>Sound waves have wavelengths of about a metre, similar to doorways, so sound diffracts round doors. Light waves are less than a millionth of a metre, so light doesn’t noticeably bend round doors.</li><li>Sound can also refract: at night, sound travels further because layers of air at different temperatures bend it back down towards the ground.</li></ul>'),
+  quiz:[
+   {q:'Water waves go from deep to shallow water. What stays the same?', o:['Speed','Wavelength','Frequency','Direction'], a:2, e:'Frequency is set by the source and never changes on refraction.'},
+   {q:'What is diffraction?', o:['Bouncing off a barrier','Spreading out through a gap or round an edge','Slowing down in shallow water','Splitting into colours'], a:1, e:'Waves spread out after a gap or edge.'},
+   {q:'When is diffraction greatest?', o:['When the gap is much bigger than the wavelength','When the gap is about the same size as the wavelength','When the water is deep','When the frequency is high'], a:1, e:'A gap similar to the wavelength gives the most spreading.'},
+   {q:'What causes refraction?', o:['A change in speed','A change in frequency','A change in amplitude','A barrier'], a:0, e:'The wave changes speed when it enters a new medium.'}
+  ]},
+/* ---------- 4 ---------- */
+{ code:'P4.02', title:'Reflection of light',
+  html:
+  real('<p>A bicycle bell, a steel tumbler, a shop window: any smooth, shiny surface reflects light. A mirror reflects it so evenly that you see a clear picture of yourself.</p>')+
+  '<p>Light travels in <b>straight lines</b>. You can show this with a <b>ray box</b> and a narrow slit: mark dots along the ray on paper and they line up with a ruler.</p>'+
+  F_REFL+
+  '<ul><li>The <b>incident ray</b> comes in to the mirror; the <b>reflected ray</b> goes out.</li><li>The <b>normal</b> is a line drawn at <b>90°</b> to the mirror where the ray hits it.</li><li>Both angles are measured <b>from the normal</b>, not from the mirror.</li></ul>'+
+  key('The law of reflection',fm('angle of incidence = angle of reflection','i = r'))+
+  '<h2>Investigating the law</h2><ol><li>Draw a line for the mirror on paper and a normal at 90° to it.</li><li>Stand a plane mirror on the line. Shine a ray from the ray box at the point where the normal meets the mirror.</li><li>Mark the incident and reflected rays with crosses, remove the mirror and join the crosses.</li><li>Measure i and r with a protractor. Repeat for several angles.</li></ol>'+
+  tip('<p>The most common mistake is measuring angles from the <b>mirror</b>. Always measure from the <b>normal</b>. If a ray hits the mirror at 30° to its surface, the angle of incidence is 90° − 30° = <b>60°</b>.</p>'),
+  quiz:[
+   {q:'The angle of incidence is 35°. What is the angle of reflection?', o:['35°','55°','70°','145°'], a:0, e:'i = r.'},
+   {q:'What is the normal?', o:['The mirror surface','A line at 90° to the mirror where the ray hits','The reflected ray','A line along the mirror'], a:1, e:'Angles are measured from the normal.'},
+   {q:'A ray hits a mirror at 20° to the mirror surface. What is the angle of incidence?', o:['20°','40°','70°','90°'], a:2, e:'90° − 20° = 70°, measured from the normal.'},
+   {q:'Which equipment gives a narrow ray of light?', o:['A torch','A ray box with a slit','A plane mirror','A lens only'], a:1, e:'The slit narrows the beam into a single ray.'}
+  ]},
+/* ---------- 5 ---------- */
+{ code:'P4.02', title:'Images in a plane mirror',
+  html:
+  real('<p>Ambulances have “AMBULANCE” written back to front on the bonnet. A driver ahead sees it in the rear-view mirror the right way round, and knows to move aside.</p>')+
+  '<p>When you look in a mirror, your brain assumes light travels in straight lines. So rays reflected from the mirror seem to come from a point <b>behind</b> it. That is where you see the image.</p>'+
+  F_MIRROR+
+  key('The image in a plane mirror is…','<ul><li>the <b>same size</b> as the object;</li><li>the <b>same distance behind</b> the mirror as the object is in front;</li><li><b>upright</b> but <b>laterally inverted</b> (left and right swapped);</li><li><b>virtual</b>: no light actually reaches it, so it can’t be caught on a screen.</li></ul>')+
+  '<h2>Drawing a ray diagram for a mirror</h2><ol><li>Draw the mirror and mark the object O.</li><li>Draw two rays from O to the mirror, with a normal where each hits.</li><li>Use i = r to draw each reflected ray.</li><li>Extend the reflected rays <b>backwards</b> behind the mirror as <b>dashed</b> lines. Where they cross is the image I.</li></ol>'+
+  '<h2>The periscope</h2>'+
+  F_PERI+
+  '<p>Two mirrors at <b>45°</b> turn the light through 90° twice, letting you see over a wall. Because the image is reflected twice, it is <b>not</b> laterally inverted.</p>'+
+  tip('<p>Dashed lines = where light only <b>seems</b> to come from (virtual). Solid lines = where light really travels.</p>'),
+  quiz:[
+   {q:'You stand 2 m in front of a mirror. How far are you from your image?', o:['1 m','2 m','4 m','0 m'], a:2, e:'The image is 2 m behind the mirror, so 2 + 2 = 4 m from you.'},
+   {q:'What does “virtual image” mean?', o:['It is upside down','It cannot be formed on a screen; light doesn’t really come from it','It is bigger than the object','It is in colour'], a:1, e:'Rays only appear to come from it.'},
+   {q:'What does “laterally inverted” mean?', o:['Upside down','Left and right are swapped','Smaller','Further away'], a:1, e:'That’s why mirror writing looks back to front.'},
+   {q:'At what angle are the mirrors in a periscope?', o:['30°','45°','60°','90°'], a:1, e:'Each 45° mirror turns the light through 90°.'}
+  ]},
+/* ---------- 6 ---------- */
+{ code:'P4.02', title:'Refraction of light',
+  html:
+  real('<p>A straw in a glass of lassi looks broken at the surface. Fish in a pond look nearer the surface than they really are. Both are caused by light bending as it passes between water and air.</p>')+
+  '<p><b>Refraction</b> is the bending of light when it passes from one transparent material into another, because its <b>speed changes</b>. It happens <b>only at the boundary</b>; inside the block the ray is straight.</p>'+
+  F_BLOCK+
+  key('Which way does it bend?','<ul><li>Into a <b>denser</b> material (air → glass or water): light <b>slows down</b> and bends <b>towards the normal</b> (r is smaller than i).</li><li>Out into a less dense material (glass → air): light <b>speeds up</b> and bends <b>away from the normal</b>.</li><li>Hitting the boundary at <b>90°</b> (along the normal): it slows down but goes <b>straight on</b>.</li></ul>')+
+  '<p>Through a rectangular block, the ray comes out <b>parallel</b> to the way it went in, just shifted sideways.</p>'+
+  F_STRAW+
+  '<h2>Investigating refraction</h2><ol><li>Draw round a glass block on paper.</li><li>Shine a ray into it at an angle. Mark the ray going in and coming out with crosses.</li><li>Remove the block, join the crosses and draw the ray inside.</li><li>Draw normals where the ray enters and leaves, and measure i and r. Repeat for other angles.</li></ol>'+
+  tip('<p>Again, all angles are measured from the <b>normal</b>. Into glass: <b>T</b>owards (r &lt; i). Out of glass: <b>A</b>way (r &gt; i). “Slow → Towards, Fast → Away.”</p>'),
+  quiz:[
+   {q:'A ray goes from air into glass at an angle. Which way does it bend?', o:['Away from the normal','Towards the normal','It doesn’t bend','It reflects'], a:1, e:'It slows down and bends towards the normal.'},
+   {q:'What causes refraction?', o:['A change in the speed of light','Light being absorbed','Light being reflected','A change in colour'], a:0, e:'Speed changes at the boundary.'},
+   {q:'A ray hits a glass block along the normal (at 90° to the surface). What happens?', o:['It bends towards the normal','It bends away from the normal','It goes straight on','It is all reflected'], a:2, e:'It slows down, but with no angle there is no bending.'},
+   {q:'Why does a straw look bent in water?', o:['The water pushes it','Light from the underwater part refracts at the surface','The glass curves light','It really is bent'], a:1, e:'Light changes direction as it leaves the water.'}
+  ]},
+/* ---------- 7 ---------- */
+{ code:'P4.02', title:'Refractive index',
+  html:
+  real('<p>A diamond sparkles more than glass because light slows down far more inside it: to about 125 000 km/s, compared with about 200 000 km/s in glass. The more light slows, the more it bends.</p>')+
+  '<p>In a vacuum light travels at about <b>3 × 10⁸ m/s</b> (300 000 000 m/s); in air almost the same. In other materials it is slower.</p>'+
+  key('Refractive index',fm('refractive index = speed of light in vacuum (or air) ÷ speed of light in the material','n = sin i ÷ sin r')+units('n has <b>no unit</b>. It is always bigger than 1. i is the angle in air; r is the angle in the material.'))+
+  '<div class="tablewrap"><table><tr><th>Material</th><th>Refractive index (about)</th></tr><tr><td>vacuum</td><td>1 exactly</td></tr><tr><td>air</td><td>1.0003 (≈ 1)</td></tr><tr><td>water</td><td>1.33</td></tr><tr><td>Perspex</td><td>1.5</td></tr><tr><td>glass</td><td>1.5–1.7</td></tr><tr><td>diamond</td><td>2.4</td></tr></table></div>'+
+  '<p>A <b>bigger</b> refractive index means light is <b>slowed more</b> and <b>bent more</b>.</p>'+
+  F_NCOMP+
+  worked('from angles','<p>A ray enters water with i = 40°. It refracts at r = 29°. Find n.</p><p><b>Step 1</b> sin 40° = 0.643; sin 29° = 0.485</p><p><b>Step 2</b> n = sin i ÷ sin r = 0.643 ÷ 0.485 = <b>1.33</b></p>')+
+  worked('from speeds','<p>Light travels at 2.0 × 10⁸ m/s in Perspex. Find its refractive index.</p><p>n = 3.0 × 10⁸ ÷ 2.0 × 10⁸ = <b>1.5</b></p>')+
+  worked('find the angle of refraction','<p>Light enters glass (n = 1.5) with i = 30°. Find r.</p><p>sin r = sin i ÷ n = 0.5 ÷ 1.5 = 0.333, so r = sin⁻¹(0.333) = <b>19.5°</b></p>')+
+  tip('<p>Check your calculator is in <b>degrees</b> mode (it shows D or DEG). And remember: n is always more than 1; if you get less, you’ve divided the wrong way round.</p>'),
+  quiz:[
+   {q:'Light travels at 2.25 × 10⁸ m/s in water. What is water’s refractive index? (c = 3.0 × 10⁸ m/s)', o:['0.75','1.33','2.25','6.75'], a:1, e:'n = 3.0 ÷ 2.25 = 1.33.'},
+   {q:'i = 30° and r = 20°. What is n? (sin 30° = 0.50, sin 20° = 0.34)', o:['0.68','1.47','1.50','10'], a:1, e:'0.50 ÷ 0.34 = 1.47.'},
+   {q:'Which material bends light the most?', o:['Air','Water','Glass','Diamond'], a:3, e:'Diamond has the largest refractive index, 2.4.'},
+   {q:'What is the unit of refractive index?', o:['m/s','degrees','No unit','Hz'], a:2, e:'It is a ratio of two speeds.'}
+  ]},
+/* ---------- 8 ---------- */
+{ code:'P4.02', title:'Total internal reflection',
+  html:
+  real('<p>Your home broadband probably reaches you through an <b>optical fibre</b>: a glass thread thinner than a hair, carrying flashes of laser light. The light can’t escape from the sides, even round bends, because of total internal reflection.</p>')+
+  '<p>When light goes from glass <b>out into air</b>, it bends away from the normal. Some light is also <b>reflected</b> back inside (internal reflection). What happens depends on the angle of incidence inside the glass:</p>'+
+  F_TIR+
+  '<ul><li><b>Small angle</b>: most light refracts out; a little reflects.</li><li>At the <b>critical angle</b>: the refracted ray just skims along the surface (angle of refraction = 90°).</li><li><b>Bigger than the critical angle</b>: <b>all</b> the light is reflected back inside. This is <b>total internal reflection (TIR)</b>.</li></ul>'+
+  key('Total internal reflection','<p>TIR happens when light is going from a denser material (glass, water) towards a less dense one (air), <b>and</b> the angle of incidence is <b>greater than the critical angle</b>.</p><p>Critical angles: glass about <b>42°</b>, water about <b>49°</b>, diamond about <b>25°</b>.</p>')+
+  '<h2>Optical fibres</h2>'+
+  F_FIBRE+
+  '<ul><li><b>Communications</b>: telephone, internet and TV signals as flashes of light; each fibre carries thousands of calls. The glass must be very pure so it doesn’t absorb the light.</li><li><b>Medicine</b>: an <b>endoscope</b> lets a doctor see inside the stomach: one bundle of fibres carries light in, another carries the picture out.</li><li>Bicycle reflectors and the prisms in binoculars also use TIR.</li></ul>'+
+  tip('<p>“Total” = 100% reflected. “Internal” = it happens inside the material. Name both conditions: <b>dense → less dense</b> and <b>i &gt; critical angle</b>.</p>')+
+  deep('<ul><li>Diamonds sparkle because their critical angle is so small (25°): light entering a cut diamond bounces around inside by TIR before coming out of the top faces.</li></ul>'),
+  quiz:[
+   {q:'Total internal reflection happens when…', o:['light goes from air into glass','the angle of incidence is greater than the critical angle, going from glass towards air','the angle of incidence is 0°','light hits a mirror'], a:1, e:'Both conditions are needed.'},
+   {q:'The critical angle of glass is about 42°. A ray inside glass hits the surface at 30°. What happens?', o:['Total internal reflection','Most of it refracts out into the air','It goes straight through without bending','It is absorbed'], a:1, e:'30° is less than 42°, so it refracts out (with a weak reflection).'},
+   {q:'Which uses total internal reflection?', o:['A magnifying glass','An optical fibre','A plane mirror','A radio aerial'], a:1, e:'Light bounces along inside the fibre by TIR.'},
+   {q:'What is an endoscope used for?', o:['Measuring the speed of sound','Seeing inside the body','Making rainbows','Cooking food'], a:1, e:'Optical fibres carry light in and a picture out.'}
+  ]},
+/* ---------- 9 ---------- */
+{ code:'P4.02', title:'Converging lenses',
+  html:
+  real('<p>Your eye, a phone camera and a magnifying glass all use a <b>converging lens</b>: one that is fatter in the middle than at the edges. It bends light rays inwards so they come together.</p>')+
+  '<p>A converging (convex) lens <b>refracts</b> light at both its surfaces. Its curved shape bends every ray just the right amount so that <b>parallel rays</b> (from a distant object) meet at one point.</p>'+
+  F_LENS+
+  key('Key words','<ul><li><b>Principal axis</b>: the line through the centre of the lens, at right angles to it.</li><li><b>Principal focus (F)</b>: the point where rays parallel to the axis meet after passing through the lens. There is one on each side.</li><li><b>Focal length (f)</b>: the distance from the centre of the lens to the principal focus.</li></ul>')+
+  F_FAT+
+  '<p>A <b>fatter</b> lens bends light more, so it has a <b>shorter</b> focal length (it is more powerful). A thinner lens has a longer focal length.</p>'+
+  '<p>Put a small bulb <b>at</b> F and the lens turns its light into a <b>parallel beam</b>: the same diagram in reverse.</p>'+
+  tip('<p>To find the focal length of a lens at home, focus a sharp image of a distant window onto a wall or paper and measure from the lens to the paper. <b>Never</b> point a lens at the Sun to focus it: it can start fires and damage your eyes.</p>'),
+  quiz:[
+   {q:'What is the principal focus of a converging lens?', o:['The centre of the lens','Where parallel rays meet after the lens','The edge of the lens','Where the object is placed'], a:1, e:'Parallel rays converge at F.'},
+   {q:'What is the focal length?', o:['The thickness of the lens','The distance from the lens centre to the principal focus','The width of the lens','The distance to the object'], a:1, e:'Lens centre to F.'},
+   {q:'A fatter converging lens has…', o:['a longer focal length','a shorter focal length','the same focal length','no focal length'], a:1, e:'It bends light more, so rays meet sooner.'},
+   {q:'Where should a bulb be placed so a converging lens makes a parallel beam?', o:['At the principal focus','At the lens','Twice as far away as F','Anywhere'], a:0, e:'Rays from F come out parallel.'}
+  ]},
+/* ---------- 10 ---------- */
+{ code:'P4.02', title:'Ray diagrams and images',
+  html:
+  real('<p>In a cinema projector or a camera, a lens forms a sharp picture on a screen or sensor. A magnifying glass makes small print look bigger. The same lens can do both: it depends where the object is.</p>')+
+  key('Two rays for any lens ray diagram','<ol><li><b>Ray 1</b>: from the top of the object straight through the <b>centre</b> of the lens, not bent.</li><li><b>Ray 2</b>: from the top of the object <b>parallel to the axis</b>, then bent through <b>F</b> on the far side.</li></ol><p>Where they cross is the top of the image. (We draw the bending at the centre line of the lens.)</p>')+
+  '<h2>Object further than F: a real image</h2>'+
+  F_REAL+
+  '<p>Here the object is 12 cm from a lens of focal length 5 cm. The rays cross on the far side: the image is <b>real</b> (can be caught on a screen), <b>inverted</b> (upside down) and <b>diminished</b> (smaller). This is how a <b>camera</b> or your <b>eye</b> works. Move the object closer to F (but still beyond it) and the image becomes bigger and further away, as in a <b>projector</b>.</p>'+
+  '<h2>Object closer than F: a magnifying glass</h2>'+
+  F_MAG+
+  '<p>The rays <b>spread apart</b> after the lens and never cross. Your eye traces them back (dashed lines) to a point on the <b>same side</b> as the object. The image is <b>virtual</b>, <b>upright</b> and <b>enlarged</b>.</p>'+
+  '<div class="tablewrap"><table><tr><th>Object position</th><th>Image</th><th>Use</th></tr><tr><td>far beyond F (more than 2F)</td><td>real, inverted, diminished</td><td>camera, eye</td></tr><tr><td>between F and 2F</td><td>real, inverted, enlarged</td><td>projector</td></tr><tr><td>closer than F</td><td>virtual, upright, enlarged</td><td>magnifying glass</td></tr></table></div>'+
+  key('Real vs virtual','<p><b>Real image</b>: light rays really meet there; it can be formed on a screen. <b>Virtual image</b>: rays only appear to come from it; it can’t be formed on a screen.</p>')+
+  tip('<p>Use a ruler and squared paper, put arrows on every ray, mark F on both sides, and describe the image with three words: <b>real/virtual</b>, <b>upright/inverted</b>, <b>enlarged/diminished</b>.</p>'),
+  quiz:[
+   {q:'Which ray passes through a lens without bending?', o:['The ray parallel to the axis','The ray through the centre of the lens','The ray through F','None'], a:1, e:'Ray 1, through the centre, is undeviated.'},
+   {q:'An object is far beyond F. The image is…', o:['virtual, upright, enlarged','real, inverted, diminished','real, upright, enlarged','virtual, inverted, diminished'], a:1, e:'Like a camera.'},
+   {q:'A magnifying glass forms an image that is…', o:['real and inverted','virtual, upright and enlarged','real and diminished','virtual and diminished'], a:1, e:'The object is closer than F.'},
+   {q:'What makes an image “real”?', o:['It is the right way up','Light rays actually meet there, so it can be shown on a screen','It is the same size','It is behind a mirror'], a:1, e:'Real images can be caught on a screen.'}
+  ]},
+/* ---------- 11 ---------- */
+{ code:'P4.02', title:'Dispersion of light',
+  html:
+  real('<p>After a monsoon shower, with the Sun behind you, you might see a rainbow. Each raindrop acts like a tiny prism, splitting sunlight into its colours.</p>')+
+  F_PRISM+
+  '<p>White light is a mixture of colours. When it passes through a glass <b>prism</b>, each colour refracts by a slightly different amount, so the colours spread out into a <b>spectrum</b>. This splitting is called <b>dispersion</b>.</p>'+
+  key('The visible spectrum','<p class="center"><b>Red · Orange · Yellow · Green · Blue · Indigo · Violet</b></p><p>Memory aid: <b>R</b>ichard <b>O</b>f <b>Y</b>ork <b>G</b>ave <b>B</b>attle <b>I</b>n <b>V</b>ain (or the name <b>ROY G BIV</b>).</p>')+
+  '<div class="tablewrap"><table><tr><th></th><th>Red</th><th>Violet</th></tr><tr><td>Wavelength</td><td>longest</td><td>shortest</td></tr><tr><td>Frequency</td><td>lowest</td><td>highest</td></tr><tr><td>Refraction</td><td><b>least</b></td><td><b>most</b></td></tr></table></div>'+
+  tip('<p>In a dispersion diagram, the light bends at <b>both</b> faces of the prism, and <b>violet</b> is always bent the most (nearest the base of the prism).</p>'),
+  quiz:[
+   {q:'What is dispersion?', o:['Light bouncing off a mirror','White light splitting into a spectrum of colours','Light spreading through a gap','Light being absorbed'], a:1, e:'Different colours refract by different amounts.'},
+   {q:'Which colour is refracted the most?', o:['Red','Green','Yellow','Violet'], a:3, e:'Violet has the shortest wavelength and bends most.'},
+   {q:'Which colour has the longest wavelength?', o:['Red','Blue','Violet','Green'], a:0, e:'Red: longest wavelength, lowest frequency.'},
+   {q:'Which colour comes between yellow and blue?', o:['Orange','Indigo','Green','Violet'], a:2, e:'R O Y G B I V.'}
+  ]},
+/* ---------- 12 ---------- */
+{ code:'P4.03', title:'The electromagnetic spectrum',
+  html:
+  real('<p>Your TV remote, the Wi-Fi router, a microwave oven, the doctor’s X-ray machine and the colours of a rangoli all use the same kind of wave. They are all part of one family: the <b>electromagnetic spectrum</b>.</p>')+
+  F_EMS+
+  key('Properties shared by ALL electromagnetic waves','<ul><li>They are <b>transverse</b> waves that transfer energy.</li><li>They can travel through a <b>vacuum</b>.</li><li>They all travel at the <b>same speed in a vacuum: 3 × 10⁸ m/s</b> (about the same in air).</li><li>They can be reflected and refracted.</li></ul>')+
+  '<p>Visible light is only a tiny part of the spectrum. In order of <b>increasing frequency</b> (decreasing wavelength):</p>'+
+  '<p class="center"><b>radio → microwaves → infrared → visible → ultraviolet → X-rays → gamma rays</b></p>'+
+  '<p>Memory aid: <b>R</b>ed <b>M</b>onkeys <b>I</b>n <b>V</b>ans <b>U</b>se <b>X</b>-ray <b>G</b>lasses.</p>'+
+  worked('frequency of green light','<p>Green light has a wavelength of 540 nm (540 × 10⁻⁹ m). What is its frequency?</p><p>f = v ÷ λ = 3.0 × 10⁸ ÷ 5.4 × 10⁻⁷ = <b>5.6 × 10¹⁴ Hz</b></p>')+
+  tip('<p>The higher the frequency, the more energy each wave carries, and the more <b>dangerous</b> it is to living cells (see the next lesson).</p>'),
+  quiz:[
+   {q:'Which list is in order of increasing frequency?', o:['Gamma, X-ray, UV, visible','Radio, microwaves, infrared, visible','Visible, infrared, microwaves, radio','X-ray, gamma, radio, UV'], a:1, e:'Radio has the lowest frequency.'},
+   {q:'What is the speed of all electromagnetic waves in a vacuum?', o:['340 m/s','3 × 10⁶ m/s','3 × 10⁸ m/s','It depends on the wave'], a:2, e:'They all travel at the speed of light.'},
+   {q:'Which has the longest wavelength?', o:['Gamma rays','Visible light','Microwaves','Radio waves'], a:3, e:'Radio waves: lowest frequency, longest wavelength.'},
+   {q:'Which property do electromagnetic waves NOT share?', o:['They are transverse','They travel through a vacuum','They all have the same frequency','They travel at the same speed in a vacuum'], a:2, e:'Their frequencies range hugely.'}
+  ]},
+/* ---------- 13 ---------- */
+{ code:'P4.03', title:'Uses and dangers of electromagnetic waves',
+  html:
+  real('<p>Indian banknotes have markings that glow under an ultraviolet lamp, so shops can check it isn’t forged. At the airport, X-ray scanners see inside your bag. Each part of the spectrum has its own jobs.</p>')+
+  '<div class="tablewrap"><table><tr><th>Wave</th><th>Uses</th><th>Dangers</th></tr>'+
+  '<tr><td>📻 <b>Radio</b></td><td>radio and TV broadcasting; radar to track ships and measure vehicle speed</td><td>—</td></tr>'+
+  '<tr><td>📡 <b>Microwaves</b></td><td>satellite TV; mobile phone signals between masts; microwave ovens (water in food absorbs them and heats up)</td><td>can heat body tissue</td></tr>'+
+  '<tr><td>🔥 <b>Infrared</b></td><td>TV remote controls; grills and toasters; security alarms; thermal cameras; seeing veins for injections</td><td>skin burns</td></tr>'+
+  '<tr><td>👁️ <b>Visible</b></td><td>seeing; cameras, telescopes, microscopes; photosynthesis; optical fibres</td><td>very bright light can damage eyes</td></tr>'+
+  '<tr><td>🟣 <b>Ultraviolet</b></td><td>security markings on banknotes; forensic science (body fluids glow)</td><td>sunburn, skin cancer, eye damage</td></tr>'+
+  '<tr><td>🦴 <b>X-rays</b></td><td>seeing broken bones (bone absorbs X-rays more than flesh); airport security scanners</td><td>can damage cells and cause cancer</td></tr>'+
+  '<tr><td>☢️ <b>Gamma rays</b></td><td>detecting and treating cancer</td><td>most dangerous: cell damage, mutations, cancer</td></tr></table></div>'+
+  F_XRAY+
+  key('Staying safe','<ul><li>Higher frequency = more harmful.</li><li>Use sunscreen, a hat and sunglasses against UV.</li><li>A radiographer stands <b>behind a screen</b> or in another room, because they would be exposed to X-rays many times every day; the patient only has one brief dose.</li><li>X-ray and gamma sources are kept in <b>metal</b> (lead) cases, with hazard warning signs.</li></ul>')+
+  tip('<p>Learn one <b>use</b> and one <b>danger</b> for each wave. Exam questions often ask which two waves are used for cooking (<b>microwaves and infrared</b>) or have medical uses (<b>X-rays, gamma rays</b>, also infrared and visible in endoscopes).</p>'),
+  quiz:[
+   {q:'Which wave is used in a TV remote control?', o:['Radio','Infrared','Ultraviolet','X-rays'], a:1, e:'Infrared carries a coded signal.'},
+   {q:'Which wave is used to check for forged banknotes?', o:['Microwaves','Ultraviolet','Gamma rays','Radio'], a:1, e:'Security marks glow under UV.'},
+   {q:'Why does a radiographer stand behind a screen?', o:['To see better','They would get many doses every day, which could damage their cells','X-rays are noisy','To keep warm'], a:1, e:'Repeated exposure is dangerous; one dose for a patient is a small risk.'},
+   {q:'Which two waves can be used to cook food?', o:['Radio and UV','Microwaves and infrared','X-rays and gamma','Visible and radio'], a:1, e:'Microwave ovens and grills/toasters.'}
+  ]},
+/* ---------- 14 ---------- */
+{ code:'P4.04', title:'Sound waves',
+  html:
+  real('<p>Put your fingers lightly on your throat and hum. You can feel your vocal cords <b>vibrating</b>. Every sound, from a tabla to a pressure-cooker whistle, starts with something vibrating.</p>')+
+  key('Making sound','<p>All sounds are made by <b>vibrating</b> objects. The vibrations pass through a material (usually air) to your ear, making your <b>eardrum</b> vibrate.</p>')+
+  '<ul><li>Tabla or drum: the <b>skin</b> vibrates.</li><li>Flute: the <b>air column</b> inside vibrates.</li><li>Sitar or violin: the <b>strings</b> vibrate.</li></ul>'+
+  '<h2>Sound is a longitudinal wave</h2>'+
+  F_SOUND+
+  '<p>A vibrating tuning fork pushes air particles together, making <b>compressions</b> (higher pressure), and pulls them apart, making <b>rarefactions</b> (lower pressure). These travel outwards. The particles only move <b>back and forth</b>; the energy travels on.</p>'+
+  '<h2>Sound needs a medium</h2>'+
+  F_BELLJAR+
+  '<p>An electric bell rings inside a glass jar. As a pump removes the air, the sound gets quieter and quieter until it can’t be heard, though you can still <b>see</b> the bell vibrating. With no particles, the vibrations can’t be passed on. <b>Sound cannot travel through a vacuum</b>; there is no sound in space.</p>'+
+  '<p>Sound <b>can</b> travel through solids (you hear noise through walls) and liquids (dolphins and whales use sound to communicate).</p>'+
+  tip('<p>Light can cross a vacuum (it is electromagnetic) but sound can’t (it needs particles). That’s why we see the Sun but could never hear it.</p>'),
+  quiz:[
+   {q:'What are all sounds caused by?', o:['Light','Vibrations','Heat','Magnets'], a:1, e:'Something vibrating makes every sound.'},
+   {q:'What is a compression?', o:['A region where particles are squashed together','A region where particles are spread out','The top of a transverse wave','A type of light'], a:0, e:'Higher pressure, particles close together.'},
+   {q:'Air is pumped out of a jar with a ringing bell. What happens?', o:['The sound gets louder','The sound fades away, but the bell is still seen vibrating','The bell stops','The bell glows'], a:1, e:'Sound needs a medium.'},
+   {q:'In a flute, what vibrates to make the sound?', o:['The metal','The air column inside','The player’s fingers','The keys'], a:1, e:'The air inside the tube vibrates.'}
+  ]},
+/* ---------- 15 ---------- */
+{ code:'P4.04', title:'The speed of sound and echoes',
+  html:
+  real('<p>During a thunderstorm you see the lightning flash first and hear the thunder later. Light reaches you almost instantly, but sound takes about 3 seconds to travel 1 km. Count the seconds and divide by 3 to estimate how many km away the storm is.</p>')+
+  key('Speed of sound','<p>In air, sound travels at about <b>330–350 m/s</b> (it depends a little on temperature). Light is almost a million times faster.</p>'+fm('speed = distance ÷ time','v = s ÷ t'))+
+  '<h2>Echoes</h2><p>An <b>echo</b> is a <b>reflected</b> sound. Because the sound goes to the reflector <b>and back</b>, remember to <b>halve</b> the total distance.</p>'+
+  F_ECHO+
+  '<h2>Measuring the speed of sound with echoes</h2><ol><li>Stand at least 50 m from a large flat wall.</li><li>Clap two wooden blocks together in a steady rhythm so each clap happens exactly as the echo of the last one returns.</li><li>A partner times <b>20 claps</b>.</li><li>Total distance = 20 × 2 × distance to the wall. Speed = total distance ÷ time.</li></ol>'+
+  '<p>A more precise method uses <b>two microphones</b> a measured distance apart connected to an electronic timer: the sound starts the timer at the first microphone and stops it at the second. No reaction-time errors.</p>'+
+  worked('how far is the cliff?','<p>A girl shouts and hears the echo from a cliff 2.0 s later. Sound travels at 340 m/s. How far away is the cliff?</p><p><b>Step 1</b> Total distance = v × t = 340 × 2.0 = 680 m</p><p><b>Step 2</b> That is there <b>and back</b>, so the cliff is 680 ÷ 2 = <b>340 m</b> away.</p>')+
+  F_SPEEDS+
+  '<p>Sound travels <b>fastest in solids</b> and <b>slowest in gases</b>, because particles in solids are closest together and pass vibrations on most easily.</p>'+
+  tip('<p>Echo questions: always ask “is this time for there and back?” If yes, <b>halve</b> the distance.</p>'),
+  quiz:[
+   {q:'Roughly how fast does sound travel in air?', o:['3 m/s','340 m/s','3000 m/s','3 × 10⁸ m/s'], a:1, e:'About 330–350 m/s.'},
+   {q:'An echo returns 4 s after a shout. Sound travels at 340 m/s. How far away is the wall?', o:['85 m','340 m','680 m','1360 m'], a:2, e:'340 × 4 = 1360 m there and back; ÷ 2 = 680 m.'},
+   {q:'In which does sound travel fastest?', o:['Air','Water','Steel','A vacuum'], a:2, e:'Solids are fastest; it can’t travel in a vacuum at all.'},
+   {q:'Why do you see lightning before you hear thunder?', o:['Light travels much faster than sound','Sound travels faster','The thunder happens later','Your ears are slower than your eyes'], a:0, e:'Light: 3 × 10⁸ m/s; sound: about 340 m/s.'}
+  ]},
+/* ---------- 16 ---------- */
+{ code:'P4.04', title:'Loudness, pitch and ultrasound',
+  html:
+  real('<p>A harmonium plays the same note softly or loudly; a child’s voice is higher than a grown-up’s. Loudness and pitch are two different things, and an oscilloscope lets you <b>see</b> both.</p>')+
+  '<p>A <b>microphone</b> turns sound into an electrical signal, and an <b>oscilloscope</b> displays it as a wavy trace.</p>'+
+  F_SCOPE+
+  key('Remember','<ul><li><b>Bigger amplitude → louder</b> sound (taller trace).</li><li><b>Higher frequency → higher pitch</b> (more waves on the screen).</li></ul>')+
+  worked('reading an oscilloscope','<p>The time-base is set to 5 ms per division. One complete wave takes 4 divisions. What is the frequency?</p><p><b>Step 1</b> Time for one wave = 4 × 5 ms = 20 ms = 0.020 s</p><p><b>Step 2</b> f = 1 ÷ time for one wave = 1 ÷ 0.020 = <b>50 Hz</b></p>')+
+  '<p>A pure note (from a signal generator or tuning fork) gives a smooth wave. Musical instruments give more complicated shapes, because of extra vibrations called <b>overtones</b>. That is why a flute and a veena playing the same note sound different.</p>'+
+  '<h2>The range of hearing</h2>'+
+  key('Human hearing','<p>Young people can hear from about <b>20 Hz to 20 000 Hz</b>. The upper limit falls with age, and very loud noise can damage the ear permanently.</p><p>Sound above 20 000 Hz is <b>ultrasound</b>. It is used for scans of unborn babies, because, unlike X-rays, it does not harm the cells. Ships use pulses of sound or ultrasound for <b>echo sounding</b> to measure the depth of the sea.</p>')+
+  tip('<p>Don’t mix up the words: <b>loudness ↔ amplitude</b>; <b>pitch ↔ frequency</b>. Frequency is the number of vibrations per second, in hertz.</p>'),
+  quiz:[
+   {q:'A sound gets louder but stays the same note. What changes?', o:['Frequency','Amplitude','Wavelength','Speed'], a:1, e:'Louder = bigger amplitude.'},
+   {q:'A sound has a higher pitch. What has changed?', o:['Higher frequency','Bigger amplitude','Lower speed','Longer wavelength in air only'], a:0, e:'Pitch depends on frequency.'},
+   {q:'What is the range of human hearing?', o:['2–2000 Hz','20–20 000 Hz','200–200 000 Hz','20 000–200 000 Hz'], a:1, e:'About 20 Hz to 20 kHz.'},
+   {q:'Why is ultrasound used to scan unborn babies instead of X-rays?', o:['It is cheaper','It does not damage cells','It is louder','It travels through vacuum'], a:1, e:'Ultrasound carries no risk of cell damage.'}
+  ]}
+];
+
+var INTRO_QUIZ = [
+  {q:'Which of these is NOT a wave?', o:['Light','Sound','A flowing river','Radio'], a:2, e:'A river carries water itself along; waves carry energy without carrying matter.'},
+  {q:'What does a lens do to light?', o:['Absorbs it','Refracts (bends) it','Makes it louder','Stops it'], a:1, e:'Lenses work by refraction.'},
+  {q:'Which travels faster?', o:['Light','Sound','They are the same','It depends on the colour'], a:0, e:'Light: 300 000 000 m/s. Sound in air: about 340 m/s.'}
+];
+
+var QB = {}; var QB_ORDER = [];
+function reg(prefix, arr, lesson){ arr.forEach(function(it,i){ var id = prefix+'-'+i; it.id=id; it.lesson=lesson; QB[id]=it; QB_ORDER.push(id); }); }
+reg('intro', INTRO_QUIZ, 0);
+LESSONS.forEach(function(l,i){ reg('L'+(i+1), l.quiz, i+1); });
+
+/* ================= P4: chapter settings ================= */
+var CH = { pq:'648–651' };
+var BOOK = {
+ 1:[['P4.02',613,'ripples spreading on water'],['P4.03',613,'a wave moving along a string'],['P4.04',613,'crests and troughs of a wave'],['P4.05',614,'a ripple tank'],['P4.06',614,'transverse and longitudinal waves on a spring'],['','615','Table P4.01: examples of transverse and longitudinal waves']],
+ 2:[['P4.07',615,'two light waves to compare'],['P4.08',615,'short wavelength = high frequency'],['','615–616','the wave equation and Worked example P4.01']],
+ 3:[['P4.09',616,'reflection of ripples at a barrier'],['P4.10',617,'refraction of ripples over a glass plate'],['P4.11',617,'sea waves spreading through a gap in rocks'],['P4.12',617,'diffraction at narrow and wide gaps'],['P4.13',619,'four ripple-tank diagrams to complete'],['P4.14',619,'refraction of sound waves']],
+ 4:[['P4.15',619,'a ray box and marking the path of a ray'],['P4.16',620,'the ray diagram for reflection'],['P4.17',620,'investigating the law of reflection']],
+ 5:[['P4.18',621,'seeing an image of a candle in a mirror'],['P4.19',621,'mirror writing on an ambulance'],['P4.20',622,'a periscope'],['P4.21',622,'step-by-step ray diagram for a plane mirror (Worked example P4.02)']],
+ 6:[['P4.23',624,'light patterns at the bottom of a pool'],['P4.24',624,'a straw that looks bent'],['P4.25',625,'refraction through a rectangular block'],['P4.26',625,'angles of incidence and refraction'],['P4.27',626,'a ray hitting a glass block (Experimental skills P4.02)']],
+ 7:[['','627','Table P4.03: the speed of light in different materials, and Worked example P4.03'],['P4.28',628,'a ray entering an unknown material']],
+ 8:[['P4.29',628,'internal reflection in a glass block'],['P4.30',629,'a semicircular block: refraction, the critical angle and total internal reflection'],['P4.31',629,'light leaving glass: reflected or refracted'],['P4.32',630,'optical fibres'],['P4.33',630,'an endoscope in use'],['P4.34',630,'a bicycle reflector']],
+ 9:[['P4.35',631,'shapes of converging lenses'],['P4.36',631,'rays from near and distant objects'],['P4.37',631,'parallel rays meeting at the principal focus'],['P4.38',632,'fat and thin lenses']],
+ 10:[['P4.39',632,'a real image of a bulb on a screen'],['P4.40',633,'how a lens forms an image of a motorcycle'],['','633–634','Worked example P4.04: drawing a ray diagram'],['P4.41',634,'ray diagrams to complete'],['P4.42',635,'a magnifying glass in use'],['P4.43',635,'ray diagram for a magnifying glass']],
+ 11:[['P4.44',635,'a prism and a rainbow'],['P4.45',636,'wavelengths of the colours of light']],
+ 12:[['P4.46',637,'the electromagnetic spectrum']],
+ 13:[['P4.47',637,'radar measuring a vehicle’s speed'],['P4.48',638,'microwaves and satellites'],['P4.49',638,'an infrared scanner showing veins'],['P4.50',638,'ultraviolet security marks on a banknote'],['P4.51',639,'an airport X-ray scanner'],['P4.52',639,'X-ray safety'],['P4.53',640,'uses and dangers (Activity P4.05)']],
+ 14:[['P4.54',640,'vibrating objects making sounds'],['P4.55',641,'a tuning fork making compressions and rarefactions'],['P4.56',641,'the bell-in-a-jar experiment']],
+ 15:[['P4.57',642,'measuring the speed of sound with echoes'],['P4.58',643,'measuring the speed of sound with two microphones'],['P4.59',643,'the speed of sound in different materials']],
+ 16:[['P4.60',644,'a microphone and oscilloscope'],['P4.61',644,'traces of the same note on different instruments'],['P4.62',644,'finding frequency from an oscilloscope trace'],['P4.63',645,'an ultrasound scan']]
+};
+var PQ_PAGE = {1:648,2:649,3:649,4:649,5:649,6:650,7:650,8:651,9:651,10:651};
+
+var SHOP = [
+ {i:'A long slinky spring (plastic “magic spring”)', w:'Lessons 1, 2, 14', s:'Toy shop or Amazon'},
+ {i:'A rope or skipping rope', w:'Lessons 1, 2', s:'At home or a sports shop'},
+ {i:'A large flat tray or baking dish, water, a ruler', w:'Lesson 3', s:'At home'},
+ {i:'A small plane mirror, a protractor, a torch, black paper or card, sticky tape', w:'Lessons 4, 5', s:'Stationery shop'},
+ {i:'Two small mirrors and a long cardboard box (like a foil or cling-film box)', w:'Lesson 5', s:'Stationery shop; at home'},
+ {i:'A clear glass, a pencil, a coin, an opaque cup, water', w:'Lessons 6, 7', s:'At home'},
+ {i:'A laser pointer (low-power, below 1 mW, “Class 2”) and a clear plastic bottle', w:'Lesson 8', s:'Stationery shop or Amazon'},
+ {i:'A magnifying glass (hand lens)', w:'Lessons 9, 10', s:'Stationery shop or Amazon'},
+ {i:'A CD or DVD, a glass of water and white paper', w:'Lesson 11', s:'At home'},
+ {i:'A TV remote and a phone camera', w:'Lesson 12', s:'At home'},
+ {i:'A paper cup, string, a balloon', w:'Lessons 14, 16', s:'At home'},
+ {i:'A measuring tape, two wooden blocks or steel plates, a phone stopwatch', w:'Lesson 15', s:'At home'},
+ {i:'Six identical steel glasses or bottles, water, a spoon', w:'Lesson 16', s:'At home'}
+];
+var HOME = [
+ {l:1, t:'Slinky waves', time:'15 min',
+  need:['A long slinky spring','A friend','A smooth floor'],
+  steps:['Stretch the slinky along the floor between you and your friend (not too tight).','Move one end quickly <b>side to side</b>: watch a transverse wave travel along.','Now push the end quickly <b>forward and back</b>: watch compressions and rarefactions travel along: a longitudinal wave.','Tie a small piece of ribbon to one coil. Does the ribbon travel along with the wave?'],
+  see:'The waves travel along, but the ribbon only moves back and forth (or side to side) around one spot.',
+  idea:'Waves transfer energy, not matter. Transverse vs longitudinal (Lesson 1).',
+  safe:'Don’t let go of a stretched slinky: it snaps back.'},
+ {l:2, t:'Faster wiggles, shorter waves', time:'15 min',
+  need:['A rope (about 3 m)','A doorknob or a friend to hold one end','A phone camera'],
+  steps:['Tie one end of the rope to a doorknob (or have a friend hold it still).','Move your end up and down slowly and steadily. Count the crests on the rope.','Now move it twice as fast. Count the crests again.','Film it and pause the video to compare.'],
+  see:'Moving the end faster (higher frequency) makes more, shorter waves on the same rope.',
+  idea:'v = fλ: on the same rope the speed is the same, so a higher frequency means a shorter wavelength (Lesson 2).',
+  safe:'Keep the rope low so it doesn’t hit anyone.'},
+ {l:3, t:'Kitchen ripple tank', time:'20 min',
+  need:['A large flat tray or baking dish','Water (2 cm deep)','A ruler','Two books or blocks'],
+  steps:['Put the tray on a table in good light and let the water settle.','Dip the edge of the ruler in and out at one end to make straight ripples. Watch them reflect from the far side.','Put the ruler at an angle in the tray as a barrier and watch the reflected ripples.','Make a gap between two blocks. Make ripples and watch them spread through a wide gap, then a narrow gap.','Put a flat plate in one half to make the water shallower. Watch the ripples slow down over it.'],
+  see:'Reflection at the barrier, more spreading at the narrow gap, and shorter, slower ripples over the shallow part.',
+  idea:'All waves reflect, refract and diffract (Lesson 3).',
+  safe:'Wipe up spilt water straight away.'},
+ {l:4, t:'Check the law of reflection', time:'25 min',
+  need:['A small plane mirror','A torch','Black card with a narrow slit (cut with scissors)','Sticky tape','A protractor and white paper'],
+  steps:['Tape the slit card over the torch to make a narrow beam. Work in a dim room.','Draw a line on the paper for the mirror and a normal at 90° to it.','Stand the mirror on the line. Shine the beam at the point where the normal meets the mirror.','Mark the incoming and reflected beams with dots, then join the dots.','Measure i and r. Repeat for 20°, 40° and 60°.'],
+  see:'For every ray, the angle of reflection equals the angle of incidence.',
+  idea:'The law of reflection, i = r (Lesson 4).',
+  safe:'Take care cutting the slit; don’t shine the torch into anyone’s eyes.'},
+ {l:5, t:'Build a periscope', time:'40 min',
+  need:['A long cardboard box (e.g. a cling-film box)','Two small mirrors','Scissors and sticky tape','A protractor'],
+  steps:['Cut a square window near the top on one side and near the bottom on the opposite side.','Fix one mirror at 45° behind the top window, facing down, and the other at 45° behind the bottom window, facing up.','Look through the bottom window. Adjust the mirrors until you see out of the top.','Hold a book with writing up to the top window. Is the writing back to front?'],
+  see:'You can see over a table edge or wall, and writing is the right way round.',
+  idea:'Two reflections at 45° turn the light through 90° each time; the second reflection undoes the lateral inversion (Lesson 5).',
+  safe:'Tape over any sharp mirror edges; take care with scissors.'},
+ {l:6, t:'The coin that appears', time:'10 min',
+  need:['An opaque cup or bowl','A coin','A jug of water','A friend'],
+  steps:['Put the coin in the bottom of the empty cup.','Move your head back until the coin is <b>just hidden</b> by the rim. Keep your head still.','Ask a friend to pour water slowly into the cup without moving the coin.','Also look at a pencil standing in a clear glass of water, from the side.'],
+  see:'The coin “appears” as the water fills up. The pencil looks broken at the surface.',
+  idea:'Light bends away from the normal as it leaves water, so it reaches your eye from a hidden place (Lesson 6).',
+  safe:'No hazards.'},
+ {l:7, t:'Which bends light more: water or glass?', time:'15 min',
+  need:['A clear glass of water','A clear glass bottle or jar filled with water and a thick glass paperweight (if you have one)','A pencil'],
+  steps:['Stand the pencil behind a glass of water and look through the side.','Move the pencil closer to and further from the glass. Watch how the image shifts and flips.','Now look at the same pencil through a thick block of glass or a glass paperweight.','Compare how far the pencil appears to shift in each.'],
+  see:'The image shifts more through the thick glass than through the same thickness of water.',
+  idea:'Glass (n ≈ 1.5) slows and bends light more than water (n ≈ 1.33) (Lesson 7).',
+  safe:'Handle glass carefully.'},
+ {l:8, t:'Light trapped in a stream of water', time:'20 min',
+  need:['A clear plastic bottle','A low-power laser pointer (Class 2, under 1 mW)','A nail or skewer (for an adult to make a hole)','A sink or basin','A dark room'],
+  steps:['Ask an adult to make a small hole near the bottom of the bottle.','Fill the bottle with water (cover the hole with your finger) and stand it at the edge of the sink.','In a dark room, shine the laser through the bottle from the opposite side, straight at the hole.','Let go of the hole so a stream of water pours out. Watch the light.'],
+  see:'The light follows the curved stream of water and makes a bright spot where it hits the sink.',
+  idea:'Light hits the inside of the stream at more than the critical angle and is trapped by total internal reflection, just like in an optical fibre (Lesson 8).',
+  safe:'<b>Never</b> look into a laser or point it at anyone’s eyes. Use only a low-power pointer. Keep water away from electrical sockets.'},
+ {l:9, t:'Find the focal length of a hand lens', time:'15 min',
+  need:['A magnifying glass','A white wall or sheet of paper','A ruler','A window with a view of distant buildings or trees'],
+  steps:['Stand across the room from a bright window, with your back to the white wall.','Hold the lens between the window and the wall, and move it until a sharp picture of the window appears on the wall.','Measure from the lens to the wall: this is the focal length (because the window is far away).','Look carefully at the picture. Which way up is it?'],
+  see:'A small, upside-down, sharp picture of the window appears on the wall.',
+  idea:'Rays from a distant object are nearly parallel and meet at the principal focus (Lesson 9).',
+  safe:'<b>Never</b> focus sunlight with a lens or look at the Sun through it.'},
+ {l:10, t:'Real and virtual images with one lens', time:'15 min',
+  need:['A magnifying glass','A torch or lamp as the object (or a lit window)','A white card','A printed page'],
+  steps:['Hold the lens far from the lamp and move the card behind it until you get a sharp image. Is it upright or inverted? Bigger or smaller?','Move the lens closer to the lamp and refocus. How does the image change?','Now hold the lens just above the printed page (closer than its focal length) and look through it.','Try to catch this magnified image on the card.'],
+  see:'Far away: a small, inverted, real image on the card. Closer: a bigger real image. Very close: an upright, enlarged image you can see but can’t catch on the card.',
+  idea:'Real images (object beyond F) and virtual images (object closer than F) (Lesson 10).',
+  safe:'Don’t use sunlight as the light source.'},
+ {l:11, t:'Make your own spectrum', time:'15 min',
+  need:['A glass of water','White paper','A bright torch or sunlight through a window','An old CD or DVD'],
+  steps:['Put the glass of water on a window sill in sunshine (or shine the torch through it at an angle).','Put white paper on the floor where the light lands. Move it until you see colours.','Tilt a CD under a lamp and look at the colours on its surface.','Write the colours in order. Which is on the outside?'],
+  see:'A band of colours from red to violet.',
+  idea:'White light is a mixture of colours, which separate when they refract by different amounts (Lesson 11).',
+  safe:'Never look directly at the Sun.'},
+ {l:12, t:'See the invisible: infrared from a remote', time:'5 min',
+  need:['A TV remote control','A phone camera (the front “selfie” camera often works best)'],
+  steps:['Look at the front of the remote with your eyes and press a button. Do you see any light?','Now point the remote at the phone camera and watch the screen while pressing a button.','Try pointing the remote at a mirror and then at the TV: does it still work?'],
+  see:'Your eyes see nothing, but the phone screen shows the remote’s bulb flashing. The signal also bounces off mirrors.',
+  idea:'Infrared is part of the electromagnetic spectrum, just beyond red light; it can be reflected like light (Lesson 12).',
+  safe:'No hazards.'},
+ {l:13, t:'Electromagnetic spectrum hunt', time:'20 min',
+  need:['A notebook','Your home'],
+  steps:['Walk round your home and list every device that uses an electromagnetic wave (TV, radio, Wi-Fi router, phone, remote, toaster, microwave, LED bulb…).','Next to each, write which wave it uses.','Arrange your list in order from radio waves to gamma rays.','Which waves could you not find at home? Where are they used?'],
+  see:'Most homes have radio, microwaves, infrared and visible light; X-rays and gamma rays are only found in hospitals and labs.',
+  idea:'Uses of each part of the electromagnetic spectrum (Lesson 13).',
+  safe:'Don’t open or take apart any appliance.'},
+ {l:14, t:'String telephone', time:'20 min',
+  need:['Two paper cups','10 m of string','A pin or pencil to make a hole','A friend'],
+  steps:['Make a small hole in the bottom of each cup and thread the string through; knot it inside.','Walk apart until the string is tight. One person speaks quietly into a cup while the other listens.','Now let the string go slack and try again.','Pinch the string in the middle. What happens?'],
+  see:'You hear clearly when the string is tight, but not when it is slack or pinched.',
+  idea:'Sound is a vibration that needs a medium; it travels through the tight string (a solid) well (Lesson 14).',
+  safe:'Take care making holes; don’t shout into the cup when someone is listening.'},
+ {l:15, t:'Measure the speed of sound with an echo', time:'30 min',
+  need:['A measuring tape','Two wooden blocks (or two steel plates)','A phone stopwatch','A friend','A big flat wall with open ground in front (e.g. a school building or compound wall)'],
+  steps:['Measure 50 m from the wall.','Clap the blocks and listen for the echo. Then clap in a steady rhythm so each clap matches the echo of the one before.','Your friend times 20 claps.','Speed = (20 × 2 × 50 m) ÷ time. Repeat three times and find the mean.'],
+  see:'A speed of roughly 300–350 m/s.',
+  idea:'An echo is reflected sound; the sound travels there and back (Lesson 15).',
+  safe:'Stay away from roads; don’t clap next to anyone’s ears.'},
+ {l:16, t:'Jal tarang: a water-glass instrument', time:'20 min',
+  need:['Six identical steel glasses or glass bottles','Water','A steel spoon','A balloon'],
+  steps:['Fill the glasses with different amounts of water, from nearly empty to nearly full.','Tap each gently with the spoon. Arrange them from lowest note to highest.','Tap one glass softly, then harder. What changes?','Blow up the balloon, hold it to your ear and ask a friend to speak on the other side.'],
+  see:'Different water levels give different pitches. Tapping harder gives a louder note but the same pitch.',
+  idea:'Pitch depends on frequency; loudness depends on amplitude (Lesson 16). The jal tarang is a traditional Indian instrument based on this idea.',
+  safe:'Tap gently so the glasses don’t crack.'}
+];
+var HOME_SAFETY = '<ul><li><b>Never</b> look at the Sun, and never focus sunlight with a lens.</li><li>Use only a <b>low-power</b> (Class 2, under 1 mW) laser pointer, never point it at anyone’s eyes, and don’t look into the beam.</li><li>Do the echo activity away from roads.</li><li>Take care with mirrors, glass and scissors; tape over sharp edges.</li><li>Keep water away from electrical sockets and devices.</li></ul>';
+
+/* =========================================================
+   PRACTICE QUESTIONS (own-words labels and answers)
+   ========================================================= */
+var PQ_IN = [];
+var PQ_END = [
+ {n:'Q1', f:F_Q1, l:'Pick the row that labels X, Y and Z on a mirror diagram correctly (multiple choice).', m:1, a:'<p><b>D: X = normal, Y = incident ray, Z = reflected ray.</b></p><p>X is the dashed line at 90° to the mirror; Y comes in towards the mirror; Z goes away from it.</p>', r:[4]},
+ {n:'Q2', l:'Pick what a wave transfers (multiple choice).', m:1, a:'<p><b>B: just energy.</b> Waves transfer energy without transferring matter.</p>', r:[1]},
+ {n:'Q3a', f:F_Q3, l:'Name the two missing parts, P and Q, of the electromagnetic spectrum.', m:2, a:'<p><b>P = infrared</b> ✔ (between microwaves and visible light)</p><p><b>Q = X-rays</b> ✔ (between ultraviolet and gamma rays)</p>', r:[12]},
+ {n:'Q3b', l:'Say whether the arrow R shows increasing frequency or wavelength.', m:1, a:'<p><b>Frequency.</b> Going from radio waves to gamma rays, frequency increases (and wavelength decreases).</p>', r:[12]},
+ {n:'Q4', l:'Define the frequency of a sound, give its unit, and name sound above 20 000 Hz.', m:3, a:'<ul><li>a: the <b>number of vibrations (waves) per second</b> ✔</li><li>b: <b>hertz (Hz)</b> ✔</li><li>c: <b>ultrasound</b> ✔</li></ul>', r:[16]},
+ {n:'Q5a', l:'Suggest why the lightning is seen before the thunder is heard.', m:1, a:'<p><b>Light travels much faster than sound</b> (3 × 10⁸ m/s compared with about 330 m/s).</p>', r:[15]},
+ {n:'Q5b', l:'Complete two sentences about light and sound waves using the word list.', m:6, a:'<p><b>Light</b> is a <b>transverse</b> wave. The vibrations are <b>at right angles to</b> the direction of travel. These waves <b>can</b> travel through a vacuum. ✔✔✔</p><p><b>Sound</b> is a <b>longitudinal</b> wave. The vibrations are <b>parallel to</b> the direction of travel. These waves <b>cannot</b> travel through a vacuum. ✔✔✔</p>', r:[1,14]},
+ {n:'Q5c', l:'Calculate how far away the storm is.', m:2, a:'<p>distance = speed × time = 330 m/s × 3 s ✔ = <b>990 m</b> ✔ (about 1 km)</p><p class="hint">No halving here: the sound travels from the storm to her only once.</p>', r:[15]},
+ {n:'Q6a', l:'Calculate the depth of the water from the echo time.', m:2, a:'<p>Total distance = 1500 m/s × 3 s = 4500 m ✔ (down and back)</p><p>Depth = 4500 ÷ 2 = <b>2250 m</b> ✔</p>', r:[15]},
+ {n:'Q6b', l:'Calculate how long the siren’s sound takes to reach the windsurfer.', m:2, a:'<p>time = distance ÷ speed = 400 m ÷ 340 m/s ✔ = <b>1.2 s</b> (1.18 s) ✔</p>', r:[15]},
+ {n:'Q6c', l:'Pick the speed of sound in the ship’s steel from three values.', m:1, a:'<p><b>5800 m/s.</b> Sound travels fastest in solids, faster than in water (1500 m/s).</p>', r:[15]},
+ {n:'Q7a', l:'Name the distance from the lens to the point where parallel rays meet.', m:1, a:'<p>The <b>focal length</b>.</p>', r:[9]},
+ {n:'Q7b', f:F_Q7, l:'Add a second ray to the lens diagram and draw the image.', m:3, a:'<ul><li>Draw a ray from the top of the object <b>parallel to the axis</b> to the lens ✔, then bent <b>through F</b> on the far side ✔.</li><li>Where it crosses the given ray (through the centre), draw the image arrow pointing <b>down</b> from the axis ✔.</li></ul>'+'__REAL__', r:[10]},
+ {n:'Q7c', l:'Choose two words to describe that image.', m:2, a:'<p><b>Inverted</b> ✔ and <b>diminished</b> ✔ (the object is more than twice the focal length from the lens, so the image is smaller).</p>', r:[10]},
+ {n:'Q8a', f:F_Q8, l:'Explain why the ray isn’t bent as it enters the prism.', m:1, a:'<p>It hits the surface <b>along the normal</b> (at 90°), so the angle of incidence is 0° and it isn’t bent.</p>', r:[6]},
+ {n:'Q8b', l:'Complete the path of the ray through the prism.', m:1, a:'<p>At the sloping face the angle of incidence is <b>45°</b>, bigger than the critical angle (42°), so the ray is <b>reflected inside</b> and turns through 90°, travelling straight down. It leaves the bottom face along the normal, without bending.</p>', r:[8]},
+ {n:'Q8c', l:'Name the effect.', m:1, a:'<p><b>Total internal reflection.</b></p>', r:[8]},
+ {n:'Q8d', l:'Suggest another piece of apparatus that could do the same job.', m:1, a:'<p>A <b>plane mirror</b> at 45°.</p>', r:[5]},
+ {n:'Q9', f:F_Q9, l:'Describe what happens to wavelength, speed, frequency and amplitude as the waves enter shallower water.', m:4, a:'<ul><li>a: wavelength <b>decreases</b> ✔</li><li>b: speed <b>decreases</b> ✔</li><li>c: frequency <b>stays the same</b> ✔</li><li>d: amplitude <b>stays the same</b> ✔ (the diagram shows waves of the same height)</li></ul>', r:[3]},
+ {n:'Q10a', l:'Calculate the speed of the radio waves from station A.', m:1, a:'<p>v = f λ = 200 000 Hz × 1500 m = <b>3.0 × 10⁸ m/s</b></p>', r:[2,12]},
+ {n:'Q10b', l:'Use this speed to find the wavelength from station B.', m:1, a:'<p>λ = v ÷ f = 3.0 × 10⁸ ÷ 100 000 000 = <b>3.0 m</b></p>', r:[2]}
+];
+PQ_END.forEach(function(q){ if(q.a.indexOf('__REAL__')>=0) q.a=q.a.replace('__REAL__', rayDiagram(7.1,1.9,3,'Completed answer: ray 2 goes parallel to the axis, then through F; it meets ray 1 below the axis, giving a small inverted image.',true)); });
+
+/* =========================================================
+   CHECKLIST (reworded)
+   ========================================================= */
+var CHECK = [
+ {t:'I can state that waves transfer energy but not matter.', r:[1]},
+ {t:'I can show wave motion with ropes, springs and water waves.', r:[1]},
+ {t:'I can use the words wavelength, frequency, amplitude, wave speed, crest, trough, compression and rarefaction.', r:[1]},
+ {t:'I can remember and use v = f λ.', r:[2]},
+ {t:'I can describe transverse and longitudinal waves and give examples.', r:[1]},
+ {t:'I can draw ripple-tank diagrams for reflection, refraction and diffraction.', r:[3]},
+ {t:'I can describe how an image forms in a plane mirror, and draw the ray diagram.', r:[5]},
+ {t:'I can remember and use angle of incidence = angle of reflection.', r:[4]},
+ {t:'I can describe an experiment to show how light refracts through a glass block, and draw a labelled diagram.', r:[6]},
+ {t:'I can remember and use n = sin i ÷ sin r.', r:[7]},
+ {t:'I can describe total internal reflection and the critical angle.', r:[8]},
+ {t:'I can explain how total internal reflection is used in communications and medicine.', r:[8]},
+ {t:'I can draw ray diagrams for a converging lens forming real and virtual images, including a magnifying glass.', r:[9,10]},
+ {t:'I can name the seven colours of the spectrum in order.', r:[11]},
+ {t:'I can describe what all electromagnetic waves have in common and list them in order.', r:[12]},
+ {t:'I can state the speed of electromagnetic waves in a vacuum.', r:[12]},
+ {t:'I can describe uses and dangers of each part of the electromagnetic spectrum.', r:[13]},
+ {t:'I can describe how sounds are made and explain that sound needs a medium.', r:[14]},
+ {t:'I can describe a method for measuring the speed of sound in air, and explain echoes.', r:[15]},
+ {t:'I can compare the speed of sound in solids, liquids and gases.', r:[15]},
+ {t:'I can link loudness to amplitude and pitch to frequency.', r:[16]},
+ {t:'I can define ultrasound and state the range of human hearing.', r:[16]}
+];
+
+/* =========================================================
+   FINAL REVIEW
+   ========================================================= */
+var FINAL = [
+ { s:'A', title:'A. Multiple choice', ins:'Click the best answer. 1 mark each.', items:[
+   {id:'A1', t:'mcq', q:'Which is a transverse wave?', o:['Sound in air','Seismic P wave','Light','Compressions in a slinky'], a:2, e:'Light (and all electromagnetic waves) is transverse.'},
+   {id:'A2', t:'mcq', q:'Waves pass from deep to shallow water. Which quantity does NOT change?', o:['Speed','Wavelength','Frequency','Direction (if at an angle)'], a:2, e:'Frequency is fixed by the source.'},
+   {id:'A3', t:'mcq', q:'Which describes the image in a plane mirror?', o:['Real, inverted, same size','Virtual, upright, same size, laterally inverted','Virtual, enlarged','Real, upright'], a:1, e:'Same size, same distance behind, virtual, laterally inverted.'},
+   {id:'A4', t:'mcq', q:'A ray goes from glass into air at an angle smaller than the critical angle. What happens?', o:['It bends towards the normal','It bends away from the normal','It is totally reflected','It goes straight on'], a:1, e:'Speeding up → away from the normal.'},
+   {id:'A5', t:'mcq', q:'An object is placed closer to a converging lens than its principal focus. The image is…', o:['real and inverted','virtual, upright and enlarged','real and diminished','there is no image'], a:1, e:'This is how a magnifying glass works.'},
+   {id:'A6', t:'mcq', q:'Which electromagnetic wave has the highest frequency?', o:['Ultraviolet','Infrared','X-rays','Gamma rays'], a:3, e:'Gamma rays are at the high-frequency end.'},
+   {id:'A7', t:'mcq', q:'A note becomes higher in pitch. On an oscilloscope you see…', o:['taller waves','more waves across the screen','fewer waves','a flat line'], a:1, e:'Higher frequency = more waves per screen.'},
+   {id:'A8', t:'mcq', q:'Why can’t astronauts hear each other directly in space?', o:['It is too cold','Sound needs a medium and space is a vacuum','Their ears don’t work','Sound is too fast'], a:1, e:'No particles to pass on the vibrations.'}
+ ]},
+ { s:'B', title:'B. Key words and processes', ins:'Type the missing words, or match and order. 1 mark each (every part must be right).', items:[
+   {id:'B1', t:'blanks', q:'Complete the wave equation.', parts:['wave speed = ',' × ',''], ans:[['frequency','f'],['wavelength','λ','lambda']], show:'wave speed = frequency × wavelength'},
+   {id:'B2', t:'blanks', q:'Complete the conditions for total internal reflection.', parts:['The angle of incidence must be greater than the ',' angle, and light must be travelling from glass towards ',''], ans:[['critical'],['air','a less dense material','less dense']], show:'greater than the critical angle, travelling from glass towards air'},
+   {id:'B3', t:'order', q:'Put the electromagnetic waves in order of increasing frequency (1 = lowest).', items:['X-rays','Radio waves','Visible light','Microwaves','Ultraviolet','Infrared','Gamma rays'], correct:[6,1,4,2,5,3,7]},
+   {id:'B4', t:'order', q:'Put the colours of the visible spectrum in order, starting with the one refracted least (1 = least).', items:['Green','Violet','Red','Blue','Yellow','Indigo','Orange'], correct:[4,7,1,5,3,6,2]},
+   {id:'B5', t:'match', q:'Match each wave to a use.', left:['Radio waves','Microwaves','Infrared','Ultraviolet','X-rays','Gamma rays'], right:['broadcasting TV and radio','mobile phone signals and satellite TV','TV remote controls','checking banknotes for forgery','seeing broken bones','treating cancer'], correct:[0,1,2,3,4,5]},
+   {id:'B6', t:'match', q:'Match each word to its meaning.', left:['Amplitude','Wavelength','Frequency','Diffraction','Refraction','Echo'], right:['height of a crest from the middle line','distance from crest to crest','waves per second','spreading out through a gap','change of direction due to change of speed','reflected sound'], correct:[0,1,2,3,4,5]}
+ ]},
+ { s:'C', title:'C. Calculations', ins:'Type a number only. Answers within 2% are accepted. 1 mark each.', items:[
+   {id:'C1', t:'num', q:'A wave has frequency 25 Hz and wavelength 0.4 m. What is its speed?', ans:10, unit:'m/s', w:'v = fλ = 25 × 0.4 = <b>10 m/s</b>.'},
+   {id:'C2', t:'num', q:'A sound of frequency 440 Hz travels at 330 m/s. What is its wavelength?', ans:0.75, unit:'m', w:'λ = v ÷ f = 330 ÷ 440 = <b>0.75 m</b>.'},
+   {id:'C3', t:'num', q:'A radio wave travels at 3.0 × 10⁸ m/s with wavelength 1500 m. What is its frequency in kHz?', ans:200, unit:'kHz', w:'f = 3.0 × 10⁸ ÷ 1500 = 200 000 Hz = <b>200 kHz</b>.'},
+   {id:'C4', t:'num', q:'Light travels at 2.0 × 10⁸ m/s in a plastic. What is its refractive index? (c = 3.0 × 10⁸ m/s)', ans:1.5, unit:'', w:'n = 3.0 ÷ 2.0 = <b>1.5</b>.'},
+   {id:'C5', t:'num', q:'A ray enters glass with i = 50° and r = 30°. Find the refractive index. (sin 50° = 0.766, sin 30° = 0.500)', ans:1.53, unit:'', w:'n = 0.766 ÷ 0.500 = <b>1.53</b>.'},
+   {id:'C6', t:'num', q:'A girl hears an echo from a cliff 1.5 s after she claps. Sound travels at 340 m/s. How far away is the cliff?', ans:255, unit:'m', w:'Total = 340 × 1.5 = 510 m; ÷ 2 = <b>255 m</b>.'},
+   {id:'C7', t:'num', q:'You stand 1.5 m in front of a plane mirror. How far is your image from you?', ans:3, unit:'m', w:'Image is 1.5 m behind the mirror: 1.5 + 1.5 = <b>3 m</b>.'},
+   {id:'C8', t:'num', q:'An oscilloscope shows one complete wave every 2.5 ms. What is the frequency?', ans:400, unit:'Hz', w:'f = 1 ÷ 0.0025 s = <b>400 Hz</b>.'}
+ ]},
+ { s:'D', title:'D. Short answers', ins:'Type one word or term. Spelling must be close to the textbook’s. 1 mark each.', items:[
+   {id:'D1', t:'word', q:'The line drawn at 90° to a surface where a ray hits it.', acc:['normal','the normal'], show:'normal'},
+   {id:'D2', t:'word', q:'The point where parallel rays meet after passing through a converging lens (two words).', acc:['principal focus','focal point','focus','principle focus'], show:'principal focus (focal point)'},
+   {id:'D3', t:'word', q:'The splitting of white light into colours by a prism.', acc:['dispersion','dispersed'], show:'dispersion'},
+   {id:'D4', t:'word', q:'The region of a sound wave where air particles are spread out.', acc:['rarefaction','rarefactions','rarifaction'], show:'rarefaction'},
+   {id:'D5', t:'word', q:'Sound with a frequency above 20 000 Hz.', acc:['ultrasound','ultrasonic','ultra sound','ultrasonic sound'], show:'ultrasound'},
+   {id:'D6', t:'word', q:'An image that cannot be formed on a screen.', acc:['virtual','virtual image'], show:'virtual'},
+   {id:'D7', t:'word', q:'The thin glass threads that carry light signals for the internet.', acc:['optical fibres','optical fibre','optical fibers','optical fiber','fibre optics','fiber optics','fibres','fibers'], show:'optical fibres'}
+ ]},
+ { s:'E', title:'E. Explain in one or two sentences', ins:'Write your answer, then click “Show model answer” and mark yourself honestly. 1 mark each.', items:[
+   {id:'E1', t:'explain', q:'Explain why a straight ray of light bends when it enters a glass block at an angle.', model:'Light slows down when it enters glass; the part of the wavefront that enters first slows first, so the ray changes direction (towards the normal).', pts:['light slows down in glass','change of speed causes change of direction (towards the normal)']},
+   {id:'E2', t:'explain', q:'Explain how light can travel along a curved optical fibre.', model:'Each time the light hits the inside wall of the fibre, its angle of incidence is greater than the critical angle, so it is totally internally reflected and stays inside.', pts:['angle of incidence greater than the critical angle','total internal reflection at each wall']},
+   {id:'E3', t:'explain', q:'Explain why X-rays are useful for finding broken bones.', model:'X-rays pass through flesh but are absorbed more by bone, so the bones show up as a shadow on the detector.', pts:['X-rays pass through soft tissue','bone absorbs more, so it shows as a shadow']},
+   {id:'E4', t:'explain', q:'Explain why sound travels faster in steel than in air.', model:'The particles in steel are much closer together than in air, so vibrations are passed from particle to particle more quickly.', pts:['particles closer together in solids','vibrations passed on more easily/quickly']}
+ ]}
+];
+var FIN_ITEMS = []; FINAL.forEach(function(sec){ sec.items.forEach(function(it){ it.sec=sec.s; FIN_ITEMS.push(it); }); });
+
+/* =========================================================
+   SUMMARY
+   ========================================================= */
+var SUMMARY = {
+ intro:'Everything to remember from the chapter on one page. Use “Hide the equations” to test yourself: cover, recall, then click to check.',
+ formulas:[
+  {n:'Wave equation', eq:'v = f λ', re:'f = v ÷ λ &nbsp;·&nbsp; λ = v ÷ f', u:'v in m/s; f in Hz; λ in m', r:[2]},
+  {n:'Law of reflection', eq:'angle of incidence = angle of reflection', re:'both measured from the normal', u:'degrees', r:[4]},
+  {n:'Refractive index (speeds)', eq:'n = speed in vacuum ÷ speed in material', re:'speed in material = 3 × 10⁸ ÷ n', u:'no unit', r:[7]},
+  {n:'Refractive index (angles)', eq:'n = sin i ÷ sin r', re:'sin r = sin i ÷ n', u:'i in air, r in the material', r:[7]},
+  {n:'Speed', eq:'v = s ÷ t', re:'s = v × t &nbsp;·&nbsp; t = s ÷ v', u:'for echoes, the distance is there and back', r:[15]},
+  {n:'Frequency from a time period', eq:'f = 1 ÷ T', re:'T = time for one wave', u:'f in Hz; T in s', r:[16]}
+ ],
+ groups:[
+  {h:'📏 Numbers to remember', items:[
+   {t:'Speed of light (all electromagnetic waves) in a vacuum: 3 × 10⁸ m/s.', r:[12]},
+   {t:'Speed of sound in air: about 330–350 m/s. Fastest in solids, slowest in gases; none in a vacuum.', r:[15]},
+   {t:'Human hearing: 20 Hz to 20 000 Hz. Above 20 000 Hz = ultrasound.', r:[16]},
+   {t:'Critical angle: glass ≈ 42°, water ≈ 49°, diamond ≈ 25°. Refractive index: water 1.33, glass ≈ 1.5, diamond 2.4.', r:[7,8]},
+   {t:'1 kHz = 1000 Hz; 1 MHz = 1 000 000 Hz; 1 nm = 10⁻⁹ m; 1 ms = 0.001 s.', r:[2]}
+  ]},
+  {h:'🌊 Wave behaviour', items:[
+   {t:'Waves transfer energy, not matter. Transverse: vibrations at right angles (light, water). Longitudinal: vibrations along (sound).', r:[1]},
+   {t:'Refraction: change of speed → change of direction. Into shallow water/glass: slower, shorter wavelength, same frequency.', r:[3,6]},
+   {t:'Diffraction: spreading through a gap; most when the gap ≈ wavelength.', r:[3]}
+  ]},
+  {h:'💡 Light', items:[
+   {t:'Plane mirror image: same size, same distance behind, upright, laterally inverted, virtual.', r:[5]},
+   {t:'Air → glass: towards the normal. Glass → air: away from the normal. Along the normal: no bending.', r:[6]},
+   {t:'TIR: dense → less dense and i > critical angle. Used in optical fibres (internet, endoscopes).', r:[8]},
+   {t:'Lens rays: through the centre (no bend); parallel to the axis then through F.', r:[10]},
+   {t:'Object beyond 2F: real, inverted, diminished (camera). Object inside F: virtual, upright, enlarged (magnifier).', r:[10]},
+   {t:'Spectrum: R O Y G B I V. Red bent least (longest wavelength); violet most.', r:[11]}
+  ]},
+  {h:'📡 Electromagnetic spectrum and sound', items:[
+   {t:'Increasing frequency: radio, microwaves, infrared, visible, ultraviolet, X-rays, gamma.', r:[12]},
+   {t:'All EM waves: transverse, travel through a vacuum at the same speed.', r:[12]},
+   {t:'Higher frequency EM waves are more dangerous: UV (skin cancer), X-rays and gamma (cell damage).', r:[13]},
+   {t:'Sound: made by vibrations; longitudinal; needs a medium. Echo = reflected sound.', r:[14,15]},
+   {t:'Bigger amplitude = louder. Higher frequency = higher pitch.', r:[16]}
+  ]}
+ ],
+ words:[
+  {w:'Wavelength (λ)', d:'Distance from one crest to the next.', r:[1]},
+  {w:'Amplitude', d:'Height of a crest from the undisturbed position.', r:[1]},
+  {w:'Frequency', d:'Number of waves per second, in hertz (Hz).', r:[1]},
+  {w:'Transverse wave', d:'Vibrations at right angles to the direction of travel.', r:[1]},
+  {w:'Longitudinal wave', d:'Vibrations along the direction of travel.', r:[1]},
+  {w:'Compression / rarefaction', d:'Region where particles are squashed together / spread apart.', r:[14]},
+  {w:'Diffraction', d:'Spreading of waves through a gap or round an edge.', r:[3]},
+  {w:'Normal', d:'Line at 90° to a surface where a ray meets it.', r:[4]},
+  {w:'Refraction', d:'Change of direction caused by a change of speed.', r:[6]},
+  {w:'Refractive index', d:'Speed of light in a vacuum ÷ speed in the material.', r:[7]},
+  {w:'Critical angle', d:'Angle of incidence at which the refracted ray runs along the surface.', r:[8]},
+  {w:'Total internal reflection', d:'All light reflected back inside, when i > critical angle.', r:[8]},
+  {w:'Principal focus', d:'Where parallel rays meet after a converging lens.', r:[9]},
+  {w:'Focal length', d:'Distance from the lens centre to the principal focus.', r:[9]},
+  {w:'Real image', d:'Formed where rays really meet; can be shown on a screen.', r:[10]},
+  {w:'Virtual image', d:'Rays only seem to come from it; can’t be shown on a screen.', r:[5,10]},
+  {w:'Dispersion', d:'Splitting white light into a spectrum.', r:[11]},
+  {w:'Echo', d:'A reflected sound.', r:[15]},
+  {w:'Ultrasound', d:'Sound above 20 000 Hz.', r:[16]}
+ ]
+};
+function pageStart(){
+  return '<span class="tag">Chapter P4 · pages 611–651</span><h1>How to use this page</h1>'+
+  '<p>Welcome! This page teaches you the whole <b>Properties of waves</b> chapter in <b>16 short lessons</b>. It covers wave basics, reflection and refraction of light, total internal reflection, lenses, the electromagnetic spectrum and sound. Work through the tabs from left to right.</p>'+
+  '<h2>In each lesson</h2><ol><li><b>Read</b> the explanation. Key words are in <b>bold</b>.</li><li>Go through each <b>worked example</b> slowly, with a pencil. Try to cover the answer and do it yourself first.</li><li>Do the <b>quick quiz</b> at the bottom. When you get one wrong, <b>read the explanation</b>. That’s where the learning happens!</li></ol>'+
+  '<h2>The boxes you’ll see</h2>'+
+  '<div class="box real"><span class="bh">🌍 In real life</span>Where the idea shows up in everyday life.</div>'+
+  '<div class="box key"><span class="bh">🔑 Key box</span>Definitions, equations (with units) and rules to learn word for word.</div>'+
+  '<div class="box worked"><span class="bh">✏️ Worked example</span>A problem solved step by step.</div>'+
+  '<div class="box tip"><span class="bh">💡 Tip</span>How to dodge the most common mistake, or a good way to learn.</div>'+
+  '<div class="box book"><span class="bh">📖 Look in your book</span>Which figures in your textbook to look at for each lesson, with their page numbers.</div>'+
+  '<details class="deep"><summary>📘 Deeper notes</summary><p>Click to open. Extra detail and the “why” behind the rules, for when you want to go further.</p></details>'+
+  '<h2>The tabs at the end</h2><ul><li><b>Try at home</b>: one safe experiment for each lesson, using cheap, easy-to-find things, with a shopping list and safety rules.</li><li><b>Summary</b>: every formula (with units and rearranged forms), unit conversion, graph rule, key fact and key word on one page, with a “hide” button to test yourself.</li><li><b>Practice Qs</b>: answer the book’s end-of-chapter questions on paper first, then reveal a worked answer.</li><li><b>Checklist</b>: rate how confident you feel about each skill.</li><li><b>Final review</b>: a '+FIN_ITEMS.length+'-mark quiz on the whole chapter, all new questions.</li><li><b>Review my mistakes</b>: every lesson-quiz question you got wrong, ready to try again.</li></ul>'+
+  '<p>Your answers are saved in this browser, so you can stop and come back later.</p>'+
+  tip('<p>Physics is full of calculations, so use the same <b>5 steps every time</b>: (1) write down what you know, with units; (2) make the units match; (3) write the equation; (4) put the numbers in and rearrange if needed; (5) give the answer <b>with its unit</b>.</p>')+
+  key('Must-remember equations and facts (full list in the Summary tab)', '<div class="tablewrap"><table><tr><th>Quantity</th><th>Equation</th><th>Units</th></tr>'+
+   '<tr><td>Wave speed</td><td>v = f λ</td><td>m/s</td></tr>'+
+   '<tr><td>Reflection</td><td>angle of incidence = angle of reflection</td><td>degrees (from the normal)</td></tr>'+
+   '<tr><td>Refractive index</td><td>n = sin i ÷ sin r = c ÷ speed in material</td><td>no unit</td></tr>'+
+   '<tr><td>Speed (echoes)</td><td>v = s ÷ t (halve for there and back)</td><td>m/s</td></tr></table></div>'+
+   '<ul><li>Speed of light: <b>3 × 10⁸ m/s</b>. Sound in air: about <b>340 m/s</b>. Hearing: <b>20–20 000 Hz</b>.</li><li>EM spectrum by increasing frequency: <b>radio, microwaves, infrared, visible, UV, X-rays, gamma</b>.</li><li>Colours: <b>R O Y G B I V</b>.</li><li>Air → glass: towards the normal. TIR when i &gt; critical angle.</li></ul>')+
+  '<div style="margin-top:18px"><button class="btn red" id="resetAll">Reset all answers</button> <span class="hint" id="resetMsg"></span></div>';
+}
+function pageIntro(){
+  return '<span class="tag">Introduction</span><h1>What are waves, and why should I care?</h1>'+
+  real('<p>A raindrop on a leaf can show a tiny upside-down picture of the world behind it: the drop bends light like a lens. Your eyes, your phone camera, Wi-Fi, a doctor’s ultrasound scan, the tabla at a concert: all of them depend on <b>waves</b>. This chapter shows that light, sound and water waves all follow the same rules.</p>')+
+  '<h2>The words</h2>'+
+  '<ul><li><b>Reflection</b> comes from the Latin <i>reflectere</i> = to bend back.</li><li><b>Refraction</b> comes from the Latin <i>refringere</i> = to break up (a straw in water looks broken).</li><li><b>Diffraction</b> comes from the Latin <i>diffringere</i> = to break apart, spreading out.</li><li><b>Spectrum</b> is Latin for an image or appearance: the band of colours.</li><li>The unit <b>hertz</b> is named after Heinrich Hertz, who first made radio waves in a lab.</li></ul>'+
+  key('The big question this chapter answers','<p class="center"><b>How do waves carry energy, and how do light and sound reflect, bend and spread to let us see, hear and communicate?</b></p>')+
+  '<h2>Roadmap</h2>'+
+  '<div class="road"><div class="st"><b>Lessons 1–3</b>What waves are and what they do</div><div class="ar">→</div><div class="st"><b>Lessons 4–8</b>Light: reflection, refraction, total internal reflection</div><div class="ar">→</div><div class="st"><b>Lessons 9–11</b>Lenses and colours</div><div class="ar">→</div><div class="st"><b>Lessons 12–13</b>The electromagnetic spectrum</div><div class="ar">→</div><div class="st"><b>Lessons 14–16</b>Sound</div></div>'+
+  '<h2>Where it’s used in real life</h2>'+
+  '<div class="tablewrap"><table><tr><th>Area</th><th>Example</th><th>Lesson</th></tr>'+
+  '<tr><td>📻 Radio</td><td>FM stations: frequency and wavelength</td><td>'+L(2,'Lesson 2')+'</td></tr>'+
+  '<tr><td>🚑 Roads</td><td>Mirror writing on ambulances</td><td>'+L(5,'Lesson 5')+'</td></tr>'+
+  '<tr><td>🌐 Internet</td><td>Optical fibres use total internal reflection</td><td>'+L(8,'Lesson 8')+'</td></tr>'+
+  '<tr><td>📷 Cameras</td><td>A lens forms a real, inverted image</td><td>'+L(10,'Lesson 10')+'</td></tr>'+
+  '<tr><td>🌈 Monsoon</td><td>Rainbows from dispersion in raindrops</td><td>'+L(11,'Lesson 11')+'</td></tr>'+
+  '<tr><td>🏥 Hospital</td><td>X-rays for bones, ultrasound for baby scans</td><td>'+L(13,'Lesson 13')+' '+L(16,'Lesson 16')+'</td></tr>'+
+  '<tr><td>⛈️ Weather</td><td>Counting seconds between lightning and thunder</td><td>'+L(15,'Lesson 15')+'</td></tr></table></div>'+
+  '<h2>Three memory hooks</h2>'+
+  '<ol><li><b>“Speed = frequency × wavelength.”</b> One equation for every wave.</li><li><b>“Slow → Towards.”</b> Light slowing down (into glass or water) bends towards the normal.</li><li><b>“Red Monkeys In Vans Use X-ray Glasses.”</b> The electromagnetic spectrum, low to high frequency.</li></ol>'+
+  tip('<p>This chapter has lots of <b>ray diagrams</b>. Keep a sharp pencil, a ruler and a protractor ready, and always measure angles from the <b>normal</b>.</p>')+
+  deep('<p><b>The big ideas the chapter rests on</b></p><ul><li><b>Waves carry energy</b> without carrying matter.</li><li><b>Speed changes cause bending</b> (refraction), which explains lenses, prisms and fibres.</li><li><b>One family</b> of electromagnetic waves, from radio to gamma, all at the speed of light.</li><li><b>Sound is different</b>: longitudinal and needs a medium.</li></ul>')+
+  quizHTML(INTRO_QUIZ,'Quick quiz');
+}
+
+
+function bookBox(n){
+  var b=BOOK[n]; if(!b||!b.length) return '';
+  return '<div class="box book"><span class="bh">📖 Look in your book</span><p>Open your textbook next to this lesson and look at:</p><ul>'+b.map(function(x){ return x[0] ? '<li><b>Figure '+x[0]+'</b> (page '+x[1]+'): '+x[2]+'</li>' : '<li><b>Pages '+x[1]+'</b>: '+x[2]+'</li>'; }).join('')+'</ul></div>';
+}
+
+/* =========================================================
+   PAGES / NAV
+   ========================================================= */
+/* ===== Past paper questions for this chapter ===== */
+function pagePastPapers(){
+  var L=(typeof PPQ!=='undefined'&&PPQ)?PPQ:[];
+  var h='<span class="tag">Past papers</span><h1>Past paper questions on this chapter</h1>';
+  if(!L.length) return h+'<p>None of the past papers added so far have questions on this chapter. More exam series will appear here as they are added.</p>';
+  h+='<p>These are real Cambridge 0653 questions on this chapter. Open the question paper named (e.g. <i>0653_s26_qp_41.pdf</i> for May/June 2026, <i>0653_m26_qp_42.pdf</i> for February/March 2026), find the question, try it on paper, then tap it here to see the answer. Tip: <b>right-click</b> a blue “📄 Open … question paper” link and choose <b>“Open link in split view”</b> to dock the paper beside this page in Chrome.</p>'+
+    '<div class="box tip"><span class="bh">💡 Tip</span>The full papers, a grade calculator and flashcards are on the past-paper pages: <a href="0653_m26_Past_papers_mark_and_learn.html" target="_blank" rel="noopener">February/March 2026</a> and <a href="0653_s26_Past_papers_mark_and_learn.html" target="_blank" rel="noopener">May/June 2026</a>.</div>';
+  var groups={}, order=[], last='';
+  L.forEach(function(x){ var g=x.ser+' · Paper '+x.ref.split('/')[1][0]+(x.k==='mcq'?' (multiple choice)':''); if(!groups[g]){groups[g]=[];order.push(g);} groups[g].push(x); });
+  order.forEach(function(g){
+    h+='<h2>'+g+'</h2>';
+    var codes={}; groups[g].forEach(function(x){ codes[x.qp]=x.ref.split(' ')[0]; });
+    h+='<p>'+Object.keys(codes).map(function(u){ return '<a href="https://docs.google.com/viewer?url='+encodeURIComponent(u)+'" target="_blank" rel="noopener" style="display:inline-block;margin:2px 6px 2px 0;padding:6px 12px;border-radius:10px;background:#e3f2fd;color:#0d47a1;font-weight:700;text-decoration:none">📄 Open '+codes[u]+' question paper</a>'; }).join('')+'</p>';
+    groups[g].forEach(function(x){
+      h+='<details class="ppq" style="border:1px solid #dfe6e1;border-radius:12px;padding:10px 12px;margin:8px 0;background:#fff"><summary style="cursor:pointer"><b>'+x.ref+'</b> · '+x.t+(x.m?' <span class="hint">['+x.m+' mark'+(x.m>1?'s':'')+']</span>':'')+'</summary>'+
+        '<div style="margin-top:8px;background:#e8f4ec;border-radius:10px;padding:8px 12px">'+x.a+'</div>'+(x.x?'<details style="margin-top:8px;border:1px solid #c5cae9;border-radius:10px;padding:8px 12px;background:#f5f6ff"><summary style="cursor:pointer;font-weight:700;color:#283593">📘 Why? (explanation)</summary><div style="margin-top:6px">'+x.x+'</div></details>':'')+(x.tip?'<div class="box tip" style="margin-top:8px"><span class="bh">💡 Tip</span>'+x.tip+'</div>':'')+'</details>';
+    });
+  });
+  return h+'<p class="hint">'+L.length+' question'+(L.length>1?'s':'')+' so far. Answers are summarised in plain words from Cambridge’s published mark schemes.</p>';
+}
+function ppqOpen(ev,a){ try{ var sw=screen.availWidth||1200, sh=screen.availHeight||800, w=Math.floor(sw/2); var win=window.open(a.href,'qp','popup=yes,left='+(sw-w)+',top=0,width='+w+',height='+sh); if(win){ ev.preventDefault(); try{win.focus();}catch(e){} } }catch(e){} }
+
+var PPQ=[{"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_21.pdf", "ref": "0653/21 Q34", "k": "mcq", "t": "Speed of sound", "a": "Answer <b>D<\/b>. Sound is fastest in solids: faster in water than in air, and faster still in iron. Only <b>5100 m/s<\/b> is faster than 1500 m/s."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_21.pdf", "ref": "0653/21 Q35", "k": "mcq", "t": "Seismic waves", "a": "Answer <b>B<\/b>. Transverse = vibrations at <b>right angles<\/b> to the direction of travel. Transverse seismic waves are <b>S-waves<\/b>; P-waves are longitudinal."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_21.pdf", "ref": "0653/21 Q36", "k": "mcq", "t": "Plane mirrors", "a": "Answer <b>D<\/b>. A plane mirror gives an image that is <b>virtual<\/b>, upright, laterally inverted and the <b>same size<\/b> as the object."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_22.pdf", "ref": "0653/22 Q35", "k": "mcq", "t": "Transverse and longitudinal waves", "a": "Answer <b>B<\/b>. All electromagnetic waves (light, radio) are <b>transverse<\/b>; <b>sound<\/b> is longitudinal."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_22.pdf", "ref": "0653/22 Q36", "k": "mcq", "t": "Sound", "a": "Answer <b>A<\/b>. Humans hear roughly <b>20 Hz to 20 000 Hz<\/b>, so the lowest frequency is 20 Hz."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_22.pdf", "ref": "0653/22 Q37", "k": "mcq", "t": "Plane mirrors", "a": "Answer <b>D<\/b>. The image is <b>behind<\/b> the mirror (at Y), where the reflected rays seem to come from. No light actually reaches it, so it is <b>virtual<\/b>."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_23.pdf", "ref": "0653/23 Q33", "k": "mcq", "t": "Waves", "a": "Answer <b>B<\/b>. <b>Frequency<\/b> = number of waves passing a point per second (Hz)."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_23.pdf", "ref": "0653/23 Q34", "k": "mcq", "t": "Electromagnetic spectrum", "a": "Answer <b>A<\/b>. <b>All<\/b> electromagnetic waves travel at the same speed in a vacuum, 3.0 × 10⁸ m/s."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_23.pdf", "ref": "0653/23 Q35", "k": "mcq", "t": "Speed of sound", "a": "Answer <b>C<\/b>. Sound travels much <b>faster in solids<\/b> (the steel track) than in air."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_23.pdf", "ref": "0653/23 Q36", "k": "mcq", "t": "Plane mirrors", "a": "Answer <b>D<\/b>. The image is <b>virtual<\/b> and <b>laterally inverted<\/b> (left and right swapped), the same size as the object."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_41.pdf", "ref": "0653/41 Q8(b)(i)", "k": "w", "t": "Gas pressure and sound: Label C and R", "m": 1, "a": "C on a region where the lines are <b>close together<\/b>; R where they are <b>far apart<\/b>.", "tip": "", "x": "In a sound wave, a compression is where particles (shown by lines) are squashed together, and a rarefaction is where they are spread apart."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_41.pdf", "ref": "0653/41 Q8(b)(ii)", "k": "w", "t": "Gas pressure and sound: Type of wave", "m": 1, "a": "<b>Longitudinal<\/b>", "tip": "", "x": "In sound, the particles vibrate back and forth along the direction the wave travels, so it is longitudinal."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_41.pdf", "ref": "0653/41 Q8(c)", "k": "w", "t": "Gas pressure and sound: State of material Y", "m": 3, "a": "v = fλ = 9000 × 0.11 ✔ = <b>990 m/s<\/b> ✔; slower than the liquids, so Y is a <b>gas<\/b> ✔", "tip": "", "x": "Work out the speed with v = fλ, then compare it with the speeds given: sound is slowest in gases, faster in liquids, fastest in solids. 990 m/s is lower than the liquids, so Y is a gas."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_42.pdf", "ref": "0653/42 Q8(a)(i)", "k": "w", "t": "Waves, expansion and conduction: Example of a transverse wave", "m": 1, "a": "<b>Light<\/b> (any electromagnetic wave) or water ripples.", "tip": "", "x": "Transverse waves vibrate at right angles to their direction of travel: all electromagnetic waves (light, radio) and ripples on water."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_42.pdf", "ref": "0653/42 Q8(a)(ii)", "k": "w", "t": "Waves, expansion and conduction: Compression vs rarefaction", "m": 2, "a": "Compression: <b>higher pressure<\/b> ✔, particles <b>closer together<\/b> ✔ (rarefaction: lower pressure, further apart).", "tip": "", "x": "In a compression the particles are pushed closer together, so the pressure is higher. In a rarefaction they are further apart, so the pressure is lower."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_43.pdf", "ref": "0653/43 Q7(a)(i)", "k": "w", "t": "Waves and the Moon: EM region for mobile phones", "m": 1, "a": "<b>Microwaves<\/b>", "tip": "", "x": "Mobile phones and Wi-Fi use microwaves: they pass through walls and carry lots of data. Learn the main use of each region of the EM spectrum."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_43.pdf", "ref": "0653/43 Q7(a)(ii)", "k": "w", "t": "Waves and the Moon: Examples of transverse and longitudinal", "m": 2, "a": "Transverse: <b>light<\/b> / any EM wave / water waves / S-waves ✔; longitudinal: <b>sound<\/b> / P-waves ✔", "tip": "", "x": "Transverse: vibrations at right angles to the direction of travel (light, any EM wave, water waves, S-waves). Longitudinal: vibrations along it (sound, P-waves)."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_43.pdf", "ref": "0653/43 Q7(b)(ii)", "k": "w", "t": "Waves and the Moon: Light time to the Moon and back", "m": 2, "a": "t = 2 × 3.85 × 10⁸ m ÷ 3.0 × 10⁸ ✔ = <b>2.6 s<\/b> ✔", "tip": "There AND back: double the distance. Change km to m.", "x": "The light goes there AND back, so the distance is doubled. Convert km to m (× 1000) before dividing by 3.0 × 10⁸ m/s."}, {"ser": "February/March 2026", "url": "0653_m26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_m26_qp_22.pdf", "ref": "0653/22 Q33", "k": "mcq", "t": "Wave equation", "a": "Answer <b>B<\/b>. λ = v ÷ f = 16 ÷ 4.0 = <b>4.0 m<\/b>."}, {"ser": "February/March 2026", "url": "0653_m26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_m26_qp_22.pdf", "ref": "0653/22 Q34", "k": "mcq", "t": "Electromagnetic spectrum", "a": "Answer <b>C<\/b>. All EM waves have the <b>same speed<\/b> in a vacuum, but gamma rays have a much higher frequency than radio waves."}, {"ser": "February/March 2026", "url": "0653_m26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_m26_qp_22.pdf", "ref": "0653/22 Q35", "k": "mcq", "t": "Sound", "a": "Answer <b>B<\/b>. Sound is <b>longitudinal<\/b> and travels <b>slower in air<\/b> than in metals. <i>⚠️ Examiners: many thought sound is faster in air than in metal.<\/i>"}, {"ser": "February/March 2026", "url": "0653_m26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_m26_qp_42.pdf", "ref": "0653/42 Q8(c)(ii)", "k": "w", "t": "Cars, LEDs and light: Wavelength of red light", "m": 3, "a": "c = 3.0 × 10⁸ m/s ✔; λ = v ÷ f = 3.0 × 10⁸ ÷ 4.0 × 10¹⁴ ✔ = <b>7.5 × 10⁻⁷ m<\/b> ✔", "tip": "", "x": "All electromagnetic waves, including light, travel at 3.0 × 10⁸ m/s. Rearrange v = fλ to λ = v ÷ f. Dividing powers of ten: 10⁸ ÷ 10¹⁴ = 10⁻⁶, and 3.0 ÷ 4.0 = 0.75, giving 0.75 × 10⁻⁶ = 7.5 × 10⁻⁷ m."}, {"ser": "February/March 2026", "url": "0653_m26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_m26_qp_42.pdf", "ref": "0653/42 Q8(c)(iii)", "k": "w", "t": "Cars, LEDs and light: Transverse vs longitudinal", "m": 2, "a": "Transverse: vibrations at <b>right angles<\/b> to the direction the wave travels ✔; longitudinal: vibrations <b>parallel<\/b> to it ✔", "tip": "", "x": "Compare the vibration with the direction the wave travels (the energy transfer). Light and water ripples vibrate across it (transverse); sound vibrates back and forth along it (longitudinal)."}, {"ser": "February/March 2026", "url": "0653_m26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_m26_qp_52.pdf", "ref": "0653/52 Q4", "k": "w", "t": "Plan: light through a glass prism: Planning question (one point from each section, then any 2 more)", "m": 7, "a": "<ol><li><b>Apparatus<\/b>: ray box or laser; protractor and ruler; set square.<\/li><li><b>Method<\/b>: several values of i, measuring d each time.<\/li><li><b>Measurements<\/b>: angle of incidence from the <b>normal<\/b>; at least <b>5 angles<\/b>.<\/li><li><b>Table<\/b>: i / ° and d / cm.<\/li><li><b>Processing<\/b>: graph of d against i.<\/li><\/ol>", "tip": "Same plan as Paper 6 Question 4 in this series.", "x": "Planning answers score one mark per section, so cover every one: what you’ll use, what you’ll do, what you’ll measure (at least 5 values), what you’ll keep the same, and how you’ll process the results (a graph). Angles are always measured from the normal."}, {"ser": "February/March 2026", "url": "0653_m26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_m26_qp_62.pdf", "ref": "0653/62 Q4", "k": "w", "t": "Plan: light through a glass prism: Planning question (one point from each section, then any 2 more)", "m": 7, "a": "<ol><li><b>Apparatus<\/b>: ray box or laser; protractor and ruler; set square (to draw the normal).<\/li><li><b>Method<\/b>: clear enough to repeat, using several values of i and measuring d each time.<\/li><li><b>Measurements<\/b>: measure the angle of incidence (between the ray and the <b>normal<\/b>); at least <b>5 different angles<\/b>.<\/li><li><b>Results table<\/b>: headings with units: i / °, d / cm.<\/li><li><b>Processing<\/b>: plot a <b>graph of d against i<\/b>.<\/li><\/ol>", "tip": "Angles are always measured from the NORMAL, not from the surface.", "x": "Use a ray box to send a single ray into the prism, draw the normal with a set square, measure the angle of incidence from the normal with a protractor, and record d for at least 5 angles. Then plot d against i. Every plan needs apparatus, method, measurements, control and processing."}];
+var PAGES = [{id:'start',label:'Start'},{id:'intro',label:'Intro'}];
+LESSONS.forEach(function(l,i){ PAGES.push({id:'lesson-'+(i+1), label:String(i+1)}); });
+PAGES.push({id:'home',label:'Try at home'},{id:'summary',label:'Summary'},{id:'practice',label:'Practice Qs'},{id:'checklist',label:'Checklist'},{id:'final',label:'Final review'},{id:'mistakes',label:'Review my mistakes'},{id:'pastpapers',label:'📝 Past paper Qs'});
+var cur = 'start';
+
+function renderTabs(){
+  var h=''; PAGES.forEach(function(p){
+    var done=false;
+    if(p.id.indexOf('lesson-')===0){ var n=+p.id.split('-')[1]; done = LESSONS[n-1].quiz.every(function(q){return S.q[q.id]!==undefined;}); }
+    if(p.id==='intro') done = INTRO_QUIZ.every(function(q){return S.q[q.id]!==undefined;});
+    h+='<button data-p="'+p.id+'" class="'+(p.id===cur?'on ':'')+(done?'done':'')+'" title="'+(p.id.indexOf('lesson-')===0?'Lesson '+p.label+': '+esc(LESSONS[+p.label-1].title):esc(p.label))+'">'+esc(p.label)+'</button>';
+  });
+  var t=document.getElementById('tabs'); t.innerHTML=h;
+  t.querySelectorAll('button').forEach(function(b){ b.onclick=function(){ go(b.getAttribute('data-p')); }; });
+  var on=t.querySelector('.on'); if(on && on.scrollIntoView){ try{ on.scrollIntoView({block:'nearest',inline:'center'}); }catch(e){} }
+}
+function go(id){ if(location.hash!=='#'+id){ location.hash=id; } else { show(id); } }
+function show(id){
+  if(!PAGES.some(function(p){return p.id===id;})) id='start';
+  cur=id; renderTabs();
+  var m=document.getElementById('main');
+  var html;
+  if(id==='start') html=pageStart();
+  else if(id==='intro') html=pageIntro();
+  else if(id.indexOf('lesson-')===0) html=pageLesson(+id.split('-')[1]);
+  else if(id==='home') html=pageHome();
+  else if(id==='summary') html=pageSummary();
+  else if(id==='practice') html=pagePractice();
+  else if(id==='checklist') html=pageChecklist();
+  else if(id==='final') html=pageFinal();
+  else if(id==='pastpapers') html=pagePastPapers();
+  else html=pageMistakes();
+  m.innerHTML='<div class="card">'+html+prevNext(id)+'</div>';
+  wire(id);
+  window.scrollTo(0,0);
+  if(id==='home' && pendingExp){ var t=document.getElementById('exp-'+pendingExp); pendingExp=0; if(t){ try{ t.scrollIntoView({block:'start',behavior:'instant'}); }catch(e){} } }
+  updateProgress();
+}
+var pendingExp=0;
+function prevNext(id){
+  var i=PAGES.findIndex(function(p){return p.id===id;});
+  var pv=PAGES[i-1], nx=PAGES[i+1];
+  function lab(p){ return p.id.indexOf('lesson-')===0 ? 'Lesson '+p.label : p.label; }
+  return '<div class="pn">'+(pv?'<button class="btn ghost" data-go="'+pv.id+'">← '+esc(lab(pv))+'</button>':'<span></span>')+(nx?'<button class="btn" data-go="'+nx.id+'">'+esc(lab(nx))+' →</button>':'<span></span>')+'</div>';
+}
+window.addEventListener('hashchange',function(){ show(location.hash.replace('#','')||'start'); });
+
+/* =========================================================
+   PROGRESS
+   ========================================================= */
+function updateProgress(){
+  var total=QB_ORDER.length+FIN_ITEMS.length, ans=0, ok=0;
+  QB_ORDER.forEach(function(id){ if(S.q[id]!==undefined){ ans++; if(S.q[id]===QB[id].a) ok++; } });
+  FIN_ITEMS.forEach(function(it){ var r=S.f[it.id]; if(r&&r.done){ ans++; if(r.ok) ok++; } });
+  document.getElementById('pAns').style.width=(ans/total*100)+'%';
+  document.getElementById('pOk').style.width=(ok/total*100)+'%';
+  document.getElementById('pLbl').textContent=ans+' of '+total+' questions answered · '+ok+' correct';
+}
+
+/* =========================================================
+   QUIZ RENDERING (lesson + intro)
+   ========================================================= */
+function quizHTML(items, title){
+  var h='<div class="quiz"><h2>🧠 '+(title||'Quick quiz')+'</h2><p class="hint">Click an answer. Read the explanation, especially when you get one wrong.</p>';
+  items.forEach(function(it,i){ h+='<div class="q" id="q-'+it.id+'">'+qInner(it,i)+'</div>'; });
+  h+='<div id="sc-'+items[0].id.split('-')[0]+'"></div></div>';
+  return h;
+}
+function qInner(it,i){
+  var ch=S.q[it.id], answered = ch!==undefined;
+  var h='<div class="qt">'+(i+1)+'. '+tx(it.q)+'</div><div class="opts">';
+  it.o.forEach(function(o,j){
+    var cls='opt'; if(answered){ if(j===it.a) cls+=' right'; else if(j===ch) cls+=' wrong'; }
+    h+='<button class="'+cls+'" data-q="'+it.id+'" data-o="'+j+'"'+(answered?' disabled':'')+'>'+String.fromCharCode(65+j)+'. '+tx(o)+'</button>';
+  });
+  h+='</div>';
+  if(answered){ var r=ch===it.a; h+='<div class="ex '+(r?'ok':'no')+'"><b>'+(r?'✅ Correct!':'❌ Not quite.')+'</b> '+tx(it.e)+'</div>'; }
+  return h;
+}
+function scoreHTML(items){
+  var done=items.filter(function(q){return S.q[q.id]!==undefined;}).length;
+  if(done<items.length) return '';
+  var ok=items.filter(function(q){return S.q[q.id]===q.a;}).length, n=items.length, miss=n-ok, msg;
+  if(miss===0) msg='🌟 Perfect! You got all '+n+'.';
+  else if(ok/n>=0.6) msg='👍 Good, '+ok+' out of '+n+'. Check the '+(miss===1?'one':'ones')+' you missed.';
+  else msg='🔁 '+ok+' out of '+n+'. Re-read the lesson, then try the questions again in “Review my mistakes”.';
+  return '<div class="score">'+msg+'</div>';
+}
+function wireQuiz(items){
+  var box=document.getElementById('sc-'+items[0].id.split('-')[0]);
+  function refreshScore(){ if(box) box.innerHTML=scoreHTML(items); }
+  items.forEach(function(it,i){
+    var el=document.getElementById('q-'+it.id);
+    el.querySelectorAll('.opt').forEach(function(b){ b.onclick=function(){
+      if(S.q[it.id]!==undefined) return;
+      var j=+b.getAttribute('data-o'); S.q[it.id]=j;
+      if(j!==it.a) S.mist[it.id]=1;
+      save(); el.innerHTML=qInner(it,i); refreshScore(); updateProgress(); renderTabs();
+    };});
+  });
+  refreshScore();
+}
+
+/* =========================================================
+   PAGES
+   ========================================================= */
+/* pageStart() and pageIntro() come from the chapter file */
+function pageLesson(n){
+  var l=LESSONS[n-1];
+  var ex=HOME.filter(function(x){return x.l===n;})[0];
+  var hb=ex?'<div class="box home"><span class="bh">🏠 Try it at home</span><p><b>'+esc(ex.t)+'</b> ('+esc(ex.time)+'). '+(S.h[n]?'✅ You have done this one. ':'')+'<a class="lk" href="#home" data-exp="'+n+'">See the experiment →</a></p></div>':'';
+  return '<span class="tag">Lesson '+n+' of '+LESSONS.length+' · '+l.code+'</span><h1>'+esc(l.title)+'</h1>'+l.html+bookBox(n)+hb+quizHTML(l.quiz,'Quick quiz');
+}
+function pageHome(){
+  var done=HOME.filter(function(x){return S.h[x.l];}).length;
+  var h='<span class="tag">Hands-on</span><h1>Try at home: experiments for every lesson</h1>'+
+  '<p>Seeing physics happen with your own hands makes it stick. Each experiment matches one lesson and uses cheap things that are easy to find. Read the lesson first, <b>predict</b> what will happen, then try it.</p>'+
+  '<div class="score">🏠 Done '+done+' of '+HOME.length+' experiments</div>'+
+  '<div class="box warn"><span class="bh">⚠️ Safety first: read before you start</span>'+HOME_SAFETY+'</div>'+
+  '<h2>🛒 Shopping list</h2><p class="hint">Everything is low-cost and easy to find. The same few items are used again and again.</p>'+
+  '<div class="tablewrap"><table><tr><th>Item</th><th>Used in</th><th>Where to get it</th></tr>'+SHOP.map(function(s){return '<tr><td>'+s.i+'</td><td>'+s.w+'</td><td>'+s.s+'</td></tr>';}).join('')+'</table></div>'+
+  tip('<p>Keep a small notebook: for each experiment write your <b>prediction</b>, what you <b>saw</b>, and one sentence using the lesson’s key words. Photos or a short video help too.</p>');
+  HOME.forEach(function(x){
+    h+='<div class="exp" id="exp-'+x.l+'"><span class="tag">Lesson '+x.l+' · '+esc(x.time)+'</span> '+L(x.l,'Lesson '+x.l)+
+    '<h2>'+esc(x.t)+'</h2>'+
+    '<h3>🧰 What you need</h3><ul>'+x.need.map(function(n){return '<li>'+n+'</li>';}).join('')+'</ul>'+
+    '<h3>👣 Steps</h3><ol>'+x.steps.map(function(n){return '<li>'+n+'</li>';}).join('')+'</ol>'+
+    '<div class="box real"><span class="bh">👀 What you should see</span><p>'+x.see+'</p></div>'+
+    '<div class="box key"><span class="bh">🔑 The idea behind it</span><p>'+x.idea+'</p></div>'+
+    '<p class="safe"><b>⚠️ Safety:</b> '+x.safe+'</p>'+
+    '<button class="btn small '+(S.h[x.l]?'':'ghost')+'" data-hd="'+x.l+'">'+(S.h[x.l]?'✅ Done it (tap to undo)':'Mark as done ✓')+'</button></div>';
+  });
+  return h;
+}
+function revLinks(r){ return r.map(function(n){ return L(n,'Revise this: lesson '+n); }).join(' &nbsp; '); }
+function sumLinks(r){ return (r||[]).map(function(n){ return L(n,'L'+n); }).join(' '); }
+function pageSummary(){
+  var h='<span class="tag">Whole chapter</span><h1>Summary: formulas and things to remember</h1><p>'+SUMMARY.intro+'</p>';
+  if(SUMMARY.formulas.length){
+    h+='<h2>🧮 Equations</h2><div class="sumtools"><button class="btn small ghost" id="sumHide">Hide the equations</button><span class="hint" id="sumHint"></span></div>';
+    h+='<div class="tablewrap"><table class="sumf" id="sumF"><tr><th>Quantity</th><th>Equation</th><th>Symbols and units</th><th>Lesson</th></tr>';
+    SUMMARY.formulas.forEach(function(f){ h+='<tr><td>'+f.n+'</td><td class="sq">'+f.eq+(f.re?'<span class="re">'+f.re+'</span>':'')+'</td><td>'+f.u+'</td><td>'+sumLinks(f.r)+'</td></tr>'; });
+    h+='</table></div>';
+  }
+  SUMMARY.groups.forEach(function(g){
+    h+='<div class="box key sumg"><span class="bh">'+g.h+'</span><ul>'+g.items.map(function(it){ return '<li>'+it.t+' '+sumLinks(it.r)+'</li>'; }).join('')+'</ul></div>';
+  });
+  if(SUMMARY.words.length){
+    h+='<h2>📖 Key words</h2><div class="tablewrap"><table><tr><th>Word</th><th>Meaning</th><th>Lesson</th></tr>';
+    SUMMARY.words.forEach(function(w){ h+='<tr><td><b>'+w.w+'</b></td><td>'+w.d+'</td><td>'+sumLinks(w.r)+'</td></tr>'; });
+    h+='</table></div>';
+  }
+  h+=tip('<p>Cover-recall-check: click <b>Hide the equations</b>, say each equation and its units aloud, then click it to check. Then cover the rules boxes with your hand and act out each hand rule. Do this before the Final review.</p>');
+  return h;
+}
+function pagePractice(){
+  var h='<span class="tag">Practice questions</span><h1>Worked answers to the book’s questions</h1>'+
+  '<p><b>Answer each question in your book on paper first.</b> The 📖 tag shows the page it is on. Then click <b>Show answer</b> and compare. If you missed something, follow the “Revise this” link.</p>'+
+  tip('<p>The number in square brackets, like <b>[2]</b>, tells you how many marks a question is worth. That’s roughly how many separate points you need to make. A [4] question needs four clear facts, not one long sentence.</p>');
+  if(PQ_IN.length){ h+='<h2>Questions inside the chapter</h2>'; PQ_IN.forEach(function(p,i){ h+=pqHTML(p,'in'+i); }); }
+  h+='<h2>Practice questions at the end of the chapter (pages '+CH.pq+')</h2>';
+  PQ_END.forEach(function(p,i){ h+=pqHTML(p,'end'+i); });
+  return h;
+}
+function pqHTML(p,k){
+  var qn=parseInt(String(p.n).replace(/^Q/,''),10), pg=PQ_PAGE[qn];
+  return '<div class="pq" id="pq-'+k+'"><div class="pl">'+esc(p.n)+': '+esc(p.l)+(p.m?' <span class="muted">['+p.m+']</span>':'')+(pg?' <span class="pgtag">📖 book p. '+pg+'</span>':'')+'</div><div style="margin-top:6px"><button class="btn small ghost" data-pq="'+k+'">Show answer</button></div><div class="ans">'+(p.f||'')+p.a+'<p style="margin-top:8px">'+revLinks(p.r)+'</p></div></div>';
+}
+function pageChecklist(){
+  var h='<span class="tag">Self-evaluation</span><h1>Checklist: how confident am I?</h1><p>Be honest. For each skill, pick a button. Anything not yet <b>Confident</b> shows a link to the lesson to revise.</p><div id="ckSum" class="score"></div>';
+  CHECK.forEach(function(c,i){ h+='<div class="ck" id="ck-'+i+'">'+ckInner(c,i)+'</div>'; });
+  return h;
+}
+function ckInner(c,i){
+  var v=S.c[i];
+  var h='<div>'+esc(c.t)+' <span class="hint">('+c.r.map(function(n){return 'Lesson '+n;}).join(', ')+')</span></div><div class="cb">'+
+  '<button class="c0'+(v===0?' on':'')+'" data-ck="'+i+'" data-v="0">Needs more work</button>'+
+  '<button class="c1'+(v===1?' on':'')+'" data-ck="'+i+'" data-v="1">Almost there</button>'+
+  '<button class="c2'+(v===2?' on':'')+'" data-ck="'+i+'" data-v="2">Confident</button></div>';
+  if(v!==2) h+='<div class="rv">'+c.r.map(function(n){ return L(n,'Revise lesson '+n); }).join(' &nbsp; ')+'</div>';
+  return h;
+}
+function ckSummary(){ var n=CHECK.filter(function(c,i){return S.c[i]===2;}).length; return '✅ Confident in '+n+' of '+CHECK.length+' skills'+(n===CHECK.length?'. Brilliant! Try the Final review.':''); }
+
+/* ---------- Final review ---------- */
+function tx(s){ return (typeof RAWQ!=='undefined'&&RAWQ)?String(s):esc(s); }
+function norm(s){ return String(s||'').toLowerCase().replace(/[₀-₉]/g,function(d){return String('₀₁₂₃₄₅₆₇₈₉'.indexOf(d));}).replace(/[.,!;:]+$/,'').replace(/\s+/g,' ').trim(); }
+function numParse(s){ var t=String(s||'').replace(/,/g,'').replace(/\s/g,'').replace(/[^0-9.\-]/g,''); if(t===''||t==='-'||t==='.') return NaN; return parseFloat(t); }
+function pageFinal(){
+  var h='<span class="tag">Whole chapter</span><h1>Final review</h1><p>'+FIN_ITEMS.length+' marks, all new questions. Take your time and use what you learned in the lessons.</p><div class="fscore" id="fScore"></div>';
+  FINAL.forEach(function(sec){
+    h+='<div class="sec"><h2>'+tx(sec.title)+'</h2><p>'+tx(sec.ins)+'</p></div>';
+    if(sec.s==='C' && typeof GRAPHS_C!=='undefined') h+=GRAPHS_C;
+    sec.items.forEach(function(it,i){ h+='<div class="fq" id="f-'+it.id+'">'+fInner(it)+'</div>'; });
+  });
+  h+='<div id="fDone"></div>';
+  return h;
+}
+function fInner(it){
+  var r=S.f[it.id]||{}, done=!!r.done, dis=done?' disabled':'';
+  var h='<span class="mk">[1]</span><div class="qt">'+it.id+'. '+tx(it.q)+'</div>';
+  if(it.t==='mcq'){
+    h+='<div class="opts">'; it.o.forEach(function(o,j){ var c='opt'; if(done){ if(j===it.a)c+=' right'; else if(j===r.v)c+=' wrong'; } h+='<button class="'+c+'" data-fo="'+j+'"'+dis+'>'+String.fromCharCode(65+j)+'. '+tx(o)+'</button>'; }); h+='</div>';
+    if(done) h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ Correct.':'❌ Not this time.')+'</b> '+tx(it.e)+'</div>';
+  } else if(it.t==='blanks'){
+    var v=r.v||[]; h+='<div class="eqline">';
+    it.parts.forEach(function(p,j){ h+='<span>'+tx(p)+'</span>'; if(j<it.ans.length) h+='<input type="text" style="width:'+(it.w||(it.id==='B2'?70:130))+'px" data-bl="'+j+'" value="'+esc(v[j]||'')+'"'+dis+' aria-label="blank '+(j+1)+'">'; });
+    h+='</div>';
+    if(!done) h+='<div class="row"><button class="btn small" data-chk="1">Check</button></div>';
+    else h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ Correct.':'❌ Not quite.')+'</b> '+(r.ok?'':'Correct answer: <b>'+tx(it.show)+'</b>')+'</div>';
+  } else if(it.t==='order'){
+    var vv=r.v||[];
+    it.items.forEach(function(s,j){
+      h+='<div class="row"><select data-or="'+j+'"'+dis+' aria-label="position"><option value="">–</option>';
+      for(var k=1;k<=it.items.length;k++) h+='<option'+(String(vv[j])===String(k)?' selected':'')+'>'+k+'</option>';
+      h+='</select><span>'+tx(s)+'</span>'+(done&&!r.ok?' <span class="ok-t">→ '+it.correct[j]+'</span>':'')+'</div>';
+    });
+    if(!done) h+='<div class="row"><button class="btn small" data-chk="1">Check</button></div>';
+    else h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ All in the right order.':'❌ Not quite.')+'</b> '+(r.ok?'':'The correct position is shown in green after each step.')+'</div>';
+  } else if(it.t==='match'){
+    var mv=r.v||[];
+    it.left.forEach(function(s,j){
+      h+='<div class="row"><b style="min-width:150px">'+tx(s)+'</b><select data-mt="'+j+'"'+dis+'><option value="">choose…</option>';
+      var order=it.right.map(function(x,k){return k;}); order.sort(function(a,b){ return it.right[a].localeCompare(it.right[b]); });
+      order.forEach(function(k){ h+='<option value="'+k+'"'+(String(mv[j])===String(k)?' selected':'')+'>'+tx(it.right[k])+'</option>'; });
+      h+='</select>'+(done&&!r.ok&&String(mv[j])!==String(it.correct[j])?' <span class="ok-t">→ '+tx(it.right[it.correct[j]])+'</span>':'')+'</div>';
+    });
+    if(!done) h+='<div class="row"><button class="btn small" data-chk="1">Check</button></div>';
+    else h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ All matched.':'❌ Not quite.')+'</b> '+(r.ok?'':'Correct matches are shown in green.')+'</div>';
+  } else if(it.t==='num'){
+    h+='<div class="row"><input type="text" inputmode="decimal" data-num="1" value="'+esc(r.v||'')+'"'+dis+' aria-label="answer"> <span class="muted">'+esc(it.unit)+'</span>'+(!done?' <button class="btn small" data-chk="1">Check</button>':'')+'</div>';
+    if(done) h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ Correct.':'❌ Not quite. The answer is '+it.ans+'.')+'</b> Working: '+it.w+'</div>';
+  } else if(it.t==='word'){
+    h+='<div class="row"><input type="text" class="wide" data-wd="1" value="'+esc(r.v||'')+'"'+dis+' aria-label="answer">'+(!done?' <button class="btn small" data-chk="1">Check</button>':'')+'</div>';
+    if(done) h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ Correct.':'❌ Not quite.')+'</b> Answer: <b>'+tx(it.show)+'</b></div>';
+  } else if(it.t==='explain'){
+    h+='<textarea data-tx="1"'+(r.shown?' disabled':'')+' aria-label="your answer">'+esc(r.v||'')+'</textarea>';
+    if(!r.shown) h+='<div class="row"><button class="btn small" data-show="1">Show model answer</button></div>';
+    else {
+      h+='<div class="res mod"><b>Model answer:</b> '+tx(it.model)+'<br><b>Key points needed for the mark:</b><ul>'+it.pts.map(function(p){return '<li>'+tx(p)+'</li>';}).join('')+'</ul>';
+      if(!done) h+='Did your answer include these points? <button class="btn small" data-self="1">✓ Yes, 1 mark</button> <button class="btn small red" data-self="0">✗ Not yet</button>';
+      else h+=(r.ok?'<span class="ok-t">✓ You gave yourself the mark.</span>':'<span class="no-t">✗ No mark this time. Compare your answer with the key points.</span>');
+      h+='</div>';
+    }
+  }
+  return h;
+}
+function finalScoreText(){
+  var ans=0, ok=0; FIN_ITEMS.forEach(function(it){ var r=S.f[it.id]; if(r&&r.done){ans++; if(r.ok)ok++;} });
+  return {ans:ans, ok:ok, txt:'Score: '+ok+' / '+FIN_ITEMS.length+' · answered '+ans+' of '+FIN_ITEMS.length};
+}
+function finalDoneHTML(){
+  var f=finalScoreText(); if(f.ans<FIN_ITEMS.length) return '';
+  var h='<div class="score" style="background:var(--leaf-l)"><div class="center big">🎉</div><p class="center">You finished the Final review with <b>'+f.ok+' out of '+FIN_ITEMS.length+'</b>.</p><table><tr><th>Section</th><th>Marks</th></tr>';
+  FINAL.forEach(function(sec){ var o=sec.items.filter(function(it){return S.f[it.id]&&S.f[it.id].ok;}).length; h+='<tr><td>'+esc(sec.title)+'</td><td>'+o+' / '+sec.items.length+'</td></tr>'; });
+  var pc=f.ok/FIN_ITEMS.length, msg = pc>=0.85?'Outstanding! You really know this chapter.':pc>=0.65?'Great work! Look back at the sections where you dropped marks.':pc>=0.4?'Good effort. Revisit the lessons linked to the questions you missed, then try again.':'Keep going: work back through the lessons and quizzes, then come back and try again. You will improve.';
+  h+='</table><p class="center"><b>'+msg+'</b></p><p class="center"><button class="btn" id="fRestart">Start the final review again</button></p></div>';
+  return h;
+}
+function checkFinal(it, el){
+  var r=S.f[it.id]||{};
+  if(it.t==='blanks'){
+    var v=[].map.call(el.querySelectorAll('[data-bl]'),function(x){return x.value;});
+    if(v.some(function(x){return !x.trim();})) return flash(el,'Fill in every box first.');
+    r.v=v; r.ok=it.ans.every(function(acc,j){ return acc.indexOf(norm(v[j]))>=0; });
+  } else if(it.t==='order'){
+    var o=[].map.call(el.querySelectorAll('[data-or]'),function(x){return x.value;});
+    if(o.some(function(x){return !x;})) return flash(el,'Give every step a number first.');
+    r.v=o; r.ok=o.every(function(x,j){ return +x===it.correct[j]; });
+  } else if(it.t==='match'){
+    var m=[].map.call(el.querySelectorAll('[data-mt]'),function(x){return x.value;});
+    if(m.some(function(x){return x==='';})) return flash(el,'Choose a match for every row first.');
+    r.v=m; r.ok=m.every(function(x,j){ return +x===it.correct[j]; });
+  } else if(it.t==='num'){
+    var s=el.querySelector('[data-num]').value, n=numParse(s);
+    if(isNaN(n)) return flash(el,'Type a number.');
+    r.v=s; r.ok = it.ans===0 ? n===0 : Math.abs(n-it.ans) <= Math.abs(it.ans)*0.02 + 1e-9;
+  } else if(it.t==='word'){
+    var w=el.querySelector('[data-wd]').value; if(!w.trim()) return flash(el,'Type an answer first.');
+    r.v=w;
+    if(it.ion){ var nI=String(w).replace(/\s+/g,'').replace(/\((aq|l|s|g)\)/gi,'').replace(/→|=+>|=/g,'->').replace(/[−–]/g,'-').replace(/⁺/g,'+').replace(/⁻/g,'-').replace(/₂/g,'2'); r.ok=it.acc.indexOf(nI)>=0; }
+    else if(it.cs||it.contains){ var nC=String(w).replace(/\s+/g,'').replace(/[₀-₉]/g,function(c){return '0123456789'[c.charCodeAt(0)-8320];}); r.ok = it.contains ? nC.toLowerCase().indexOf(it.acc[0])>=0 : it.acc.some(function(a){ return it.cs ? nC===a : nC.toLowerCase()===a.toLowerCase(); }); }
+    else r.ok = it.acc.indexOf(norm(w))>=0;
+  }
+  r.done=true; S.f[it.id]=r; save(); el.innerHTML=fInner(it); wireF(it); finalRefresh();
+}
+function flash(el,msg){ var d=el.querySelector('.res.no.tmp'); if(!d){ d=document.createElement('div'); d.className='res no tmp'; el.appendChild(d);} d.textContent=msg; }
+function finalRefresh(){
+  var s=document.getElementById('fScore'); if(s){ s.textContent=finalScoreText().txt; var hd=document.querySelector('header'); if(hd) s.style.top=(hd.offsetHeight+6)+'px'; }
+  var d=document.getElementById('fDone'); if(d){ d.innerHTML=finalDoneHTML(); var b=document.getElementById('fRestart'); if(b) b.onclick=function(){ S.f={}; save(); show('final'); }; }
+  updateProgress();
+}
+function wireF(it){
+  var el=document.getElementById('f-'+it.id);
+  el.querySelectorAll('[data-fo]').forEach(function(b){ b.onclick=function(){ if(S.f[it.id]&&S.f[it.id].done) return; var j=+b.getAttribute('data-fo'); S.f[it.id]={v:j, ok:j===it.a, done:true}; save(); el.innerHTML=fInner(it); wireF(it); finalRefresh(); }; });
+  var c=el.querySelector('[data-chk]'); if(c) c.onclick=function(){ checkFinal(it,el); };
+  el.querySelectorAll('input[type=text]').forEach(function(inp){ inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ var b=el.querySelector('[data-chk]'); if(b) b.click(); } }); });
+  var sh=el.querySelector('[data-show]'); if(sh) sh.onclick=function(){ var r=S.f[it.id]||{}; r.v=el.querySelector('[data-tx]').value; r.shown=true; S.f[it.id]=r; save(); el.innerHTML=fInner(it); wireF(it); };
+  el.querySelectorAll('[data-self]').forEach(function(b){ b.onclick=function(){ var r=S.f[it.id]||{}; r.ok=b.getAttribute('data-self')==='1'; r.done=true; S.f[it.id]=r; save(); el.innerHTML=fInner(it); wireF(it); finalRefresh(); }; });
+  var tx=el.querySelector('[data-tx]'); if(tx && !tx.disabled) tx.addEventListener('input',function(){ var r=S.f[it.id]||{}; r.v=tx.value; S.f[it.id]=r; save(); });
+}
+
+/* ---------- Mistakes ---------- */
+function pageMistakes(){
+  var ids=QB_ORDER.filter(function(id){return S.mist[id];});
+  var h='<span class="tag">Review</span><h1>Review my mistakes</h1>';
+  if(!ids.length){
+    var any=Object.keys(S.q).length;
+    return h+'<div class="score center"><div class="big">🌟</div>'+(any?'No mistakes to review. Every question you got wrong has been cleared. Well done!':'Nothing here yet. Questions you get wrong in the lesson quizzes will appear here so you can try them again.')+'</div>';
+  }
+  h+='<p>Here are the lesson-quiz questions you got wrong. Try each one again. A correct answer clears it from the list.</p><div id="mList">';
+  ids.forEach(function(id){ h+='<div class="q" id="m-'+id+'">'+mInner(QB[id])+'</div>'; });
+  return h+'</div>';
+}
+function mInner(it, picked){
+  var where = it.lesson===0 ? 'Intro' : 'Lesson '+it.lesson;
+  var h='<div class="hint">'+where+' · '+(it.lesson?L(it.lesson,'Revise lesson '+it.lesson):'<a class="lk" href="#intro">Revise the intro →</a>')+'</div><div class="qt">'+tx(it.q)+'</div><div class="opts">';
+  it.o.forEach(function(o,j){ var c='opt'; if(picked!==undefined){ if(j===picked) c+= (j===it.a?' right':' wrong'); } h+='<button class="'+c+'" data-m="'+j+'"'+(picked!==undefined?' disabled':'')+'>'+String.fromCharCode(65+j)+'. '+tx(o)+'</button>'; });
+  h+='</div>';
+  if(picked!==undefined){
+    if(picked===it.a) h+='<div class="ex ok"><b>✅ Cleared!</b> '+tx(it.e)+'</div>';
+    else h+='<div class="ex no"><b>❌ Not yet.</b> Have another look at the lesson, then try again.</div><div style="margin-top:8px"><button class="btn small" data-again="1">Try again</button></div>';
+  }
+  return h;
+}
+function wireMistakes(){
+  QB_ORDER.filter(function(id){return S.mist[id];}).forEach(function(id){
+    var it=QB[id], el=document.getElementById('m-'+id);
+    function bind(){
+      el.querySelectorAll('[data-m]').forEach(function(b){ b.onclick=function(){
+        var j=+b.getAttribute('data-m');
+        if(j===it.a){ delete S.mist[id]; save(); }
+        el.innerHTML=mInner(it,j); bind();
+      };});
+      var a=el.querySelector('[data-again]'); if(a) a.onclick=function(){ el.innerHTML=mInner(it); bind(); };
+    }
+    bind();
+  });
+}
+
+/* =========================================================
+   WIRING
+   ========================================================= */
+function wire(id){
+  document.querySelectorAll('[data-exp]').forEach(function(a){ a.addEventListener('click',function(){ pendingExp=+a.getAttribute('data-exp'); if(cur==='home'){ var t=document.getElementById('exp-'+pendingExp); pendingExp=0; if(t) t.scrollIntoView({behavior:'instant'}); } }); });
+  if(id==='home') document.querySelectorAll('[data-hd]').forEach(function(b){ b.onclick=function(){ var n=+b.getAttribute('data-hd'); if(S.h[n]) delete S.h[n]; else S.h[n]=1; save(); var y=window.scrollY; show('home'); window.scrollTo(0,y); }; });
+  document.querySelectorAll('[data-go]').forEach(function(b){ b.onclick=function(){ go(b.getAttribute('data-go')); }; });
+  if(id==='start'){
+    var b=document.getElementById('resetAll'), armed=false;
+    b.onclick=function(){
+      if(!armed){ armed=true; b.textContent='Tap again to confirm reset'; document.getElementById('resetMsg').textContent='This clears every quiz answer, checklist rating, final review answer and Try at home tick.'; return; }
+      S={q:{},mist:{},c:{},f:{},h:{}}; save(); armed=false; b.textContent='Reset all answers'; document.getElementById('resetMsg').textContent='✔ All answers cleared.'; updateProgress(); renderTabs();
+    };
+  }
+  if(id==='intro') wireQuiz(INTRO_QUIZ);
+  if(id.indexOf('lesson-')===0) wireQuiz(LESSONS[+id.split('-')[1]-1].quiz);
+  if(typeof CH.wire==='function') CH.wire(id);
+  if(id==='summary'){
+    var sb=document.getElementById('sumHide'), tb=document.getElementById('sumF');
+    if(sb&&tb){
+      sb.onclick=function(){ var on=tb.classList.toggle('hideq'); tb.querySelectorAll('.sq').forEach(function(c){ c.classList.remove('show'); }); sb.textContent=on?'Show all equations':'Hide the equations'; document.getElementById('sumHint').textContent=on?'Click an equation to reveal it.':''; };
+      tb.querySelectorAll('.sq').forEach(function(c){ c.onclick=function(){ if(tb.classList.contains('hideq')) c.classList.toggle('show'); }; });
+    }
+  }
+  if(id==='practice') document.querySelectorAll('[data-pq]').forEach(function(b){ b.onclick=function(){ var p=document.getElementById('pq-'+b.getAttribute('data-pq')); var o=p.classList.toggle('open'); b.textContent=o?'Hide answer':'Show answer'; }; });
+  if(id==='checklist'){
+    document.getElementById('ckSum').textContent=ckSummary();
+    function bindCk(){ document.querySelectorAll('[data-ck]').forEach(function(b){ b.onclick=function(){ var i=+b.getAttribute('data-ck'); S.c[i]=+b.getAttribute('data-v'); save(); document.getElementById('ck-'+i).innerHTML=ckInner(CHECK[i],i); document.getElementById('ckSum').textContent=ckSummary(); bindCk(); }; }); }
+    bindCk();
+  }
+  if(id==='final'){ FIN_ITEMS.forEach(wireF); finalRefresh(); }
+  if(id==='mistakes') wireMistakes();
+}
+
+show((location.hash||'#start').replace('#',''));
+</script>
+</body>
+</html>

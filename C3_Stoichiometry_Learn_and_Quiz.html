@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>/* GitHub Pages: downloads without Claude */
+if(typeof window.claude==='undefined'){window.claude={use:function(n){return Promise.resolve(n==='downloads'?{save:function(o){return new Promise(function(res){var u=URL.createObjectURL(o.data instanceof Blob?o.data:new Blob([o.data]));var a=document.createElement('a');a.href=u;a.download=o.filename||'file';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},4000);res();});}}:null);}};}
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C3 Stoichiometry – Learn &amp; Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{
+  --leaf:#2f8f4e; --leaf-d:#1f6b38; --leaf-l:#e6f4ea; --sun:#f5b301; --sun-l:#fff6d9;
+  --sky:#2a7ab8; --sky-l:#e5f1fa; --rose:#c94a4a; --rose-l:#fbe9e9; --amber:#d48a00; --amber-l:#fff1d6;
+  --ink:#1d2a22; --muted:#5d6b62; --line:#d8e2db; --bg:#f6faf7; --card:#fff; --purple:#6b4fa0; --purple-l:#f0ebf8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Nunito,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:17px;line-height:1.6}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.top{max-width:960px;margin:0 auto;padding:10px 14px 6px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:18px;color:var(--leaf-d);white-space:nowrap}
+.brand span{color:var(--sun)}
+.prog{flex:1;min-width:200px}
+.prog .bar{height:10px;background:#e9efe9;border-radius:99px;overflow:hidden;position:relative}
+.prog .fill{position:absolute;left:0;top:0;bottom:0;background:#9fd3ae;border-radius:99px;transition:width .3s}
+.prog .fill2{position:absolute;left:0;top:0;bottom:0;background:var(--leaf);border-radius:99px;transition:width .3s}
+.prog .lbl{font-size:13px;color:var(--muted);margin-top:2px}
+nav.tabs{max-width:960px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:4px 14px 10px;scrollbar-width:thin}
+nav.tabs button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:14px;font-weight:700;padding:6px 12px;border-radius:99px;cursor:pointer}
+nav.tabs button:hover{border-color:var(--leaf)}
+nav.tabs button.on{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+nav.tabs button.done{box-shadow:inset 0 -3px 0 #9fd3ae}
+main{max-width:860px;margin:0 auto;padding:18px 14px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px;box-shadow:0 2px 10px rgba(0,0,0,.03)}
+.tag{display:inline-block;background:var(--leaf-l);color:var(--leaf-d);font-weight:800;font-size:13px;padding:3px 10px;border-radius:99px;letter-spacing:.2px}
+h1{font-size:28px;line-height:1.25;margin:8px 0 14px}
+h2{font-size:21px;margin:26px 0 8px;color:var(--leaf-d)}
+h3{font-size:18px;margin:18px 0 6px}
+p{margin:8px 0}
+ul,ol{margin:6px 0 10px;padding-left:24px}
+li{margin:3px 0}
+.box{border-radius:14px;padding:12px 16px;margin:14px 0;border:1px solid}
+.box > :first-child{margin-top:0}.box > :last-child{margin-bottom:0}
+.box .bh{font-weight:800;display:block;margin-bottom:4px}
+.real{background:var(--sky-l);border-color:#bcd9ef}
+.real .bh{color:var(--sky)}
+.key{background:var(--sun-l);border-color:#f1d77d}
+.key .bh{color:#8a6400}
+.tip{background:var(--leaf-l);border-color:#b9dfc4}
+.tip .bh{color:var(--leaf-d)}
+.worked{background:var(--purple-l);border-color:#d5c9ea}
+.worked .bh{color:var(--purple)}
+.eq{font-size:18px;text-align:center;padding:8px 4px;font-weight:700;line-height:1.3}
+details.deep{border:1px dashed #9db8a6;border-radius:14px;padding:10px 16px;margin:16px 0;background:#fbfdfb}
+details.deep summary{cursor:pointer;font-weight:800;color:var(--leaf-d)}
+details.deep[open] summary{margin-bottom:6px}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15.5px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef5f0}
+.tablewrap{overflow-x:auto}
+.quiz{margin-top:26px;border-top:2px solid var(--line);padding-top:8px}
+.q{margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fcfdfc}
+.q .qt{font-weight:700;margin-bottom:8px}
+.opts{display:grid;gap:7px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:16px;background:#fff;border:2px solid var(--line);border-radius:11px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+.opt:hover:not([disabled]){border-color:var(--leaf)}
+.opt[disabled]{cursor:default}
+.opt.right{background:#e3f5e8;border-color:var(--leaf);font-weight:700}
+.opt.wrong{background:var(--rose-l);border-color:var(--rose)}
+.ex{margin-top:9px;padding:9px 12px;border-radius:10px;font-size:15.5px}
+.ex.ok{background:#e3f5e8}.ex.no{background:var(--rose-l)}
+.score{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--sun-l);font-weight:800;font-size:17px}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
+.btn{font:inherit;font-weight:800;font-size:15px;border:none;border-radius:11px;padding:10px 16px;cursor:pointer;background:var(--leaf);color:#fff}
+.btn:hover{background:var(--leaf-d)}
+.btn.ghost{background:#fff;color:var(--leaf-d);border:2px solid var(--leaf)}
+.btn.small{padding:6px 11px;font-size:14px}
+.btn.red{background:var(--rose)}
+.btn[disabled]{opacity:.5;cursor:default}
+a.lk,button.lk{color:var(--sky);font-weight:700;text-decoration:none;cursor:pointer;background:none;border:none;font:inherit;font-weight:700;padding:0}
+a.lk:hover,button.lk:hover{text-decoration:underline}
+.road{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:12px 0}
+.road .st{flex:1 1 120px;background:var(--leaf-l);border:1px solid #b9dfc4;border-radius:12px;padding:8px 10px;font-size:14.5px}
+.road .st b{display:block;color:var(--leaf-d);font-size:13px}
+.road .ar{align-self:center;font-size:22px;color:var(--leaf);font-weight:800}
+.home{background:#fff3e8;border-color:#f3cfa8}.home .bh{color:#a85a12}
+.warn{background:var(--rose-l);border-color:#efc2c2}.warn .bh{color:var(--rose)}
+.exp{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:18px 0;background:#fcfdfc;scroll-margin-top:110px}
+.exp h2{margin-top:10px}.exp h3{font-size:16.5px;color:var(--leaf-d)}
+.safe{background:#fff8ef;border-left:4px solid var(--amber);padding:8px 12px;border-radius:8px;font-size:15.5px}
+.pq{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:#fcfdfc}
+.pq .pl{font-weight:700}
+.pq .ans{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:#f2f8f3;border-left:4px solid var(--leaf)}
+.pq.open .ans{display:block}
+.ck{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;background:#fff}
+.ck .cb{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ck .cb button{font:inherit;font-size:13.5px;font-weight:700;border-radius:9px;padding:6px 9px;cursor:pointer;border:2px solid}
+.c0{border-color:var(--rose)!important;color:var(--rose);background:#fff}.c0.on{background:var(--rose);color:#fff}
+.c1{border-color:var(--amber)!important;color:var(--amber);background:#fff}.c1.on{background:var(--amber);color:#fff}
+.c2{border-color:var(--leaf)!important;color:var(--leaf);background:#fff}.c2.on{background:var(--leaf);color:#fff}
+.ck .rv{grid-column:1/-1;font-size:14.5px}
+@media (max-width:620px){.brand{white-space:normal;font-size:16px}.ck{grid-template-columns:1fr}.ck .cb{justify-content:flex-start}h1{font-size:24px}.card{padding:16px 14px}}
+.sec{margin:26px 0 8px;padding:10px 14px;border-radius:12px;background:var(--leaf-l)}
+.sec h2{margin:0}
+.sec p{margin:4px 0 0;font-size:15px;color:var(--muted)}
+.fq{margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.fq .qt{font-weight:700;margin-bottom:8px}
+.fq input[type=text],.fq textarea,.fq select{font:inherit;font-size:16px;border:2px solid var(--line);border-radius:9px;padding:6px 9px;background:#fff;color:var(--ink)}
+.fq input[type=text]{width:160px}
+.fq input.wide{width:260px;max-width:100%}
+.fq textarea{width:100%;min-height:70px}
+.fq select{max-width:100%}
+.fq .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.fq .res{margin-top:9px;padding:9px 12px;border-radius:10px;font-size:15.5px}
+.fq .res.ok{background:#e3f5e8}.fq .res.no{background:var(--rose-l)}.fq .res.mod{background:var(--sun-l)}
+.mk{float:right;font-size:13px;font-weight:800;color:var(--muted)}
+.fscore{position:sticky;top:96px;z-index:5;background:var(--sun-l);border:1px solid #f1d77d;border-radius:12px;padding:8px 14px;font-weight:800;margin-bottom:10px}
+.ok-t{color:var(--leaf-d);font-weight:800}.no-t{color:var(--rose);font-weight:800}
+.eqline{font-size:17px;font-weight:700;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.muted{color:var(--muted)}
+.center{text-align:center}
+.big{font-size:40px}
+.hint{font-size:14px;color:var(--muted)}
+.sumf td:nth-child(2){font-weight:700}
+.sumf .re{display:block;font-weight:600;color:var(--muted);font-size:14.5px;margin-top:2px}
+.sumf.hideq .sq{filter:blur(6px);cursor:pointer;user-select:none}
+.sumf.hideq .sq.show{filter:none}
+.sumg ul{margin:4px 0 0}.sumg li{margin:5px 0}
+.sumg .lk{font-size:13.5px;white-space:nowrap}
+.sumtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 4px}
+.book{background:#f3effa;border-color:#d5c9ea}.book .bh{color:var(--purple)}.book ul{margin-bottom:0}
+.pgtag{display:inline-block;font-size:12.5px;font-weight:700;color:var(--purple);background:#f3effa;border-radius:99px;padding:1px 8px;margin-left:4px}
+.figrow{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:10px 0}.figrow figure{flex:1 1 220px;margin:0;text-align:center;max-width:340px}.figrow figcaption{font-size:14px;font-weight:700;color:var(--muted);margin-top:-4px}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.15}
+.frac span:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+.frac span:last-child{padding:0 4px}
+.road span.s{flex:1 1 120px;background:var(--leaf-l);border:1px solid #b9dfc4;border-radius:12px;padding:8px 10px;font-size:14.5px}.road span.s b{color:var(--leaf-d)}.road span.a{align-self:center;font-size:22px;color:var(--leaf);font-weight:800}
+.small{font-size:14px;color:var(--muted)}
+.card > table{display:block;overflow-x:auto}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand">⚗️ C3 Stoichiometry <span>·</span> Learn &amp; Quiz</div>
+    <div class="prog">
+      <div class="bar"><div class="fill" id="pAns"></div><div class="fill2" id="pOk"></div></div>
+      <div class="lbl" id="pLbl">0 answered · 0 correct</div>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+</header>
+<main id="main"></main>
+<footer style="max-width:860px;margin:0 auto;padding:0 14px 40px;font-size:13px;line-height:1.5;color:#5d6b62;text-align:center">Personal study notes written to accompany the Cambridge IGCSE™ Combined and Co-ordinated Sciences coursebook. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment. Explanations, quizzes and diagrams are original; textbook figures and questions are referred to by number, not reproduced. Use alongside your own copy of the textbook.</footer>
+
+<script>
+var KEY = 'c3-stoichiometry-v2';
+var S = {q:{}, mist:{}, c:{}, f:{}, h:{}};
+function load(){ try{ var t = localStorage.getItem(KEY); if(t){ var o = JSON.parse(t); S.q=o.q||{}; S.mist=o.mist||{}; S.c=o.c||{}; S.f=o.f||{}; S.h=o.h||{}; } }catch(e){} }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+load();
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function real(t){ return '<div class="box real"><span class="bh">🌍 In real life</span>'+t+'</div>'; }
+function key(h,t){ return '<div class="box key"><span class="bh">🔑 '+h+'</span>'+t+'</div>'; }
+function tip(t){ return '<div class="box tip"><span class="bh">💡 Tip</span>'+t+'</div>'; }
+function worked(h,t){ return '<div class="box worked"><span class="bh">✏️ Worked example: '+h+'</span>'+t+'</div>'; }
+function deep(t){ return '<details class="deep"><summary>📘 Deeper notes</summary>'+t+'</details>'; }
+function L(n,txt){ return '<a class="lk" href="#lesson-'+n+'">'+(txt||('lesson '+n))+' →</a>'; }
+
+/* ---- shared drawing helpers ---- */
+var SVGF = 'font-family="Nunito,Arial,sans-serif"';
+function arrowHead(x,y,ang,col,sz){ sz=sz||8; var a=ang*Math.PI/180, c=Math.cos(a), s=Math.sin(a);
+  function P(px,py){ return (x+px*c-py*s).toFixed(1)+','+(y+px*s+py*c).toFixed(1); }
+  return '<polygon points="'+P(sz,0)+' '+P(-sz*0.7,-sz*0.7)+' '+P(-sz*0.7,sz*0.7)+'" fill="'+col+'"/>'; }
+function svgO(w,h,max,label){ return '<svg viewBox="0 0 '+w+' '+h+'" width="100%" style="max-width:'+max+'px;display:block;margin:10px auto" role="img" aria-label="'+label+'"><g '+SVGF+' font-size="13" fill="#333">'; }
+var SVGC='</g></svg>';
+function Tx(x,y,t,o){ o=o||{}; return '<text x="'+x+'" y="'+y+'"'+(o.a?' text-anchor="'+o.a+'"':'')+(o.w?' font-weight="'+o.w+'"':'')+(o.f?' fill="'+o.f+'"':'')+(o.s?' font-size="'+o.s+'"':'')+'>'+t+'</text>'; }
+function arw(x1,y1,x2,y2,col,w,dash){ w=w||2.4; var a=Math.atan2(y2-y1,x2-x1), sz=w*3.2, d=a*180/Math.PI;
+  var ex=x2-Math.cos(a)*sz*0.9, ey=y2-Math.sin(a)*sz*0.9;
+  return '<line x1="'+x1+'" y1="'+y1+'" x2="'+ex.toFixed(1)+'" y2="'+ey.toFixed(1)+'" stroke="'+col+'" stroke-width="'+w+'"'+(dash?' stroke-dasharray="5 4"':'')+'/>'+arrowHead(x2-Math.cos(a)*sz,y2-Math.sin(a)*sz,d,col,sz); }
+function dotC(x,y,r,col){ return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#fff" stroke="'+col+'" stroke-width="2.4"/><circle cx="'+x+'" cy="'+y+'" r="'+(r/3.2)+'" fill="'+col+'"/>'; }
+function crossC(x,y,r,col){ var k=r*0.55; return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#fff" stroke="'+col+'" stroke-width="2.4"/><path d="M '+(x-k)+' '+(y-k)+' L '+(x+k)+' '+(y+k)+' M '+(x+k)+' '+(y-k)+' L '+(x-k)+' '+(y+k)+'" stroke="'+col+'" stroke-width="2.4"/>'; }
+function pole(x,y,w,h,lab){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6" fill="'+(lab==='N'?'#c94a4a':'#2a7ab8')+'"/>'+Tx(x+w/2,y+h/2+9,lab,{a:'middle',w:800,f:'#fff',s:26}); }
+function figrow(items){ return '<div class="figrow">'+items.map(function(it){ return '<figure>'+it[0]+'<figcaption>'+it[1]+'</figcaption></figure>'; }).join('')+'</div>'; }
+var CR='#c94a4a', CG='#2f8f4e', CB='#2a7ab8', CP='#6b4fa0', CW='#b8732f';
+
+
+/* ================= C3 explanatory figures (own drawings) ================= */
+function atom(x,y,r,col,lab,tc){ return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+col+'" stroke="#333" stroke-width="1.2"/>'+(lab?Tx(x,y+4,lab,{a:'middle',w:800,s:r>12?12:10,f:tc||'#fff'}):''); }
+var CO='#c94a4a', CHy='#eef2f4', CC='#444', CN='#2a7ab8';
+/* L1: three kinds of element formula + compound ions */
+var F_ELEMENTS = (function(){
+  function lattice(){ var s=svgO(180,170,190,'A metal such as iron is a giant structure of atoms, so its formula is just Fe.'); for(var r=0;r<4;r++) for(var c=0;c<5;c++) s+=atom(30+c*30,30+r*30,13,'#8a96a0','Fe'); s+=Tx(90,160,'formula: Fe',{a:'middle',w:800,s:12}); return s+SVGC; }
+  function noble(){ var s=svgO(180,170,190,'Noble gases are single atoms, such as He.'); [[40,40],[120,60],[70,100],[140,120]].forEach(function(p){ s+=atom(p[0],p[1],13,'#f5c518','He','#333'); }); s+=Tx(90,160,'formula: He',{a:'middle',w:800,s:12}); return s+SVGC; }
+  function di(){ var s=svgO(180,170,190,'Some elements are molecules of two atoms, such as O2.'); [[40,40],[120,50],[60,105],[130,115]].forEach(function(p){ s+=atom(p[0],p[1],13,CO,'O')+atom(p[0]+22,p[1],13,CO,'O'); }); s+=Tx(90,160,'formula: O₂',{a:'middle',w:800,s:12}); return s+SVGC; }
+  return figrow([[lattice(),'Metals and giant structures: just the symbol'],[noble(),'Noble gases: single atoms'],[di(),'Seven elements come in pairs (H₂, N₂, O₂, F₂, Cl₂, Br₂, I₂)']]);
+})();
+var F_IONS = (function(){
+  var s=svgO(470,90,470,'The five compound ions: carbonate CO3 2−, sulfate SO4 2−, nitrate NO3 −, hydroxide OH −, ammonium NH4 + (the only positive one).');
+  var ions=[['CO₃²⁻','carbonate','#2a7ab8'],['SO₄²⁻','sulfate','#2a7ab8'],['NO₃⁻','nitrate','#2a7ab8'],['OH⁻','hydroxide','#2a7ab8'],['NH₄⁺','ammonium','#c94a4a']];
+  ions.forEach(function(x,i){ var cx=50+i*92; s+='<rect x="'+(cx-42)+'" y="12" width="84" height="44" rx="10" fill="'+(x[2]==='#c94a4a'?'#fbe9e9':'#e5f1fa')+'" stroke="'+x[2]+'"/>'+Tx(cx,41,x[0],{a:'middle',w:800,s:17})+Tx(cx,76,x[1],{a:'middle',s:12,w:700}); });
+  return s+SVGC;
+})();
+/* L2: cross-over method in 4 steps */
+function crossStep(n){
+  var s=svgO(170,150,180,'Cross-over method step '+n+' for aluminium oxide.');
+  s+=Tx(50,60,'Al',{a:'middle',w:800,s:22})+Tx(120,60,'O',{a:'middle',w:800,s:22});
+  if(n>=2) s+=Tx(50,92,'3+',{a:'middle',w:800,s:15,f:CR})+Tx(120,92,'2−',{a:'middle',w:800,s:15,f:CB});
+  if(n===3){ s+=arw(58,96,112,70,'#555',2)+arw(112,96,58,70,'#555',2); }
+  if(n>=3){ s+=Tx(72,66,'2',{a:'middle',w:800,s:15,f:CB})+Tx(136,66,'3',{a:'middle',w:800,s:15,f:CR}); }
+  if(n===4){ s='';
+    s=svgO(170,150,180,'Check: 2 × (3+) = 6+ and 3 × (2−) = 6−, so the total charge is zero.')+Tx(85,50,'Al₂O₃',{a:'middle',w:900,s:26})+Tx(85,86,'2 × 3+ = 6+',{a:'middle',w:800,f:CR})+Tx(85,108,'3 × 2− = 6−',{a:'middle',w:800,f:CB})+Tx(85,132,'total = 0 ✔',{a:'middle',w:800,f:'#1f6b38'}); }
+  return s+SVGC;
+}
+var F_CROSS = figrow([[crossStep(1),'1. Write the symbols'],[crossStep(2),'2. Write each charge underneath'],[crossStep(3),'3. Cross them over'],[crossStep(4),'4. Check the charges add to zero']]);
+/* L3: balancing 2H2 + O2 -> 2H2O with particles */
+function h2(x,y){ return atom(x,y,9,CHy,'H','#333')+atom(x+16,y,9,CHy,'H','#333'); }
+function o2(x,y){ return atom(x,y,11,CO,'O')+atom(x+20,y,11,CO,'O'); }
+function h2o(x,y){ return atom(x,y,11,CO,'O')+atom(x-14,y+12,8,CHy,'H','#333')+atom(x+14,y+12,8,CHy,'H','#333'); }
+var F_BAL = (function(){
+  var s=svgO(470,250,470,'Balancing hydrogen + oxygen: H2 + O2 → H2O is not balanced (2 O on the left, 1 on the right). 2H2 + O2 → 2H2O is balanced: 4 H and 2 O on each side.');
+  s+=Tx(12,22,'Not balanced:',{w:800,f:CR});
+  s+=h2(40,60)+Tx(90,66,'+',{a:'middle',w:800,s:18})+o2(112,60)+Tx(170,66,'→',{a:'middle',w:800,s:18})+h2o(214,56);
+  s+=Tx(280,52,'O: 2 left, 1 right ✘',{w:800,f:CR,s:12})+Tx(280,70,'H: 2 left, 2 right',{s:12});
+  s+=Tx(12,128,'Balanced:',{w:800,f:'#1f6b38'});
+  s+=h2(40,160)+h2(40,198)+Tx(90,182,'+',{a:'middle',w:800,s:18})+o2(112,180)+Tx(170,182,'→',{a:'middle',w:800,s:18})+h2o(214,156)+h2o(214,198);
+  s+=Tx(280,172,'H: 4 left, 4 right ✔',{w:800,f:'#1f6b38',s:12})+Tx(280,192,'O: 2 left, 2 right ✔',{w:800,f:'#1f6b38',s:12});
+  s+=Tx(235,244,'2H₂ + O₂ → 2H₂O',{a:'middle',w:800,s:15});
+  return s+SVGC;
+})();
+/* L4: spectator ions */
+function beaker(inner,lab){ var s=svgO(210,190,220,lab); s+='<path d="M 20 30 V 170 H 190 V 30" fill="#e8f4fb" stroke="#555" stroke-width="2.4"/>'+inner; return s+SVGC; }
+function ion(x,y,t,col){ return '<circle cx="'+x+'" cy="'+y+'" r="15" fill="#fff" stroke="'+col+'" stroke-width="2"/>'+Tx(x,y+4,t,{a:'middle',w:800,s:11,f:col}); }
+var F_SPECT = figrow([
+ [beaker(ion(50,70,'H⁺',CR)+ion(100,110,'Cl⁻',CB)+ion(150,70,'Na⁺',CR)+ion(70,140,'OH⁻',CB)+ion(150,140,'Na⁺',CR)+ion(110,60,'Cl⁻',CB)+ion(40,120,'OH⁻',CB)+ion(160,105,'H⁺',CR),'Before: hydrochloric acid and sodium hydroxide mixed: H+, Cl−, Na+ and OH− ions.'),'Before: H⁺, Cl⁻, Na⁺, OH⁻ ions'],
+ [beaker(ion(100,110,'Cl⁻',CB)+ion(150,70,'Na⁺',CR)+ion(150,140,'Na⁺',CR)+ion(110,60,'Cl⁻',CB)+'<g transform="translate(-6,0)">'+h2o(60,72)+h2o(70,132)+'</g>','After: water molecules have formed; Na+ and Cl− are unchanged spectator ions.'),'After: H₂O formed; Na⁺ and Cl⁻ unchanged = spectators']
+]);
+/* L5: comparing atom masses */
+var F_AR = (function(){
+  var s=svgO(460,200,460,'A balance: twelve hydrogen atoms on one side have the same mass as one carbon-12 atom on the other, so hydrogen has a relative atomic mass of 1.');
+  s+='<polygon points="230,170 214,196 246,196" fill="#777"/><line x1="230" y1="170" x2="230" y2="96" stroke="#777" stroke-width="5"/><line x1="90" y1="96" x2="370" y2="96" stroke="#555" stroke-width="5"/>';
+  s+='<line x1="90" y1="96" x2="90" y2="120" stroke="#555"/><line x1="370" y1="96" x2="370" y2="120" stroke="#555"/><rect x="40" y="120" width="100" height="8" fill="#555"/><rect x="320" y="120" width="100" height="8" fill="#555"/>';
+  for(var i=0;i<12;i++) s+=atom(52+(i%6)*16,112-Math.floor(i/6)*16,7,CHy,'','#333');
+  s+=atom(370,100,18,CC,'C-12');
+  s+=Tx(90,150,'12 hydrogen atoms',{a:'middle',w:800,s:12})+Tx(370,150,'1 carbon-12 atom',{a:'middle',w:800,s:12});
+  s+=Tx(230,26,'same mass → Ar(H) = 1, Ar(C) = 12',{a:'middle',w:800,f:'#1f6b38'});
+  return s+SVGC;
+})();
+var F_MR = (function(){
+  var s=svgO(460,110,460,'Mr of calcium carbonate CaCO3: Ca 40 + C 12 + three O at 16 each = 100.');
+  var parts=[['Ca',40,'#8a96a0'],['C',12,CC],['O',16,CO],['O',16,CO],['O',16,CO]], x=20;
+  parts.forEach(function(p){ var w=p[1]*4; s+='<rect x="'+x+'" y="30" width="'+(w-2)+'" height="34" rx="4" fill="'+p[2]+'"/>'+Tx(x+w/2,52,p[0]+' '+p[1],{a:'middle',w:800,s:12,f:'#fff'}); x+=w; });
+  s+=Tx(20,20,'Mr(CaCO₃)',{w:800})+Tx(230,92,'40 + 12 + (3 × 16) = 100',{a:'middle',w:800,f:'#1f6b38'});
+  return s+SVGC;
+})();
+/* L6: fixed proportions */
+var F_PROP = (function(){
+  var s=svgO(420,250,420,'Heating magnesium: the mass of oxygen that joins on is always in the same ratio. A straight line through the origin: 0.24 g magnesium takes 0.16 g oxygen.');
+  var L=60,T=16,W=320,H=170; function X(x){return L+x/0.6*W;} function Y(y){return T+H-y/0.4*H;}
+  for(var x=0;x<=0.6+1e-9;x+=0.1){ s+='<line x1="'+X(x)+'" y1="'+T+'" x2="'+X(x)+'" y2="'+(T+H)+'" stroke="#e2ebe5"/>'+Tx(X(x),T+H+15,x.toFixed(1),{a:'middle',s:11}); }
+  for(var y=0;y<=0.4+1e-9;y+=0.1){ s+='<line x1="'+L+'" y1="'+Y(y)+'" x2="'+(L+W)+'" y2="'+Y(y)+'" stroke="#e2ebe5"/>'+Tx(L-6,Y(y)+4,y.toFixed(1),{a:'end',s:11}); }
+  s+='<line x1="'+X(0)+'" y1="'+Y(0)+'" x2="'+X(0.6)+'" y2="'+Y(0.4)+'" stroke="'+CR+'" stroke-width="2.6"/>';
+  [[0.12,0.08],[0.24,0.16],[0.36,0.24],[0.48,0.32]].forEach(function(p){ s+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="3.5" fill="#1d2a22"/>'; });
+  s+='<line x1="'+X(0.24)+'" y1="'+Y(0)+'" x2="'+X(0.24)+'" y2="'+Y(0.16)+'" stroke="#555" stroke-dasharray="4 3"/><line x1="'+X(0)+'" y1="'+Y(0.16)+'" x2="'+X(0.24)+'" y2="'+Y(0.16)+'" stroke="#555" stroke-dasharray="4 3"/>';
+  s+=Tx(L+W/2,T+H+34,'Mass of magnesium / g',{a:'middle',w:800,s:12})+'<text x="16" y="'+(T+H/2)+'" text-anchor="middle" font-weight="800" font-size="12" transform="rotate(-90 16 '+(T+H/2)+')">Mass of oxygen / g</text>';
+  return s+SVGC;
+})();
+/* L7: one mole of three substances, and the triangle */
+var F_MOLES = (function(){
+  var s=svgO(470,200,470,'One mole each of carbon (12 g), water (18 g) and calcium carbonate (100 g). Each contains 6.02 × 10^23 particles.');
+  function pile(x,h,col,t1,t2){ return '<path d="M '+(x-50)+' 150 Q '+x+' '+(150-h)+' '+(x+50)+' 150 Z" fill="'+col+'"/>'+Tx(x,172,t1,{a:'middle',w:800,s:13})+Tx(x,190,t2,{a:'middle',s:12}); }
+  s+=pile(80,40,'#444','carbon','12 g')+pile(235,52,'#9ec6e8','water','18 g (18 cm³)')+pile(390,120,'#eaeae2','calcium carbonate','100 g');
+  s+=Tx(235,22,'each pile = 1 mole = 6.02 × 10²³ particles',{a:'middle',w:800,f:'#1f6b38'});
+  return s+SVGC;
+})();
+var F_TRIANGLE = (function(){
+  var s=svgO(260,200,260,'Calculation triangle: mass on top, moles times Mr on the bottom. Cover the one you want to find.');
+  s+='<polygon points="130,14 240,180 20,180" fill="#fff6d9" stroke="#8a6400" stroke-width="2.4"/><line x1="62" y1="110" x2="198" y2="110" stroke="#8a6400" stroke-width="2"/><line x1="130" y1="110" x2="130" y2="180" stroke="#8a6400" stroke-width="2"/>';
+  s+=Tx(130,84,'mass (g)',{a:'middle',w:800})+Tx(92,152,'moles',{a:'middle',w:800})+Tx(166,152,'Mr',{a:'middle',w:800})+Tx(130,152,'×',{a:'middle',w:800,s:12});
+  return s+SVGC;
+})();
+/* L8: the bridge and limiting reactant */
+var F_BRIDGE = (function(){
+  var s=svgO(470,200,470,'Up, across, down: mass of aluminium 9.2 g, divide by Ar 27 to get 0.34 mol; across using 4 to 2 gives 0.17 mol aluminium oxide; multiply by Mr 102 to get 17.3 g.');
+  function bx(x,y,t1,t2,col){ return '<rect x="'+x+'" y="'+y+'" width="130" height="50" rx="10" fill="'+col+'" stroke="#999"/>'+Tx(x+65,y+22,t1,{a:'middle',w:800,s:13})+Tx(x+65,y+40,t2,{a:'middle',s:12}); }
+  s+=bx(20,140,'mass of Al','9.2 g','#fff')+bx(20,20,'moles of Al','0.34 mol','#e5f1fa')+bx(320,20,'moles of Al₂O₃','0.17 mol','#e5f1fa')+bx(320,140,'mass of Al₂O₃','17.3 g','#fff');
+  s+=arw(85,138,85,74,CB,2.6)+Tx(95,110,'UP ÷ 27',{w:800,f:CB,s:12});
+  s+=arw(152,45,316,45,CP,2.6)+Tx(234,36,'ACROSS 4 : 2',{a:'middle',w:800,f:CP,s:12});
+  s+=arw(385,72,385,136,'#1f6b38',2.6)+Tx(395,110,'DOWN × 102',{w:800,f:'#1f6b38',s:12});
+  s+=Tx(234,170,'4Al + 3O₂ → 2Al₂O₃',{a:'middle',w:800});
+  return s+SVGC;
+})();
+var F_LIMIT = (function(){
+  var s=svgO(470,190,470,'Limiting reactant as sandwiches: each sandwich needs 2 slices of bread and 1 slice of cheese. With 10 slices of bread and 3 slices of cheese you make only 3 sandwiches; cheese is limiting and 4 slices of bread are left over.');
+  for(var i=0;i<10;i++) s+='<rect x="'+(14+i*20)+'" y="30" width="16" height="22" rx="4" fill="#e9c58a" stroke="#a8714a"/>';
+  for(var j=0;j<3;j++) s+='<rect x="'+(240+j*24)+'" y="34" width="20" height="16" fill="#f5d142" stroke="#a88d00"/>';
+  s+=Tx(110,72,'10 bread slices',{a:'middle',w:800,s:12})+Tx(270,72,'3 cheese slices',{a:'middle',w:800,s:12})+Tx(235,94,'1 sandwich = 2 bread + 1 cheese',{a:'middle',s:12,w:700});
+  for(var k=0;k<3;k++){ var x=40+k*60; s+='<rect x="'+x+'" y="108" width="44" height="8" fill="#e9c58a"/><rect x="'+x+'" y="116" width="44" height="6" fill="#f5d142"/><rect x="'+x+'" y="122" width="44" height="8" fill="#e9c58a"/>'; }
+  for(var m=0;m<4;m++) s+='<rect x="'+(250+m*20)+'" y="108" width="16" height="22" rx="4" fill="#e9c58a" stroke="#a8714a"/>';
+  s+=Tx(102,150,'3 sandwiches made',{a:'middle',w:800,s:12})+Tx(290,150,'4 slices left over',{a:'middle',w:800,s:12});
+  s+=Tx(235,180,'cheese = limiting reactant · bread = in excess',{a:'middle',w:800,f:CR,s:13});
+  return s+SVGC;
+})();
+/* L9: molar gas volume and concentration */
+var F_GASVOL = (function(){
+  var s=svgO(470,190,470,'One mole of any gas fills 24 dm3 at room temperature and pressure: 1 mol of hydrogen, oxygen or carbon dioxide each fill the same 24 dm3 box, about 24 one-litre bottles.');
+  function box(x,lab){ return '<rect x="'+x+'" y="40" width="110" height="100" rx="6" fill="#eef6fb" stroke="#2a7ab8" stroke-width="2" stroke-dasharray="6 4"/>'+Tx(x+55,90,'1 mol',{a:'middle',w:800})+Tx(x+55,108,lab,{a:'middle',s:12})+Tx(x+55,160,'24 dm³',{a:'middle',w:800,f:CB}); }
+  s+=box(20,'H₂ (2 g)')+box(180,'O₂ (32 g)')+box(340,'CO₂ (44 g)');
+  s+=Tx(235,24,'same volume for every gas at r.t.p.',{a:'middle',w:800,f:'#1f6b38'})+Tx(235,184,'24 dm³ = 24 litres ≈ 24 one-litre water bottles',{a:'middle',s:12});
+  return s+SVGC;
+})();
+var F_CONC = figrow([
+ ['<div class="eq" style="margin-top:30px">100 cm³ ÷ 1000 = 0.1 dm³</div>','1. Change cm³ into dm³ first'],
+ ['<div class="eq" style="margin-top:30px">10 g ÷ 0.1 dm³ = 100 g/dm³</div>','2. concentration = mass ÷ volume']
+]);
+/* L10: atom economy idea */
+var F_GREEN = (function(){
+  var s=svgO(470,170,470,'Green chemistry: as much of the raw materials as possible should end up in the useful product, and as little as possible as waste.');
+  s+=Tx(10,40,'Less green',{w:800,f:CR,s:12})+'<rect x="110" y="24" width="180" height="26" rx="4" fill="#3c9a4a"/><rect x="290" y="24" width="160" height="26" rx="4" fill="#c9cdd2"/>'+Tx(200,42,'useful product',{a:'middle',w:800,f:'#fff',s:12})+Tx(370,42,'waste',{a:'middle',w:800,s:12});
+  s+=Tx(10,100,'Greener',{w:800,f:'#1f6b38',s:12})+'<rect x="110" y="84" width="300" height="26" rx="4" fill="#3c9a4a"/><rect x="410" y="84" width="40" height="26" rx="4" fill="#c9cdd2"/>'+Tx(260,102,'useful product',{a:'middle',w:800,f:'#fff',s:12});
+  s+=Tx(235,150,'Same raw materials; aim for as little waste as possible (high atom economy).',{a:'middle',s:12});
+  return s+SVGC;
+})();
+/* practice sketches: structural formulae */
+var F_H3PO4 = (function(){
+  var s=svgO(260,170,240,'Structure of phosphoric acid: a phosphorus atom double-bonded to one oxygen and single-bonded to three O–H groups. Formula H3PO4.');
+  s+=Tx(130,92,'P',{a:'middle',w:800,s:20});
+  s+='<line x1="125" y1="74" x2="125" y2="46" stroke="#333" stroke-width="2"/><line x1="135" y1="74" x2="135" y2="46" stroke="#333" stroke-width="2"/>'+Tx(130,40,'O',{a:'middle',w:800,s:18});
+  s+='<line x1="114" y1="86" x2="84" y2="86" stroke="#333" stroke-width="2"/>'+Tx(66,92,'O–H',{a:'middle',w:800,s:18}).replace('O–H','H–O');
+  s+='<line x1="146" y1="86" x2="176" y2="86" stroke="#333" stroke-width="2"/>'+Tx(198,92,'O–H',{a:'middle',w:800,s:18});
+  s+='<line x1="130" y1="98" x2="130" y2="126" stroke="#333" stroke-width="2"/>'+Tx(130,146,'O–H',{a:'middle',w:800,s:18});
+  s+=Tx(130,166,'H₃PO₄',{a:'middle',w:800,f:'#1f6b38'});
+  return s+SVGC;
+})();
+var F_BUTANOIC = (function(){
+  var s=svgO(360,190,340,'Structure of butanoic acid: four carbon atoms in a chain; the end carbon has a double-bonded oxygen and an O–H group. Formula C4H8O2.');
+  var xs=[70,130,190,250];
+  xs.forEach(function(x,i){ s+=Tx(x,100,'C',{a:'middle',w:800,s:18}); if(i<3){ s+='<line x1="'+x+'" y1="80" x2="'+x+'" y2="62" stroke="#333" stroke-width="2"/>'+Tx(x,56,'H',{a:'middle',w:800,s:16})+'<line x1="'+x+'" y1="106" x2="'+x+'" y2="124" stroke="#333" stroke-width="2"/>'+Tx(x,142,'H',{a:'middle',w:800,s:16}); } if(i>0) s+='<line x1="'+(x-50)+'" y1="94" x2="'+(x-10)+'" y2="94" stroke="#333" stroke-width="2"/>'; });
+  s+='<line x1="52" y1="94" x2="34" y2="94" stroke="#333" stroke-width="2"/>'+Tx(26,100,'H',{a:'middle',w:800,s:16});
+  s+='<line x1="258" y1="84" x2="282" y2="62" stroke="#333" stroke-width="2"/><line x1="264" y1="90" x2="288" y2="68" stroke="#333" stroke-width="2"/>'+Tx(296,62,'O',{a:'middle',w:800,s:16});
+  s+='<line x1="260" y1="100" x2="286" y2="120" stroke="#333" stroke-width="2"/>'+Tx(306,132,'O–H',{a:'middle',w:800,s:16});
+  s+=Tx(180,180,'C₄H₈O₂ (CH₃CH₂CH₂COOH)',{a:'middle',w:800,f:'#1f6b38'});
+  return s+SVGC;
+})();
+var RAWQ = true;
+var LESSONS = [
+{ code:"C3.01", title:"Symbols, formulae of elements & compound ions",
+  html:"<div class=\"box real\"><span class=\"bh\">🌍 In real life</span><p><b>Plumber</b> comes from <i>plumbum</i>, the Latin for lead, because old water pipes were made of lead. That's why lead's symbol is Pb. Gold is Au (<i>aurum</i>), and iron tablets from the doctor contain Fe.</p></div>\n<p>Every element has a <b>chemical symbol</b>: one capital letter (H, O, N) or a capital plus a small letter (Al, Mg). Some symbols come from <b>Latin names</b>:</p>\n<table><tr><th>Element</th><th>Latin</th><th>Symbol</th></tr>\n<tr><td>sodium</td><td>natrium</td><td>Na</td></tr><tr><td>potassium</td><td>kalium</td><td>K</td></tr>\n<tr><td>iron</td><td>ferrum</td><td>Fe</td></tr><tr><td>copper</td><td>cuprum</td><td>Cu</td></tr>\n<tr><td>silver</td><td>argentum</td><td>Ag</td></tr><tr><td>gold</td><td>aurum</td><td>Au</td></tr><tr><td>lead</td><td>plumbum</td><td>Pb</td></tr></table>\n<h3>Formulae of elements</h3>"+F_ELEMENTS+"\n<ul><li><b>Metals and giant covalent structures</b> (Cu, Fe, Na, C, Si): the formula is just the symbol.</li>\n<li><b>Noble gases</b> exist as single atoms: He, Ne, Ar.</li>\n<li><b>Simple molecules</b> come in pairs: H<sub>2</sub>, N<sub>2</sub>, O<sub>2</sub>, F<sub>2</sub>, Cl<sub>2</sub>, Br<sub>2</sub>, I<sub>2</sub>.</li></ul>\n<h3>Compound ions (groups of atoms with a charge)</h3>"+F_IONS+"\n<table><tr><th>Ion</th><th>Formula</th><th>Ion</th><th>Formula</th></tr>\n<tr><td>carbonate</td><td>CO<sub>3</sub><sup>2−</sup></td><td>sulfate</td><td>SO<sub>4</sub><sup>2−</sup></td></tr>\n<tr><td>nitrate</td><td>NO<sub>3</sub><sup>−</sup></td><td>hydroxide</td><td>OH<sup>−</sup></td></tr>\n<tr><td colspan=\"2\">ammonium (the only positive one) </td><td colspan=\"2\">NH<sub>4</sub><sup>+</sup></td></tr></table>\n<div class=\"box tip\"><span class=\"bh\">💡 Tip</span>Make 5 flashcards for the compound ions and test yourself until you know them by heart. You need them in lesson 2.</div><details class=\"deep\"><summary>📘 Deeper notes</summary><ul><li>Mnemonic for the 7 diatomic elements: <b>BrINClHOF</b> (\"brinkle-hof\"): Br, I, N, Cl, H, O, F.</li><li>A compound ion (SO<sub>4</sub><sup>2−</sup>, NH<sub>4</sub><sup>+</sup>) is a covalently bonded group that carries a net charge. Treat it like a single building block: it goes into formulae as one unit, which is why it gets brackets.</li><li>'Giant structure' elements (metals, C, Si) have no discrete molecules, so the formula is just the empirical unit.</li></ul></details>",
+  quiz:[{"q":"What is the symbol for iron?","o":["Ir","I","Fe","Fr"],"a":2,"e":"Iron comes from the Latin <i>ferrum</i>, so Fe."},{"q":"What is the formula of chlorine gas?","o":["Cl","Cl<sub>2</sub>","Cl<sub>3</sub>","Ch"],"a":1,"e":"Chlorine is made of simple molecules of two atoms: Cl<sub>2</sub>."},{"q":"Which is the formula of the sulfate ion?","o":["SO<sub>3</sub><sup>2−</sup>","SO<sub>4</sub><sup>−</sup>","SO<sub>4</sub><sup>2−</sup>","S<sup>2−</sup>"],"a":2,"e":"Sulfate = one sulfur + four oxygens, with a 2− charge."},{"q":"Which compound ion is positively charged?","o":["nitrate","ammonium","carbonate","hydroxide"],"a":1,"e":"Ammonium, NH<sub>4</sub><sup>+</sup>, is the important positive compound ion."}]},
+{ code:"C3.01", title:"Writing formulae of compounds (cross-over method)",
+  html:"<div class=\"box real\"><span class=\"bh\">🌍 In real life</span><p>You already know some of these compounds. Table salt is NaCl, chalk and limestone are CaCO<sub>3</sub>, and <b>rust</b> is iron(III) oxide, Fe<sub>2</sub>O<sub>3</sub>. The formula tells you exactly which atoms are inside, and in what ratio.</p></div>\n<h3>Covalent compounds use valency (combining power)</h3>\n<ul><li>Groups I–IV: valency = group number</li><li>Groups V–VII: valency = 8 − group number</li><li>Group VIII: 0</li></ul>\n<h3>Ionic compounds use charges</h3>\n<ul><li>Metals (and hydrogen) are <b>positive</b>; non-metals are <b>negative</b>.</li>\n<li>Groups I–IV: charge = group number (Na<sup>+</sup>, Mg<sup>2+</sup>, Al<sup>3+</sup>).<br><span class=\"small\">Group IV is the exception in practice. Losing or gaining 4 electrons takes too much energy, so carbon and silicon <b>share</b> electrons instead and form covalent compounds (CO<sub>2</sub>, CH<sub>4</sub>, SiO<sub>2</sub>). For them, use valency 4.</span></li>\n<li>Groups V–VII: charge = 8 − group number (N<sup>3−</sup>, O<sup>2−</sup>, Cl<sup>−</sup>).</li><li>Group VIII (noble gases): no ions. They are already stable.</li>\n<li>Transition metals: the Roman numeral gives the charge, so iron(III) = Fe<sup>3+</sup> and copper(II) = Cu<sup>2+</sup>.</li></ul>\n<h3>The cross-over method</h3>"+F_CROSS+"\n<ol><li>Write the symbols.</li><li>Write the valency/charge under each one.</li><li>Cross them over to give the numbers.</li><li>Simplify if you can.</li></ol>\n<div class=\"box key\"><b>Examples</b><br>\nAl(3) and O(2) → Al<sub>2</sub>O<sub>3</sub><br>\nCa(2) and O(2) → Ca<sub>2</sub>O<sub>2</sub> → simplify → <b>CaO</b><br>\nC(4) and O(2) → C<sub>2</sub>O<sub>4</sub> → simplify → <b>CO<sub>2</sub></b><br>\nCompound ions go in <b>brackets</b> when you need more than one: Ca(OH)<sub>2</sub>, (NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub></div>\n<p>The finished compound must have <b>no overall charge</b>, so the + and − charges cancel out.</p>\n<div class=\"box tip\"><span class=\"bh\">💡 Tip</span>Say it aloud: \"Calcium is 2+, chloride is 1−, so I need two chlorides: CaCl<sub>2</sub>.\" Try a few more (sodium oxide = Na<sub>2</sub>O, magnesium nitrate = Mg(NO<sub>3</sub>)<sub>2</sub>).</div><details class=\"deep\"><summary>📘 Deeper notes</summary><ul><li>The cross-over method just enforces <b>charge neutrality</b>. Find the smallest integers a, b with a·q<sub>+</sub> = b·|q<sub>−</sub>|. It's the same idea as net charge summing to zero in a closed system.</li><li>Valency comes from outer-shell electrons. Groups I–III lose electrons (charge = group number) and Groups V–VII gain them to reach 8 (charge = 8 − group). Group IV sits in the middle: 4 electrons is too many to lose or gain, so C and Si bond covalently instead. The Roman numeral in iron(III) is the <b>oxidation state</b>, needed because transition metals have several.</li><li>The book notes that the term 'valency' itself isn't examinable, but the method is.</li></ul></details>",
+  quiz:[{"q":"What is the formula of calcium oxide?","o":["Ca<sub>2</sub>O<sub>2</sub>","CaO","CaO<sub>2</sub>","Ca<sub>2</sub>O"],"a":1,"e":"Ca<sup>2+</sup> and O<sup>2−</sup> cross over to Ca<sub>2</sub>O<sub>2</sub>, which simplifies to CaO."},{"q":"What is the formula of iron(III) oxide?","o":["FeO","Fe<sub>3</sub>O<sub>2</sub>","Fe<sub>2</sub>O<sub>3</sub>","FeO<sub>3</sub>"],"a":2,"e":"Iron(III) means Fe<sup>3+</sup>. With O<sup>2−</sup>, cross over to get Fe<sub>2</sub>O<sub>3</sub>."},{"q":"What is the formula of ammonium sulfate?","o":["NH<sub>4</sub>SO<sub>4</sub>","(NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub>","NH<sub>4</sub>(SO<sub>4</sub>)<sub>2</sub>","(NH<sub>3</sub>)<sub>2</sub>SO<sub>4</sub>"],"a":1,"e":"NH<sub>4</sub><sup>+</sup> (1+) and SO<sub>4</sub><sup>2−</sup> (2−): you need two ammoniums, written in brackets."},{"q":"Nitrogen is in Group V. What is its valency, and so what is the formula of its compound with hydrogen?","o":["5, NH<sub>5</sub>","3, NH<sub>3</sub>","2, NH<sub>2</sub>","1, NH"],"a":1,"e":"Valency = 8 − 5 = 3, so nitrogen bonds to three hydrogens: NH<sub>3</sub>."},{"q":"What is the formula of copper(II) carbonate?","o":["CuCO<sub>3</sub>","Cu<sub>2</sub>CO<sub>3</sub>","Cu(CO<sub>3</sub>)<sub>2</sub>","CuCO<sub>2</sub>"],"a":0,"e":"Cu<sup>2+</sup> and CO<sub>3</sub><sup>2−</sup> have equal-sized charges, so the ratio is 1 : 1: CuCO<sub>3</sub>."}]},
+{ code:"C3.01", title:"Word equations, symbol equations & balancing",
+  html:"<div class=\"box real\"><span class=\"bh\">🌍 In real life</span><p>Some rocket engines burn liquid hydrogen with liquid oxygen: 2H<sub>2</sub> + O<sub>2</sub> → 2H<sub>2</sub>O. The balanced equation tells engineers to carry the two in a <b>2 : 1 ratio</b> (by molecules), and the only exhaust is water vapour.</p></div>\n<p>A <b>word equation</b> shows the <b>reactants</b> (what you start with) → the <b>products</b> (what forms).</p>\n<div class=\"eq\">magnesium + oxygen → magnesium oxide</div>\n<p>A <b>symbol equation</b> uses formulae. It must be <b>balanced</b>: each type of atom appears the same number of times on both sides.</p>\n<div class=\"box key\"><b>Golden rule</b><br>You can <b>never change the small numbers</b> in a formula (H<sub>2</sub>O must stay H<sub>2</sub>O). You can only put <b>big numbers in front</b>.</div>\n"+F_BAL+"<h3>Worked example: potassium + water</h3>\n<p>potassium + water → potassium hydroxide + hydrogen</p>\n<p>K + H<sub>2</sub>O → KOH + H<sub>2</sub> &nbsp; (not balanced: 2 H on the left, 3 H on the right)</p>\n<p>H<sub>2</sub> needs an even number of H atoms, so double the water and the KOH, then the K:</p>\n<div class=\"eq\">2K + 2H<sub>2</sub>O → 2KOH + H<sub>2</sub> ✓</div>\n<p>Another one: <b>2H<sub>2</sub> + O<sub>2</sub> → 2H<sub>2</sub>O</b> (4 H and 2 O on each side).</p>\n<div class=\"box tip\"><span class=\"bh\">💡 Tip</span>Draw a small tally table (element | left | right) and tick off each element. This stops guessing. Balance metals first, then the other atoms, then O and H last.</div><details class=\"deep\"><summary>📘 Deeper notes</summary><ul><li>Balancing is <b>conservation of atoms</b>: every atom that goes into a reaction must come out, just rearranged. Count each element on both sides and adjust the big numbers until they match.</li><li>The key concept: coefficients are <b>particle (mole) ratios, not mass ratios</b>. 2H<sub>2</sub> + O<sub>2</sub> is 2 : 1 by molecules but 4 g : 32 g by mass.</li><li>Subscripts are fixed by bonding. Changing one changes the substance (H<sub>2</sub>O → H<sub>2</sub>O<sub>2</sub> turns water into hydrogen peroxide).</li></ul></details>",
+  quiz:[{"q":"To balance H<sub>2</sub> + O<sub>2</sub> → H<sub>2</sub>O, what should you do?","o":["Change H<sub>2</sub>O to H<sub>2</sub>O<sub>2</sub>","Put a 2 in front of H<sub>2</sub> and H<sub>2</sub>O","Change O<sub>2</sub> to O","Put a 2 in front of O<sub>2</sub> only"],"a":1,"e":"Never change formulae. 2H<sub>2</sub> + O<sub>2</sub> → 2H<sub>2</sub>O balances."},{"q":"Balance: __Na + Cl<sub>2</sub> → __NaCl","o":["1 and 1","2 and 2","2 and 1","1 and 2"],"a":1,"e":"Cl<sub>2</sub> gives 2 Cl, so you need 2NaCl, and then 2Na. 2Na + Cl<sub>2</sub> → 2NaCl."},{"q":"In magnesium + oxygen → magnesium oxide, what are the reactants?","o":["magnesium oxide","magnesium and oxygen","oxygen only","all three"],"a":1,"e":"Reactants are on the left of the arrow; products are on the right."},{"q":"Which equation is balanced?","o":["Mg + HCl → MgCl<sub>2</sub> + H<sub>2</sub>","Mg + 2HCl → MgCl<sub>2</sub> + H<sub>2</sub>","Mg + 2HCl → MgCl<sub>2</sub> + 2H<sub>2</sub>","2Mg + HCl → MgCl<sub>2</sub> + H<sub>2</sub>"],"a":1,"e":"Left side: 1 Mg, 2 H, 2 Cl. Right side: 1 Mg, 2 Cl, 2 H. ✓"}]},
+{ code:"C3.01", title:"State symbols & ionic equations",
+  html:"<div class=\"box real\"><span class=\"bh\">🌍 In real life</span><p>An <b>antacid tablet</b> for indigestion works by neutralisation. Bases in the tablet (such as magnesium hydroxide) react with the excess stomach acid: H<sup>+</sup> + OH<sup>−</sup> → H<sub>2</sub>O.</p></div>\n<table><tr><th>Symbol</th><th>Meaning</th></tr><tr><td>(s)</td><td>solid</td></tr><tr><td>(l)</td><td>liquid</td></tr><tr><td>(g)</td><td>gas</td></tr><tr><td>(aq)</td><td>aqueous (dissolved in water)</td></tr></table>\n<div class=\"box key\"><b>Watch out</b><br>When <b>water itself is made</b> in a reaction, it is <b>H<sub>2</sub>O(l)</b>, not (aq).<br>A solid that forms in a solution (a precipitate) is <b>(s)</b>.</div>\n<p>Examples:<br>Mg(s) + 2HNO<sub>3</sub>(aq) → Mg(NO<sub>3</sub>)<sub>2</sub>(aq) + H<sub>2</sub>(g)<br>\nHCl(aq) + NaOH(aq) → NaCl(aq) + H<sub>2</sub>O(l)</p>\n<h3>Ionic equations: remove the spectator ions</h3>"+F_SPECT+"\n<p>In solutions, some ions don't change during the reaction. These are <b>spectator ions</b>. Cross them out and keep only the ions that react.</p>\n<p>H<sup>+</sup> + <s>Cl<sup>−</sup></s> + <s>Na<sup>+</sup></s> + OH<sup>−</sup> → <s>Na<sup>+</sup></s> + <s>Cl<sup>−</sup></s> + H<sub>2</sub>O</p>\n<div class=\"eq\">Every neutralisation: H<sup>+</sup>(aq) + OH<sup>−</sup>(aq) → H<sub>2</sub>O(l)</div>\n<div class=\"eq\">Precipitating copper(II) hydroxide: Cu<sup>2+</sup>(aq) + 2OH<sup>−</sup>(aq) → Cu(OH)<sub>2</sub>(s)</div>\n<div class=\"box tip\"><span class=\"bh\">💡 Tip</span>Ask: \"Which ions are on both sides, unchanged?\" Those are the spectators. Learn the neutralisation ionic equation by heart.</div><details class=\"deep\"><summary>📘 Deeper notes</summary><ul><li>Soluble ionic compounds and strong acids/alkalis <b>dissociate fully</b> in water, so 'NaCl(aq)' is really separate Na<sup>+</sup> and Cl<sup>−</sup> ions.</li><li>Spectator ions are like people who are at a football match but not playing: present on both sides, so they cancel out, and only the ions that actually change are left. That's why every strong acid + strong alkali reaction has the same net equation and gives out about the same heat per mole.</li><li>A precipitate (s) forms when a product ion pair is insoluble. That drives the reaction, as with Cu(OH)<sub>2</sub>.</li></ul></details>",
+  quiz:[{"q":"What does (aq) mean?","o":["a liquid","dissolved in water","a gas","a solid"],"a":1,"e":"Aqueous = dissolved in water."},{"q":"HCl(aq) + NaOH(aq) → NaCl(aq) + H<sub>2</sub>O(__). Which state symbol goes in the gap?","o":["(aq)","(s)","(l)","(g)"],"a":2,"e":"Water made in a reaction is a liquid: (l)."},{"q":"What are the spectator ions in HCl + NaOH → NaCl + H<sub>2</sub>O?","o":["H<sup>+</sup> and OH<sup>−</sup>","Na<sup>+</sup> and Cl<sup>−</sup>","H<sup>+</sup> and Cl<sup>−</sup>","Na<sup>+</sup> and OH<sup>−</sup>"],"a":1,"e":"Na<sup>+</sup> and Cl<sup>−</sup> start and end dissolved and unchanged."},{"q":"What is the ionic equation for neutralisation?","o":["Na<sup>+</sup> + Cl<sup>−</sup> → NaCl","H<sup>+</sup> + OH<sup>−</sup> → H<sub>2</sub>O","H<sub>2</sub> + O → H<sub>2</sub>O","HCl → H<sup>+</sup> + Cl<sup>−</sup>"],"a":1,"e":"H<sup>+</sup>(aq) + OH<sup>−</sup>(aq) → H<sub>2</sub>O(l)"}]},
+{ code:"C3.02", title:"Relative atomic mass (Ar) & relative formula mass (Mr)",
+  html:"<div class=\"box real\"><span class=\"bh\">🌍 In real life</span><p>Bags of fertiliser are compared by their <b>% of nitrogen</b>, which is worked out from M<sub>r</sub>. Farmers use it to choose the fertiliser that gives the most nitrogen for their money.</p></div>\n<p>Atoms are far too light to weigh in grams (one H atom is 1.7 × 10<sup>−24</sup> g). So we compare them against a standard atom: <b>carbon-12, which is given a mass of exactly 12</b>.</p>\n<ul><li>12 hydrogen atoms have the same mass as one carbon-12 atom, so H has A<sub>r</sub> = 1.</li>\n<li><b>A<sub>r</sub></b> is the <b>average</b> mass of an element's atoms, because of <b>isotopes</b> (atoms with different numbers of neutrons).</li>\n<li>Chlorine is mostly Cl-35 with some Cl-37, so A<sub>r</sub> = <b>35.5</b>. Most other values are rounded to whole numbers.</li>\n<li>An ion has the same mass as its atom, because electrons weigh almost nothing.</li></ul>\n"+F_AR+"<h3>M<sub>r</sub>: add up all the A<sub>r</sub> values in the formula</h3>"+F_MR+"\n<div class=\"box key\">M<sub>r</sub>(H<sub>2</sub>O) = (2 × 1) + 16 = 18<br>\nM<sub>r</sub>(NaCl) = 23 + 35.5 = 58.5<br>\nM<sub>r</sub>(CaCO<sub>3</sub>) = 40 + 12 + (3 × 16) = 100<br>\nM<sub>r</sub>((NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub>) = (2 × 14) + (8 × 1) + 32 + (4 × 16) = 132</div>\n<p>A<sub>r</sub> values to use: H 1, C 12, N 14, O 16, Na 23, Mg 24, Al 27, S 32, Cl 35.5, Ca 40, Cu 64.</p>\n<div class=\"box tip\"><span class=\"bh\">💡 Tip</span>Brackets cause most mistakes. In (NH<sub>4</sub>)<sub>2</sub> everything inside is doubled. Write a line for each element: \"N: 2 × 14 = 28\".</div><details class=\"deep\"><summary>📘 Deeper notes</summary><ul><li>The unified atomic mass unit is 1 u = 1/12 × mass of a <sup>12</sup>C atom ≈ 1.66 × 10<sup>−24</sup> g. A<sub>r</sub> and M<sub>r</sub> are <b>dimensionless ratios</b> on that scale.</li><li>A<sub>r</sub> is an abundance-weighted mean: A<sub>r</sub> = Σ(mass<sub>i</sub> × fraction<sub>i</sub>). For Cl, 0.75 × 35 + 0.25 × 37 = 35.5.</li><li>Electron mass is about 1/1836 of a proton, so ions are treated as having the same mass as their atoms.</li></ul></details>",
+  quiz:[{"q":"Relative atomic masses are measured against which standard?","o":["hydrogen-1","oxygen-16","carbon-12","helium-4"],"a":2,"e":"The carbon-12 atom is given a mass of exactly 12."},{"q":"Why is the A<sub>r</sub> of chlorine 35.5 and not a whole number?","o":["Chlorine has isotopes, so A<sub>r</sub> is an average","Chlorine atoms are broken","It is a measuring error","Chlorine is a gas"],"a":0,"e":"There is a mixture of Cl-35 and Cl-37, so the average is 35.5."},{"q":"What is the M<sub>r</sub> of CO<sub>2</sub>?","o":["28","44","32","60"],"a":1,"e":"12 + (2 × 16) = 44"},{"q":"What is the M<sub>r</sub> of Ca(OH)<sub>2</sub>?","o":["57","58","74","114"],"a":2,"e":"40 + 2 × (16 + 1) = 74"},{"q":"The M<sub>r</sub> of CaCO<sub>3</sub> is 100. What mass of carbon is in 100 g of CaCO<sub>3</sub>? (textbook practice Q1)","o":["12 g","60 g","48 g","36 g"],"a":0,"e":"Carbon contributes 12 of the 100, so 100 g contains 12 g of carbon."}]},
+{ code:"C3.02", title:"Reacting masses using simple proportions",
+  html:"<div class=\"box real\"><span class=\"bh\">🌍 In real life</span><p>This is like scaling a recipe: if 2 eggs make 12 cupcakes, then 6 eggs make 36. Car engines work the same way. They need about <b>14.7 kg of air for every 1 kg of petrol</b>, and the engine computer keeps that ratio steady.</p></div>\n<p>Elements always combine in <b>fixed proportions</b>. Heating magnesium in a crucible shows this: the mass of oxygen joining on is always in the same ratio to the mass of magnesium.</p>\n<div class=\"eq\">2Mg + O<sub>2</sub> → 2MgO<br>48 g + 32 g → 80 g</div>\n"+F_PROP+"<h3>Method: find the amount for 1 g, then scale up</h3>\n<div class=\"box key\"><b>Worked example</b><br>0.24 g Mg makes 0.40 g MgO. How much MgO does 12 g Mg make?<br>\n1 g Mg makes 0.40 ÷ 0.24 = 1.67 g MgO<br>\n12 g Mg makes 12 × 1.67 = <b>20 g MgO</b></div>\n<div class=\"box key\"><b>Worked example 2</b><br>20.0 g CaCO<sub>3</sub> gives 11.2 g CaO. What does 8.0 g give?<br>\n(11.2 ÷ 20.0) × 8.0 = <b>4.48 g CaO</b></div>\n<p>Also remember <b>conservation of mass</b>: total mass of reactants = total mass of products.</p>\n<div class=\"box tip\"><span class=\"bh\">💡 Tip</span>This is just ratio maths, like a recipe. \"If 2 eggs make 10 pancakes, how many do 6 eggs make?\" helps if you get stuck.</div><details class=\"deep\"><summary>📘 Deeper notes</summary><ul><li>This is the <b>law of definite proportions</b> (Proust, 1790s): a compound always contains its elements in a fixed mass ratio. The crucible experiment's straight line through the origin is that law, shown as a graph.</li><li>The proportion method is linear scaling and needs no moles. Lessons 7–8 then explain <i>where</i> the ratio comes from (the equation plus M<sub>r</sub>).</li></ul></details>",
+  quiz:[{"q":"48 g of Mg makes 80 g of MgO. What mass of MgO does 4.8 g of Mg make?","o":["4.8 g","8.0 g","16 g","80 g"],"a":1,"e":"4.8 is one-tenth of 48, so 80 ÷ 10 = 8.0 g."},{"q":"20 g of CaCO<sub>3</sub> gives 11.2 g of CaO. What mass of CaO comes from 10 g?","o":["5.6 g","11.2 g","22.4 g","10 g"],"a":0,"e":"Half the reactant gives half the product: 5.6 g."},{"q":"10.0 g of CaCO<sub>3</sub> is heated and leaves 5.6 g of CaO. What mass of CO<sub>2</sub> was given off?","o":["4.4 g","5.6 g","15.6 g","10 g"],"a":0,"e":"Mass is conserved: 10.0 − 5.6 = 4.4 g."},{"q":"In 2Mg + O<sub>2</sub> → 2MgO, 48 g of Mg reacts with how much oxygen?","o":["16 g","24 g","32 g","80 g"],"a":2,"e":"48 + 32 = 80. The oxygen is 32 g."}]},
+{ code:"C3.03", title:"The mole & the Avogadro constant",
+  html:"<div class=\"box real\"><span class=\"bh\">🌍 In real life</span><p>A single sip of water (18 g, about a tablespoon) contains <b>6.02 × 10<sup>23</sup> molecules</b>. Counting them at one per second would take over a <b>million times the age of the universe</b>.</p></div>\n<p>Atoms are too small to count, so chemists <b>count by weighing</b>, the way a bank weighs bags of coins. The counting unit is the <b>mole</b>.</p>\n<div class=\"box key\"><b>One mole of any substance</b><br>\n• contains <b>6.02 × 10<sup>23</sup></b> particles (the <b>Avogadro constant</b>)<br>\n• has a mass equal to its <b>M<sub>r</sub> in grams</b> (the <b>molar mass</b>, in g/mol)</div>\n<table><tr><th>Substance</th><th>M<sub>r</sub></th><th>Mass of 1 mole</th></tr>\n<tr><td>carbon, C</td><td>12</td><td>12 g</td></tr><tr><td>water, H<sub>2</sub>O</td><td>18</td><td>18 g</td></tr>\n<tr><td>calcium carbonate, CaCO<sub>3</sub></td><td>100</td><td>100 g</td></tr></table>"+F_MOLES+"\n<div class=\"eq\">moles = mass (g) ÷ molar mass (g/mol)</div>\n<p><b>Calculation triangle:</b> mass on top, moles × M<sub>r</sub> on the bottom. Cover what you want to find.</p>"+F_TRIANGLE+"\n<div class=\"box key\"><b>Worked example</b><br>How many moles are in 60 g of NaOH?<br>M<sub>r</sub> = 23 + 16 + 1 = 40, so moles = 60 ÷ 40 = <b>1.5 mol</b></div>\n<p>Number of particles = moles × 6.02 × 10<sup>23</sup>. For example, 46 g of ethanol (M<sub>r</sub> 46) is 1 mol, which is 6.02 × 10<sup>23</sup> molecules.</p>\n<div class=\"box tip\"><span class=\"bh\">💡 Tip</span>Draw the triangle on a sticky note and keep it on your desk. Say which formula you're using before every calculation.</div><details class=\"deep\"><summary>📘 Deeper notes</summary><ul><li>Analogy: <b>the mole is a counting word</b>, like a 'dozen' (12 eggs) or a 'ream' (500 sheets of paper). It's just a much bigger number, 6.02 × 10<sup>23</sup>, because atoms are so tiny.</li><li>Since 2019 the mole is defined by fixing N<sub>A</sub> = 6.022 140 76 × 10<sup>23</sup> mol<sup>−1</sup> exactly. Molar mass in g/mol is numerically equal to M<sub>r</sub>, which is why 'M<sub>r</sub> in grams = 1 mole' works.</li><li>Core relations: n = m / M and N = n × N<sub>A</sub>.</li></ul></details>",
+  quiz:[{"q":"What is the value of the Avogadro constant?","o":["6.02 × 10<sup>23</sup> per mole","6.02 × 10<sup>−23</sup> per mole","24 per mole","12 per mole"],"a":0,"e":"One mole contains 6.02 × 10<sup>23</sup> particles."},{"q":"How many moles are in 36 g of water (M<sub>r</sub> 18)?","o":["0.5 mol","2 mol","18 mol","648 mol"],"a":1,"e":"36 ÷ 18 = 2 mol"},{"q":"What is the mass of 0.5 mol of CaCO<sub>3</sub> (M<sub>r</sub> 100)?","o":["50 g","100 g","200 g","0.005 g"],"a":0,"e":"mass = moles × M<sub>r</sub> = 0.5 × 100 = 50 g"},{"q":"How many moles are in 60 g of NaOH (M<sub>r</sub> 40)?","o":["0.67 mol","1.5 mol","2.4 mol","40 mol"],"a":1,"e":"60 ÷ 40 = 1.5 mol"},{"q":"How many molecules are in 22 g of CO<sub>2</sub> (M<sub>r</sub> 44)?","o":["3.01 × 10<sup>23</sup>","6.02 × 10<sup>23</sup>","1.20 × 10<sup>24</sup>","22"],"a":0,"e":"22 ÷ 44 = 0.5 mol, and 0.5 × 6.02 × 10<sup>23</sup> = 3.01 × 10<sup>23</sup>"}]},
+{ code:"C3.03", title:"Reacting masses with moles & limiting reactants",
+  html:"<div class=\"box real\"><span class=\"bh\">🌍 In real life</span><p>Making cheese sandwiches: each needs 2 slices of bread and 1 slice of cheese. With 10 bread slices and 3 cheese slices you can make only <b>3 sandwiches</b>. Cheese is the limiting reactant, and 4 bread slices are left over (in excess).</p></div>\n<p>Use the <b>\"bridge\": up, across, down</b>.</p>\n<ol><li><b>Up:</b> change the mass you know into moles (÷ M<sub>r</sub>).</li>\n<li><b>Across:</b> use the big numbers in the balanced equation to get moles of the substance you want.</li>\n<li><b>Down:</b> change those moles back into grams (× M<sub>r</sub>).</li></ol>"+F_BRIDGE+"\n<div class=\"box key\"><b>Worked example (textbook C3.08)</b><br>What mass of Al<sub>2</sub>O<sub>3</sub> is made from 9.2 g of Al? &nbsp; 4Al + 3O<sub>2</sub> → 2Al<sub>2</sub>O<sub>3</sub><br>\nUp: 9.2 ÷ 27 = 0.34 mol Al<br>\nAcross: 4 mol Al makes 2 mol Al<sub>2</sub>O<sub>3</sub>, so 0.34 mol makes 0.17 mol<br>\nDown: 0.17 × 102 = <b>17.3 g Al<sub>2</sub>O<sub>3</sub></b></div>\n<h3>Limiting reactant</h3>"+F_LIMIT+"\n<p>The reaction stops when one reactant runs out. That one is the <b>limiting reactant</b>, and it decides how much product forms. The other reactant is <b>in excess</b>, so some is left over.</p>\n<p><b>To find it:</b> work out moles of each reactant, divide each by its big number in the equation. <b>The smallest answer is the limiting reactant.</b></p>\n<div class=\"box key\"><b>Example (textbook C3.09)</b><br>CoCO<sub>3</sub> + 2HCl → CoCl<sub>2</sub> + H<sub>2</sub>O + CO<sub>2</sub><br>\n0.05 mol CoCO<sub>3</sub> would need 0.10 mol HCl, but only 0.08 mol HCl is present.<br>\nSo <b>HCl is limiting</b> and CoCO<sub>3</sub> is in excess.</div>\n<div class=\"box tip\"><span class=\"bh\">💡 Tip</span>Most mistakes happen at the \"across\" step. Before you divide or multiply, ask: \"What are the big numbers in front of these two?\"</div><details class=\"deep\"><summary>📘 Deeper notes</summary><ul><li>The 'bridge' is just unit conversion: grams → moles (÷M), multiply by the stoichiometric ratio ν<sub>B</sub>/ν<sub>A</sub>, then moles → grams (×M).</li><li>The limiting reactant is a <b>bottleneck</b>, like the slowest checkout lane holding up the whole queue: the reaction can only go as far as the reactant that runs out first. Mathematically, extent of reaction = min(n<sub>i</sub>/ν<sub>i</sub>) over the reactants.</li><li>The result is the <b>theoretical</b> maximum. Real yields are lower (side reactions, losses), which is what percentage yield measures in later chapters.</li></ul></details>",
+  quiz:[{"q":"2Mg + O<sub>2</sub> → 2MgO. What mass of MgO forms from 2.4 g of Mg? (Mg = 24, MgO = 40)","o":["2.4 g","4.0 g","8.0 g","0.1 g"],"a":1,"e":"Up: 2.4 ÷ 24 = 0.1 mol. Across: the ratio is 2 : 2, so 0.1 mol MgO. Down: 0.1 × 40 = 4.0 g."},{"q":"In the 'bridge' method, what is the 'across' step?","o":["Convert grams to moles","Use the ratio from the balanced equation","Convert moles to grams","Add up the A<sub>r</sub> values"],"a":1,"e":"Across = use the mole ratio (the big numbers)."},{"q":"What is the limiting reactant?","o":["The reactant left over at the end","The reactant that is used up first and decides how much product forms","The cheapest reactant","The product"],"a":1,"e":"It is used up first, so it limits the amount of product."},{"q":"A + 2B → AB<sub>2</sub>. You have 0.5 mol A and 0.6 mol B. Which reactant is limiting?","o":["A","B","Neither","Both"],"a":1,"e":"A: 0.5 ÷ 1 = 0.5. B: 0.6 ÷ 2 = 0.3. The smallest is B."}]},
+{ code:"C3.03", title:"Gas volumes & concentration",
+  html:"<div class=\"box real\"><span class=\"bh\">🌍 In real life</span><p>A <b>car airbag</b> inflates in about 0.03 seconds. Sodium azide breaks down: 2NaN<sub>3</sub> → 2Na + 3N<sub>2</sub>. About 130 g (2 mol) of it gives 3 mol of nitrogen, which is 3 × 24 = <b>72 dm<sup>3</sup></b>, enough to fill the bag. Get the amount wrong and the bag is too soft or bursts.</p></div>\n<div class=\"box key\"><b>Molar gas volume</b><br>One mole of <b>any</b> gas takes up <b>24 dm<sup>3</sup></b> at room temperature and pressure (r.t.p.).<br>\nvolume (dm<sup>3</sup>) = moles × 24 &nbsp;&nbsp; | &nbsp;&nbsp; 1 dm<sup>3</sup> = 1 litre = 1000 cm<sup>3</sup></div>"+F_GASVOL+"\n<div class=\"box key\"><b>Worked example (textbook C3.10)</b><br>Burning 8 g of sulfur: S + O<sub>2</sub> → SO<sub>2</sub>. What volume of SO<sub>2</sub> forms?<br>\n8 ÷ 32 = 0.25 mol S, which makes 0.25 mol SO<sub>2</sub><br>\n0.25 × 24 = <b>6 dm<sup>3</sup></b></div>\n<p>For reactions where everything is a gas, <b>volumes are in the same ratio as the moles</b>:<br>\nH<sub>2</sub>(g) + Cl<sub>2</sub>(g) → 2HCl(g), so 24 dm<sup>3</sup> + 24 dm<sup>3</sup> → 48 dm<sup>3</sup></p>\n<h3>Concentration in g/dm<sup>3</sup></h3>"+F_CONC+"\n<div class=\"eq\">concentration (g/dm<sup>3</sup>) = mass (g) ÷ volume (dm<sup>3</sup>)</div>\n<p>Example: 10 g dissolved in 100 cm<sup>3</sup>. Convert first: 100 cm<sup>3</sup> = 0.1 dm<sup>3</sup>. Then 10 ÷ 0.1 = <b>100 g/dm<sup>3</sup></b>.</p>\n<div class=\"box tip\"><span class=\"bh\">💡 Tip</span>The usual mistake is forgetting to divide cm<sup>3</sup> by 1000. Circle the units in every question first.</div><details class=\"deep\"><summary>📘 Deeper notes</summary><ul><li>24 dm<sup>3</sup>/mol comes from the ideal gas law: V<sub>m</sub> = RT/P = 8.314 × 293 / 101 325 ≈ 0.024 m<sup>3</sup> at about 20 °C and 1 atm. You may remember 22.4 dm<sup>3</sup>, which is for 0 °C (STP). <b>IGCSE uses 24</b>, so stick with 24.</li><li>Avogadro's law: equal volumes of gases at the same T and P contain equal numbers of molecules. So gas volume ratios equal the mole ratios.</li><li>This chapter uses concentration in <b>g/dm<sup>3</sup></b>. mol/dm<sup>3</sup> (molarity) comes later, and the two are linked by ÷ M<sub>r</sub>. Units: dm<sup>3</sup> = litre, cm<sup>3</sup> = mL.</li></ul></details>",
+  quiz:[{"q":"What volume does 1 mole of any gas take up at r.t.p.?","o":["12 dm<sup>3</sup>","22.4 dm<sup>3</sup>","24 dm<sup>3</sup>","1000 cm<sup>3</sup>"],"a":2,"e":"24 dm<sup>3</sup> at room temperature and pressure."},{"q":"What volume do 0.5 mol of CO<sub>2</sub> take up at r.t.p.?","o":["12 dm<sup>3</sup>","24 dm<sup>3</sup>","48 dm<sup>3</sup>","0.5 dm<sup>3</sup>"],"a":0,"e":"0.5 × 24 = 12 dm<sup>3</sup>"},{"q":"10 g of hydrogen peroxide is in 100 cm<sup>3</sup> of solution. What is the concentration? (textbook practice Q2)","o":["10 g/dm<sup>3</sup>","20 g/dm<sup>3</sup>","50 g/dm<sup>3</sup>","100 g/dm<sup>3</sup>"],"a":3,"e":"100 cm<sup>3</sup> = 0.1 dm<sup>3</sup>, and 10 ÷ 0.1 = 100 g/dm<sup>3</sup>."},{"q":"H<sub>2</sub>(g) + Cl<sub>2</sub>(g) → 2HCl(g). What volume of HCl forms from 50 cm<sup>3</sup> of H<sub>2</sub>?","o":["25 cm<sup>3</sup>","50 cm<sup>3</sup>","100 cm<sup>3</sup>","24 dm<sup>3</sup>"],"a":2,"e":"The ratio is 1 : 2, so 50 cm<sup>3</sup> makes 100 cm<sup>3</sup>."},{"q":"8 g of sulfur (A<sub>r</sub> 32) burns: S + O<sub>2</sub> → SO<sub>2</sub>. What volume of SO<sub>2</sub> forms at r.t.p.?","o":["6 dm<sup>3</sup>","8 dm<sup>3</sup>","24 dm<sup>3</sup>","0.25 dm<sup>3</sup>"],"a":0,"e":"8 ÷ 32 = 0.25 mol, and 0.25 × 24 = 6 dm<sup>3</sup>."}]},
+{ code:"Project C3.01", title:"The mole & Green Chemistry",
+  html:"<div class=\"box real\"><span class=\"bh\">🌍 In real life</span><p>The <b>Haber process</b> makes ammonia for fertilisers, which help grow food for billions of people. Getting the ratio right (N<sub>2</sub> + 3H<sub>2</sub> → 2NH<sub>3</sub>) and recycling unreacted gas means almost nothing is wasted.</p></div>\n<p><b>Stoichiometry</b> comes from Greek: <i>stoicheion</i> (element) + <i>metron</i> (measure). It is \"chemical accountancy\": atoms are rearranged but never lost.</p>\n<p>Industry (for example the Haber and Contact processes) uses moles and ratios to avoid waste. <b>Green Chemistry</b> has <b>12 principles</b>, including:</p>\n<ul><li><b>Prevent waste</b></li><li><b>Maximise atom economy</b>: as much of the raw materials as possible should end up in the <b>desired product</b></li>\n<li>Use <b>renewable</b> raw materials (feedstocks) and energy</li><li>Use <b>less hazardous</b> chemicals and safer solvents</li>\n<li>Be <b>energy efficient</b>, use <b>catalysts</b>, design products that <b>degrade</b>, and prevent accidents</li></ul>\n"+F_GREEN+"<h3>Why it links to this chapter</h3>\n<ul><li>A <b>balanced equation</b> tells a factory exactly how much of each reactant it needs, so nothing is wasted.</li>\n<li>Knowing the <b>limiting reactant</b> means a factory can add an excess of the cheaper reactant so the expensive one is fully used.</li></ul>\n<div class=\"box tip\"><span class=\"bh\">💡 Tip</span>This is a discussion project. Make sure you can name three green principles and explain why balanced equations matter.</div><details class=\"deep\"><summary>📘 Deeper notes</summary><ul><li>Atom economy = M<sub>r</sub>(desired product) ÷ ΣM<sub>r</sub>(all reactants) × 100%, using the balanced equation. Addition reactions like Haber reach 100%. Reactions with by-products score lower.</li><li>Don't mix it up with <b>percentage yield</b> (actual ÷ theoretical), which measures how well a process ran rather than how good its design is.</li><li>The Contact process (making H<sub>2</sub>SO<sub>4</sub>) and the Haber process are the industrial examples this project points to. They come back in later chapters.</li></ul></details>",
+  quiz:[{"q":"What does 'maximising atom economy' mean?","o":["Using as few atoms as possible","Making as much of the raw materials as possible end up in the desired product","Making reactions faster","Using expensive chemicals"],"a":1,"e":"High atom economy means less waste."},{"q":"Which of these is a Green Chemistry principle?","o":["Use renewable feedstocks","Use the most hazardous solvent","Produce as many by-products as possible","Avoid catalysts"],"a":0,"e":"Renewable feedstocks is principle 7."},{"q":"Why might a factory deliberately add an excess of a cheap reactant?","o":["To make the reaction slower","So that the expensive (limiting) reactant is completely used up","To make more waste","To balance the equation"],"a":1,"e":"The limiting reactant gets fully used, so none of the expensive one is wasted."}]}
+];
+var INTRO = {title:"What is stoichiometry, and why should I care?", html:"<div class=\"box real\"><span class=\"bh\">🌍 In real life</span><p>Every time you bake a cake you're doing stoichiometry. A recipe says exactly how much of each ingredient to use to get a certain number of cupcakes. Add too little flour and they flop; too much baking soda and they taste awful. <b>Chemists need recipes too</b>, and this chapter teaches you to read and use them.</p></div>\n<h3>The word</h3>\n<p><b>Stoichiometry</b> (say \"stoy-key-OM-etry\") comes from two Greek words: <i>stoicheion</i> = <b>element</b> and <i>metron</i> = <b>measure</b>. So it means <b>\"measuring elements\"</b>. The textbook calls it <b>\"chemical accountancy\"</b>: in a reaction, atoms are rearranged into new substances, but <b>no atom is ever created or destroyed</b>. Stoichiometry keeps the books balanced.</p>\n<h3>The big question this chapter answers</h3>\n<div class=\"box key\">\"If I start with <b>this much</b> of a chemical, how much <b>product</b> will I get, and how much of the <b>other chemical</b> do I need?\"</div>\n<h3>How we'll get there (our route through the chapter)</h3>\n<div class=\"road\">\n<span class=\"s\"><b>1. The alphabet</b><br>symbols &amp; formulae<br>(lessons 1–2)</span><span class=\"a\">→</span>\n<span class=\"s\"><b>2. The sentences</b><br>balanced equations<br>(lessons 3–4)</span><span class=\"a\">→</span>\n<span class=\"s\"><b>3. Weighing atoms</b><br>A<sub>r</sub> and M<sub>r</sub><br>(lessons 5–6)</span><span class=\"a\">→</span>\n<span class=\"s\"><b>4. Counting by weighing</b><br>the mole<br>(lesson 7)</span><span class=\"a\">→</span>\n<span class=\"s\"><b>5. Recipe maths</b><br>masses, gases, solutions<br>(lessons 8–9)</span><span class=\"a\">→</span>\n<span class=\"s\"><b>6. Using it wisely</b><br>green chemistry<br>(lesson 10)</span>\n</div>\n<p>Think of it like learning a language: first the <b>letters</b> (symbols), then <b>words</b> (formulae), then <b>sentences</b> (equations). Then we learn to <b>count and weigh</b> what the sentences describe.</p>\n<h3>Where stoichiometry is used in real life</h3>\n<table>\n<tr><th>Where</th><th>What stoichiometry does</th></tr>\n<tr><td>🚗 Car airbags</td><td>Exactly the right amount of chemical makes enough gas to fill the bag in 0.03 s. You'll do this calculation in lesson 9.</td></tr>\n<tr><td>💊 Medicines</td><td>Factories calculate how much of each raw chemical makes millions of tablets, with nothing wasted and nothing left unreacted.</td></tr>\n<tr><td>🌾 Fertilisers</td><td>Farmers compare fertilisers by their % of nitrogen (lesson 5).</td></tr>\n<tr><td>🚀 Rockets</td><td>Hydrogen and oxygen are carried in exactly the ratio the equation demands (lesson 3).</td></tr>\n<tr><td>🍰 Baking</td><td>Baking soda gives off carbon dioxide gas, which makes cakes rise. Too much leaves a soapy taste.</td></tr>\n<tr><td>🏊 Swimming pools</td><td>Staff calculate how much chlorine chemical to add for the right concentration (lesson 9).</td></tr>\n</table>\n<h3>Three memory hooks</h3>\n<ul>\n<li><b>Atoms are never lost</b>: what goes in must come out. That's why equations must balance.</li>\n<li><b>A mole is just a number</b>, like a \"dozen\" = 12. A mole = 6.02 × 10<sup>23</sup>. Chemists celebrate <b>Mole Day on 23 October (10/23)</b>, from the 10<sup>23</sup>.</li>\n<li><b>Chemists count by weighing</b>, like a bank that weighs a bag of coins instead of counting them.</li>\n</ul>\n<div class=\"box tip\"><span class=\"bh\">💡 Tip</span>Remember the cupcake recipe and the airbag. Ask yourself: \"What would happen if the airbag chemical was measured wrongly?\" Look back at the roadmap to see where each lesson fits.</div><details class=\"deep\"><summary>📘 Deeper notes</summary><ul>\n<li><b>The whole chapter rests on two rules that never break</b>: atoms are never created or destroyed, which is why equations must balance, and electric charge is never created or destroyed, which is why ionic formulae must be neutral and ionic equations must balance charge.</li>\n<li><b>The chain of reasoning:</b> a balanced equation gives particle ratios. Particles can't be counted, so we use the mole (a fixed count, N<sub>A</sub>). Moles convert to measurable quantities: mass via molar mass (g/mol = M<sub>r</sub>), gas volume via 24 dm<sup>3</sup>/mol, and solution amount via concentration.</li>\n<li><b>What the chapter covers</b> (from its self-evaluation checklist): writing formulae, word/symbol/ionic equations with state symbols, A<sub>r</sub>/M<sub>r</sub>, reacting masses by proportion and by moles, the Avogadro constant, limiting reactants, molar gas volume, and concentration in g/dm<sup>3</sup>. Empirical formulae, percentage yield and mol/dm<sup>3</sup> are <i>not</i> in this chapter.</li>\n<li>Common pitfalls: changing subscripts to balance, forgetting brackets in M<sub>r</sub>, skipping the ratio step, and not converting cm<sup>3</sup> → dm<sup>3</sup>.</li></ul></details>"};
+var INTRO_QUIZ = [{"q":"What does the word 'stoichiometry' mean?","o":["Measuring elements","Mixing liquids","Studying stars","Heating metals"],"a":0,"e":"From Greek <i>stoicheion</i> (element) + <i>metron</i> (measure)."},{"q":"Why must a chemical equation balance?","o":["To make it look neat","Atoms are never created or destroyed in a reaction","Because the teacher says so","So the reaction goes faster"],"a":1,"e":"Chemical accountancy: the same atoms on both sides, just rearranged."},{"q":"Which everyday example depends on calculating exactly how much gas a chemical makes?","o":["Reading a book","A car airbag inflating","Painting a wall","Riding a bicycle"],"a":1,"e":"Airbags need just the right amount of nitrogen gas, which you'll calculate in lesson 9."}];
+var PLAN = "\n<div class=\"card\">\n  <span class=\"tag\">Start here</span>\n  <h2>How to use this page</h2>\n  <p>There's an introduction and 10 short lessons. Each lesson takes about 10 minutes: read the boxes, work through the example, then answer the quick quiz. Each answer is marked straight away with an explanation. If you get one wrong, read the explanation before moving on.</p>\n  <ul>\n    <li><b>🌍 In real life</b>: where the idea shows up in everyday life.</li>\n    <li><b>Tip</b>: how to avoid the most common mistakes.</li>\n    <li><b>Deeper notes</b>: optional extra detail, for anyone who wants to go further.</li>\n    <li><b>Practice Qs</b>: worked answers to the textbook's end-of-chapter practice questions.</li>\n    <li><b>Checklist</b>: the chapter's self-evaluation checklist. Rate your confidence and get links back to lessons.</li>\n    <li><b>Final review</b>: a whole-chapter quiz with multiple choice, equations to balance, calculations, short answers and explanations.</li>\n    <li><b>Review my mistakes</b> (last tab): brings back only the questions you got wrong so you can retry them.</li>\n  </ul>\n  <div class=\"box tip\"><span class=\"bh\">💡 Tip</span>Lessons 5–9 are the calculation lessons. Write every step, with units, for every calculation.</div>\n  <div class=\"box key\"><b>The three formulas to remember</b><br>\n  moles = mass (g) ÷ M<sub>r</sub><br>\n  number of particles = moles × 6.02 × 10<sup>23</sup><br>\n  gas volume (dm<sup>3</sup>) = moles × 24 &nbsp;(at room temperature and pressure)</div>\n</div>";
+var PQ_IN = [];
+var PQ_END = [{"n":"Q1","l":"Mass of carbon in 100 g of calcium carbonate","a":"<b>A: 12 g.</b> M<sub>r</sub>(CaCO<sub>3</sub>) = 100 and carbon contributes 12 of it. So 100 g (1 mol) contains 12 g of carbon.","r":[5]},{"n":"Q2","l":"Concentration of hydrogen peroxide solution in g/dm<sup>3</sup>","a":"<b>D: 100 g/dm<sup>3</sup>.</b> 100 cm<sup>3</sup> = 0.1 dm<sup>3</sup>, and 10 g ÷ 0.1 dm<sup>3</sup> = 100 g/dm<sup>3</sup>.","r":[9]},{"n":"Q3a","l":"Molecular formula of phosphoric acid from its structure","a":"<b>H<sub>3</sub>PO<sub>4</sub></b>. Count the atoms in the diagram: 1 P, 4 O (one double-bonded, three in OH groups) and 3 H.","r":[2]},{"n":"Q3b","l":"Word equation, with state symbols, for magnesium carbonate + phosphoric acid","a":"magnesium carbonate (s) + phosphoric acid (aq) → magnesium phosphate (s) + water (l) + carbon dioxide (g)<br><span class=\"small\">Magnesium phosphate is insoluble, so it is (s). Water made in a reaction is (l).</span>","r":[4]},{"n":"Q3c","l":"Relative formula mass of MgCO<sub>3</sub>","a":"M<sub>r</sub> = 24 + 12 + (3 × 16) = <b>84</b>","r":[5]},{"n":"Q3d","l":"Define relative formula mass","a":"The sum of the relative atomic masses (A<sub>r</sub>) of all the atoms shown in the formula. (A<sub>r</sub> values are measured against 1/12 of the mass of a carbon-12 atom.)","r":[5]},{"n":"Q3e","l":"Reacting masses by proportion (magnesium → magnesium carbonate)","a":"6 g Mg gives 21 g, so 1 g gives 21 ÷ 6 = 3.5 g.<br>1.2 g Mg gives 1.2 × 3.5 = <b>4.2 g</b> of magnesium carbonate.","r":[6]},{"n":"Q4a","l":"Symbol equation for propane burning completely","a":"<b>C<sub>3</sub>H<sub>8</sub> + 5O<sub>2</sub> → 3CO<sub>2</sub> + 4H<sub>2</sub>O</b><br><span class=\"small\">Balance C first (3CO<sub>2</sub>), then H (4H<sub>2</sub>O), then O: 6 + 4 = 10 O atoms, so 5O<sub>2</sub>.</span>","r":[3]},{"n":"Q4b","l":"Volume of CO<sub>2</sub> from burning 100 cm<sup>3</sup> of propane","a":"The ratio C<sub>3</sub>H<sub>8</sub> : CO<sub>2</sub> = 1 : 3, and gas volumes follow the mole ratio.<br>100 cm<sup>3</sup> × 3 = <b>300 cm<sup>3</sup></b> of CO<sub>2</sub>.","r":[9]},{"n":"Q4c","l":"Total gas volume after 50 cm<sup>3</sup> methane burns in 150 cm<sup>3</sup> oxygen","a":"From CH<sub>4</sub> + 2O<sub>2</sub> → CO<sub>2</sub> + 2H<sub>2</sub>O:<br>\n • 50 cm<sup>3</sup> CH<sub>4</sub> uses 100 cm<sup>3</sup> O<sub>2</sub>, so 150 − 100 = <b>50 cm<sup>3</sup> O<sub>2</sub> left over</b> (in excess; methane is limiting).<br>\n • It makes <b>50 cm<sup>3</sup> CO<sub>2</sub></b>.<br>\n • Water is a <b>liquid</b> at r.t.p., so it adds no gas volume.<br>\n Total = 50 + 50 = <b>100 cm<sup>3</sup></b>","r":[8]},{"n":"Q5a","l":"Molecular formula of butanoic acid from its structure","a":"<b>C<sub>4</sub>H<sub>8</sub>O<sub>2</sub></b> (also written C<sub>3</sub>H<sub>7</sub>COOH). Count: 4 C, 8 H, 2 O.","r":[2]},{"n":"Q5b","l":"Molecular mass of butanoic acid","a":"(4 × 12) + (8 × 1) + (2 × 16) = 48 + 8 + 32 = <b>88</b>","r":[5]},{"n":"Q5c","l":"Symbol equation, with state symbols, for magnesium + butanoic acid","a":"<b>Mg(s) + 2C<sub>3</sub>H<sub>7</sub>COOH(aq) → (C<sub>3</sub>H<sub>7</sub>COO)<sub>2</sub>Mg(aq) + H<sub>2</sub>(g)</b><br><span class=\"small\">Butanoate is C<sub>3</sub>H<sub>7</sub>COO<sup>−</sup> (1−) and magnesium is Mg<sup>2+</sup>, so two butanoates are needed per Mg. That is why 2 acid molecules react.</span>","r":[4]},{"n":"Q5d","l":"One definition that fits both molecular mass and formula mass","a":"The sum of the relative atomic masses of all the atoms in the formula.","r":[5]},{"n":"Q5e","l":"Why two different terms are used","a":"Butanoic acid is <b>covalent</b> and made of separate <b>molecules</b>, so we say molecular mass. Magnesium butanoate is <b>ionic</b>: a giant lattice with no molecules, only a repeating <b>formula unit</b>, so we say formula mass.","r":[5]}];
+var CHECK = [{"t":"Write the chemical formulae of elements and compounds","r":[1,2]},{"t":"Work out the formula of a simple covalent molecule from a model or diagram","r":[2]},{"t":"Write word equations and understand balanced symbol equations","r":[3]},{"t":"Work out the formula of an ionic compound from its ions or a diagram","r":[2]},{"t":"Use state symbols (s), (l), (g), (aq) in equations","r":[4]},{"t":"Write symbol equations and ionic equations","r":[3,4]},{"t":"Use A<sub>r</sub> to calculate M<sub>r</sub>, and use it to find masses in reactions","r":[5]},{"t":"Use simple proportions to calculate reacting masses","r":[6]},{"t":"Know that concentration can be measured in g/dm<sup>3</sup>","r":[9]},{"t":"Understand that a mole is 6.02 × 10<sup>23</sup> particles (the Avogadro constant)","r":[7]},{"t":"Convert between moles, mass and number of particles","r":[7]},{"t":"Use a balanced equation to find reacting masses, the limiting reactant and the amount of product","r":[8]},{"t":"Use the molar gas volume (24 dm<sup>3</sup> at r.t.p.) in calculations on gases","r":[9]}];
+var FINAL = [{"s":"A","title":"A. Multiple choice","ins":"Pick one answer. 1 mark each.","items":[{"id":"A1","t":"mcq","q":"Which of these elements is written as just its symbol, because it has a giant structure?","o":["O<sub>2</sub>","Cl<sub>2</sub>","Fe","N<sub>2</sub>"],"a":2,"e":"Metals have giant metallic lattices, so the formula is just the symbol: Fe."},{"id":"A2","t":"mcq","q":"What is the correct formula of ammonium carbonate?","o":["NH<sub>4</sub>CO<sub>3</sub>","(NH<sub>4</sub>)<sub>2</sub>CO<sub>3</sub>","NH<sub>4</sub>(CO<sub>3</sub>)<sub>2</sub>","(NH<sub>3</sub>)<sub>2</sub>CO<sub>3</sub>"],"a":1,"e":"NH<sub>4</sub><sup>+</sup> is 1+ and CO<sub>3</sub><sup>2−</sup> is 2−, so you need two ammonium ions, in brackets."},{"id":"A3","t":"mcq","q":"A solid that forms when two solutions are mixed (a precipitate) has which state symbol?","o":["(aq)","(l)","(g)","(s)"],"a":3,"e":"A precipitate is a solid: (s)."},{"id":"A4","t":"mcq","q":"AgNO<sub>3</sub>(aq) + NaCl(aq) → AgCl(s) + NaNO<sub>3</sub>(aq). Which are the spectator ions?","o":["Ag<sup>+</sup> and Cl<sup>−</sup>","Na<sup>+</sup> and NO<sub>3</sub><sup>−</sup>","Ag<sup>+</sup> and NO<sub>3</sub><sup>−</sup>","Na<sup>+</sup> and Cl<sup>−</sup>"],"a":1,"e":"Na<sup>+</sup> and NO<sub>3</sub><sup>−</sup> stay dissolved and unchanged. The ionic equation is Ag<sup>+</sup>(aq) + Cl<sup>−</sup>(aq) → AgCl(s)."},{"id":"A5","t":"mcq","q":"Which substance has the largest M<sub>r</sub>? (H 1, C 12, O 16, Na 23, Cl 35.5, Ca 40)","o":["CO<sub>2</sub>","H<sub>2</sub>O","NaCl","CaCO<sub>3</sub>"],"a":3,"e":"CO<sub>2</sub> = 44, H<sub>2</sub>O = 18, NaCl = 58.5, CaCO<sub>3</sub> = 100."},{"id":"A6","t":"mcq","q":"Which of these contains 6.02 × 10<sup>23</sup> atoms?","o":["1 g of carbon","6 g of carbon","12 g of carbon","24 g of carbon"],"a":2,"e":"12 g of carbon is 1 mole (A<sub>r</sub> = 12), and 1 mole contains 6.02 × 10<sup>23</sup> atoms."},{"id":"A7","t":"mcq","q":"What volume does 1 mole of any gas take up at room temperature and pressure?","o":["1 dm<sup>3</sup>","12 dm<sup>3</sup>","24 dm<sup>3</sup>","100 dm<sup>3</sup>"],"a":2,"e":"The molar gas volume is 24 dm<sup>3</sup> at r.t.p."},{"id":"A8","t":"mcq","q":"Which is one of the principles of Green Chemistry?","o":["Use as much solvent as possible","Maximise atom economy","Make as many by-products as possible","Avoid using catalysts"],"a":1,"e":"Green chemistry aims to get as much of the raw materials as possible into the desired product."}]},{"s":"B","title":"B. Balance the equations","ins":"Type the balancing number in each box (type 1 where only one is needed). 1 mark each.","items":[{"id":"B1","t":"blanks","q":"Balance the equation (type 1 where only one is needed).","parts":[""," Na + "," Cl<sub>2</sub> → "," NaCl"],"ans":[["2"],["1",""],["2"]],"show":"2Na + Cl<sub>2</sub> → 2NaCl","w":50},{"id":"B2","t":"blanks","q":"Balance the equation (type 1 where only one is needed).","parts":[""," Ca + "," H<sub>2</sub>O → "," Ca(OH)<sub>2</sub> + "," H<sub>2</sub>"],"ans":[["1",""],["2"],["1",""],["1",""]],"show":"Ca + 2H<sub>2</sub>O → Ca(OH)<sub>2</sub> + H<sub>2</sub>","w":50},{"id":"B3","t":"blanks","q":"Balance the equation (type 1 where only one is needed).","parts":[""," CH<sub>4</sub> + "," O<sub>2</sub> → "," CO<sub>2</sub> + "," H<sub>2</sub>O"],"ans":[["1",""],["2"],["1",""],["2"]],"show":"CH<sub>4</sub> + 2O<sub>2</sub> → CO<sub>2</sub> + 2H<sub>2</sub>O","w":50},{"id":"B4","t":"blanks","q":"Balance the equation (type 1 where only one is needed).","parts":[""," Al + "," O<sub>2</sub> → "," Al<sub>2</sub>O<sub>3</sub>"],"ans":[["4"],["3"],["2"]],"show":"4Al + 3O<sub>2</sub> → 2Al<sub>2</sub>O<sub>3</sub>. Al<sub>2</sub>O<sub>3</sub> has 3 O, and O<sub>2</sub> has 2. The lowest common multiple is 6, so use 2Al<sub>2</sub>O<sub>3</sub> and 3O<sub>2</sub>, then 4Al.","w":50},{"id":"B5","t":"blanks","q":"Balance the equation (type 1 where only one is needed).","parts":[""," Fe<sub>2</sub>O<sub>3</sub> + "," CO → "," Fe + "," CO<sub>2</sub>"],"ans":[["1",""],["3"],["2"],["3"]],"show":"Fe<sub>2</sub>O<sub>3</sub> + 3CO → 2Fe + 3CO<sub>2</sub>. This is the reaction in a blast furnace.","w":50}]},{"s":"C","title":"C. Calculations","ins":"Type a number only (no units). Show your working on paper. Use H 1, C 12, N 14, O 16, Na 23, Mg 24, Ca 40, Fe 56. 1 mark each.","items":[{"id":"C1","t":"num","q":"Calculate the M<sub>r</sub> of magnesium nitrate, Mg(NO<sub>3</sub>)<sub>2</sub>.","ans":148,"unit":"","w":"24 + 2 × (14 + 3 × 16) = 24 + 2 × 62 = 148"},{"id":"C2","t":"num","q":"How many moles are in 9.6 g of oxygen gas, O<sub>2</sub>?","ans":0.3,"unit":"mol","w":"M<sub>r</sub>(O<sub>2</sub>) = 32, and 9.6 ÷ 32 = 0.3 mol"},{"id":"C3","t":"num","q":"What is the mass of 0.25 mol of sodium hydroxide, NaOH?","ans":10,"unit":"g","w":"M<sub>r</sub> = 23 + 16 + 1 = 40, and 0.25 × 40 = 10 g"},{"id":"C4","t":"num","q":"How many atoms are in 0.5 mol of iron? Give the number that goes in the box: ____ × 10<sup>23</sup>","ans":3.01,"unit":"× 10²³","w":"0.5 × 6.02 × 10<sup>23</sup> = 3.01 × 10<sup>23</sup> atoms"},{"id":"C5","t":"num","q":"CaCO<sub>3</sub> → CaO + CO<sub>2</sub>. What mass of CaO is made by heating 25 g of CaCO<sub>3</sub>?","ans":14,"unit":"g","w":"Up: 25 ÷ 100 = 0.25 mol. Across: 1 : 1, so 0.25 mol CaO. Down: 0.25 × 56 = 14 g"},{"id":"C6","t":"num","q":"Mg + 2HCl → MgCl<sub>2</sub> + H<sub>2</sub>. What volume of hydrogen (in dm<sup>3</sup>, at r.t.p.) is made from 4.8 g of magnesium with excess acid?","ans":4.8,"unit":"dm³","w":"4.8 ÷ 24 = 0.2 mol Mg, which gives 0.2 mol H<sub>2</sub>. 0.2 × 24 = 4.8 dm<sup>3</sup>"},{"id":"C7","t":"num","q":"5 g of salt is dissolved to make 250 cm<sup>3</sup> of solution. What is the concentration in g/dm<sup>3</sup>?","ans":20,"unit":"g/dm³","w":"250 cm<sup>3</sup> = 0.25 dm<sup>3</sup>, and 5 ÷ 0.25 = 20 g/dm<sup>3</sup>"},{"id":"C8","t":"num","q":"2H<sub>2</sub> + O<sub>2</sub> → 2H<sub>2</sub>O. You mix 3 mol of H<sub>2</sub> with 2 mol of O<sub>2</sub>. How many moles of water form?","ans":3,"unit":"mol","w":"H<sub>2</sub>: 3 ÷ 2 = 1.5. O<sub>2</sub>: 2 ÷ 1 = 2. H<sub>2</sub> is the limiting reactant (smaller number). 3 mol H<sub>2</sub> makes 3 mol H<sub>2</sub>O, and 0.5 mol O<sub>2</sub> is left over."}]},{"s":"D","title":"D. Short answers","ins":"Type a word, symbol or formula (just type the numbers, e.g. Na2SO4). 1 mark each.","items":[{"id":"D1","t":"word","q":"What is the chemical symbol for potassium?","acc":["K"],"show":"K, from the Latin <i>kalium</i>.","cs":true},{"id":"D2","t":"word","q":"Write the formula of sodium sulfate.","acc":["Na2SO4"],"show":"Na<sup>+</sup> and SO<sub>4</sub><sup>2−</sup>, so you need two Na: Na<sub>2</sub>SO<sub>4</sub>.","cs":true},{"id":"D3","t":"word","q":"Write the formula of magnesium hydroxide.","acc":["Mg(OH)2"],"show":"Mg<sup>2+</sup> and OH<sup>−</sup>, so you need two hydroxides, in brackets: Mg(OH)<sub>2</sub>.","cs":true},{"id":"D4","t":"word","q":"Write the formula of copper(II) nitrate.","acc":["Cu(NO3)2"],"show":"Cu<sup>2+</sup> and NO<sub>3</sub><sup>−</sup> give Cu(NO<sub>3</sub>)<sub>2</sub>.","cs":true},{"id":"D5","t":"word","q":"What is the name of the number 6.02 × 10<sup>23</sup>?","acc":["avogadro"],"show":"The Avogadro constant.","contains":true},{"id":"D6","t":"word","q":"Which state symbol means 'dissolved in water'?","acc":["aq","(aq)"],"show":"(aq), for aqueous."},{"id":"D7","t":"word","q":"Write the ionic equation for neutralisation (type + and − as + and -, and the arrow as ->).","acc":["H++OH-->H2O","OH-+H+->H2O"],"show":"H<sup>+</sup>(aq) + OH<sup>−</sup>(aq) → H<sub>2</sub>O(l)","ion":true}]},{"s":"E","title":"E. Explain in one or two sentences","ins":"Write your answer, then compare it with the model answer and mark yourself honestly. 1 mark each.","items":[{"id":"E1","t":"explain","q":"Why must you never change the small numbers (subscripts) in a formula when balancing an equation?","model":"Changing a subscript changes the substance itself (for example, H<sub>2</sub>O would become H<sub>2</sub>O<sub>2</sub>, a different chemical). You can only change the big numbers in front.","pts":["changes the substance / different chemical"]},{"id":"E2","t":"explain","q":"What is meant by relative atomic mass (A<sub>r</sub>)?","model":"The average mass of an atom of an element, taking its isotopes into account, compared with 1/12 of the mass of a carbon-12 atom.","pts":["average mass","isotopes","compared with carbon-12"]},{"id":"E3","t":"explain","q":"What is a limiting reactant?","model":"The reactant that gets used up first. It stops the reaction and so decides how much product is made; the other reactant is left over (in excess).","pts":["used up first","decides amount of product"]},{"id":"E4","t":"explain","q":"Define one mole of a substance.","model":"The amount that contains 6.02 × 10<sup>23</sup> particles (the Avogadro constant). Its mass in grams equals the substance's M<sub>r</sub>.","pts":["6.02 × 10<sup>23</sup> particles","mass = M<sub>r</sub> in grams"]},{"id":"E5","t":"explain","q":"In HCl(aq) + NaOH(aq) → NaCl(aq) + H<sub>2</sub>O(l), why is water given (l) and not (aq)?","model":"The water is produced in the reaction as a pure liquid. (aq) means dissolved <i>in</i> water, so water itself can't be (aq).","pts":["water is the liquid itself / (aq) means dissolved in water"]},{"id":"E6","t":"explain","q":"Why is a balanced equation important for a factory making chemicals?","model":"It tells the factory the exact ratio of reactants needed and how much product to expect, so raw materials are not wasted. Less waste is one of the aims of green chemistry.","pts":["exact amounts / ratio","avoids waste"]}]}];
+var FIN_ITEMS = []; FINAL.forEach(function(sec){ sec.items.forEach(function(it){ it.sec=sec.s; FIN_ITEMS.push(it); }); });
+var QB = {}; var QB_ORDER = [];
+function reg(prefix, arr, lesson){ arr.forEach(function(it,i){ var id = prefix+'-'+i; it.id=id; it.lesson=lesson; QB[id]=it; QB_ORDER.push(id); }); }
+reg('intro', INTRO_QUIZ, 0);
+LESSONS.forEach(function(l,i){ reg('L'+(i+1), l.quiz, i+1); });
+
+/* ================= C3: chapter settings ================= */
+var CH = { pq:'323–324' };
+var BOOK = {
+ 1:[['C3.02',303,'how the formulae of elements are written'],['C3.03',303,'examples of compound ions']],
+ 2:[['C3.04',305,'a method for finding the formula of carbon dioxide'],['C3.06',305,'working out the formulae of aluminium oxide and calcium oxide'],['C3.07',306,'working out the formulae of sodium carbonate and ammonium sulfate'],['C3.08',307,'jigsaw cards for matching ionic charges'],['C3.19',315,'diagrams of the structures of several compounds']],
+ 3:[['C3.10',308,'bonds breaking and forming in a reaction'],['C3.11',308,'a summary of the reaction between hydrogen and oxygen'],['C3.12',309,'potassium reacting with water']],
+ 4:[['C3.13',311,'a precipitation reaction, with and without the spectator ions']],
+ 5:[['C3.14',311,'relative masses of atoms: twelve hydrogen atoms balance one carbon-12 atom'],['C3.15',312,'the isotopes of some elements']],
+ 6:[['C3.16',312,'heating magnesium in a crucible'],['C3.17',313,'a graph of the mass of oxygen that reacts with different masses of magnesium'],['C3.18',314,'how the equation sets the proportions of magnesium and oxygen']],
+ 7:[['C3.20',315,'the calculation triangle for moles, mass and molar mass']],
+ 8:[['C3.21',317,'the chemical “bridge”: up, across, down'],['C3.22',318,'an excess reactant left over after the reaction']],
+ 9:[['','319–320','the sections on molar gas volume and concentration in g/dm³ (there is no figure for this part)']],
+ 10:[['C3.01',302,'a modern chemical plant designed for safety and atom economy'],['C3.23',321,'a Green Chemistry journal cover'],['C3.24',321,'the 12 principles of Green Chemistry']]
+};
+var PQ_PAGE = {1:323,2:323,3:323,4:324,5:324};
+
+var SUMMARY = {
+ intro:'Everything to remember from the chapter on one page. Use “Hide the equations” to test yourself: cover, recall, then click to check.',
+ formulas:[
+  {n:'Relative formula mass', eq:'M<sub>r</sub> = sum of all the A<sub>r</sub> values in the formula', re:'brackets: multiply everything inside', u:'no unit (a relative mass)', r:[5]},
+  {n:'Moles from mass', eq:'moles = mass (g) ÷ molar mass (g/mol)', re:'mass = moles × M<sub>r</sub> &nbsp;·&nbsp; M<sub>r</sub> = mass ÷ moles', u:'mol; g; g/mol (molar mass = M<sub>r</sub> in grams)', r:[7]},
+  {n:'Number of particles', eq:'particles = moles × 6.02 × 10<sup>23</sup>', re:'moles = particles ÷ 6.02 × 10<sup>23</sup>', u:'6.02 × 10<sup>23</sup> = the Avogadro constant', r:[7]},
+  {n:'Gas volume at r.t.p.', eq:'volume (dm<sup>3</sup>) = moles × 24', re:'moles = volume ÷ 24', u:'dm<sup>3</sup>; 1 dm<sup>3</sup> = 1000 cm<sup>3</sup>', r:[9]},
+  {n:'Concentration', eq:'concentration (g/dm<sup>3</sup>) = mass (g) ÷ volume (dm<sup>3</sup>)', re:'mass = concentration × volume', u:'change cm<sup>3</sup> to dm<sup>3</sup> first (÷ 1000)', r:[9]},
+  {n:'Reacting masses (the bridge)', eq:'mass A → moles A → moles B → mass B', re:'up ÷ M<sub>r</sub> · across with the equation’s big numbers · down × M<sub>r</sub>', u:'g → mol → mol → g', r:[8]},
+  {n:'Neutralisation (ionic)', eq:'H<sup>+</sup>(aq) + OH<sup>−</sup>(aq) → H<sub>2</sub>O(l)', re:'', u:'spectator ions left out', r:[4]}
+ ],
+ groups:[
+  {h:'🔤 Formulae', items:[
+   {t:'Metals and giant structures: just the symbol (Fe, C). Noble gases: single atoms (He). Seven elements are pairs: H₂, N₂, O₂, F₂, Cl₂, Br₂, I₂.', r:[1]},
+   {t:'Compound ions: CO₃²⁻, SO₄²⁻, NO₃⁻, OH⁻ and NH₄⁺ (the only positive one).', r:[1]},
+   {t:'Charges: groups I–III = group number (+); groups V–VII = 8 − group number (−); transition metals: Roman numeral.', r:[2]},
+   {t:'Cross-over: symbols → charges underneath → cross over → simplify. Brackets round a compound ion when you need more than one.', r:[2]}
+  ]},
+  {h:'⚖️ Equations', items:[
+   {t:'Never change the small numbers; only put big numbers in front.', r:[3]},
+   {t:'Balance metals first, then other atoms, then O and H last. Use a tally table.', r:[3]},
+   {t:'State symbols: (s) solid, (l) liquid, (g) gas, (aq) dissolved in water. Water made in a reaction is (l); a precipitate is (s).', r:[4]},
+   {t:'Spectator ions appear unchanged on both sides; leave them out of the ionic equation.', r:[4]}
+  ]},
+  {h:'🔢 Values to know', items:[
+   {t:'A<sub>r</sub>: H 1, C 12, N 14, O 16, Na 23, Mg 24, Al 27, S 32, Cl 35.5, Ca 40, Cu 64.', r:[5]},
+   {t:'Avogadro constant: 6.02 × 10<sup>23</sup> particles per mole.', r:[7]},
+   {t:'1 mole of any gas = 24 dm³ at room temperature and pressure.', r:[9]},
+   {t:'1 dm³ = 1 litre = 1000 cm³.', r:[9]}
+  ]},
+  {h:'💡 Big ideas', items:[
+   {t:'Atoms are never created or destroyed: mass is conserved and equations must balance.', r:[3,6]},
+   {t:'Elements combine in fixed proportions, so reacting masses scale like a recipe.', r:[6]},
+   {t:'The limiting reactant runs out first and decides how much product forms; the other is in excess.', r:[8]},
+   {t:'Green Chemistry: prevent waste and make as much of the raw materials as possible end up in the product.', r:[10]}
+  ]}
+ ],
+ words:[
+  {w:'Chemical symbol', d:'One or two letters standing for an element (capital first).', r:[1]},
+  {w:'Chemical formula', d:'Symbols and numbers showing the atoms in a substance.', r:[1,2]},
+  {w:'Compound ion', d:'A charged group of atoms, such as SO₄²⁻.', r:[1]},
+  {w:'Valency', d:'Combining power of an atom (used for covalent compounds).', r:[2]},
+  {w:'Word equation', d:'Reactants → products, in words.', r:[3]},
+  {w:'Balanced equation', d:'Symbol equation with the same number of each atom on both sides.', r:[3]},
+  {w:'State symbols', d:'(s), (l), (g), (aq) showing the physical state.', r:[4]},
+  {w:'Spectator ions', d:'Ions present that do not change in the reaction.', r:[4]},
+  {w:'Ionic equation', d:'Equation showing only the ions that react.', r:[4]},
+  {w:'Precipitate', d:'A solid that forms when two solutions are mixed.', r:[4]},
+  {w:'Relative atomic mass (A<sub>r</sub>)', d:'Average mass of an element’s atoms compared with 1/12 of a carbon-12 atom.', r:[5]},
+  {w:'Isotopes', d:'Atoms of the same element with different numbers of neutrons.', r:[5]},
+  {w:'Relative formula mass (M<sub>r</sub>)', d:'Sum of the A<sub>r</sub> values in a formula.', r:[5]},
+  {w:'Conservation of mass', d:'Total mass of reactants = total mass of products.', r:[6]},
+  {w:'Mole', d:'The amount of a substance containing 6.02 × 10²³ particles.', r:[7]},
+  {w:'Avogadro constant', d:'6.02 × 10²³, the number of particles in one mole.', r:[7]},
+  {w:'Molar mass', d:'Mass of one mole, in g/mol (equal to M<sub>r</sub>).', r:[7]},
+  {w:'Limiting reactant', d:'The reactant used up first; it decides the amount of product.', r:[8]},
+  {w:'Excess', d:'The reactant left over when the reaction stops.', r:[8]},
+  {w:'Molar gas volume', d:'24 dm³: the volume of one mole of any gas at r.t.p.', r:[9]},
+  {w:'Concentration', d:'Mass of solute per dm³ of solution (g/dm³).', r:[9]},
+  {w:'Atom economy', d:'How much of the raw materials ends up in the useful product.', r:[10]},
+  {w:'Green Chemistry', d:'Making chemicals in ways that reduce waste and harm.', r:[10]}
+ ]
+};
+
+var SHOP = [
+ {i:'Baking soda (sodium hydrogencarbonate) and white vinegar', w:'Lessons 6, 8, 9', s:'Grocery shop'},
+ {i:'Balloons and three small plastic bottles', w:'Lessons 6, 8', s:'Stationery or general shop'},
+ {i:'Kitchen scale and measuring spoons/jug', w:'Lessons 5, 6, 7, 8, 9', s:'At home'},
+ {i:'Epsom salt (magnesium sulfate) and washing soda (sodium carbonate)', w:'Lesson 4', s:'Chemist; grocery shop'},
+ {i:'Disposable gloves, two clear glasses, a spoon', w:'Lesson 4', s:'Chemist or general shop'},
+ {i:'Cardboard, scissors, coloured pens', w:'Lessons 1, 2', s:'At home'},
+ {i:'Dried rajma, chana and rice (or coloured beads)', w:'Lessons 3, 5', s:'At home'},
+ {i:'Salt and sugar', w:'Lessons 7, 9', s:'At home'}
+];
+var HOME = [
+ {l:1, t:'Label detective: chemicals in your home', time:'20 min',
+  need:['Packets and labels: salt, baking soda, washing soda, toothpaste, Epsom salt (if you have it)','Cardboard for 5 flashcards'],
+  steps:['Read the labels and list any chemical names you find (for example sodium chloride, sodium carbonate, magnesium sulfate, sodium fluoride).','Write the symbol of each element in them.','Underline any compound ion in the name (carbonate, sulfate, nitrate, hydroxide, ammonium).','Make the 5 compound-ion flashcards: name on one side, formula and charge on the other. Test yourself until you get all 5.'],
+  see:'Salt is NaCl, washing soda is Na₂CO₃ (carbonate), Epsom salt is MgSO₄ (sulfate).',
+  idea:'Symbols, formulae and the compound ions you must know by heart (Lesson 1).',
+  safe:'Read labels only: don’t open or taste anything.'},
+ {l:2, t:'Make the ion jigsaw', time:'40 min',
+  need:['Cardboard, scissors, coloured pens'],
+  steps:['Cut cards for ions. Positive ions get “slots” cut in one side, one slot per + charge; negative ions get “tabs”, one per − charge.','Make cards for Na⁺, Ca²⁺, Al³⁺, Fe³⁺, NH₄⁺, Cl⁻, O²⁻, OH⁻, CO₃²⁻, SO₄²⁻ (make several of each).','Fit cards together until all tabs fill all slots and you have a neat rectangle.','Read off the formula: count the cards. Try CaO, Al₂O₃, Na₂CO₃, Fe₂O₃ and (NH₄)₂SO₄.','Check each one with the cross-over method.'],
+  see:'Al³⁺ and O²⁻ need 2 aluminium and 3 oxide cards to fit exactly: Al₂O₃.',
+  idea:'An ionic compound has no overall charge; that sets the numbers in its formula (Lesson 2).',
+  safe:'Take care with scissors.'},
+ {l:3, t:'Balance equations with dal and rice', time:'20 min',
+  need:['Rajma (big) for oxygen, rice (small) for hydrogen, chana for carbon','A plate'],
+  steps:['Build H₂ + O₂ → H₂O with the grains. Count each kind on each side. What is wrong?','Add more molecules (big numbers in front) until both sides have the same grains: 2H₂ + O₂ → 2H₂O.','Now try CH₄ + 2O₂ → CO₂ + 2H₂O.','Write a tally table for each.'],
+  see:'You can only fix the count by adding whole molecules, never by changing a molecule.',
+  idea:'Only change the big numbers in front, never the small ones (Lesson 3).',
+  safe:'Don’t eat the grains afterwards; keep them away from small children.'},
+ {l:4, t:'Make a precipitate and find the spectators', time:'20 min, with an adult',
+  need:['Epsom salt and washing soda','Two clear glasses, a spoon, warm water','Disposable gloves'],
+  steps:['Wear gloves. Dissolve a teaspoon of Epsom salt in half a glass of warm water. In the other glass dissolve a teaspoon of washing soda.','Pour one solution slowly into the other. Watch.','Write the word equation: magnesium sulfate + sodium carbonate → magnesium carbonate + sodium sulfate.','Add state symbols, then cross out the spectator ions to get Mg²⁺(aq) + CO₃²⁻(aq) → MgCO₃(s).'],
+  see:'A white cloudy solid (precipitate) forms straight away: magnesium carbonate.',
+  idea:'A precipitate is (s); Na⁺ and SO₄²⁻ are spectator ions (Lesson 4).',
+  safe:'Washing soda irritates skin and eyes: wear gloves, don’t touch your face, and pour the mixture down the sink with plenty of water. Never taste.'},
+ {l:5, t:'Relative mass with grains', time:'20 min',
+  need:['Kitchen scale','Rice, chana and rajma'],
+  steps:['Count out 100 rice grains, 100 chana and 100 rajma. Weigh each lot.','Take the rice as “1” and work out the relative mass of the chana and rajma (mass of 100 ÷ mass of 100 rice).','Now calculate the M<sub>r</sub> of salt (NaCl), sugar (C₁₂H₂₂O₁₁) and baking soda (NaHCO₃) using the A<sub>r</sub> values.'],
+  see:'Chana come out several times heavier than rice. The M<sub>r</sub> values are 58.5, 342 and 84.',
+  idea:'Relative mass compares masses with a standard, just as A<sub>r</sub> compares atoms with carbon-12 (Lesson 5).',
+  safe:'Safe.'},
+ {l:6, t:'Does mass disappear? (conservation of mass)', time:'20 min',
+  need:['A small plastic bottle, a balloon, baking soda, vinegar','Kitchen scale, a funnel or a folded paper'],
+  steps:['Pour 50 ml of vinegar into the bottle. Put one teaspoon of baking soda into the balloon using the funnel.','Stretch the balloon over the bottle neck without letting the powder fall in. Weigh everything.','Lift the balloon so the powder falls in. When the fizzing stops, weigh again.','Now remove the balloon (let the gas out) and weigh once more.'],
+  see:'The mass stays the same while the balloon is on, then drops when the gas escapes.',
+  idea:'Total mass of reactants = total mass of products; the gas has mass too (Lesson 6).',
+  safe:'Point the bottle away from faces; vinegar stings eyes.'},
+ {l:7, t:'Weigh out one mole', time:'15 min',
+  need:['Kitchen scale','Salt, sugar, water, three small bowls'],
+  steps:['Work out the mass of 1 mole of water (M<sub>r</sub> 18), salt (58.5) and sugar (342).','Weigh out each one into a bowl (18 g of water is 18 ml).','Each bowl holds 6.02 × 10²³ particles. Compare the sizes of the piles.','Work out how many moles are in a 1 kg packet of sugar.'],
+  see:'Three very different piles, all with the same number of particles. A 1 kg packet of sugar is about 2.9 mol.',
+  idea:'One mole = 6.02 × 10²³ particles, with a mass equal to M<sub>r</sub> in grams (Lesson 7).',
+  safe:'Don’t eat the weighed sugar or salt if it has touched other things.'},
+ {l:8, t:'Find the limiting reactant with balloons', time:'30 min',
+  need:['Three small bottles, three balloons','Vinegar, baking soda, measuring spoons, a funnel'],
+  steps:['Put 100 ml of vinegar in each bottle.','Put ½, 1 and 3 teaspoons of baking soda into the three balloons.','Fit the balloons on, tip the powder in at the same time, and compare the balloon sizes when the fizzing stops.','Look inside: in which bottles is powder left over?'],
+  see:'The balloon with 1 teaspoon is much bigger than with ½. With 3 teaspoons it is only a little bigger again, and lots of powder is left at the bottom: the vinegar has run out.',
+  idea:'When the vinegar runs out it is the limiting reactant; the extra baking soda is in excess (Lesson 8).',
+  safe:'As in Lesson 6: point bottles away from faces.'},
+ {l:9, t:'Concentration and gas-volume calculations at home', time:'20 min',
+  need:['Salt or sugar, a measuring jug, kitchen scale','An ORS (oral rehydration) packet label, if you have one'],
+  steps:['Dissolve 5 g of sugar in water and make it up to 250 cm³. Work out the concentration in g/dm³ (change 250 cm³ to 0.25 dm³ first).','Read an ORS label: it says how many grams dissolve in 1 litre. Work out its concentration in g/dm³.','Gas: 1 teaspoon of baking soda is about 5 g of NaHCO₃ (M<sub>r</sub> 84). With vinegar, 1 mol of it gives 1 mol of CO₂. How many dm³ of gas is that?'],
+  see:'5 g in 0.25 dm³ = 20 g/dm³. The gas: 5 ÷ 84 ≈ 0.06 mol, × 24 ≈ 1.4 dm³, about one and a half litres.',
+  idea:'concentration = mass ÷ volume; gas volume = moles × 24 (Lesson 9).',
+  safe:'Don’t drink your test solutions.'},
+ {l:10, t:'A green chemistry audit of your kitchen', time:'30 min',
+  need:['A notebook'],
+  steps:['For one day, list everything thrown away from your kitchen (peels, packets, plastic, leftovers).','For each, say which Green Chemistry idea could reduce it: prevent waste, use renewable materials, safer chemicals, design things that break down.','Choose one change your family could make (for example compost the peels).','Explain in 3 sentences why factories also want to waste as little as possible.'],
+  see:'Most kitchen waste can be prevented, reused or composted, just as factories try to turn raw materials into product, not waste.',
+  idea:'Green Chemistry: prevent waste and use materials fully (Lesson 10).',
+  safe:'Wear gloves if you sort rubbish.'}
+];
+var HOME_SAFETY = '<ul><li><b>Never taste</b> anything in these activities, even kitchen ingredients once they have been mixed.</li><li>Washing soda and Epsom salt: wear gloves, keep them away from eyes, and do that activity with an adult.</li><li>Point fizzing bottles away from faces; vinegar stings eyes.</li><li>Keep balloons away from small children.</li></ul>';
+
+PQ_END.forEach(function(p){ if(p.n==='Q3a') p.f=F_H3PO4; if(p.n==='Q5a') p.f=F_BUTANOIC; });
+function pageStart(){
+  var plan=PLAN.replace(/^\s*<div class="card">/,'').replace(/<\/div>\s*$/,'').replace(/<span class="tag">Start here<\/span>/,'').replace(/<h2>How to use this page<\/h2>/,'');
+  plan=plan.replace('<li><b>Practice Qs</b>','<li><b>Try at home</b>: one safe experiment for each lesson, using cheap, easy-to-find things, with a shopping list and safety rules.</li><li><b>Summary</b>: every formula, rule and key word on one page, with a “hide” button to test yourself.</li><li><b>📖 Look in your book</b> (in each lesson): which textbook figures to look at, with page numbers.</li><li><b>Practice Qs</b>');
+  return '<span class="tag">Chapter C3 · pages 301–325</span><h1>How to use this page</h1>'+plan+
+  '<p>Your answers are saved in this browser, so you can stop and come back later.</p>'+
+  '<div style="margin-top:18px"><button class="btn red" id="resetAll">Reset all answers</button> <span class="hint" id="resetMsg"></span></div>';
+}
+function pageIntro(){
+  return '<span class="tag">Introduction</span><h1>'+INTRO.title+'</h1>'+INTRO.html+quizHTML(INTRO_QUIZ,'Quick quiz');
+}
+
+
+function bookBox(n){
+  var b=BOOK[n]; if(!b||!b.length) return '';
+  return '<div class="box book"><span class="bh">📖 Look in your book</span><p>Open your textbook next to this lesson and look at:</p><ul>'+b.map(function(x){ return x[0] ? '<li><b>Figure '+x[0]+'</b> (page '+x[1]+'): '+x[2]+'</li>' : '<li><b>Pages '+x[1]+'</b>: '+x[2]+'</li>'; }).join('')+'</ul></div>';
+}
+
+/* =========================================================
+   PAGES / NAV
+   ========================================================= */
+/* ===== Past paper questions for this chapter ===== */
+function pagePastPapers(){
+  var L=(typeof PPQ!=='undefined'&&PPQ)?PPQ:[];
+  var h='<span class="tag">Past papers</span><h1>Past paper questions on this chapter</h1>';
+  if(!L.length) return h+'<p>None of the past papers added so far have questions on this chapter. More exam series will appear here as they are added.</p>';
+  h+='<p>These are real Cambridge 0653 questions on this chapter. Open the question paper named (e.g. <i>0653_s26_qp_41.pdf</i> for May/June 2026, <i>0653_m26_qp_42.pdf</i> for February/March 2026), find the question, try it on paper, then tap it here to see the answer. Tip: <b>right-click</b> a blue “📄 Open … question paper” link and choose <b>“Open link in split view”</b> to dock the paper beside this page in Chrome.</p>'+
+    '<div class="box tip"><span class="bh">💡 Tip</span>The full papers, a grade calculator and flashcards are on the past-paper pages: <a href="0653_m26_Past_papers_mark_and_learn.html" target="_blank" rel="noopener">February/March 2026</a> and <a href="0653_s26_Past_papers_mark_and_learn.html" target="_blank" rel="noopener">May/June 2026</a>.</div>';
+  var groups={}, order=[], last='';
+  L.forEach(function(x){ var g=x.ser+' · Paper '+x.ref.split('/')[1][0]+(x.k==='mcq'?' (multiple choice)':''); if(!groups[g]){groups[g]=[];order.push(g);} groups[g].push(x); });
+  order.forEach(function(g){
+    h+='<h2>'+g+'</h2>';
+    var codes={}; groups[g].forEach(function(x){ codes[x.qp]=x.ref.split(' ')[0]; });
+    h+='<p>'+Object.keys(codes).map(function(u){ return '<a href="https://docs.google.com/viewer?url='+encodeURIComponent(u)+'" target="_blank" rel="noopener" style="display:inline-block;margin:2px 6px 2px 0;padding:6px 12px;border-radius:10px;background:#e3f2fd;color:#0d47a1;font-weight:700;text-decoration:none">📄 Open '+codes[u]+' question paper</a>'; }).join('')+'</p>';
+    groups[g].forEach(function(x){
+      h+='<details class="ppq" style="border:1px solid #dfe6e1;border-radius:12px;padding:10px 12px;margin:8px 0;background:#fff"><summary style="cursor:pointer"><b>'+x.ref+'</b> · '+x.t+(x.m?' <span class="hint">['+x.m+' mark'+(x.m>1?'s':'')+']</span>':'')+'</summary>'+
+        '<div style="margin-top:8px;background:#e8f4ec;border-radius:10px;padding:8px 12px">'+x.a+'</div>'+(x.x?'<details style="margin-top:8px;border:1px solid #c5cae9;border-radius:10px;padding:8px 12px;background:#f5f6ff"><summary style="cursor:pointer;font-weight:700;color:#283593">📘 Why? (explanation)</summary><div style="margin-top:6px">'+x.x+'</div></details>':'')+(x.tip?'<div class="box tip" style="margin-top:8px"><span class="bh">💡 Tip</span>'+x.tip+'</div>':'')+'</details>';
+    });
+  });
+  return h+'<p class="hint">'+L.length+' question'+(L.length>1?'s':'')+' so far. Answers are summarised in plain words from Cambridge’s published mark schemes.</p>';
+}
+function ppqOpen(ev,a){ try{ var sw=screen.availWidth||1200, sh=screen.availHeight||800, w=Math.floor(sw/2); var win=window.open(a.href,'qp','popup=yes,left='+(sw-w)+',top=0,width='+w+',height='+sh); if(win){ ev.preventDefault(); try{win.focus();}catch(e){} } }catch(e){} }
+
+var PPQ=[{"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_41.pdf", "ref": "0653/41 Q5(b)", "k": "w", "t": "Calcium oxide and hydrochloric acid: Balanced equation", "m": 2, "a": "CaO + <b>2<\/b>HCl → CaCl₂ + H₂O (formulae ✔, balancing ✔)", "tip": "", "x": "Calcium oxide is a base and neutralises hydrochloric acid to make a salt (calcium chloride) and water. Calcium forms Ca²⁺, so it needs two Cl⁻: CaCl₂. That means 2HCl on the left."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_42.pdf", "ref": "0653/42 Q5(c)(ii)", "k": "w", "t": "Methanol: Word and symbol equations", "m": 3, "a": "Word: methanol + <b>oxygen<\/b>; symbol: 2CH₃OH + <b>3O₂<\/b> → <b>2CO₂<\/b> + 4H₂O (oxygen ✔, CO₂ ✔, balancing ✔)", "tip": "", "x": "Complete combustion of any fuel containing C and H makes carbon dioxide and water. Balance in the order C, then H, then O. Methanol has an O atom of its own, so 2CH₃OH needs 3O₂."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_43.pdf", "ref": "0653/43 Q4(a)(i)", "k": "w", "t": "Sodium chloride: Balanced equation", "m": 2, "a": "<b>2Na + Cl₂ → 2NaCl<\/b> (formulae ✔, balancing ✔)", "tip": "", "x": "Chlorine exists as Cl₂ molecules, so one Cl₂ gives two chloride ions, which need two sodium atoms. Two NaCl form."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_43.pdf", "ref": "0653/43 Q5(a)(i)", "k": "w", "t": "Bases and rates: Complete the bases table", "m": 2, "a": "Ammonium hydroxide: <b>NH₄OH<\/b> (1 N, 5 H, 1 O) ✔; sodium hydrogencarbonate: <b>NaHCO₃<\/b> ✔", "tip": "", "x": "Ammonium is NH₄⁺ and hydroxide is OH⁻ (charges cancel 1:1), giving NH₄OH. Hydrogencarbonate is HCO₃⁻, and sodium is Na⁺, so NaHCO₃."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_43.pdf", "ref": "0653/43 Q6(b)(i)", "k": "w", "t": "Petroleum and cracking: Molecular formula", "m": 1, "a": "<b>C₁₀H₂₂<\/b>", "tip": "", "x": "Count the carbons in the structure (10), then use the alkane formula CₙH₂ₙ₊₂: 2 × 10 + 2 = 22 hydrogens."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_52.pdf", "ref": "0653/52 Q3(d)(i)", "k": "w", "t": "Heating a metal carbonate (lab): Mass of carbonate", "m": 1, "a": "M3 − M1", "tip": "", "x": "Mass of carbonate = mass of tube + carbonate (M3) − mass of empty tube (M1)."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_52.pdf", "ref": "0653/52 Q3(d)(ii)", "k": "w", "t": "Heating a metal carbonate (lab): Mass of oxide", "m": 1, "a": "M6 − M1", "tip": "", "x": "Mass of oxide = mass of tube + oxide after heating (M6) − mass of empty tube (M1)."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_52.pdf", "ref": "0653/52 Q3(d)(iii)", "k": "w", "t": "Heating a metal carbonate (lab): Percentage by mass (2 s.f.)", "m": 2, "a": "Correct calculation ✔ given to <b>2 significant figures<\/b> ✔", "tip": "", "x": "Percentage = mass of oxide ÷ mass of carbonate × 100, then round to 2 significant figures as asked."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_62.pdf", "ref": "0653/62 Q3(c)(i)", "k": "w", "t": "Heating zinc carbonate: Mass of zinc carbonate", "m": 1, "a": "14.49 − 13.24 = <b>1.25 g<\/b>", "tip": "", "x": "Subtract the empty tube from the tube + carbonate: 14.49 − 13.24 = 1.25 g."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_62.pdf", "ref": "0653/62 Q3(c)(ii)", "k": "w", "t": "Heating zinc carbonate: Mass of zinc oxide", "m": 1, "a": "14.05 − 13.24 = <b>0.81 g<\/b>", "tip": "", "x": "Subtract the empty tube from the tube + oxide after heating: 14.05 − 13.24 = 0.81 g."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_62.pdf", "ref": "0653/62 Q3(c)(iii)", "k": "w", "t": "Heating zinc carbonate: Percentage by mass", "m": 2, "a": "0.81 ÷ 1.25 × 100 = <b>64.8<\/b> ✔, to 2 s.f. = <b>65%<\/b> ✔", "tip": "", "x": "Percentage = 0.81 ÷ 1.25 × 100 = 64.8, then round to 2 significant figures: 65%. The mass drops because CO₂ gas escapes (ZnCO₃ → ZnO + CO₂)."}, {"ser": "February/March 2026", "url": "0653_m26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_m26_qp_22.pdf", "ref": "0653/22 Q15", "k": "mcq", "t": "Ionic formulae", "a": "Answer <b>C<\/b>. The charges must cancel. Q²⁺ + S²⁻ → <b>QS<\/b>; P³⁺ + 3R⁻ → <b>PR₃<\/b>. PS would need P₂S₃; Q₂R would need QR₂."}, {"ser": "February/March 2026", "url": "0653_m26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_m26_qp_42.pdf", "ref": "0653/42 Q5(b)", "k": "w", "t": "Halogens: Bromine + sodium iodide equation", "m": 2, "a": "<b>Br₂ + 2NaI → 2NaBr + I₂<\/b> ✔✔", "tip": "", "x": "Bromine is more reactive than iodine, so it takes iodide’s place: it pulls electrons from the iodide ions and iodine is released. Sodium stays as a spectator ion. You need 2NaI because Br₂ makes two bromide ions, so 2NaBr and one I₂ form."}, {"ser": "February/March 2026", "url": "0653_m26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_m26_qp_42.pdf", "ref": "0653/42 Q6(a)(i)", "k": "w", "t": "Pentane and cracking: Molecular formula", "m": 1, "a": "<b>C₅H₁₂<\/b>", "tip": "", "x": "Pentane is an alkane, and all alkanes follow CₙH₂ₙ₊₂. With 5 carbons: 2 × 5 + 2 = 12 hydrogens, so C₅H₁₂."}];
+/* CALC-START */
+/* ===== Calculations tab ===== */
+var CALC_KEY='calc:'+document.title, CALC_ST={};
+try{ CALC_ST=JSON.parse(localStorage.getItem(CALC_KEY)||'{}')||{}; }catch(e){ CALC_ST={}; }
+function calcSave(){ try{ localStorage.setItem(CALC_KEY,JSON.stringify(CALC_ST)); }catch(e){} }
+function calcParse(v){ v=String(v||'').trim().replace(/\s/g,'').replace(/,/g,'').replace(/[×x\*]10\^?([-−–]?\d+)/i,'e$1').replace(/[−–]/g,'-'); if(!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(v)) return NaN; return parseFloat(v); }
+function calcOk(got,ans){ if(isNaN(got)) return false; if(ans===0) return Math.abs(got)<1e-9; return Math.abs(got-ans)<=Math.abs(ans)*0.02; }
+function calcFmt(n){ if(Math.abs(n)>=1e5||(Math.abs(n)<1e-3&&n!==0)){ var e=n.toExponential(2).split('e'); return e[0]+' × 10<sup>'+(+e[1])+'</sup>'; } return String(+n.toPrecision(3)); }
+function calcPart(id){ var p=id.split('-'); return CALC[+p[0]].parts[+p[1]]; }
+function calcCheck(id){ var c=calcPart(id), el=document.getElementById('calc-in-'+id), fb=document.getElementById('calc-fb-'+id); var v=calcParse(el.value);
+  if(isNaN(v)){ fb.innerHTML='<span style="color:#c62828">Type a number first (for 3.0 × 10⁸ you can type 3e8).</span>'; return; }
+  var ok=calcOk(v,c.ans); CALC_ST[id]={v:el.value,ok:ok}; calcSave();
+  fb.innerHTML=calcFb(c,ok); calcScore(); }
+function calcFb(c,ok){ return ok?'<span style="color:#1f6b38;font-weight:700">✅ Correct: '+calcFmt(c.ans)+' '+c.u+'</span>':'<span style="color:#c62828;font-weight:700">❌ Not quite. Check your working, try the hint, then try again.</span>'; }
+function calcReset(){ CALC_ST={}; calcSave(); if(typeof show==='function') show('calc'); }
+function calcScore(){ var tot=0,mk=0,n=0; CALC.forEach(function(q,i){ q.parts.forEach(function(p,j){ tot+=p.m; var s=CALC_ST[i+'-'+j]; if(s){ n++; if(s.ok) mk+=p.m; } }); });
+  var e=document.getElementById('calc-score'); if(e) e.innerHTML='Marks: <b>'+mk+'</b> / '+tot+' · Parts answered: '+n; }
+function pageCalc(){
+  var L=(typeof CALC!=='undefined'&&CALC)?CALC:[];
+  var h='<span class="tag">Practice</span><h1>🧮 Calculation practice</h1>';
+  if(!L.length) return h+'<p>Calculation questions for this chapter are coming soon.</p>';
+  h+='<p>Exam-style calculation questions in my own words. Work each part on paper the way the exam wants: write the <b>equation</b>, put in the <b>numbers</b>, then give the <b>answer with its unit</b>. Type your final number and press <b>Check</b> (answers within 2% count). For 3.0 × 10⁸ you can type <b>3e8</b>.</p>'+
+     '<div class="box tip"><span class="bh">💡 Tip</span>🟢 Warm-up = one equation. 🟡 Exam-style = rearrange or convert units first. 🔴 Challenge = several steps. In the real exam, working earns marks even when the final answer is wrong.</div>'+
+     (function(){var t=0;L.forEach(function(q){q.parts.forEach(function(p){t+=p.m;});});var mins=Math.round(t*1.1/5)*5;return '<p id="calc-time" style="font-size:15px">⏱ <b>Estimated time for the whole set: about '+mins+' minutes</b> ('+t+' marks: about 1 minute per mark, plus time to check). Try doing it in one sitting, timed, like a real paper.</p>';})()+(typeof CALC_NOTE!=='undefined'&&CALC_NOTE?'<div class="box key"><span class="bh">📄 In past papers</span>'+CALC_NOTE+'</div>':'')+calcSelBox()+calcPdfBox()+'<p id="calc-score" style="font-size:15px"></p>';
+  var lv={1:'🟢 Warm-up',2:'🟡 Exam-style',3:'🔴 Challenge'}, cur=0;
+  L.forEach(function(q,i){
+    if(q.lv!==cur){ cur=q.lv; h+='<h2>'+lv[cur]+'</h2>'; }
+    var tm=0; q.parts.forEach(function(p){ tm+=p.m; });
+    h+='<div style="border:1px solid #dfe6e1;border-radius:12px;padding:12px 14px;margin:12px 0;background:#fff">'+
+       '<div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div style="font-weight:800;margin-bottom:4px">Question '+(i+1)+(q.t?' · '+q.t:'')+' <span class="hint">['+tm+' marks]</span></div><label style="display:flex;gap:4px;align-items:center;font-size:13.5px;font-weight:700;color:#0d47a1;white-space:nowrap;cursor:pointer"><input type="checkbox" class="calc-sel" data-i="'+i+'" '+(CALC_SEL[i]?'checked':'')+' onchange="calcSel('+i+',this.checked)"> 🖨 Print</label></div>'+(q.pp?'<div style="display:inline-block;background:#e3f2fd;color:#0d47a1;border-radius:8px;padding:3px 10px;font-size:13px;font-weight:700;margin-bottom:6px">📄 '+q.pp+'</div>':'')+
+       '<div style="margin-bottom:8px">'+q.s+'</div>';
+    q.parts.forEach(function(c,j){
+      var id=i+'-'+j, st=CALC_ST[id]||{}, lab=q.parts.length>1?'('+String.fromCharCode(97+j)+') ':'';
+      h+='<div style="border-top:1px dashed #dfe6e1;padding-top:8px;margin-top:8px">'+
+         '<div>'+lab+c.q+' <span class="hint">['+c.m+']</span></div>'+
+         '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px"><input id="calc-in-'+id+'" inputmode="decimal" autocomplete="off" value="'+String(st.v||'').replace(/"/g,'')+'" placeholder="answer" style="width:150px;font-size:16px;padding:8px 10px;border:1px solid #bbb;border-radius:8px" onkeydown="if(event.key===\'Enter\')calcCheck(\''+id+'\')"><span style="font-weight:700">'+c.u+'</span>'+
+         '<button type="button" onclick="calcCheck(\''+id+'\')" style="border:0;border-radius:10px;padding:8px 14px;font-weight:700;background:#1f6b38;color:#fff;cursor:pointer">Check</button></div>'+
+         '<div id="calc-fb-'+id+'" style="margin-top:6px">'+(st.v?calcFb(c,st.ok):'')+'</div>'+
+         '<details style="margin-top:6px"><summary style="cursor:pointer;color:#b26a00;font-weight:700">💡 Hint</summary><div style="margin-top:4px">'+c.h+'</div></details>'+
+         '<details style="margin-top:4px"><summary style="cursor:pointer;color:#283593;font-weight:700">📘 Worked solution (how to get the marks)</summary><div style="margin-top:4px;background:#f5f6ff;border-radius:8px;padding:8px 12px">'+c.w+'<div style="margin-top:6px"><b>Answer: '+calcFmt(c.ans)+' '+c.u+'</b></div></div></details></div>';
+    });
+    h+='</div>';
+  });
+  h+='<p><button type="button" onclick="if(confirmReset())calcReset()" style="border:1px solid #c62828;border-radius:10px;padding:8px 14px;font-weight:700;background:#fff;color:#c62828;cursor:pointer">Clear my answers</button></p>';
+  setTimeout(calcScore,0); setTimeout(calcDlCheck,0);
+  return h;
+}
+var CALC_ARMED=false; function confirmReset(){ if(CALC_ARMED){ CALC_ARMED=false; return true; } CALC_ARMED=true; var e=document.getElementById('calc-score'); if(e) e.innerHTML+=' · <b style="color:#c62828">Press “Clear my answers” again to confirm.</b>'; return false; }
+
+var CALC_BLOBS={};
+function calcPrefetch(){ if(typeof CALC_PDF==='undefined'||!CALC_PDF) return; ['paper','ms'].forEach(function(k){ var it=CALC_PDF[k]; if(!it||CALC_BLOBS[k]) return; try{ fetch(it.url).then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(b){ CALC_BLOBS[k]=b; }).catch(function(){}); }catch(e){} }); }
+function calcDownload(k){ var it=CALC_PDF[k], msg=document.getElementById('calc-dlmsg');
+  function fail(t){ if(msg) msg.innerHTML='<span style="color:#c62828">'+t+'</span> Downloading needs at least a free Claude account. If you have one, press <b>Sign in</b> at the top right of this page and sign in. If not, use <b>Sign in</b> to create a free account. Then come back to this tab (on a computer or in a phone browser, not the Claude app). <b>No account?</b> Use <b>📋 Copy selected questions</b> instead: it works without signing in.'; }
+  if(msg) msg.textContent='Preparing the download…';
+  var go=function(dl,blob){ dl.save({filename:it.name,data:blob}).then(function(){ if(msg) msg.textContent='✅ Saved. Open the PDF and print it (A4).'; }).catch(function(e){ var c=e&&e.code; if(c==='declined'){ if(msg) msg.textContent='Download cancelled.'; } else fail('The download didn’t work here'+(c==='host_unavailable'?' (the Claude phone app can’t save files: try a browser or a computer).':'.')); }); };
+  try{ claude.use('downloads').then(function(dl){ if(!dl){ fail('Downloading isn’t available here.'); return; }
+    if(CALC_BLOBS[k]) go(dl,CALC_BLOBS[k]); else fetch(it.url).then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(b){ CALC_BLOBS[k]=b; go(dl,b); }).catch(function(){ fail('Couldn’t load the file.'); }); });
+  }catch(e){ fail('Downloading isn’t available here.'); }
+}
+function calcPdfBox(){ if(typeof CALC_PDF==='undefined'||!CALC_PDF) return ''; setTimeout(calcPrefetch,0);
+  return '<div style="border:1px solid #90caf9;background:#e3f2fd;border-radius:12px;padding:12px 14px;margin:12px 0"><div style="font-weight:800;margin-bottom:6px">📄 Or download the full paper (all questions)</div><div style="font-size:14.5px;margin-bottom:8px">The same questions laid out like an IGCSE paper (A4, with answer lines and marks), plus a separate mark scheme. Download, print, and take it to school.</div>'+
+  '<div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" onclick="calcDownload(\'paper\')" style="border:0;border-radius:10px;padding:9px 14px;font-weight:700;background:#0d47a1;color:#fff;cursor:pointer">⬇ Question paper (PDF)</button><button type="button" onclick="calcDownload(\'ms\')" style="border:1px solid #0d47a1;border-radius:10px;padding:9px 14px;font-weight:700;background:#fff;color:#0d47a1;cursor:pointer">⬇ Mark scheme (PDF)</button></div><div id="calc-dlmsg" style="font-size:13.5px;margin-top:6px;color:#33415c"></div><div class="calc-dlnote" style="font-size:13px;color:#33415c;margin-top:8px">🔑 Downloading needs at least a free Claude account. If you have one, press <b>Sign in</b> at the top right of this page and sign in. If not, use <b>Sign in</b> to create a free account. Everything else on this page works without signing in.</div></div>'; }
+
+/* selprint */
+var CALC_NODL='<span style="color:#c62828">Downloading isn’t available here.</span> Downloading needs at least a free Claude account. If you have one, press <b>Sign in</b> at the top right of this page and sign in. If not, use <b>Sign in</b> to create a free account. Then come back to this tab (on a computer or in a phone browser, not the Claude app).';
+/* ===== Select questions and print ===== */
+var CALC_SEL={}; try{ CALC_SEL=JSON.parse(localStorage.getItem(CALC_KEY+':sel')||'{}')||{}; }catch(e){ CALC_SEL={}; }
+function calcSelSave(){ try{ localStorage.setItem(CALC_KEY+':sel',JSON.stringify(CALC_SEL)); }catch(e){} calcSelInfo(); }
+function calcSel(i,on){ if(on) CALC_SEL[i]=1; else delete CALC_SEL[i]; calcSelSave(); }
+function calcSelSet(list){ CALC_SEL={}; list.forEach(function(i){ CALC_SEL[i]=1; }); calcSelSave(); document.querySelectorAll('.calc-sel').forEach(function(c){ c.checked=!!CALC_SEL[c.getAttribute('data-i')]; }); }
+function calcSelRange(){ var a=parseInt(document.getElementById('calc-from').value,10), b=parseInt(document.getElementById('calc-to').value,10); if(!(a>=1&&b>=a)) { document.getElementById('calc-selinfo').innerHTML='<span style="color:#c62828">Enter a range like 1 to 5.</span>'; return; } var l=[]; for(var i=a;i<=Math.min(b,CALC.length);i++) l.push(i-1); calcSelSet(l); }
+function calcSelList(){ return CALC.map(function(q,i){return i;}).filter(function(i){ return CALC_SEL[i]; }); }
+function calcMarks(list){ var t=0; list.forEach(function(i){ CALC[i].parts.forEach(function(p){ t+=p.m; }); }); return t; }
+function calcMins(t){ return Math.max(5,Math.round(t*1.1/5)*5); }
+function calcSelInfo(){ var e=document.getElementById('calc-selinfo'); if(!e) return; var l=calcSelList(), t=calcMarks(l);
+  e.innerHTML=l.length?('Selected: <b>'+l.length+'</b> question'+(l.length>1?'s':'')+' (Q'+l.map(function(i){return i+1;}).join(', Q')+') · <b>'+t+' marks</b> · about <b>'+calcMins(t)+' minutes</b>'):'No questions selected yet. Tick the 🖨 box on any question, or use the quick buttons.'; }
+function calcEsc(t){ return String(t); }
+function calcPaperHTML(list,withMs){
+  var t=calcMarks(list), title=(document.title||'').replace(/ · Learn.*$/,'').replace(/ – Learn.*$/,'');
+  var css='.pp{font-family:Arial,Helvetica,sans-serif;font-size:11pt;color:#000;line-height:1.45;width:170mm;background:#fff}.pp .xp-bar{border-top:3px solid #000;border-bottom:1px solid #000;padding:6px 0;margin-bottom:14px;display:flex;justify-content:space-between;font-weight:bold}.pp h1{font-size:20pt;margin:20px 0 4px}.pp .xp-boxes{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin:18px 0}.pp .xp-boxes div{border:1px solid #000;height:30px;padding:3px 6px;font-size:9pt}.pp .xp-ins{border:1px solid #000;padding:8px 14px;margin-top:14px}.pp .xp-ins b.xp-h{display:block;margin:4px 0;text-transform:uppercase;font-size:10pt}.pp ul{margin:0 0 6px 18px;padding:0}.pp .xp-q{margin:0 0 4px}.pp .xp-qn{font-weight:bold;float:left;width:26px}.pp .xp-stem{margin-left:28px;margin-bottom:8px}.pp .xp-part{margin-left:28px;margin-bottom:4px}.pp .xp-pl{font-weight:bold;display:inline-block;width:28px}.pp .xp-work{height:70px}.pp .xp-ansl{text-align:right;margin:2px 0 12px}.pp .xp-dots{display:inline-block;border-bottom:1px dotted #000;width:140px;margin:0 4px}.pp table{border-collapse:collapse;width:100%;font-size:10pt;margin-top:-1px}.pp th,.pp td{border:1px solid #000;padding:5px 7px;vertical-align:top;text-align:left}.pp th{background:#eee}.pp .xp-disc{font-size:8pt;color:#444}.pp .xp-brk{page-break-before:always;break-before:page}.pp .xp-avoid{page-break-inside:avoid;break-inside:avoid}';
+  var h='<style>'+css+'</style><div class="pp"><div class="xp-blk"><div class="xp-bar"><span>Combined Science (0653-style practice)</span><span>Grade 9</span></div><h1>'+title+'</h1><div>Calculation practice paper</div>'+
+  '<div class="xp-boxes"><div>CANDIDATE NAME</div><div>CLASS / SECTION</div><div>DATE</div><div>SCHOOL</div></div>'+
+  '<p><b>Estimated time: '+calcMins(t)+' minutes</b> (about 1 minute per mark, plus time to check)</p>'+
+  '<div class="xp-ins"><b class="xp-h">Instructions</b><ul><li>Answer <b>all</b> questions. Use a black or dark blue pen.</li><li>Write your answer to each question in the space provided.</li><li>Show all your working. Marks are given for working even if the final answer is wrong.</li><li>Give units with your answers. You may use a calculator. g = 9.8 N/kg.</li></ul><b class="xp-h">Information</b><ul><li>The total mark for this paper is <b>'+t+'</b>.</li><li>The number of marks for each question or part question is shown in brackets [ ].</li></ul></div>'+
+  '<p class="xp-disc">Practice paper in the style of Cambridge IGCSE Combined Science. Not an official Cambridge paper.</p></div>';
+  list.forEach(function(i,n){ var q=CALC[i];
+    h+='<div class="xp-q"><div class="xp-blk" data-keep="1"><span class="xp-qn">'+(n+1)+'</span><div class="xp-stem">'+q.s+'</div></div>';
+    q.parts.forEach(function(p,j){ var lab=q.parts.length>1?'('+String.fromCharCode(97+j)+')':'';
+      h+='<div class="xp-part xp-blk"><span class="xp-pl">'+lab+'</span>'+p.q+'<div class="xp-work"></div><div class="xp-ansl">answer = <span class="xp-dots"></span> '+p.u+' &nbsp;<b>['+p.m+']</b></div></div>'; });
+    h+='</div>'; });
+  h+='<p class="xp-blk" style="text-align:center;font-weight:bold;padding-top:6px">END OF PAPER · Total: '+t+' marks</p>';
+  if(withMs){ h+='<div class="xp-blk" data-brk="1"><div class="xp-bar"><span>Mark scheme</span><span>Total '+t+'</span></div></div>';
+    list.forEach(function(i,n){ var q=CALC[i]; q.parts.forEach(function(p,j){ var lab=(n+1)+(q.parts.length>1?'('+String.fromCharCode(97+j)+')':'');
+      h+='<table class="xp-blk"><tr><td style="width:12%"><b>'+lab+'</b></td><td>'+p.w+'<br><b>Answer: '+calcFmt(p.ans)+' '+p.u+'</b></td><td style="width:10%">'+p.m+' mark'+(p.m>1?'s':'')+'</td></tr></table>'; }); });
+    h+='<p class="xp-blk xp-disc">✔ = one mark. Allow answers within 2%. Give marks for correct working carried forward from an earlier wrong answer.</p>'; }
+  return h+'</div>';
+}
+function calcLoadScript(src,ok){ var sc=document.createElement('script'); sc.src=src; sc.onload=function(){ok(true);}; sc.onerror=function(){ok(false);}; document.head.appendChild(sc); }
+function calcLoadLib(cb){ var need=[]; if(!window.html2canvas) need.push('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'); if(!(window.jspdf&&window.jspdf.jsPDF)) need.push('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+  var left=need.length, bad=false; if(!left) return cb(); need.forEach(function(u){ calcLoadScript(u,function(ok){ if(!ok) bad=true; if(--left===0) cb(bad?'lib':null); }); }); }
+function calcMakePdf(){
+  var l=calcSelList(), msg=document.getElementById('calc-pmsg'); if(!l.length){ msg.innerHTML='<span style="color:#c62828">Select at least one question first.</span>'; return; }
+  var ms=document.getElementById('calc-withms').checked;
+  msg.textContent='Making your PDF… (this takes a few seconds)';
+  var dlp; try{ dlp=claude.use('downloads'); }catch(e){ dlp=Promise.resolve(null); }
+  dlp.then(function(dl0){ if(!dl0){ dlp=Promise.resolve(null); } else dlp=Promise.resolve(dl0);
+  if(!dl0){ dlp.then(function(){}); }
+  if(!dl0){ msg.innerHTML=CALC_NODL; return; }
+  calcLoadLib(function(err){
+    if(err){ msg.innerHTML='<span style="color:#c62828">Couldn’t load the PDF maker. Check the internet connection and try again.</span>'; return; }
+    var box=document.createElement('div'); box.style.cssText='position:absolute;left:0;top:0;width:642px;background:#fff;z-index:-5;pointer-events:none'; box.innerHTML=calcPaperHTML(l,ms); document.body.appendChild(box);
+    var el=box.querySelector('.pp'); el.style.width='642px';
+    var title=(document.title||'Paper').split(' ')[0];
+    var rg=[],a0=null,pv=null; l.forEach(function(i){ var n=i+1; if(a0===null){a0=n;pv=n;} else if(n===pv+1){pv=n;} else { rg.push(a0===pv?''+a0:a0+'-'+pv); a0=n;pv=n; } }); rg.push(a0===pv?''+a0:a0+'-'+pv);
+    var name=title+'_Calculations_'+(l.length===CALC.length?'All':'Q'+rg.join('_'))+'.pdf';
+    setTimeout(function(){
+    var elW=el.offsetWidth, elH=el.offsetHeight, top0=el.getBoundingClientRect().top, blks=[].slice.call(el.querySelectorAll('.xp-blk')).map(function(b){ var r=b.getBoundingClientRect(); return {t:r.top-top0,b:r.bottom-top0,brk:b.getAttribute('data-brk'),keep:b.getAttribute('data-keep')}; });
+    window.html2canvas(el,{scale:2,backgroundColor:'#ffffff',windowWidth:900,scrollX:0,scrollY:-window.scrollY}).then(function(cv){
+      document.body.removeChild(box);
+      var JS=window.jspdf.jsPDF, pdf=new JS({unit:'mm',format:'a4',orientation:'portrait'});
+      var mL=20,mT=14,cw=170,ch=264, k=cv.width/elW, pxPerMm=cv.width/cw, pageH=ch*pxPerMm/k;
+      var pages=[], start=0;
+      blks.forEach(function(b,ix){ var nxt=blks[ix+1];
+        var end=b.b; if(b.keep&&nxt) end=nxt.b;
+        if(b.brk&&b.t>start+1){ pages.push([start,b.t]); start=b.t; }
+        else if(end-start>pageH&&b.t>start+1){ pages.push([start,b.t]); start=b.t; } });
+      pages.push([start,elH]);
+      pages.forEach(function(pg,pi){ var y0=Math.floor(pg[0]*k), y1=Math.min(cv.height,Math.ceil(pg[1]*k)), hgt=Math.max(1,y1-y0);
+        var c2=document.createElement('canvas'); c2.width=cv.width; c2.height=hgt; var cx=c2.getContext('2d'); cx.fillStyle='#fff'; cx.fillRect(0,0,c2.width,hgt); cx.drawImage(cv,0,y0,cv.width,hgt,0,0,cv.width,hgt);
+        if(pi>0) pdf.addPage(); pdf.addImage(c2.toDataURL('image/jpeg',0.92),'JPEG',mL,mT,cw,hgt/pxPerMm);
+        pdf.setFontSize(8); pdf.setTextColor(90); pdf.text('Page '+(pi+1)+' of '+pages.length+' · '+title+' calculation practice',105,290,{align:'center'}); });
+      var blob=pdf.output('blob');
+      dlp.then(function(dl){ if(!dl){ msg.innerHTML='<span style="color:#c62828">Downloading isn’t available here.</span> Downloading needs at least a free Claude account. If you have one, press <b>Sign in</b> at the top right of this page and sign in. If not, use <b>Sign in</b> to create a free account. Then come back to this tab (on a computer or in a phone browser, not the Claude app).'; return; }
+        dl.save({filename:name,data:blob}).then(function(){ msg.textContent='✅ Saved: '+name+' ('+pages.length+' pages). Open it and print on A4.'; }).catch(function(e){ var c=e&&e.code; msg.textContent=c==='declined'?'Download cancelled.':(c==='host_unavailable'?'The Claude phone app can’t save files. Open this page in a browser or on a computer.':'The download didn’t work here. Try again in a browser on a computer.'); }); });
+    }).catch(function(e){ try{document.body.removeChild(box);}catch(x){} console.log('PDFERR',e&&e.message,e&&e.stack); msg.innerHTML='<span style="color:#c62828">Something went wrong making the PDF. Try again.</span>'; });
+    },50);
+  });
+  });
+}
+function calcSelBox(){
+  var n=CALC.length, quick='';
+  for(var a=0;a<n;a+=5){ var b=Math.min(n,a+5); quick+='<button type="button" onclick="calcSelSet(['+Array.from({length:b-a},function(_,k){return a+k;}).join(',')+'])" style="border:1px solid #0d47a1;border-radius:10px;padding:6px 10px;font-weight:700;background:#fff;color:#0d47a1;cursor:pointer">Q'+(a+1)+'–Q'+b+'</button>'; }
+  setTimeout(calcSelInfo,0);
+  return '<div style="border:1px solid #90caf9;background:#e3f2fd;border-radius:12px;padding:12px 14px;margin:12px 0"><div style="font-weight:800;margin-bottom:6px">🖨 Make your own printable paper</div>'+
+   '<div style="font-size:14.5px;margin-bottom:8px">Choose the questions for today: tick the <b>🖨 Print</b> box on any question below, or use these quick buttons. Then make a PDF laid out like an IGCSE paper.</div>'+
+   '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px">'+quick+'<button type="button" onclick="calcSelSet(CALC.map(function(q,i){return i;}))" style="border:1px solid #0d47a1;border-radius:10px;padding:6px 10px;font-weight:700;background:#fff;color:#0d47a1;cursor:pointer">All</button><button type="button" onclick="calcSelSet([])" style="border:1px solid #888;border-radius:10px;padding:6px 10px;font-weight:700;background:#fff;color:#555;cursor:pointer">Clear</button></div>'+
+   '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;font-size:14.5px">Or questions <input id="calc-from" type="number" min="1" max="'+n+'" value="1" style="width:60px;font-size:16px;padding:4px 6px;border:1px solid #bbb;border-radius:8px"> to <input id="calc-to" type="number" min="1" max="'+n+'" value="'+Math.min(5,n)+'" style="width:60px;font-size:16px;padding:4px 6px;border:1px solid #bbb;border-radius:8px"> <button type="button" onclick="calcSelRange()" style="border:1px solid #0d47a1;border-radius:10px;padding:6px 10px;font-weight:700;background:#fff;color:#0d47a1;cursor:pointer">Select</button></div>'+
+   '<div id="calc-selinfo" style="font-size:14.5px;margin-bottom:8px"></div>'+
+   '<label style="display:flex;gap:6px;align-items:center;font-size:14.5px;margin-bottom:8px;cursor:pointer"><input type="checkbox" id="calc-withms"> Add the mark scheme at the end (on a new page)</label>'+
+   '<div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" onclick="calcMakePdf()" style="border:0;border-radius:10px;padding:9px 14px;font-weight:700;background:#0d47a1;color:#fff;cursor:pointer">🖨 Make PDF of selected questions</button><button type="button" onclick="calcCopy()" style="border:1px solid #0d47a1;border-radius:10px;padding:9px 14px;font-weight:700;background:#fff;color:#0d47a1;cursor:pointer">📋 Copy selected questions</button></div>'+
+   '<div style="font-size:13.5px;margin-top:6px;color:#33415c">📋 <b>Copy</b> works for everyone, with no sign-in: paste into Google Docs or Word, then print.</div><div id="calc-cmsg" style="font-size:13.5px;margin-top:6px;color:#33415c"></div><div id="calc-pmsg" style="font-size:13.5px;margin-top:6px;color:#33415c"></div><div class="calc-dlnote" style="font-size:13px;color:#33415c;margin-top:8px">🔑 Downloading needs at least a free Claude account. If you have one, press <b>Sign in</b> at the top right of this page and sign in. If not, use <b>Sign in</b> to create a free account. Everything else on this page works without signing in.</div></div>';
+}
+
+var CALC_DLOK=null;
+function calcDlCheck(){ function apply(){ if(CALC_DLOK) document.querySelectorAll('.calc-dlnote').forEach(function(e){ e.style.display='none'; }); }
+  if(CALC_DLOK!==null){ apply(); return; } try{ claude.use('downloads').then(function(dl){ CALC_DLOK=!!dl; apply(); }); }catch(e){ CALC_DLOK=false; } }
+
+/* ===== Copy selected questions (works without signing in) ===== */
+function calcSupSub(t){ var sup={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻','−':'⁻','+':'⁺'}, sub={'0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉'};
+  return t.replace(/<sup>(.*?)<\/sup>/g,function(m,a){ return a.split('').map(function(c){return sup[c]||c;}).join(''); })
+          .replace(/<sub>(.*?)<\/sub>/g,function(m,a){ return /^[0-9]+$/.test(a)?a.split('').map(function(c){return sub[c]||c;}).join(''):'('+a+')'; }); }
+function calcPlain(h){ var d=document.createElement('div'); d.innerHTML=calcSupSub(String(h)).replace(/<br\s*\/?>/g,'\n').replace(/<\/(li|p|div|tr)>/g,'\n'); return (d.textContent||'').replace(/\n{3,}/g,'\n\n').trim(); }
+function calcCopyContent(list,withMs){
+  var t=calcMarks(list), title=(document.title||'').replace(/ · Learn.*$/,'').replace(/ – Learn.*$/,'');
+  var H='<h2 style="font-family:Arial">'+title+' · Calculation practice paper</h2>'+
+    '<p style="font-family:Arial">Name: ______________________ &nbsp; Class: __________ &nbsp; Date: __________</p>'+
+    '<p style="font-family:Arial"><b>Estimated time: '+calcMins(t)+' minutes</b> · <b>Total: '+t+' marks</b></p>'+
+    '<p style="font-family:Arial"><b>INSTRUCTIONS</b><br>Answer all questions. Show all your working: marks are given for working even if the final answer is wrong. Give units with your answers. You may use a calculator. g = 9.8 N/kg. The marks for each part are shown in brackets [ ].</p>';
+  var T=title+' · Calculation practice paper\nName: ____________  Class: ______  Date: ______\nEstimated time: '+calcMins(t)+' minutes · Total: '+t+' marks\n\nINSTRUCTIONS: Answer all questions. Show all your working. Give units with your answers. You may use a calculator. g = 9.8 N/kg. Marks for each part are in brackets [ ].\n';
+  list.forEach(function(i,n){ var q=CALC[i];
+    H+='<p style="font-family:Arial;margin-top:18px"><b>'+(n+1)+'.</b> '+q.s+'</p>'; T+='\n'+(n+1)+'. '+calcPlain(q.s)+'\n';
+    q.parts.forEach(function(p,j){ var lab=q.parts.length>1?'('+String.fromCharCode(97+j)+') ':'';
+      H+='<p style="font-family:Arial;margin-left:24px">'+lab+p.q+'</p><p style="font-family:Arial">&nbsp;</p><p style="font-family:Arial">&nbsp;</p><p style="font-family:Arial;text-align:right">answer = ..................................... '+p.u+' &nbsp;<b>['+p.m+']</b></p>';
+      T+='   '+lab+calcPlain(p.q)+'\n\n\n   answer = ............................ '+p.u+'  ['+p.m+']\n'; }); });
+  H+='<p style="font-family:Arial;text-align:center"><b>END OF PAPER · Total: '+t+' marks</b></p>'; T+='\nEND OF PAPER · Total: '+t+' marks\n';
+  if(withMs){ H+='<br><h3 style="font-family:Arial">Mark scheme</h3>'; T+='\n\nMARK SCHEME\n';
+    list.forEach(function(i,n){ var q=CALC[i]; q.parts.forEach(function(p,j){ var lab=(n+1)+(q.parts.length>1?'('+String.fromCharCode(97+j)+')':'');
+      H+='<p style="font-family:Arial"><b>'+lab+'</b> ['+p.m+'] '+p.w+'<br><b>Answer: '+calcFmt(p.ans)+' '+p.u+'</b></p>';
+      T+=lab+' ['+p.m+']  '+calcPlain(p.w).replace(/\n/g,' ')+'  Answer: '+calcPlain(calcFmt(p.ans))+' '+p.u+'\n'; }); }); }
+  return {html:H,text:T};
+}
+function calcCopy(){
+  var l=calcSelList(), msg=document.getElementById('calc-cmsg'); if(!l.length){ msg.innerHTML='<span style="color:#c62828">Select at least one question first.</span>'; return; }
+  var c=calcCopyContent(l,document.getElementById('calc-withms').checked);
+  var ok=function(){ msg.innerHTML='✅ Copied '+l.length+' question'+(l.length>1?'s':'')+'. Now open <b>Google Docs</b> or <b>Word</b>, paste (<b>Ctrl + V</b>), and print.'; };
+  var manual=function(){ msg.innerHTML='Your browser didn’t allow automatic copying. Click in the box below, press <b>Ctrl + A</b> then <b>Ctrl + C</b>, and paste into Google Docs or Word.<textarea id="calc-ctext" readonly style="width:100%;height:160px;margin-top:6px;font-size:13px;border:1px solid #bbb;border-radius:8px;padding:6px"></textarea>'; var ta=document.getElementById('calc-ctext'); ta.value=c.text; ta.focus(); ta.select(); };
+  try{
+    if(navigator.clipboard&&window.ClipboardItem){
+      navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([c.html],{type:'text/html'}),'text/plain':new Blob([c.text],{type:'text/plain'})})]).then(ok).catch(function(){
+        navigator.clipboard.writeText(c.text).then(ok).catch(manual); });
+    } else if(navigator.clipboard){ navigator.clipboard.writeText(c.text).then(ok).catch(manual); }
+    else manual();
+  }catch(e){ manual(); }
+}
+
+var CALC=[{"lv":1,"t":"Mr of water","s":"Use Aᵣ: H = 1, O = 16.","parts":[{"q":"Calculate the relative formula mass Mᵣ of water, H₂O.","u":"","m":1,"h":"Add the Aᵣ of every atom in the formula.","w":"2 × 1 + 16 = <b>18<\/b>","ans":18}]},{"lv":1,"t":"Mr of calcium carbonate","s":"Use Aᵣ: Ca = 40, C = 12, O = 16.","parts":[{"q":"Calculate Mᵣ of CaCO₃ (limestone).","u":"","m":1,"h":"O₃ means three oxygen atoms.","w":"40 + 12 + 3 × 16 = <b>100<\/b>","ans":100}]},{"lv":1,"t":"Mr of ammonium sulfate","s":"Use Aᵣ: N = 14, H = 1, S = 32, O = 16.","parts":[{"q":"Calculate Mᵣ of the fertiliser (NH₄)₂SO₄.","u":"","m":2,"h":"The 2 outside the bracket doubles everything inside it.","w":"(NH₄)₂ = 2 × (14 + 4) = 36 ✔<br>36 + 32 + 4 × 16 = <b>132<\/b> ✔","ans":132}]},{"lv":1,"t":"Moles of salt","s":"Common salt is sodium chloride, NaCl. Aᵣ: Na = 23, Cl = 35.5.","parts":[{"q":"How many moles are in 117 g of NaCl?","u":"mol","m":2,"h":"moles = mass ÷ Mᵣ.","w":"Mᵣ = 58.5 ✔<br>n = 117 ÷ 58.5 = <b>2.0 mol<\/b> ✔","ans":2}]},{"lv":1,"t":"Mass from moles","s":"Aᵣ: C = 12, O = 16.","parts":[{"q":"Calculate the mass of 0.25 mol of carbon dioxide, CO₂.","u":"g","m":2,"h":"mass = moles × Mᵣ.","w":"Mᵣ = 44 ✔<br>m = 0.25 × 44 = <b>11 g<\/b> ✔","ans":11}]},{"lv":2,"t":"Simple proportion","s":"12 g of magnesium burns to make 20 g of magnesium oxide.","parts":[{"q":"What mass of magnesium oxide is made from 36 g of magnesium?","u":"g","m":1,"h":"Three times the magnesium gives three times the product.","w":"36 ÷ 12 = 3; 3 × 20 = <b>60 g<\/b>","ans":60}]},{"lv":2,"t":"Heating limestone","pp":"Linked to 0653/52 and 62 May/June 2026 Q3 (percentage by mass from heating a carbonate)","s":"CaCO₃ → CaO + CO₂. Aᵣ: Ca = 40, C = 12, O = 16.","parts":[{"q":"What mass of calcium oxide is made from 50 g of calcium carbonate?","u":"g","m":3,"h":"Moles of CaCO₃ = 50 ÷ 100. 1 mol CaCO₃ makes 1 mol CaO (Mᵣ 56).","w":"n(CaCO₃) = 50 ÷ 100 = 0.50 mol ✔<br>n(CaO) = 0.50 mol ✔<br>m = 0.50 × 56 = <b>28 g<\/b> ✔","ans":28},{"q":"Calculate the percentage by mass of CaO formed from the CaCO₃.","u":"%","m":1,"h":"(mass of CaO ÷ mass of CaCO₃) × 100.","w":"28 ÷ 50 × 100 = <b>56 %<\/b>","ans":56.00000000000001}]},{"lv":2,"t":"Copper in copper oxide","pp":"Same style as 0653/62 Oct/Nov 2025 Q3","s":"A student heats copper oxide in hydrogen. 4.00 g of copper oxide leaves 3.20 g of copper.","parts":[{"q":"Calculate the percentage by mass of copper in copper oxide.","u":"%","m":2,"h":"(mass of copper ÷ mass of copper oxide) × 100.","w":"3.20 ÷ 4.00 ✔ × 100 = <b>80 %<\/b> ✔","ans":80}]},{"lv":2,"t":"Gas volume","s":"One mole of any gas fills 24 dm³ at room temperature and pressure.","parts":[{"q":"What volume does 0.40 mol of oxygen fill?","u":"dm³","m":1,"h":"volume = moles × 24.","w":"0.40 × 24 = <b>9.6 dm³<\/b>","ans":9.600000000000001},{"q":"How many moles are in 600 cm³ of carbon dioxide?","u":"mol","m":2,"h":"Change cm³ to dm³ (÷ 1000) first.","w":"600 cm³ = 0.600 dm³ ✔<br>n = 0.600 ÷ 24 = <b>0.025 mol<\/b> ✔","ans":0.024999999999999998}]},{"lv":2,"t":"Concentration","s":"4.0 g of sodium hydroxide (NaOH, Mᵣ = 40) is dissolved to make 250 cm³ of solution.","parts":[{"q":"Calculate the concentration in g/dm³.","u":"g/dm³","m":2,"h":"250 cm³ = 0.250 dm³. concentration = mass ÷ volume.","w":"V = 0.250 dm³ ✔<br>c = 4.0 ÷ 0.250 = <b>16 g/dm³<\/b> ✔","ans":16},{"q":"Calculate the concentration in mol/dm³.","u":"mol/dm³","m":2,"h":"Moles = 4.0 ÷ 40, then divide by the volume in dm³.","w":"n = 0.10 mol ✔<br>c = 0.10 ÷ 0.250 = <b>0.40 mol/dm³<\/b> ✔","ans":0.4}]},{"lv":2,"t":"Percentage yield","s":"A student expects to make 8.0 g of copper sulfate crystals but only gets 6.0 g.","parts":[{"q":"Calculate the percentage yield.","u":"%","m":2,"h":"(actual ÷ theoretical) × 100.","w":"6.0 ÷ 8.0 ✔ × 100 = <b>75 %<\/b> ✔","ans":75}]},{"lv":3,"t":"Making ammonia","s":"N₂ + 3H₂ → 2NH₃. Aᵣ: N = 14, H = 1.","parts":[{"q":"What mass of ammonia can be made from 56 g of nitrogen?","u":"g","m":3,"h":"Moles of N₂ = 56 ÷ 28. Each mole of N₂ gives 2 moles of NH₃ (Mᵣ 17).","w":"n(N₂) = 56 ÷ 28 = 2.0 mol ✔<br>n(NH₃) = 4.0 mol ✔<br>m = 4.0 × 17 = <b>68 g<\/b> ✔","ans":68},{"q":"Only 17 g of ammonia is collected. Calculate the percentage yield.","u":"%","m":1,"h":"actual ÷ theoretical × 100.","w":"17 ÷ 68 × 100 = <b>25 %<\/b>","ans":25}]},{"lv":3,"t":"Limiting reactant","s":"Mg + 2HCl → MgCl₂ + H₂. A student adds 0.10 mol of magnesium to 0.15 mol of hydrochloric acid.","parts":[{"q":"How many moles of HCl are needed to react with all 0.10 mol of Mg?","u":"mol","m":1,"h":"The ratio is 1 Mg : 2 HCl.","w":"0.10 × 2 = <b>0.20 mol<\/b>, so the acid (0.15 mol) is the limiting reactant.","ans":0.2},{"q":"Calculate the volume of hydrogen made, in dm³.","u":"dm³","m":2,"h":"Use the limiting reactant: 2 HCl make 1 H₂. Then × 24.","w":"n(H₂) = 0.15 ÷ 2 = 0.075 mol ✔<br>V = 0.075 × 24 = <b>1.8 dm³<\/b> ✔","ans":1.7999999999999998}]},{"lv":3,"t":"Atoms in a sample","s":"The Avogadro constant is 6.02 × 10²³ per mole. Aᵣ: C = 12.","parts":[{"q":"How many carbon atoms are in 3.0 g of carbon?","u":"atoms","m":2,"h":"Moles = 3.0 ÷ 12, then × Avogadro constant.","w":"n = 0.25 mol ✔<br>0.25 × 6.02 × 10²³ = <b>1.5 × 10²³<\/b> ✔","ans":1.505e+23}]},{"lv":3,"t":"Rate of reaction","pp":"Same style as 0653/43 Oct/Nov 2025 Q4","s":"Magnesium carbonate powder reacts with acid. 45 cm³ of carbon dioxide is collected in 30 s.","parts":[{"q":"Calculate the average rate of reaction in cm³ per s.","u":"cm³/s","m":1,"h":"rate = volume of gas ÷ time.","w":"45 ÷ 30 = <b>1.5 cm³/s<\/b>","ans":1.5},{"q":"How many moles of CO₂ is this? (1 mol of gas = 24 000 cm³)","u":"mol","m":2,"h":"moles = volume in cm³ ÷ 24 000.","w":"n = 45 ÷ 24 000 ✔ = <b>0.001 875 mol<\/b> ✔ (1.9 × 10⁻³ mol)","ans":0.001875}]}];
+var CALC_NOTE="In the 0653 papers from 2024 to 2026, chemistry calculations were mostly practical ones: <b>percentage by mass</b> after heating a carbonate or reducing an oxide (0653/52 and 62 May/June 2026 Q3, 0653/62 Oct/Nov 2025 Q3) and <b>rate in cm³ per s</b> (0653/43 Oct/Nov 2025 Q4). Mole calculations did not come up in those papers, but they are in the syllabus, so you should still be able to do them. Always show the Mᵣ and the mole ratio. Questions with a blue 📄 label are written in those styles.";
+var CALC_PDF={"paper":{"url":"pdf/C3_Stoichiometry_Calculation_Practice_Paper.pdf","name":"C3_Stoichiometry_Calculation_Practice_Paper.pdf"},"ms":{"url":"pdf/C3_Stoichiometry_Calculation_Mark_Scheme.pdf","name":"C3_Stoichiometry_Calculation_Mark_Scheme.pdf"}};
+/* CALC-END */
+var PAGES = [{id:'start',label:'Start'},{id:'intro',label:'Intro'}];
+LESSONS.forEach(function(l,i){ PAGES.push({id:'lesson-'+(i+1), label:String(i+1)}); });
+PAGES.push({id:'home',label:'Try at home'},{id:'summary',label:'Summary'},{id:'practice',label:'Practice Qs'},{id:'checklist',label:'Checklist'},{id:'calc',label:'🧮 Calculations'},{id:'final',label:'Final review'},{id:'mistakes',label:'Review my mistakes'},{id:'pastpapers',label:'📝 Past paper Qs'});
+var cur = 'start';
+
+function renderTabs(){
+  var h=''; PAGES.forEach(function(p){
+    var done=false;
+    if(p.id.indexOf('lesson-')===0){ var n=+p.id.split('-')[1]; done = LESSONS[n-1].quiz.every(function(q){return S.q[q.id]!==undefined;}); }
+    if(p.id==='intro') done = INTRO_QUIZ.every(function(q){return S.q[q.id]!==undefined;});
+    h+='<button data-p="'+p.id+'" class="'+(p.id===cur?'on ':'')+(done?'done':'')+'" title="'+(p.id.indexOf('lesson-')===0?'Lesson '+p.label+': '+esc(LESSONS[+p.label-1].title):esc(p.label))+'">'+esc(p.label)+'</button>';
+  });
+  var t=document.getElementById('tabs'); t.innerHTML=h;
+  t.querySelectorAll('button').forEach(function(b){ b.onclick=function(){ go(b.getAttribute('data-p')); }; });
+  var on=t.querySelector('.on'); if(on && on.scrollIntoView){ try{ on.scrollIntoView({block:'nearest',inline:'center'}); }catch(e){} }
+}
+function go(id){ if(location.hash!=='#'+id){ location.hash=id; } else { show(id); } }
+function show(id){
+  if(!PAGES.some(function(p){return p.id===id;})) id='start';
+  cur=id; renderTabs();
+  var m=document.getElementById('main');
+  var html;
+  if(id==='start') html=pageStart();
+  else if(id==='intro') html=pageIntro();
+  else if(id.indexOf('lesson-')===0) html=pageLesson(+id.split('-')[1]);
+  else if(id==='home') html=pageHome();
+  else if(id==='summary') html=pageSummary();
+  else if(id==='practice') html=pagePractice();
+  else if(id==='checklist') html=pageChecklist();
+  else if(id==='final') html=pageFinal();
+  else if(id==='calc') html=pageCalc();
+  else if(id==='pastpapers') html=pagePastPapers();
+  else html=pageMistakes();
+  m.innerHTML='<div class="card">'+html+prevNext(id)+'</div>';
+  wire(id);
+  window.scrollTo(0,0);
+  if(id==='home' && pendingExp){ var t=document.getElementById('exp-'+pendingExp); pendingExp=0; if(t){ try{ t.scrollIntoView({block:'start',behavior:'instant'}); }catch(e){} } }
+  updateProgress();
+}
+var pendingExp=0;
+function prevNext(id){
+  var i=PAGES.findIndex(function(p){return p.id===id;});
+  var pv=PAGES[i-1], nx=PAGES[i+1];
+  function lab(p){ return p.id.indexOf('lesson-')===0 ? 'Lesson '+p.label : p.label; }
+  return '<div class="pn">'+(pv?'<button class="btn ghost" data-go="'+pv.id+'">← '+esc(lab(pv))+'</button>':'<span></span>')+(nx?'<button class="btn" data-go="'+nx.id+'">'+esc(lab(nx))+' →</button>':'<span></span>')+'</div>';
+}
+window.addEventListener('hashchange',function(){ show(location.hash.replace('#','')||'start'); });
+
+/* =========================================================
+   PROGRESS
+   ========================================================= */
+function updateProgress(){
+  var total=QB_ORDER.length+FIN_ITEMS.length, ans=0, ok=0;
+  QB_ORDER.forEach(function(id){ if(S.q[id]!==undefined){ ans++; if(S.q[id]===QB[id].a) ok++; } });
+  FIN_ITEMS.forEach(function(it){ var r=S.f[it.id]; if(r&&r.done){ ans++; if(r.ok) ok++; } });
+  document.getElementById('pAns').style.width=(ans/total*100)+'%';
+  document.getElementById('pOk').style.width=(ok/total*100)+'%';
+  document.getElementById('pLbl').textContent=ans+' of '+total+' questions answered · '+ok+' correct';
+}
+
+/* =========================================================
+   QUIZ RENDERING (lesson + intro)
+   ========================================================= */
+function quizHTML(items, title){
+  var h='<div class="quiz"><h2>🧠 '+(title||'Quick quiz')+'</h2><p class="hint">Click an answer. Read the explanation, especially when you get one wrong.</p>';
+  items.forEach(function(it,i){ h+='<div class="q" id="q-'+it.id+'">'+qInner(it,i)+'</div>'; });
+  h+='<div id="sc-'+items[0].id.split('-')[0]+'"></div></div>';
+  return h;
+}
+function qInner(it,i){
+  var ch=S.q[it.id], answered = ch!==undefined;
+  var h='<div class="qt">'+(i+1)+'. '+tx(it.q)+'</div><div class="opts">';
+  it.o.forEach(function(o,j){
+    var cls='opt'; if(answered){ if(j===it.a) cls+=' right'; else if(j===ch) cls+=' wrong'; }
+    h+='<button class="'+cls+'" data-q="'+it.id+'" data-o="'+j+'"'+(answered?' disabled':'')+'>'+String.fromCharCode(65+j)+'. '+tx(o)+'</button>';
+  });
+  h+='</div>';
+  if(answered){ var r=ch===it.a; h+='<div class="ex '+(r?'ok':'no')+'"><b>'+(r?'✅ Correct!':'❌ Not quite.')+'</b> '+tx(it.e)+'</div>'; }
+  return h;
+}
+function scoreHTML(items){
+  var done=items.filter(function(q){return S.q[q.id]!==undefined;}).length;
+  if(done<items.length) return '';
+  var ok=items.filter(function(q){return S.q[q.id]===q.a;}).length, n=items.length, miss=n-ok, msg;
+  if(miss===0) msg='🌟 Perfect! You got all '+n+'.';
+  else if(ok/n>=0.6) msg='👍 Good, '+ok+' out of '+n+'. Check the '+(miss===1?'one':'ones')+' you missed.';
+  else msg='🔁 '+ok+' out of '+n+'. Re-read the lesson, then try the questions again in “Review my mistakes”.';
+  return '<div class="score">'+msg+'</div>';
+}
+function wireQuiz(items){
+  var box=document.getElementById('sc-'+items[0].id.split('-')[0]);
+  function refreshScore(){ if(box) box.innerHTML=scoreHTML(items); }
+  items.forEach(function(it,i){
+    var el=document.getElementById('q-'+it.id);
+    el.querySelectorAll('.opt').forEach(function(b){ b.onclick=function(){
+      if(S.q[it.id]!==undefined) return;
+      var j=+b.getAttribute('data-o'); S.q[it.id]=j;
+      if(j!==it.a) S.mist[it.id]=1;
+      save(); el.innerHTML=qInner(it,i); refreshScore(); updateProgress(); renderTabs();
+    };});
+  });
+  refreshScore();
+}
+
+/* =========================================================
+   PAGES
+   ========================================================= */
+/* pageStart() and pageIntro() come from the chapter file */
+function pageLesson(n){
+  var l=LESSONS[n-1];
+  var ex=HOME.filter(function(x){return x.l===n;})[0];
+  var hb=ex?'<div class="box home"><span class="bh">🏠 Try it at home</span><p><b>'+esc(ex.t)+'</b> ('+esc(ex.time)+'). '+(S.h[n]?'✅ You have done this one. ':'')+'<a class="lk" href="#home" data-exp="'+n+'">See the experiment →</a></p></div>':'';
+  return '<span class="tag">Lesson '+n+' of '+LESSONS.length+' · '+l.code+'</span><h1>'+esc(l.title)+'</h1>'+l.html+bookBox(n)+hb+quizHTML(l.quiz,'Quick quiz');
+}
+function pageHome(){
+  var done=HOME.filter(function(x){return S.h[x.l];}).length;
+  var h='<span class="tag">Hands-on</span><h1>Try at home: experiments for every lesson</h1>'+
+  '<p>Seeing physics happen with your own hands makes it stick. Each experiment matches one lesson and uses cheap things that are easy to find. Read the lesson first, <b>predict</b> what will happen, then try it.</p>'+
+  '<div class="score">🏠 Done '+done+' of '+HOME.length+' experiments</div>'+
+  '<div class="box warn"><span class="bh">⚠️ Safety first: read before you start</span>'+HOME_SAFETY+'</div>'+
+  '<h2>🛒 Shopping list</h2><p class="hint">Everything is low-cost and easy to find. The same few items are used again and again.</p>'+
+  '<div class="tablewrap"><table><tr><th>Item</th><th>Used in</th><th>Where to get it</th></tr>'+SHOP.map(function(s){return '<tr><td>'+s.i+'</td><td>'+s.w+'</td><td>'+s.s+'</td></tr>';}).join('')+'</table></div>'+
+  tip('<p>Keep a small notebook: for each experiment write your <b>prediction</b>, what you <b>saw</b>, and one sentence using the lesson’s key words. Photos or a short video help too.</p>');
+  HOME.forEach(function(x){
+    h+='<div class="exp" id="exp-'+x.l+'"><span class="tag">Lesson '+x.l+' · '+esc(x.time)+'</span> '+L(x.l,'Lesson '+x.l)+
+    '<h2>'+esc(x.t)+'</h2>'+
+    '<h3>🧰 What you need</h3><ul>'+x.need.map(function(n){return '<li>'+n+'</li>';}).join('')+'</ul>'+
+    '<h3>👣 Steps</h3><ol>'+x.steps.map(function(n){return '<li>'+n+'</li>';}).join('')+'</ol>'+
+    '<div class="box real"><span class="bh">👀 What you should see</span><p>'+x.see+'</p></div>'+
+    '<div class="box key"><span class="bh">🔑 The idea behind it</span><p>'+x.idea+'</p></div>'+
+    '<p class="safe"><b>⚠️ Safety:</b> '+x.safe+'</p>'+
+    '<button class="btn small '+(S.h[x.l]?'':'ghost')+'" data-hd="'+x.l+'">'+(S.h[x.l]?'✅ Done it (tap to undo)':'Mark as done ✓')+'</button></div>';
+  });
+  return h;
+}
+function revLinks(r){ return r.map(function(n){ return L(n,'Revise this: lesson '+n); }).join(' &nbsp; '); }
+function sumLinks(r){ return (r||[]).map(function(n){ return L(n,'L'+n); }).join(' '); }
+function pageSummary(){
+  var h='<span class="tag">Whole chapter</span><h1>Summary: formulas and things to remember</h1><p>'+SUMMARY.intro+'</p>';
+  if(SUMMARY.formulas.length){
+    h+='<h2>🧮 Equations</h2><div class="sumtools"><button class="btn small ghost" id="sumHide">Hide the equations</button><span class="hint" id="sumHint"></span></div>';
+    h+='<div class="tablewrap"><table class="sumf" id="sumF"><tr><th>Quantity</th><th>Equation</th><th>Symbols and units</th><th>Lesson</th></tr>';
+    SUMMARY.formulas.forEach(function(f){ h+='<tr><td>'+f.n+'</td><td class="sq">'+f.eq+(f.re?'<span class="re">'+f.re+'</span>':'')+'</td><td>'+f.u+'</td><td>'+sumLinks(f.r)+'</td></tr>'; });
+    h+='</table></div>';
+  }
+  SUMMARY.groups.forEach(function(g){
+    h+='<div class="box key sumg"><span class="bh">'+g.h+'</span><ul>'+g.items.map(function(it){ return '<li>'+it.t+' '+sumLinks(it.r)+'</li>'; }).join('')+'</ul></div>';
+  });
+  if(SUMMARY.words.length){
+    h+='<h2>📖 Key words</h2><div class="tablewrap"><table><tr><th>Word</th><th>Meaning</th><th>Lesson</th></tr>';
+    SUMMARY.words.forEach(function(w){ h+='<tr><td><b>'+w.w+'</b></td><td>'+w.d+'</td><td>'+sumLinks(w.r)+'</td></tr>'; });
+    h+='</table></div>';
+  }
+  h+=tip('<p>Cover-recall-check: click <b>Hide the equations</b>, say each equation and its units aloud, then click it to check. Then cover the rules boxes with your hand and act out each hand rule. Do this before the Final review.</p>');
+  return h;
+}
+function pagePractice(){
+  var h='<span class="tag">Practice questions</span><h1>Worked answers to the book’s questions</h1>'+
+  '<p><b>Answer each question in your book on paper first.</b> The 📖 tag shows the page it is on. Then click <b>Show answer</b> and compare. If you missed something, follow the “Revise this” link.</p>'+
+  tip('<p>The number in square brackets, like <b>[2]</b>, tells you how many marks a question is worth. That’s roughly how many separate points you need to make. A [4] question needs four clear facts, not one long sentence.</p>');
+  if(PQ_IN.length){ h+='<h2>Questions inside the chapter</h2>'; PQ_IN.forEach(function(p,i){ h+=pqHTML(p,'in'+i); }); }
+  h+='<h2>Practice questions at the end of the chapter (pages '+CH.pq+')</h2>';
+  PQ_END.forEach(function(p,i){ h+=pqHTML(p,'end'+i); });
+  return h;
+}
+function pqHTML(p,k){
+  var qn=parseInt(String(p.n).replace(/^Q/,''),10), pg=PQ_PAGE[qn];
+  return '<div class="pq" id="pq-'+k+'"><div class="pl">'+esc(p.n)+': '+esc(p.l)+(p.m?' <span class="muted">['+p.m+']</span>':'')+(pg?' <span class="pgtag">📖 book p. '+pg+'</span>':'')+'</div><div style="margin-top:6px"><button class="btn small ghost" data-pq="'+k+'">Show answer</button></div><div class="ans">'+(p.f||'')+p.a+'<p style="margin-top:8px">'+revLinks(p.r)+'</p></div></div>';
+}
+function pageChecklist(){
+  var h='<span class="tag">Self-evaluation</span><h1>Checklist: how confident am I?</h1><p>Be honest. For each skill, pick a button. Anything not yet <b>Confident</b> shows a link to the lesson to revise.</p><div id="ckSum" class="score"></div>';
+  CHECK.forEach(function(c,i){ h+='<div class="ck" id="ck-'+i+'">'+ckInner(c,i)+'</div>'; });
+  return h;
+}
+function ckInner(c,i){
+  var v=S.c[i];
+  var h='<div>'+esc(c.t)+' <span class="hint">('+c.r.map(function(n){return 'Lesson '+n;}).join(', ')+')</span></div><div class="cb">'+
+  '<button class="c0'+(v===0?' on':'')+'" data-ck="'+i+'" data-v="0">Needs more work</button>'+
+  '<button class="c1'+(v===1?' on':'')+'" data-ck="'+i+'" data-v="1">Almost there</button>'+
+  '<button class="c2'+(v===2?' on':'')+'" data-ck="'+i+'" data-v="2">Confident</button></div>';
+  if(v!==2) h+='<div class="rv">'+c.r.map(function(n){ return L(n,'Revise lesson '+n); }).join(' &nbsp; ')+'</div>';
+  return h;
+}
+function ckSummary(){ var n=CHECK.filter(function(c,i){return S.c[i]===2;}).length; return '✅ Confident in '+n+' of '+CHECK.length+' skills'+(n===CHECK.length?'. Brilliant! Try the Final review.':''); }
+
+/* ---------- Final review ---------- */
+function tx(s){ return (typeof RAWQ!=='undefined'&&RAWQ)?String(s):esc(s); }
+function norm(s){ return String(s||'').toLowerCase().replace(/[₀-₉]/g,function(d){return String('₀₁₂₃₄₅₆₇₈₉'.indexOf(d));}).replace(/[.,!;:]+$/,'').replace(/\s+/g,' ').trim(); }
+function numParse(s){ var t=String(s||'').replace(/,/g,'').replace(/\s/g,'').replace(/[^0-9.\-]/g,''); if(t===''||t==='-'||t==='.') return NaN; return parseFloat(t); }
+function pageFinal(){
+  var h='<span class="tag">Whole chapter</span><h1>Final review</h1><p>'+FIN_ITEMS.length+' marks, all new questions. Take your time and use what you learned in the lessons.</p><div class="fscore" id="fScore"></div>';
+  FINAL.forEach(function(sec){
+    h+='<div class="sec"><h2>'+tx(sec.title)+'</h2><p>'+tx(sec.ins)+'</p></div>';
+    if(sec.s==='C' && typeof GRAPHS_C!=='undefined') h+=GRAPHS_C;
+    sec.items.forEach(function(it,i){ h+='<div class="fq" id="f-'+it.id+'">'+fInner(it)+'</div>'; });
+  });
+  h+='<div id="fDone"></div>';
+  return h;
+}
+function fInner(it){
+  var r=S.f[it.id]||{}, done=!!r.done, dis=done?' disabled':'';
+  var h='<span class="mk">[1]</span><div class="qt">'+it.id+'. '+tx(it.q)+'</div>';
+  if(it.t==='mcq'){
+    h+='<div class="opts">'; it.o.forEach(function(o,j){ var c='opt'; if(done){ if(j===it.a)c+=' right'; else if(j===r.v)c+=' wrong'; } h+='<button class="'+c+'" data-fo="'+j+'"'+dis+'>'+String.fromCharCode(65+j)+'. '+tx(o)+'</button>'; }); h+='</div>';
+    if(done) h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ Correct.':'❌ Not this time.')+'</b> '+tx(it.e)+'</div>';
+  } else if(it.t==='blanks'){
+    var v=r.v||[]; h+='<div class="eqline">';
+    it.parts.forEach(function(p,j){ h+='<span>'+tx(p)+'</span>'; if(j<it.ans.length) h+='<input type="text" style="width:'+(it.w||(it.id==='B2'?70:130))+'px" data-bl="'+j+'" value="'+esc(v[j]||'')+'"'+dis+' aria-label="blank '+(j+1)+'">'; });
+    h+='</div>';
+    if(!done) h+='<div class="row"><button class="btn small" data-chk="1">Check</button></div>';
+    else h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ Correct.':'❌ Not quite.')+'</b> '+(r.ok?'':'Correct answer: <b>'+tx(it.show)+'</b>')+'</div>';
+  } else if(it.t==='order'){
+    var vv=r.v||[];
+    it.items.forEach(function(s,j){
+      h+='<div class="row"><select data-or="'+j+'"'+dis+' aria-label="position"><option value="">–</option>';
+      for(var k=1;k<=it.items.length;k++) h+='<option'+(String(vv[j])===String(k)?' selected':'')+'>'+k+'</option>';
+      h+='</select><span>'+tx(s)+'</span>'+(done&&!r.ok?' <span class="ok-t">→ '+it.correct[j]+'</span>':'')+'</div>';
+    });
+    if(!done) h+='<div class="row"><button class="btn small" data-chk="1">Check</button></div>';
+    else h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ All in the right order.':'❌ Not quite.')+'</b> '+(r.ok?'':'The correct position is shown in green after each step.')+'</div>';
+  } else if(it.t==='match'){
+    var mv=r.v||[];
+    it.left.forEach(function(s,j){
+      h+='<div class="row"><b style="min-width:150px">'+tx(s)+'</b><select data-mt="'+j+'"'+dis+'><option value="">choose…</option>';
+      var order=it.right.map(function(x,k){return k;}); order.sort(function(a,b){ return it.right[a].localeCompare(it.right[b]); });
+      order.forEach(function(k){ h+='<option value="'+k+'"'+(String(mv[j])===String(k)?' selected':'')+'>'+tx(it.right[k])+'</option>'; });
+      h+='</select>'+(done&&!r.ok&&String(mv[j])!==String(it.correct[j])?' <span class="ok-t">→ '+tx(it.right[it.correct[j]])+'</span>':'')+'</div>';
+    });
+    if(!done) h+='<div class="row"><button class="btn small" data-chk="1">Check</button></div>';
+    else h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ All matched.':'❌ Not quite.')+'</b> '+(r.ok?'':'Correct matches are shown in green.')+'</div>';
+  } else if(it.t==='num'){
+    h+='<div class="row"><input type="text" inputmode="decimal" data-num="1" value="'+esc(r.v||'')+'"'+dis+' aria-label="answer"> <span class="muted">'+esc(it.unit)+'</span>'+(!done?' <button class="btn small" data-chk="1">Check</button>':'')+'</div>';
+    if(done) h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ Correct.':'❌ Not quite. The answer is '+it.ans+'.')+'</b> Working: '+it.w+'</div>';
+  } else if(it.t==='word'){
+    h+='<div class="row"><input type="text" class="wide" data-wd="1" value="'+esc(r.v||'')+'"'+dis+' aria-label="answer">'+(!done?' <button class="btn small" data-chk="1">Check</button>':'')+'</div>';
+    if(done) h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ Correct.':'❌ Not quite.')+'</b> Answer: <b>'+tx(it.show)+'</b></div>';
+  } else if(it.t==='explain'){
+    h+='<textarea data-tx="1"'+(r.shown?' disabled':'')+' aria-label="your answer">'+esc(r.v||'')+'</textarea>';
+    if(!r.shown) h+='<div class="row"><button class="btn small" data-show="1">Show model answer</button></div>';
+    else {
+      h+='<div class="res mod"><b>Model answer:</b> '+tx(it.model)+'<br><b>Key points needed for the mark:</b><ul>'+it.pts.map(function(p){return '<li>'+tx(p)+'</li>';}).join('')+'</ul>';
+      if(!done) h+='Did your answer include these points? <button class="btn small" data-self="1">✓ Yes, 1 mark</button> <button class="btn small red" data-self="0">✗ Not yet</button>';
+      else h+=(r.ok?'<span class="ok-t">✓ You gave yourself the mark.</span>':'<span class="no-t">✗ No mark this time. Compare your answer with the key points.</span>');
+      h+='</div>';
+    }
+  }
+  return h;
+}
+function finalScoreText(){
+  var ans=0, ok=0; FIN_ITEMS.forEach(function(it){ var r=S.f[it.id]; if(r&&r.done){ans++; if(r.ok)ok++;} });
+  return {ans:ans, ok:ok, txt:'Score: '+ok+' / '+FIN_ITEMS.length+' · answered '+ans+' of '+FIN_ITEMS.length};
+}
+function finalDoneHTML(){
+  var f=finalScoreText(); if(f.ans<FIN_ITEMS.length) return '';
+  var h='<div class="score" style="background:var(--leaf-l)"><div class="center big">🎉</div><p class="center">You finished the Final review with <b>'+f.ok+' out of '+FIN_ITEMS.length+'</b>.</p><table><tr><th>Section</th><th>Marks</th></tr>';
+  FINAL.forEach(function(sec){ var o=sec.items.filter(function(it){return S.f[it.id]&&S.f[it.id].ok;}).length; h+='<tr><td>'+esc(sec.title)+'</td><td>'+o+' / '+sec.items.length+'</td></tr>'; });
+  var pc=f.ok/FIN_ITEMS.length, msg = pc>=0.85?'Outstanding! You really know this chapter.':pc>=0.65?'Great work! Look back at the sections where you dropped marks.':pc>=0.4?'Good effort. Revisit the lessons linked to the questions you missed, then try again.':'Keep going: work back through the lessons and quizzes, then come back and try again. You will improve.';
+  h+='</table><p class="center"><b>'+msg+'</b></p><p class="center"><button class="btn" id="fRestart">Start the final review again</button></p></div>';
+  return h;
+}
+function checkFinal(it, el){
+  var r=S.f[it.id]||{};
+  if(it.t==='blanks'){
+    var v=[].map.call(el.querySelectorAll('[data-bl]'),function(x){return x.value;});
+    if(v.some(function(x){return !x.trim();})) return flash(el,'Fill in every box first.');
+    r.v=v; r.ok=it.ans.every(function(acc,j){ return acc.indexOf(norm(v[j]))>=0; });
+  } else if(it.t==='order'){
+    var o=[].map.call(el.querySelectorAll('[data-or]'),function(x){return x.value;});
+    if(o.some(function(x){return !x;})) return flash(el,'Give every step a number first.');
+    r.v=o; r.ok=o.every(function(x,j){ return +x===it.correct[j]; });
+  } else if(it.t==='match'){
+    var m=[].map.call(el.querySelectorAll('[data-mt]'),function(x){return x.value;});
+    if(m.some(function(x){return x==='';})) return flash(el,'Choose a match for every row first.');
+    r.v=m; r.ok=m.every(function(x,j){ return +x===it.correct[j]; });
+  } else if(it.t==='num'){
+    var s=el.querySelector('[data-num]').value, n=numParse(s);
+    if(isNaN(n)) return flash(el,'Type a number.');
+    r.v=s; r.ok = it.ans===0 ? n===0 : Math.abs(n-it.ans) <= Math.abs(it.ans)*0.02 + 1e-9;
+  } else if(it.t==='word'){
+    var w=el.querySelector('[data-wd]').value; if(!w.trim()) return flash(el,'Type an answer first.');
+    r.v=w;
+    if(it.ion){ var nI=String(w).replace(/\s+/g,'').replace(/\((aq|l|s|g)\)/gi,'').replace(/→|=+>|=/g,'->').replace(/[−–]/g,'-').replace(/⁺/g,'+').replace(/⁻/g,'-').replace(/₂/g,'2'); r.ok=it.acc.indexOf(nI)>=0; }
+    else if(it.cs||it.contains){ var nC=String(w).replace(/\s+/g,'').replace(/[₀-₉]/g,function(c){return '0123456789'[c.charCodeAt(0)-8320];}); r.ok = it.contains ? nC.toLowerCase().indexOf(it.acc[0])>=0 : it.acc.some(function(a){ return it.cs ? nC===a : nC.toLowerCase()===a.toLowerCase(); }); }
+    else r.ok = it.acc.indexOf(norm(w))>=0;
+  }
+  r.done=true; S.f[it.id]=r; save(); el.innerHTML=fInner(it); wireF(it); finalRefresh();
+}
+function flash(el,msg){ var d=el.querySelector('.res.no.tmp'); if(!d){ d=document.createElement('div'); d.className='res no tmp'; el.appendChild(d);} d.textContent=msg; }
+function finalRefresh(){
+  var s=document.getElementById('fScore'); if(s){ s.textContent=finalScoreText().txt; var hd=document.querySelector('header'); if(hd) s.style.top=(hd.offsetHeight+6)+'px'; }
+  var d=document.getElementById('fDone'); if(d){ d.innerHTML=finalDoneHTML(); var b=document.getElementById('fRestart'); if(b) b.onclick=function(){ S.f={}; save(); show('final'); }; }
+  updateProgress();
+}
+function wireF(it){
+  var el=document.getElementById('f-'+it.id);
+  el.querySelectorAll('[data-fo]').forEach(function(b){ b.onclick=function(){ if(S.f[it.id]&&S.f[it.id].done) return; var j=+b.getAttribute('data-fo'); S.f[it.id]={v:j, ok:j===it.a, done:true}; save(); el.innerHTML=fInner(it); wireF(it); finalRefresh(); }; });
+  var c=el.querySelector('[data-chk]'); if(c) c.onclick=function(){ checkFinal(it,el); };
+  el.querySelectorAll('input[type=text]').forEach(function(inp){ inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ var b=el.querySelector('[data-chk]'); if(b) b.click(); } }); });
+  var sh=el.querySelector('[data-show]'); if(sh) sh.onclick=function(){ var r=S.f[it.id]||{}; r.v=el.querySelector('[data-tx]').value; r.shown=true; S.f[it.id]=r; save(); el.innerHTML=fInner(it); wireF(it); };
+  el.querySelectorAll('[data-self]').forEach(function(b){ b.onclick=function(){ var r=S.f[it.id]||{}; r.ok=b.getAttribute('data-self')==='1'; r.done=true; S.f[it.id]=r; save(); el.innerHTML=fInner(it); wireF(it); finalRefresh(); }; });
+  var tx=el.querySelector('[data-tx]'); if(tx && !tx.disabled) tx.addEventListener('input',function(){ var r=S.f[it.id]||{}; r.v=tx.value; S.f[it.id]=r; save(); });
+}
+
+/* ---------- Mistakes ---------- */
+function pageMistakes(){
+  var ids=QB_ORDER.filter(function(id){return S.mist[id];});
+  var h='<span class="tag">Review</span><h1>Review my mistakes</h1>';
+  if(!ids.length){
+    var any=Object.keys(S.q).length;
+    return h+'<div class="score center"><div class="big">🌟</div>'+(any?'No mistakes to review. Every question you got wrong has been cleared. Well done!':'Nothing here yet. Questions you get wrong in the lesson quizzes will appear here so you can try them again.')+'</div>';
+  }
+  h+='<p>Here are the lesson-quiz questions you got wrong. Try each one again. A correct answer clears it from the list.</p><div id="mList">';
+  ids.forEach(function(id){ h+='<div class="q" id="m-'+id+'">'+mInner(QB[id])+'</div>'; });
+  return h+'</div>';
+}
+function mInner(it, picked){
+  var where = it.lesson===0 ? 'Intro' : 'Lesson '+it.lesson;
+  var h='<div class="hint">'+where+' · '+(it.lesson?L(it.lesson,'Revise lesson '+it.lesson):'<a class="lk" href="#intro">Revise the intro →</a>')+'</div><div class="qt">'+tx(it.q)+'</div><div class="opts">';
+  it.o.forEach(function(o,j){ var c='opt'; if(picked!==undefined){ if(j===picked) c+= (j===it.a?' right':' wrong'); } h+='<button class="'+c+'" data-m="'+j+'"'+(picked!==undefined?' disabled':'')+'>'+String.fromCharCode(65+j)+'. '+tx(o)+'</button>'; });
+  h+='</div>';
+  if(picked!==undefined){
+    if(picked===it.a) h+='<div class="ex ok"><b>✅ Cleared!</b> '+tx(it.e)+'</div>';
+    else h+='<div class="ex no"><b>❌ Not yet.</b> Have another look at the lesson, then try again.</div><div style="margin-top:8px"><button class="btn small" data-again="1">Try again</button></div>';
+  }
+  return h;
+}
+function wireMistakes(){
+  QB_ORDER.filter(function(id){return S.mist[id];}).forEach(function(id){
+    var it=QB[id], el=document.getElementById('m-'+id);
+    function bind(){
+      el.querySelectorAll('[data-m]').forEach(function(b){ b.onclick=function(){
+        var j=+b.getAttribute('data-m');
+        if(j===it.a){ delete S.mist[id]; save(); }
+        el.innerHTML=mInner(it,j); bind();
+      };});
+      var a=el.querySelector('[data-again]'); if(a) a.onclick=function(){ el.innerHTML=mInner(it); bind(); };
+    }
+    bind();
+  });
+}
+
+/* =========================================================
+   WIRING
+   ========================================================= */
+function wire(id){
+  document.querySelectorAll('[data-exp]').forEach(function(a){ a.addEventListener('click',function(){ pendingExp=+a.getAttribute('data-exp'); if(cur==='home'){ var t=document.getElementById('exp-'+pendingExp); pendingExp=0; if(t) t.scrollIntoView({behavior:'instant'}); } }); });
+  if(id==='home') document.querySelectorAll('[data-hd]').forEach(function(b){ b.onclick=function(){ var n=+b.getAttribute('data-hd'); if(S.h[n]) delete S.h[n]; else S.h[n]=1; save(); var y=window.scrollY; show('home'); window.scrollTo(0,y); }; });
+  document.querySelectorAll('[data-go]').forEach(function(b){ b.onclick=function(){ go(b.getAttribute('data-go')); }; });
+  if(id==='start'){
+    var b=document.getElementById('resetAll'), armed=false;
+    b.onclick=function(){
+      if(!armed){ armed=true; b.textContent='Tap again to confirm reset'; document.getElementById('resetMsg').textContent='This clears every quiz answer, checklist rating, final review answer and Try at home tick.'; return; }
+      S={q:{},mist:{},c:{},f:{},h:{}}; save(); armed=false; b.textContent='Reset all answers'; document.getElementById('resetMsg').textContent='✔ All answers cleared.'; updateProgress(); renderTabs();
+    };
+  }
+  if(id==='intro') wireQuiz(INTRO_QUIZ);
+  if(id.indexOf('lesson-')===0) wireQuiz(LESSONS[+id.split('-')[1]-1].quiz);
+  if(typeof CH.wire==='function') CH.wire(id);
+  if(id==='summary'){
+    var sb=document.getElementById('sumHide'), tb=document.getElementById('sumF');
+    if(sb&&tb){
+      sb.onclick=function(){ var on=tb.classList.toggle('hideq'); tb.querySelectorAll('.sq').forEach(function(c){ c.classList.remove('show'); }); sb.textContent=on?'Show all equations':'Hide the equations'; document.getElementById('sumHint').textContent=on?'Click an equation to reveal it.':''; };
+      tb.querySelectorAll('.sq').forEach(function(c){ c.onclick=function(){ if(tb.classList.contains('hideq')) c.classList.toggle('show'); }; });
+    }
+  }
+  if(id==='practice') document.querySelectorAll('[data-pq]').forEach(function(b){ b.onclick=function(){ var p=document.getElementById('pq-'+b.getAttribute('data-pq')); var o=p.classList.toggle('open'); b.textContent=o?'Hide answer':'Show answer'; }; });
+  if(id==='checklist'){
+    document.getElementById('ckSum').textContent=ckSummary();
+    function bindCk(){ document.querySelectorAll('[data-ck]').forEach(function(b){ b.onclick=function(){ var i=+b.getAttribute('data-ck'); S.c[i]=+b.getAttribute('data-v'); save(); document.getElementById('ck-'+i).innerHTML=ckInner(CHECK[i],i); document.getElementById('ckSum').textContent=ckSummary(); bindCk(); }; }); }
+    bindCk();
+  }
+  if(id==='final'){ FIN_ITEMS.forEach(wireF); finalRefresh(); }
+  if(id==='mistakes') wireMistakes();
+}
+
+show((location.hash||'#start').replace('#',''));
+</script>
+</body>
+</html>

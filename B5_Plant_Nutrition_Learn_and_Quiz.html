@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>/* GitHub Pages: downloads without Claude */
+if(typeof window.claude==='undefined'){window.claude={use:function(n){return Promise.resolve(n==='downloads'?{save:function(o){return new Promise(function(res){var u=URL.createObjectURL(o.data instanceof Blob?o.data:new Blob([o.data]));var a=document.createElement('a');a.href=u;a.download=o.filename||'file';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},4000);res();});}}:null);}};}
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B5 Plant Nutrition · Learn &amp; Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{
+  --leaf:#2f8f4e; --leaf-d:#1f6b38; --leaf-l:#e6f4ea; --sun:#f5b301; --sun-l:#fff6d9;
+  --sky:#2a7ab8; --sky-l:#e5f1fa; --rose:#c94a4a; --rose-l:#fbe9e9; --amber:#d48a00; --amber-l:#fff1d6;
+  --ink:#1d2a22; --muted:#5d6b62; --line:#d8e2db; --bg:#f6faf7; --card:#fff; --purple:#6b4fa0; --purple-l:#f0ebf8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Nunito,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:17px;line-height:1.6}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.top{max-width:960px;margin:0 auto;padding:10px 14px 6px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:18px;color:var(--leaf-d);white-space:nowrap}
+.brand span{color:var(--sun)}
+.prog{flex:1;min-width:200px}
+.prog .bar{height:10px;background:#e9efe9;border-radius:99px;overflow:hidden;position:relative}
+.prog .fill{position:absolute;left:0;top:0;bottom:0;background:#9fd3ae;border-radius:99px;transition:width .3s}
+.prog .fill2{position:absolute;left:0;top:0;bottom:0;background:var(--leaf);border-radius:99px;transition:width .3s}
+.prog .lbl{font-size:13px;color:var(--muted);margin-top:2px}
+nav.tabs{max-width:960px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:4px 14px 10px;scrollbar-width:thin}
+nav.tabs button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:14px;font-weight:700;padding:6px 12px;border-radius:99px;cursor:pointer}
+nav.tabs button:hover{border-color:var(--leaf)}
+nav.tabs button.on{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+nav.tabs button.done{box-shadow:inset 0 -3px 0 #9fd3ae}
+main{max-width:860px;margin:0 auto;padding:18px 14px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px;box-shadow:0 2px 10px rgba(0,0,0,.03)}
+.tag{display:inline-block;background:var(--leaf-l);color:var(--leaf-d);font-weight:800;font-size:13px;padding:3px 10px;border-radius:99px;letter-spacing:.2px}
+h1{font-size:28px;line-height:1.25;margin:8px 0 14px}
+h2{font-size:21px;margin:26px 0 8px;color:var(--leaf-d)}
+h3{font-size:18px;margin:18px 0 6px}
+p{margin:8px 0}
+ul,ol{margin:6px 0 10px;padding-left:24px}
+li{margin:3px 0}
+.box{border-radius:14px;padding:12px 16px;margin:14px 0;border:1px solid}
+.box > :first-child{margin-top:0}.box > :last-child{margin-bottom:0}
+.box .bh{font-weight:800;display:block;margin-bottom:4px}
+.real{background:var(--sky-l);border-color:#bcd9ef}
+.real .bh{color:var(--sky)}
+.key{background:var(--sun-l);border-color:#f1d77d}
+.key .bh{color:#8a6400}
+.tip{background:var(--leaf-l);border-color:#b9dfc4}
+.tip .bh{color:var(--leaf-d)}
+.worked{background:var(--purple-l);border-color:#d5c9ea}
+.worked .bh{color:var(--purple)}
+.eq{font-size:18px;text-align:center;padding:8px 4px;font-weight:700;line-height:1.3}
+.arrow{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 6px;font-size:12px;font-weight:600;color:var(--muted);line-height:1.1}
+.arrow b{font-size:22px;color:var(--ink);line-height:.9}
+details.deep{border:1px dashed #9db8a6;border-radius:14px;padding:10px 16px;margin:16px 0;background:#fbfdfb}
+details.deep summary{cursor:pointer;font-weight:800;color:var(--leaf-d)}
+details.deep[open] summary{margin-bottom:6px}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15.5px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef5f0}
+.tablewrap{overflow-x:auto}
+.quiz{margin-top:26px;border-top:2px solid var(--line);padding-top:8px}
+.q{margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fcfdfc}
+.q .qt{font-weight:700;margin-bottom:8px}
+.opts{display:grid;gap:7px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:16px;background:#fff;border:2px solid var(--line);border-radius:11px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+.opt:hover:not([disabled]){border-color:var(--leaf)}
+.opt[disabled]{cursor:default}
+.opt.right{background:#e3f5e8;border-color:var(--leaf);font-weight:700}
+.opt.wrong{background:var(--rose-l);border-color:var(--rose)}
+.ex{margin-top:9px;padding:9px 12px;border-radius:10px;font-size:15.5px}
+.ex.ok{background:#e3f5e8}.ex.no{background:var(--rose-l)}
+.score{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--sun-l);font-weight:800;font-size:17px}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
+.btn{font:inherit;font-weight:800;font-size:15px;border:none;border-radius:11px;padding:10px 16px;cursor:pointer;background:var(--leaf);color:#fff}
+.btn:hover{background:var(--leaf-d)}
+.btn.ghost{background:#fff;color:var(--leaf-d);border:2px solid var(--leaf)}
+.btn.small{padding:6px 11px;font-size:14px}
+.btn.red{background:var(--rose)}
+.btn[disabled]{opacity:.5;cursor:default}
+a.lk,button.lk{color:var(--sky);font-weight:700;text-decoration:none;cursor:pointer;background:none;border:none;font:inherit;font-weight:700;padding:0}
+a.lk:hover,button.lk:hover{text-decoration:underline}
+.road{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:12px 0}
+.road .st{flex:1 1 120px;background:var(--leaf-l);border:1px solid #b9dfc4;border-radius:12px;padding:8px 10px;font-size:14.5px}
+.road .st b{display:block;color:var(--leaf-d);font-size:13px}
+.road .ar{align-self:center;font-size:22px;color:var(--leaf);font-weight:800}
+.leafdia{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:12px 0;font-size:14.5px}
+.leafdia div{padding:6px 12px;display:flex;justify-content:space-between;gap:10px}
+.leafdia div span:last-child{color:#33463a;text-align:right}
+.l-cut{background:#fff9d9}.l-ue{background:#eef3ff}.l-pal{background:#c9ebcf;min-height:70px;align-items:center}
+.l-spo{background:#e3f6e6;min-height:70px;align-items:center;background-image:radial-gradient(circle,#fff 18%,transparent 19%);background-size:28px 28px}
+.l-vb{background:#f7e2cf}.l-le{background:#eef3ff}
+.pq{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:#fcfdfc}
+.pq .pl{font-weight:700}
+.pq .ans{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:#f2f8f3;border-left:4px solid var(--leaf)}
+.pq.open .ans{display:block}
+.ck{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;background:#fff}
+.ck .cb{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ck .cb button{font:inherit;font-size:13.5px;font-weight:700;border-radius:9px;padding:6px 9px;cursor:pointer;border:2px solid}
+.c0{border-color:var(--rose)!important;color:var(--rose);background:#fff}.c0.on{background:var(--rose);color:#fff}
+.c1{border-color:var(--amber)!important;color:var(--amber);background:#fff}.c1.on{background:var(--amber);color:#fff}
+.c2{border-color:var(--leaf)!important;color:var(--leaf);background:#fff}.c2.on{background:var(--leaf);color:#fff}
+.ck .rv{grid-column:1/-1;font-size:14.5px}
+@media (max-width:620px){.ck{grid-template-columns:1fr}.ck .cb{justify-content:flex-start}h1{font-size:24px}.card{padding:16px 14px}}
+.sec{margin:26px 0 8px;padding:10px 14px;border-radius:12px;background:var(--leaf-l)}
+.sec h2{margin:0}
+.sec p{margin:4px 0 0;font-size:15px;color:var(--muted)}
+.fq{margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.fq .qt{font-weight:700;margin-bottom:8px}
+.fq input[type=text],.fq textarea,.fq select{font:inherit;font-size:16px;border:2px solid var(--line);border-radius:9px;padding:6px 9px;background:#fff;color:var(--ink)}
+.fq input[type=text]{width:160px}
+.fq input.wide{width:260px;max-width:100%}
+.fq textarea{width:100%;min-height:70px}
+.fq select{max-width:100%}
+.fq .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.fq .res{margin-top:9px;padding:9px 12px;border-radius:10px;font-size:15.5px}
+.fq .res.ok{background:#e3f5e8}.fq .res.no{background:var(--rose-l)}.fq .res.mod{background:var(--sun-l)}
+.mk{float:right;font-size:13px;font-weight:800;color:var(--muted)}
+.fscore{position:sticky;top:96px;z-index:5;background:var(--sun-l);border:1px solid #f1d77d;border-radius:12px;padding:8px 14px;font-weight:800;margin-bottom:10px}
+.ok-t{color:var(--leaf-d);font-weight:800}.no-t{color:var(--rose);font-weight:800}
+.eqline{font-size:17px;font-weight:700;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.muted{color:var(--muted)}
+.center{text-align:center}
+.big{font-size:40px}
+.hint{font-size:14px;color:var(--muted)}
+.home{background:#fff3e8;border-color:#f3cfa8}.home .bh{color:#a85a12}
+.warn{background:var(--rose-l);border-color:#efc2c2}.warn .bh{color:var(--rose)}
+.exp{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:18px 0;background:#fcfdfc;scroll-margin-top:110px}
+.exp h2{margin-top:10px}.exp h3{font-size:16.5px;color:var(--leaf-d)}
+.safe{background:#fff8ef;border-left:4px solid var(--amber);padding:8px 12px;border-radius:8px;font-size:15.5px}
+.sumf td:nth-child(2){font-weight:700}
+.sumf .re{display:block;font-weight:600;color:var(--muted);font-size:14.5px;margin-top:2px}
+.sumf.hideq .sq{filter:blur(6px);cursor:pointer;user-select:none}
+.sumf.hideq .sq.show{filter:none}
+.sumg ul{margin:4px 0 0}.sumg li{margin:5px 0}
+.sumg .lk{font-size:13.5px;white-space:nowrap}
+.sumtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 4px}
+.book{background:#f3effa;border-color:#d5c9ea}.book .bh{color:var(--purple)}.book ul{margin-bottom:0}
+.pgtag{display:inline-block;font-size:12.5px;font-weight:700;color:var(--purple);background:#f3effa;border-radius:99px;padding:1px 8px;margin-left:4px}
+.figrow{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:10px 0}.figrow figure{flex:1 1 220px;margin:0;text-align:center;max-width:340px}.figrow figcaption{font-size:14px;font-weight:700;color:var(--muted);margin-top:-4px}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.15}
+.frac span:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+.frac span:last-child{padding:0 4px}
+@media (max-width:620px){.brand{white-space:normal;font-size:16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand">🌱 B5 Plant Nutrition <span>·</span> Learn &amp; Quiz</div>
+    <div class="prog">
+      <div class="bar"><div class="fill" id="pAns"></div><div class="fill2" id="pOk"></div></div>
+      <div class="lbl" id="pLbl">0 answered · 0 correct</div>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+</header>
+<main id="main"></main>
+<footer style="max-width:860px;margin:0 auto;padding:0 14px 40px;font-size:13px;line-height:1.5;color:#5d6b62;text-align:center">Personal study notes written to accompany the Cambridge IGCSE™ Combined and Co-ordinated Sciences coursebook. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment. Explanations, quizzes and diagrams are original; textbook figures and questions are referred to by number, not reproduced. Use alongside your own copy of the textbook.</footer>
+
+<script>
+/* ---- shared drawing helpers ---- */
+var SVGF = 'font-family="Nunito,Arial,sans-serif"';
+function arrowHead(x,y,ang,col,sz){ sz=sz||8; var a=ang*Math.PI/180, c=Math.cos(a), s=Math.sin(a);
+  function P(px,py){ return (x+px*c-py*s).toFixed(1)+','+(y+px*s+py*c).toFixed(1); }
+  return '<polygon points="'+P(sz,0)+' '+P(-sz*0.7,-sz*0.7)+' '+P(-sz*0.7,sz*0.7)+'" fill="'+col+'"/>'; }
+function svgO(w,h,max,label){ return '<svg viewBox="0 0 '+w+' '+h+'" width="100%" style="max-width:'+max+'px;display:block;margin:10px auto" role="img" aria-label="'+label+'"><g '+SVGF+' font-size="13" fill="#333">'; }
+var SVGC='</g></svg>';
+function Tx(x,y,t,o){ o=o||{}; return '<text x="'+x+'" y="'+y+'"'+(o.a?' text-anchor="'+o.a+'"':'')+(o.w?' font-weight="'+o.w+'"':'')+(o.f?' fill="'+o.f+'"':'')+(o.s?' font-size="'+o.s+'"':'')+'>'+t+'</text>'; }
+function arw(x1,y1,x2,y2,col,w,dash){ w=w||2.4; var a=Math.atan2(y2-y1,x2-x1), sz=w*3.2, d=a*180/Math.PI;
+  var ex=x2-Math.cos(a)*sz*0.9, ey=y2-Math.sin(a)*sz*0.9;
+  return '<line x1="'+x1+'" y1="'+y1+'" x2="'+ex.toFixed(1)+'" y2="'+ey.toFixed(1)+'" stroke="'+col+'" stroke-width="'+w+'"'+(dash?' stroke-dasharray="5 4"':'')+'/>'+arrowHead(x2-Math.cos(a)*sz,y2-Math.sin(a)*sz,d,col,sz); }
+function dotC(x,y,r,col){ return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#fff" stroke="'+col+'" stroke-width="2.4"/><circle cx="'+x+'" cy="'+y+'" r="'+(r/3.2)+'" fill="'+col+'"/>'; }
+function crossC(x,y,r,col){ var k=r*0.55; return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#fff" stroke="'+col+'" stroke-width="2.4"/><path d="M '+(x-k)+' '+(y-k)+' L '+(x+k)+' '+(y+k)+' M '+(x+k)+' '+(y-k)+' L '+(x-k)+' '+(y+k)+'" stroke="'+col+'" stroke-width="2.4"/>'; }
+function pole(x,y,w,h,lab){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6" fill="'+(lab==='N'?'#c94a4a':'#2a7ab8')+'"/>'+Tx(x+w/2,y+h/2+9,lab,{a:'middle',w:800,f:'#fff',s:26}); }
+function figrow(items){ return '<div class="figrow">'+items.map(function(it){ return '<figure>'+it[0]+'<figcaption>'+it[1]+'</figcaption></figure>'; }).join('')+'</div>'; }
+var CR='#c94a4a', CG='#2f8f4e', CB='#2a7ab8', CP='#6b4fa0', CW='#b8732f';
+
+
+/* ================= B5 explanatory figures (own drawings) ================= */
+var CL='#3c9a4a';
+function leafShape(x,y,sc,col){ return '<path d="M '+x+' '+y+' C '+(x+40*sc)+' '+(y-50*sc)+' '+(x+130*sc)+' '+(y-50*sc)+' '+(x+170*sc)+' '+y+' C '+(x+130*sc)+' '+(y+50*sc)+' '+(x+40*sc)+' '+(y+50*sc)+' '+x+' '+y+' Z" fill="'+(col||'#7cc576')+'" stroke="#2f7a3a" stroke-width="2"/>'; }
+/* L1: inputs and outputs */
+var F_PHOTO_IO = (function(){
+  var s=svgO(460,250,460,'Photosynthesis in a leaf: light from the sun, carbon dioxide from the air and water from the roots go in; glucose is made and oxygen goes out.');
+  s+='<circle cx="60" cy="50" r="26" fill="#f5c518"/>'; for(var i=0;i<8;i++){ var a=i*Math.PI/4; s+='<line x1="'+(60+32*Math.cos(a)).toFixed(1)+'" y1="'+(50+32*Math.sin(a)).toFixed(1)+'" x2="'+(60+42*Math.cos(a)).toFixed(1)+'" y2="'+(50+42*Math.sin(a)).toFixed(1)+'" stroke="#f5c518" stroke-width="3"/>'; }
+  s+=leafShape(150,135,1.1)+'<line x1="150" y1="135" x2="337" y2="135" stroke="#2f7a3a" stroke-width="2"/><line x1="150" y1="135" x2="120" y2="175" stroke="#2f7a3a" stroke-width="4"/>';
+  s+=arw(90,70,175,112,'#d4a000',3)+Tx(98,104,'light',{w:800,f:'#a87b00'});
+  s+=arw(330,30,290,100,'#555',3)+Tx(334,28,'carbon dioxide',{w:800})+Tx(334,44,'(from the air)',{s:12});
+  s+=arw(60,230,135,165,CB,3)+Tx(14,222,'water',{w:800,f:CB})+Tx(14,238,'(from the roots)',{s:12,f:CB});
+  s+=arw(320,160,410,210,CR,3)+Tx(360,236,'oxygen out',{a:'middle',w:800,f:CR});
+  s+='<text x="245" y="124" text-anchor="middle" font-weight="800" font-size="13" fill="#1f5a28" stroke="#7cc576" stroke-width="4" paint-order="stroke">glucose made here</text>';
+  return s+SVGC;
+})();
+/* L2: atom count check for the balanced equation */
+var F_BALANCE = (function(){
+  var s=svgO(460,200,460,'Checking the balanced equation: both sides have 6 carbon, 12 hydrogen and 18 oxygen atoms.');
+  var rows=[['carbon C','6 (in 6CO₂)','6 (in C₆H₁₂O₆)','#555'],['hydrogen H','12 (in 6H₂O)','12 (in C₆H₁₂O₆)','#2a7ab8'],['oxygen O','12 + 6 = 18','6 + 12 = 18','#c94a4a']];
+  s+=Tx(120,24,'Atom',{a:'middle',w:800})+Tx(255,24,'Left side',{a:'middle',w:800})+Tx(385,24,'Right side',{a:'middle',w:800});
+  rows.forEach(function(r,i){ var y=56+i*46; s+='<rect x="10" y="'+(y-22)+'" width="440" height="38" rx="8" fill="'+(i%2?'#f4f8f5':'#fff')+'" stroke="#d8e2db"/>';
+    s+='<circle cx="34" cy="'+(y-3)+'" r="10" fill="'+r[3]+'"/>'+Tx(54,y+2,r[0],{w:800})+Tx(255,y+2,r[1],{a:'middle'})+Tx(385,y+2,r[2],{a:'middle'})+Tx(445,y+2,'✔',{a:'end',w:800,f:'#1f6b38'}); });
+  s+=Tx(230,192,'6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂',{a:'middle',w:800,s:15});
+  return s+SVGC;
+})();
+/* L3: energy path */
+var F_ENERGY = (function(){
+  var s=svgO(470,170,470,'Energy path: light energy from the sun is captured by chlorophyll in chloroplasts and transferred into chemical energy in glucose.');
+  function box(x,t1,t2,col){ return '<rect x="'+x+'" y="50" width="120" height="70" rx="12" fill="'+col+'"/>'+Tx(x+60,80,t1,{a:'middle',w:800})+Tx(x+60,100,t2,{a:'middle',s:12}); }
+  s+=box(10,'Sun','light energy','#fff1b8')+box(175,'Chlorophyll','in chloroplasts','#c9ebcf')+box(340,'Glucose','chemical energy','#f3d9c4');
+  s+=arw(132,85,172,85,'#555',2.6)+arw(297,85,337,85,'#555',2.6);
+  s+=Tx(152,72,'captured',{a:'middle',s:11})+Tx(318,72,'transferred',{a:'middle',s:11});
+  s+=Tx(235,150,'Chlorophyll does not get used up: it passes the energy on.',{a:'middle',s:12,f:'#5d6b62'});
+  return s+SVGC;
+})();
+/* L4: uses of glucose */
+var F_GLUCOSE = (function(){
+  var s=svgO(470,270,470,'What a plant does with glucose: respiration for energy, starch for storage, sucrose for transport, cellulose for cell walls, amino acids and proteins with nitrate, and nectar to attract pollinators.');
+  s+='<rect x="175" y="110" width="120" height="46" rx="23" fill="#f5c518"/>'+Tx(235,139,'GLUCOSE',{a:'middle',w:900});
+  var b=[[60,40,'respiration','releases energy'],[235,30,'starch','stored'],[410,40,'sucrose','carried in phloem'],[60,220,'cellulose','cell walls'],[235,240,'amino acids','→ proteins (needs nitrate)'],[410,220,'nectar','attracts pollinators']];
+  b.forEach(function(x){ s+=arw(235,133,x[0]+(x[0]<235?40:x[0]>235?-40:0),x[1]+(x[1]<133?20:-22),'#888',1.8)+'<rect x="'+(x[0]-62)+'" y="'+(x[1]-20)+'" width="124" height="42" rx="10" fill="#e6f4ea" stroke="#9fd3ae"/>'+Tx(x[0],x[1]-2,x[2],{a:'middle',w:800,s:13})+Tx(x[0],x[1]+14,x[3],{a:'middle',s:10.5}); });
+  return s+SVGC;
+})();
+/* L5: deficiency plants */
+function plant(h,leafCol,lab){
+  var s=svgO(150,200,160,lab);
+  s+='<rect x="45" y="170" width="60" height="22" fill="#a8714a"/><line x1="75" y1="170" x2="75" y2="'+(170-h)+'" stroke="#2f7a3a" stroke-width="4"/>';
+  for(var i=0;i<4;i++){ var y=165-h*(i+1)/5, d=i%2?1:-1; s+='<ellipse cx="'+(75+d*20)+'" cy="'+y+'" rx="'+(h>80?22:13)+'" ry="'+(h>80?9:6)+'" fill="'+leafCol+'" stroke="#557a2f"/>'; }
+  return s+SVGC;
+}
+var F_MINERALS = figrow([[plant(120,'#5fb55a','Healthy plant'),'Healthy: tall, dark green'],[plant(60,'#a5cf7a','Lacking nitrate'),'Lacking nitrate: small, weak growth (can’t make enough protein)'],[plant(110,'#e5d25a','Lacking magnesium'),'Lacking magnesium: yellow leaves (can’t make enough chlorophyll)']]);
+/* L6: parts of a leaf */
+var F_LEAFPARTS = (function(){
+  var s=svgO(460,220,460,'Parts of a leaf: a broad, thin lamina, a midrib and a network of veins, joined to the stem by a leaf stalk.');
+  s+=leafShape(110,110,1.6);
+  s+='<line x1="110" y1="110" x2="382" y2="110" stroke="#2f7a3a" stroke-width="3"/>';
+  [160,210,260,310].forEach(function(x){ s+='<line x1="'+x+'" y1="110" x2="'+(x+40)+'" y2="68" stroke="#2f7a3a" stroke-width="1.5"/><line x1="'+x+'" y1="110" x2="'+(x+40)+'" y2="152" stroke="#2f7a3a" stroke-width="1.5"/>'; });
+  s+='<line x1="110" y1="110" x2="40" y2="150" stroke="#2f7a3a" stroke-width="5"/>';
+  s+=Tx(30,175,'leaf stalk',{w:800,s:12})+Tx(250,30,'lamina: broad and thin',{a:'middle',w:800,s:12})+Tx(392,114,'midrib',{w:800,s:12})+Tx(300,200,'veins: carry water in, sugars out',{a:'middle',w:800,s:12});
+  return s+SVGC;
+})();
+/* L7: leaf cross-section */
+var F_LEAFTS = (function(){
+  var s=svgO(600,330,600,'A section through a leaf: waxy cuticle, upper epidermis, tall palisade cells full of chloroplasts, spongy mesophyll with air spaces, a vein, the lower epidermis and a stoma between two guard cells. Carbon dioxide enters through the stoma; water arrives in the xylem; oxygen leaves through the stoma.');
+  var x0=40,x1=380;
+  s+='<rect x="'+x0+'" y="30" width="'+(x1-x0)+'" height="8" fill="#f3e3a0"/>';
+  for(var i=0;i<14;i++) s+='<rect x="'+(x0+i*24.3)+'" y="38" width="24" height="18" fill="#eef7ee" stroke="#7aa77a"/>';
+  for(var j=0;j<14;j++){ var x=x0+3+j*24.3; s+='<rect x="'+x+'" y="58" width="18" height="70" rx="8" fill="#c9ebcf" stroke="#4f8f57"/>'; for(var k=0;k<5;k++) s+='<circle cx="'+(x+(k%2?12:6))+'" cy="'+(66+k*13)+'" r="3.2" fill="'+CL+'"/>'; }
+  var sp=[[60,150],[110,160],[165,148],[230,160],[290,150],[345,162],[85,195],[140,200],[260,198],[320,200]];
+  sp.forEach(function(p){ s+='<ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx="22" ry="14" fill="#dff2df" stroke="#4f8f57"/><circle cx="'+(p[0]-6)+'" cy="'+(p[1]-2)+'" r="2.6" fill="'+CL+'"/><circle cx="'+(p[0]+7)+'" cy="'+(p[1]+3)+'" r="2.6" fill="'+CL+'"/>'; });
+  s+='<circle cx="200" cy="190" r="22" fill="#f1d9b5" stroke="#a8714a"/><circle cx="194" cy="184" r="8" fill="#9ec6e8"/><circle cx="207" cy="197" r="7" fill="#e7b9c9"/>';
+  for(var m=0;m<14;m++){ if(m===6) continue; s+='<rect x="'+(x0+m*24.3)+'" y="222" width="24" height="16" fill="#eef7ee" stroke="#7aa77a"/>'; }
+  s+='<ellipse cx="'+(x0+6*24.3+5)+'" cy="230" rx="6" ry="9" fill="#a9d8a9" stroke="#4f8f57"/><ellipse cx="'+(x0+6*24.3+19)+'" cy="230" rx="6" ry="9" fill="#a9d8a9" stroke="#4f8f57"/>';
+  s+='<rect x="'+x0+'" y="238" width="'+(x1-x0)+'" height="5" fill="#f3e3a0"/>';
+  var sx=x0+6*24.3+12;
+  s+=arw(sx,300,sx,214,'#555',2.4)+Tx(sx,316,'carbon dioxide in, oxygen out',{a:'middle',w:800,s:12});
+  function lab(y,t,ty){ return '<line x1="'+(x1+2)+'" y1="'+y+'" x2="'+(x1+22)+'" y2="'+(ty||y)+'" stroke="#888"/>'+Tx(x1+26,(ty||y)+4,t,{w:800,s:12}); }
+  s+=lab(34,'waxy cuticle',22)+lab(47,'upper epidermis',40)+lab(92,'palisade mesophyll',80)+lab(175,'spongy mesophyll + air spaces',150)+lab(230,'lower epidermis',225)+lab(240,'stoma + guard cells',258);
+  s+='<line x1="222" y1="190" x2="400" y2="196" stroke="#888"/>'+Tx(404,200,'vein (xylem + phloem)',{w:800,s:12});
+  return s+SVGC;
+})();
+/* L8: starch test steps */
+function stepIcon(kind,lab){
+  var s=svgO(150,150,160,lab);
+  if(kind!=='iodine'){ s+='<rect x="30" y="50" width="90" height="70" rx="6" fill="'+(kind==='boil'?'#cfe9f7':'#cfe9f7')+'" stroke="#555" stroke-width="2"/>'; }
+  if(kind==='boil'){ s+=leafShape(48,95,0.32,'#5fb55a')+'<circle cx="60" cy="70" r="3" fill="#fff" stroke="#6aa8cc"/><circle cx="90" cy="64" r="3" fill="#fff" stroke="#6aa8cc"/>'+Tx(75,140,'boiling water',{a:'middle',s:11}); }
+  if(kind==='ethanol'){ s+='<rect x="60" y="30" width="30" height="82" rx="6" fill="#e9f5d9" stroke="#555" stroke-width="2"/>'+leafShape(64,80,0.13,'#cfe6b8')+Tx(75,140,'alcohol in hot water',{a:'middle',s:11}); }
+  if(kind==='rinse'){ s+=leafShape(48,90,0.32,'#e8edd9')+Tx(75,140,'rinse in warm water',{a:'middle',s:11}); }
+  if(kind==='iodine'){ s+='<ellipse cx="75" cy="85" rx="60" ry="30" fill="#f3f3f3" stroke="#999"/>'+leafShape(30,85,0.52,'#1c1c3a')+'<circle cx="118" cy="40" r="10" fill="#b5651d"/><line x1="118" y1="50" x2="118" y2="62" stroke="#b5651d" stroke-width="3"/>'+Tx(75,140,'iodine: blue-black = starch',{a:'middle',s:11,w:800}); }
+  return s+SVGC;
+}
+var F_STARCH = figrow([[stepIcon('boil','Step 1: dip the leaf in boiling water'),'1. Boiling water: kills cells, breaks membranes'],[stepIcon('ethanol','Step 2: warm the leaf in alcohol, standing in hot water'),'2. Alcohol in hot water (flame turned off!): removes chlorophyll'],[stepIcon('rinse','Step 3: rinse'),'3. Rinse: softens the brittle leaf'],[stepIcon('iodine','Step 4: add iodine solution'),'4. Iodine: blue-black where there is starch, brown where there is none']]);
+/* L9: three experiments */
+var F_THREE = (function(){
+  function var1(){ var s=svgO(170,170,180,'Variegated leaf: only the green parts turn blue-black with iodine.');
+    s+='<path d="M 15 85 C 45 30 125 30 155 85 C 125 140 45 140 15 85 Z" fill="#f2f2df" stroke="#888"/><path d="M 40 85 C 60 55 110 55 130 85 C 110 115 60 115 40 85 Z" fill="#1c1c3a"/>';
+    s+=Tx(85,160,'only green parts → starch',{a:'middle',s:11,w:800}); return s+SVGC; }
+  function var2(){ var s=svgO(170,170,180,'Leaf partly covered with black paper: the covered part has no starch.');
+    s+='<path d="M 15 85 C 45 30 125 30 155 85 C 125 140 45 140 15 85 Z" fill="#1c1c3a" stroke="#888"/><rect x="60" y="62" width="50" height="46" fill="#d9c49a"/>'+Tx(85,90,'no starch',{a:'middle',s:10,w:800});
+    s+=Tx(85,160,'covered part: no light',{a:'middle',s:11,w:800}); return s+SVGC; }
+  function var3(){ var s=svgO(170,176,180,'Leaf in a flask with potassium hydroxide (no carbon dioxide) has no starch; the control leaf with water has starch.');
+    s+='<path d="M 50 40 L 50 70 L 25 140 H 95 L 70 70 L 70 40 Z" fill="#e8f4fb" stroke="#555" stroke-width="2"/><rect x="28" y="120" width="64" height="20" fill="#d6e7f5"/>'+leafShape(45,60,0.17,'#d9d4b0');
+    s+=Tx(58,156,'KOH: no CO₂',{a:'middle',s:9.5,w:800});
+    s+='<path d="M 120 40 L 120 70 L 102 140 H 158 L 140 70 L 140 40 Z" fill="#e8f4fb" stroke="#555" stroke-width="2"/>'+leafShape(115,60,0.17,'#1c1c3a')+Tx(132,168,'water: control',{a:'middle',s:9.5,w:800});
+    return s+SVGC; }
+  return figrow([[var1(),'Needs chlorophyll'],[var2(),'Needs light'],[var3(),'Needs carbon dioxide']]);
+})();
+/* L10: bubble counting and the results graph */
+var F_BUBBLES = (function(){
+  var s=svgO(460,230,460,'Counting bubbles: pondweed in a beaker of water under a funnel; a lamp at a measured distance; count bubbles each minute.');
+  s+='<rect x="250" y="70" width="140" height="130" fill="#cfe9f7" stroke="#555" stroke-width="2"/>';
+  s+='<path d="M 290 175 L 320 120 L 350 175 Z" fill="none" stroke="#777" stroke-width="2"/><rect x="314" y="40" width="12" height="82" fill="#eef8ff" stroke="#777"/>';
+  s+='<path d="M 300 190 C 308 160 320 150 318 125" stroke="#3c9a4a" stroke-width="5" fill="none"/>';
+  [100,88,76,62,50].forEach(function(y){ s+='<circle cx="'+(320+(y%3))+'" cy="'+y+'" r="3.4" fill="#fff" stroke="#2a7ab8"/>'; });
+  s+='<rect x="40" y="110" width="40" height="30" rx="6" fill="#f5c518"/><line x1="60" y1="140" x2="60" y2="200" stroke="#555" stroke-width="4"/>';
+  s+='<line x1="80" y1="215" x2="250" y2="215" stroke="#555"/>'+Tx(165,210,'distance d (cm)',{a:'middle',w:800,s:12});
+  s+=Tx(306,40,'count the bubbles',{a:'end',w:800,s:12,f:'#2a7ab8'});
+  s+=Tx(320,224,'pondweed',{a:'middle',s:12});
+  return s+SVGC;
+})();
+var F_RATE = (function(){
+  var d=[[10,40],[20,26],[30,15],[40,9],[50,6]];
+  var s=svgO(380,240,380,'Line graph of the results: bubbles per minute fall as the lamp is moved further away.');
+  var L=50,T=16,W=300,H=170;
+  function X(x){return L+x/60*W;} function Y(y){return T+H-y/45*H;}
+  for(var x=0;x<=60;x+=10){ s+='<line x1="'+X(x)+'" y1="'+T+'" x2="'+X(x)+'" y2="'+(T+H)+'" stroke="#e2ebe5"/>'+Tx(X(x),T+H+15,String(x),{a:'middle',s:11}); }
+  for(var y=0;y<=45;y+=10){ s+='<line x1="'+L+'" y1="'+Y(y)+'" x2="'+(L+W)+'" y2="'+Y(y)+'" stroke="#e2ebe5"/>'+Tx(L-6,Y(y)+4,String(y),{a:'end',s:11}); }
+  s+='<polyline fill="none" stroke="'+CR+'" stroke-width="2.6" points="'+d.map(function(p){return X(p[0])+','+Y(p[1]);}).join(' ')+'"/>';
+  d.forEach(function(p){ s+='<path d="M '+(X(p[0])-4)+' '+(Y(p[1])-4)+' l 8 8 M '+(X(p[0])+4)+' '+(Y(p[1])-4)+' l -8 8" stroke="#1d2a22" stroke-width="2"/>'; });
+  s+=Tx(L+W/2,T+H+32,'Distance of lamp / cm',{a:'middle',w:800,s:12})+'<text x="14" y="'+(T+H/2)+'" text-anchor="middle" font-weight="800" font-size="12" transform="rotate(-90 14 '+(T+H/2)+')">Bubbles per minute</text>';
+  return s+SVGC;
+})();
+/* practice sketch: Q3 labelled leaf section reuse */
+var F_PQ6 = (function(){
+  var d=[[0,5],[0.1,8],[0.2,12],[0.3,14],[0.4,17]];
+  var s=svgO(400,250,380,'Line graph sketch: distance moved by the meniscus rises from 5 mm to 17 mm as the sodium hydrogencarbonate concentration rises from 0 to 0.4%.');
+  var L=56,T=14,W=310,H=170;
+  function X(x){return L+x/0.4*W;} function Y(y){return T+H-y/20*H;}
+  for(var i=0;i<=4;i++){ var x=i/10; s+='<line x1="'+X(x)+'" y1="'+T+'" x2="'+X(x)+'" y2="'+(T+H)+'" stroke="#e2ebe5"/>'+Tx(X(x),T+H+15,x.toFixed(1),{a:'middle',s:11}); }
+  for(var y=0;y<=20;y+=5){ s+='<line x1="'+L+'" y1="'+Y(y)+'" x2="'+(L+W)+'" y2="'+Y(y)+'" stroke="#e2ebe5"/>'+Tx(L-6,Y(y)+4,String(y),{a:'end',s:11}); }
+  s+='<polyline fill="none" stroke="'+CR+'" stroke-width="2.4" points="'+d.map(function(p){return X(p[0])+','+Y(p[1]);}).join(' ')+'"/>';
+  d.forEach(function(p){ s+='<path d="M '+(X(p[0])-4)+' '+(Y(p[1])-4)+' l 8 8 M '+(X(p[0])+4)+' '+(Y(p[1])-4)+' l -8 8" stroke="#1d2a22" stroke-width="2"/>'; });
+  s+=Tx(L+W/2,T+H+34,'Concentration of sodium hydrogencarbonate / %',{a:'middle',w:800,s:12})+'<text x="14" y="'+(T+H/2)+'" text-anchor="middle" font-weight="800" font-size="12" transform="rotate(-90 14 '+(T+H/2)+')">Distance moved / mm</text>';
+  return s+SVGC;
+})();
+
+/* =========================================================
+   Storage (safe)
+   ========================================================= */
+var KEY = 'b5-plant-nutrition-v1';
+var S = {q:{}, mist:{}, c:{}, f:{}, h:{}};
+function load(){ try{ var t = localStorage.getItem(KEY); if(t){ var o = JSON.parse(t); S.q=o.q||{}; S.mist=o.mist||{}; S.c=o.c||{}; S.f=o.f||{}; S.h=o.h||{}; } }catch(e){} }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+load();
+
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+/* Helpers for content */
+var EQ_WORD = '<div class="eq">carbon dioxide + water <span class="arrow">sunlight<b>⟶</b>chlorophyll</span> glucose + oxygen</div>';
+var EQ_BAL  = '<div class="eq">6CO<sub>2</sub> + 6H<sub>2</sub>O ⟶ C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6O<sub>2</sub></div>';
+function real(t){ return '<div class="box real"><span class="bh">🌍 In real life</span>'+t+'</div>'; }
+function key(h,t){ return '<div class="box key"><span class="bh">🔑 '+h+'</span>'+t+'</div>'; }
+function tip(t){ return '<div class="box tip"><span class="bh">💡 Tip</span>'+t+'</div>'; }
+function worked(h,t){ return '<div class="box worked"><span class="bh">✏️ Worked example: '+h+'</span>'+t+'</div>'; }
+function deep(t){ return '<details class="deep"><summary>📘 Deeper notes</summary>'+t+'</details>'; }
+function L(n,txt){ return '<a class="lk" href="#lesson-'+n+'">'+(txt||('lesson '+n))+' →</a>'; }
+
+/* =========================================================
+   LESSONS
+   ========================================================= */
+var LESSONS = [
+/* ---------- 1 ---------- */
+{ code:'B5.01', title:'What is photosynthesis?',
+  html:
+  real('<p>A huge oak tree can weigh many tonnes. Where did all that wood come from? Not mostly from the soil. Most of it was built from <b>carbon dioxide taken out of the air</b>, joined with water, using energy from sunlight.</p>') +
+  F_PHOTO_IO+
+  '<h2>Nutrition: taking in useful substances</h2>'+
+  '<p>Every living thing needs <b>nutrients</b>. Some are used to <b>make new parts or repair old ones</b>. Others are used to <b>release energy</b>. Taking in useful substances is called <b>nutrition</b>.</p>'+
+  '<p>Proteins, fats and carbohydrates are <b>organic substances</b>. <b>Animals cannot make them</b>, so they have to eat them. <b>Plants can make them</b> from simple <b>inorganic</b> substances: <b>carbon dioxide</b> (from the air), <b>water</b> and <b>mineral ions</b> (from the soil).</p>'+
+  key('Definition','<p><b>Photosynthesis</b> is the process by which plants make <b>carbohydrates</b>. The word means <b>“making with light”</b>.</p>')+
+  '<h2>The word equation</h2>'+
+  '<p>In photosynthesis, <b>water and carbon dioxide react together</b> to make <b>glucose and oxygen</b>. This only happens when there is <b>sunlight</b> and <b>chlorophyll</b>.</p>'+
+  key('Learn this word equation', EQ_WORD+'<p class="center hint">Sunlight and chlorophyll are written on the arrow. They are needed, but they are not reactants.</p>')+
+  '<div class="tablewrap"><table><tr><th>Part of the equation</th><th>What it is</th><th>Where it comes from / goes</th></tr>'+
+  '<tr><td>Carbon dioxide</td><td>Raw material (reactant)</td><td>Taken in from the air</td></tr>'+
+  '<tr><td>Water</td><td>Raw material (reactant)</td><td>Taken in from the soil</td></tr>'+
+  '<tr><td>Glucose</td><td>Product (a carbohydrate)</td><td>Used by the plant in many ways (Lesson 4)</td></tr>'+
+  '<tr><td>Oxygen</td><td>Product</td><td>Released into the air (or into the water for a water plant)</td></tr>'+
+  '<tr><td>Sunlight</td><td>Condition</td><td>Supplies the energy</td></tr>'+
+  '<tr><td>Chlorophyll</td><td>Condition</td><td>Green pigment that captures the light energy</td></tr></table></div>'+
+  '<p>Like all reactions in living things, photosynthesis depends on <b>enzymes</b> to help it happen.</p>'+
+  worked('build the equation','<ol><li>What goes <b>in</b>? The raw materials: carbon dioxide and water. Write them on the left with a +.</li><li>What comes <b>out</b>? Glucose and oxygen. Write them on the right.</li><li>What is <b>needed but not used up</b>? Sunlight (energy) and chlorophyll. Write them on the arrow.</li></ol>'+EQ_WORD)+
+  tip('<p>Say it aloud three times: <b>“carbon dioxide plus water, makes glucose plus oxygen.”</b> The most common mistake is putting <b>oxygen</b> on the left. Oxygen is <b>made</b> in photosynthesis, not used.</p>')+
+  deep('<ul><li><b>Organic</b> substances are the big carbon-based molecules of living things (carbohydrates, fats, proteins). <b>Inorganic</b> ones are simple, such as water and carbon dioxide.</li><li><b>Light is energy, not a substance</b>, so it never appears as a reactant.</li><li>Because animals cannot make their own organic food, <b>every animal depends on plants</b>, either by eating plants or by eating animals that ate plants.</li></ul>'),
+  quiz:[
+   {q:'What does the word “photosynthesis” mean?', o:['Making with light','Breaking down with heat','Breathing through leaves','Growing in soil'], a:0, e:'“Photo” means light and “synthesis” means making. Photosynthesis is “making with light”.'},
+   {q:'Which are the raw materials for photosynthesis?', o:['Glucose and oxygen','Carbon dioxide and water','Oxygen and water','Carbon dioxide and glucose'], a:1, e:'Carbon dioxide and water go in. Glucose and oxygen come out.'},
+   {q:'Where are sunlight and chlorophyll written in the word equation?', o:['On the left, as reactants','On the right, as products','Above and below the arrow','They are not shown'], a:2, e:'They are conditions: needed for the reaction but not reactants. They go on the arrow.'},
+   {q:'Why do animals have to eat?', o:['They have no enzymes','They cannot make organic substances from inorganic ones','They cannot take in water','They do not need energy'], a:1, e:'Animals cannot make carbohydrates, fats or proteins themselves, so they must take them in as food.'}
+  ]},
+/* ---------- 2 ---------- */
+{ code:'B5.01', title:'The balanced equation',
+  html:
+  real('<p>A recipe tells you exactly how much of each ingredient you need. The balanced equation is the plant’s recipe: to make <b>one</b> glucose molecule it needs <b>six</b> carbon dioxide molecules and <b>six</b> water molecules.</p>')+
+  '<p>A <b>balanced chemical equation</b> uses the <b>chemical formula</b> of each substance. It also shows <b>how many molecules</b> of each are involved.</p>'+
+  key('Learn this balanced equation', EQ_BAL)+
+  '<h2>Reading the formulae</h2>'+
+  '<div class="tablewrap"><table><tr><th>Formula</th><th>Substance</th><th>Atoms in one molecule</th></tr>'+
+  '<tr><td>CO<sub>2</sub></td><td>carbon dioxide</td><td>1 carbon (C), 2 oxygen (O)</td></tr>'+
+  '<tr><td>H<sub>2</sub>O</td><td>water</td><td>2 hydrogen (H), 1 oxygen (O)</td></tr>'+
+  '<tr><td>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></td><td>glucose</td><td>6 carbon, 12 hydrogen, 6 oxygen</td></tr>'+
+  '<tr><td>O<sub>2</sub></td><td>oxygen</td><td>2 oxygen</td></tr></table></div>'+
+  '<p>The <b>big number in front</b> counts molecules. The <b>small number</b> after a letter counts atoms in one molecule. Glucose has 6 carbon atoms, so <b>six carbon dioxide molecules</b> are needed to make one glucose molecule.</p>'+
+  '<h2>Checking it balances</h2>'+
+  F_BALANCE+
+  '<div class="tablewrap"><table><tr><th>Atom</th><th>Left side (6CO<sub>2</sub> + 6H<sub>2</sub>O)</th><th>Right side (C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6O<sub>2</sub>)</th></tr>'+
+  '<tr><td>Carbon</td><td>6 × 1 = <b>6</b></td><td><b>6</b></td></tr>'+
+  '<tr><td>Hydrogen</td><td>6 × 2 = <b>12</b></td><td><b>12</b></td></tr>'+
+  '<tr><td>Oxygen</td><td>(6 × 2) + (6 × 1) = <b>18</b></td><td>6 + (6 × 2) = <b>18</b></td></tr></table></div>'+
+  '<p>There are the <b>same number of each atom on both sides</b>. Atoms are not made or destroyed. They are just <b>rearranged</b> into new molecules.</p>'+
+  '<p>The book models this with balls in egg-carton pieces: 18 balls for oxygen, 6 for carbon and 12 for hydrogen. You build 6 water and 6 carbon dioxide molecules, then pull them apart and rebuild them into 1 glucose and some oxygen molecules. Every ball gets used, and none are left over or missing.</p>'+
+  worked('how many glucose molecules?','<p>A leaf has <b>30 carbon dioxide</b> molecules and <b>30 water</b> molecules. How many glucose molecules can it make, and how many oxygen molecules are released?</p><ol><li>One glucose needs 6 CO<sub>2</sub> and 6 H<sub>2</sub>O.</li><li>30 ÷ 6 = <b>5 glucose molecules</b>.</li><li>Each glucose comes with 6 O<sub>2</sub>, so 5 × 6 = <b>30 oxygen molecules</b>.</li></ol>')+
+  tip('<p>Remember the pattern <b>“six, six, one, six”</b>. Write the formulae first, then add the big numbers. Watch out: oxygen gas is <b>O<sub>2</sub></b>, not O.</p>')+
+  deep('<ul><li>A balanced equation tells you more than a word equation: it shows the <b>ratio</b> of molecules (6 : 6 : 1 : 6).</li><li>Saying “photosynthesis turns carbon dioxide into oxygen” is too simple. The molecules are broken apart and the atoms are <b>rearranged</b> into glucose and oxygen.</li><li>Notice that hydrogen in glucose can only have come from <b>water</b>, because carbon dioxide has no hydrogen in it.</li></ul>'),
+  quiz:[
+   {q:'How many hydrogen atoms are in one glucose molecule, C₆H₁₂O₆?', o:['6','12','18','24'], a:1, e:'The small 12 after H means 12 hydrogen atoms.'},
+   {q:'How many carbon dioxide molecules are needed to make one glucose molecule?', o:['1','3','6','12'], a:2, e:'Glucose has 6 carbon atoms and each CO₂ has 1, so 6 CO₂ are needed.'},
+   {q:'How many oxygen atoms are on EACH side of the balanced equation?', o:['6','12','18','24'], a:2, e:'Left: 6×2 + 6×1 = 18. Right: 6 + 6×2 = 18.'},
+   {q:'A plant has 24 CO₂ molecules and 24 H₂O molecules. How many glucose molecules can it make?', o:['2','4','6','24'], a:1, e:'24 ÷ 6 = 4 glucose molecules.'}
+  ]},
+/* ---------- 3 ---------- */
+{ code:'B5.01', title:'Chlorophyll: catching the light',
+  html:
+  real('<p>In autumn many leaves turn yellow, orange and red. That happens when the tree stops making <b>chlorophyll</b> and the green colour fades, letting other colours show through.</p>')+
+  '<p>You could shine light on a mixture of carbon dioxide and water <b>for ever</b>, and no carbohydrates or oxygen would ever appear. Something special is needed: <b>chlorophyll</b>.</p>'+
+  key('Chlorophyll','<p><b>Chlorophyll</b> is a <b>green pigment</b> found in the <b>chloroplasts</b> of some plant cells.</p><p>It <b>captures energy from sunlight</b> and immediately <b>transfers</b> it to <b>water and carbon dioxide molecules</b>. This energy makes them <b>react</b>, producing <b>glucose</b>.</p>')+
+  '<h2>Following the energy</h2>'+
+  F_ENERGY+
+  '<div class="road"><div class="st"><b>1</b>☀️ Energy in sunlight</div><div class="ar">→</div><div class="st"><b>2</b>🟢 captured by chlorophyll</div><div class="ar">→</div><div class="st"><b>3</b>✨ passed to CO₂ + water</div><div class="ar">→</div><div class="st"><b>4</b>🍬 stored as energy in glucose</div></div>'+
+  '<p>The glucose made in the leaf contains some of the energy that was originally in the sunlight. So chlorophyll has <b>transferred energy from light into energy in carbohydrates</b>.</p>'+
+  '<p>The book describes a forest as a giant carbohydrate factory: sunlight is its fuel, and carbon dioxide and water are its raw materials. You could also think of each leaf as a <b>kitchen</b>: chlorophyll is the cook who uses the heat (light energy) to turn simple ingredients into food.</p>'+
+  worked('the energy in your sandwich','<p>Trace the energy in a slice of bread back to where it started.</p><ol><li>Bread is made from wheat grains, which are full of <b>starch</b>.</li><li>The starch was made from <b>glucose</b> produced in the wheat plant’s leaves.</li><li>That glucose was made in <b>chloroplasts</b>, where <b>chlorophyll</b> captured energy from <b>sunlight</b>.</li></ol><p>So the energy you get from bread <b>started as sunlight</b>.</p>')+
+  tip('<p>Say chlorophyll <b>“captures”</b> and <b>“transfers”</b> energy. Never write that it “makes energy”. Energy cannot be created, only transferred.</p>')+
+  deep('<ul><li>Chlorophyll is spread out on <b>membranes inside chloroplasts</b>, so that a lot of sunlight can reach it.</li><li>The <b>enzymes</b> that help photosynthesis are also in the chloroplasts.</li><li>Parts of a plant with no chlorophyll (roots, the white parts of a variegated leaf) <b>cannot photosynthesise</b>.</li><li>This explains why animals depend on plants for energy: the energy in all our food entered living things through chlorophyll.</li></ul>'),
+  quiz:[
+   {q:'Where is chlorophyll found in a plant cell?', o:['In the nucleus','In the cell wall','In the chloroplasts','In the vacuole'], a:2, e:'Chlorophyll is in the chloroplasts.'},
+   {q:'What is the job of chlorophyll in photosynthesis?', o:['It makes energy from nothing','It captures energy from sunlight and transfers it to carbon dioxide and water','It absorbs carbon dioxide from the air','It stores glucose as starch'], a:1, e:'Chlorophyll captures light energy and passes it on, so carbon dioxide and water can react.'},
+   {q:'Light is shone on a beaker of water with carbon dioxide dissolved in it, but no plant. What is made?', o:['Glucose, slowly','Oxygen only','Nothing','Starch'], a:2, e:'Without chlorophyll to capture the light energy, the reaction does not happen.'},
+   {q:'The energy stored in glucose originally came from…', o:['the soil','sunlight','the water','the carbon dioxide'], a:1, e:'Chlorophyll transferred energy from sunlight into energy in carbohydrates.'}
+  ]},
+/* ---------- 4 ---------- */
+{ code:'B5.01', title:'How a plant uses glucose',
+  html:
+  real('<p>Cut a potato and add a drop of iodine solution: it turns <b>blue-black</b>. A potato is the plant’s <b>food store</b>, packed with starch grains. And the honey in your kitchen? Bees make it from <b>nectar</b>, a sugary drink flowers make from glucose.</p>')+
+  '<p>Photosynthesis makes two products. <b>Oxygen</b> is released into the air (or the water, for a water plant). <b>Glucose</b> is used for many different jobs:</p>'+
+  '<div class="tablewrap"><table><tr><th>What glucose is used for</th><th>What happens</th></tr>'+
+  '<tr><td><b>Releasing energy</b></td><td>Glucose is broken down in <b>respiration</b> (Chapter B9). The energy is used, for example, to move mineral ions into root hairs by <b>active transport</b>, and to build proteins from amino acids for <b>growth</b>.</td></tr>'+
+  '<tr><td><b>Storing as starch</b></td><td>Plants usually make more glucose than they need straight away, so they turn it into <b>starch</b> to store it.</td></tr>'+
+  '<tr><td><b>Making sucrose for transport</b></td><td>Only parts with chlorophyll (usually leaves) make glucose. Glucose is changed into <b>sucrose</b> and carried to other parts in <b>phloem tubes</b> (Chapter B7). There it is changed back to glucose for respiration.</td></tr>'+
+  '<tr><td><b>Making cellulose for cell walls</b></td><td>Every new cell needs a cell wall. <b>Cellulose</b> is glucose molecules linked in long chains that stay <b>straight</b>.</td></tr>'+
+  '<tr><td><b>Making nectar to attract pollinators</b></td><td>Nectar contains different sugars made from glucose. Insects, bats or birds feed on it, and carry <b>pollen grains</b> from flower to flower.</td></tr>'+
+  '<tr><td><b>Making amino acids → proteins</b></td><td>Glucose is combined with nitrogen from <b>nitrate ions</b> to make amino acids (Lesson 5).</td></tr>'+
+  '<tr><td><b>Making chlorophyll</b></td><td>Also needs nitrogen and magnesium (Lesson 5).</td></tr></table></div>'+
+  F_GLUCOSE+
+  '<h2>Why starch is a great store</h2>'+
+  key('Starch','<ul><li>Made by linking many glucose molecules into a <b>long, spiral chain</b>. Millions clump together as <b>starch grains</b>.</li><li><b>Not soluble in water</b>, so it does not get involved in the cell’s chemical reactions.</li><li>Does not change the concentration of the cell’s solutions, so it <b>does not cause water to move in or out by osmosis</b>.</li><li>Can be <b>quickly and easily broken down</b> to glucose again when the plant needs it.</li></ul>')+
+  '<p><b>Starch vs cellulose:</b> both are chains of glucose, but they are linked differently. Starch coils into <b>spirals</b> (easy to break down, good for storage). Cellulose stays in <b>straight chains</b> (hard to break down, good for strong cell walls).</p>'+
+  worked('explain why a potato stores starch, not glucose','<ol><li>Glucose dissolves in water. Lots of dissolved glucose would change the concentration inside the cells.</li><li>That would make water move in by <b>osmosis</b>, and the glucose could join in with chemical reactions.</li><li>Starch is <b>insoluble</b>, so it does neither of these things.</li><li>Starch can still be <b>broken back down to glucose quickly</b> when the new shoots need energy.</li></ol>')+
+  tip('<p>Use the first letters: <b>ST</b>arch = <b>ST</b>orage. <b>S</b>ucrose = <b>S</b>ent around the plant. <b>C</b>ellulose = <b>C</b>ell walls. <b>N</b>ectar = <b>N</b>ice reward for pollinators.</p>')+
+  deep('<ul><li>Sucrose is a sugar with <b>larger molecules</b> than glucose. Plants do not transport glucose itself.</li><li>Pollination helps the plant <b>reproduce</b>: unlike animal gametes, the male gametes of flowers cannot move from place to place by themselves, so animals carry them inside pollen grains.</li><li>Making nectar <b>costs</b> the plant glucose, but it is worth it because it brings the animals that pollinate the flowers.</li><li>Animals do not store starch. They store a different chain of glucose (glycogen, from Chapter B3).</li></ul>'),
+  quiz:[
+   {q:'Which sugar is transported around a plant in the phloem?', o:['Glucose','Sucrose','Starch','Cellulose'], a:1, e:'Glucose is changed into sucrose for transport in phloem tubes.'},
+   {q:'Why is starch a good substance for storage?', o:['It dissolves easily in water','It is insoluble, so it does not affect osmosis','It is a protein','It is carried in the xylem'], a:1, e:'Starch is insoluble, so it does not join in reactions or cause water to move by osmosis.'},
+   {q:'What is cellulose used for?', o:['Attracting pollinators','Building cell walls','Transporting sugar','Storing energy in potatoes'], a:1, e:'Cellulose molecules form the cell walls of new cells.'},
+   {q:'Why do flowers make nectar?', o:['To protect them from insects','To store water','As a reward that attracts animals that carry pollen','To make seeds heavier'], a:2, e:'Nectar rewards insects, bats or birds, which carry pollen grains between flowers.'},
+   {q:'How is energy released from glucose in a plant?', o:['By photosynthesis','By osmosis','By respiration','By diffusion'], a:2, e:'Respiration releases energy from glucose.'}
+  ]},
+/* ---------- 5 ---------- */
+{ code:'B5.01', title:'Mineral ions: nitrate and magnesium',
+  html:
+  real('<p>Gardeners feed their plants with fertiliser that contains <b>nitrate</b>. If a lemon or orange tree’s leaves go yellow <b>between the veins</b>, the soil may be short of <b>magnesium</b>.</p>')+
+  '<h2>Nitrate ions → amino acids → proteins</h2>'+
+  '<p>Proteins contain carbon, hydrogen and oxygen, <b>and also nitrogen</b>. So to make amino acids from glucose, a plant needs a source of nitrogen.</p>'+
+  '<ul><li>Plants get nitrogen from the soil as <b>nitrate ions</b>.</li><li>Nitrate ions are usually taken in by <b>active transport</b> through the <b>root hairs</b>.</li><li>They are carried to all parts of the plant and <b>combined with glucose to make amino acids</b>. Amino acids are used to make <b>proteins</b>, for growth.</li></ul>'+
+  '<p>Without enough nitrate ions, a plant cannot make proteins properly, so it <b>will not grow quickly or strongly</b>.</p>'+
+  '<h2>Magnesium ions → chlorophyll</h2>'+
+  '<p><b>Chlorophyll is not a protein</b>, but it does contain <b>nitrogen</b>. It also contains <b>magnesium</b>. So plants need <b>magnesium ions as well as nitrate ions</b> to make chlorophyll.</p>'+
+  '<p>Without these ions, leaves look <b>yellow</b> instead of green. A plant that cannot make lots of chlorophyll cannot photosynthesise well, so it <b>will not grow well</b>.</p>'+
+  key('Know this table','<div class="tablewrap"><table><tr><th></th><th>Nitrate</th><th>Magnesium</th></tr>'+
+  '<tr><td><b>Element</b></td><td>nitrogen</td><td>magnesium</td></tr>'+
+  '<tr><td><b>Mineral ion</b></td><td>nitrate ions</td><td>magnesium ions</td></tr>'+
+  '<tr><td><b>Why needed</b></td><td>to make amino acids, and then proteins</td><td>to make chlorophyll</td></tr>'+
+  '<tr><td><b>Deficiency</b> (not enough)</td><td>weak growth, yellow leaves</td><td>yellowing of leaves, often especially between the veins</td></tr></table></div>')+
+  F_MINERALS+
+  worked('diagnose the plant','<p><b>Plant 1:</b> small and weak, with yellow leaves.<br><b>Plant 2:</b> leaves yellow mainly <b>between the veins</b>.</p><ol><li>Weak growth means it cannot make enough <b>protein</b> → protein needs nitrogen → <b>Plant 1 lacks nitrate</b>.</li><li>Yellow between the veins means not enough <b>chlorophyll</b> → chlorophyll needs magnesium → <b>Plant 2 lacks magnesium</b>.</li></ol>')+
+  tip('<p><b>N</b>itrate → <b>N</b>itrogen → proteins for growth. <b>M</b>agnesium → <b>M</b>akes chlorophyll green. Make a flashcard with the four-row table above and quiz yourself until you can write it from memory.</p>')+
+  deep('<ul><li>An <b>element</b> (nitrogen) is not the same as the <b>ion</b> the plant takes in (nitrate ion). Use the right word in each row of the table.</li><li>Active transport uses <b>energy from respiration</b>, which is one of the uses of glucose from Lesson 4.</li><li>Both deficiencies cause yellow leaves, because both nitrogen and magnesium are needed for chlorophyll. Nitrate shortage also causes <b>weak growth</b> because proteins can’t be made.</li></ul>'),
+  quiz:[
+   {q:'Which ion does a plant need to make amino acids from glucose?', o:['Calcium','Iron','Magnesium','Nitrate'], a:3, e:'Nitrate ions supply the nitrogen that amino acids (and proteins) contain.'},
+   {q:'Which two elements, taken in as mineral ions, does a plant need to make chlorophyll?', o:['Iron and calcium','Nitrogen and magnesium','Sodium and potassium','Carbon and oxygen'], a:1, e:'Chlorophyll contains nitrogen and magnesium.'},
+   {q:'A plant’s leaves are yellow, especially between the veins. What is the most likely cause?', o:['Too much light','Too much nitrate','Not enough magnesium','Too much water'], a:2, e:'Magnesium deficiency causes yellowing of leaves, often especially between the veins.'},
+   {q:'How are nitrate ions usually taken into root hairs?', o:['By active transport','By osmosis','By photosynthesis','By evaporation'], a:0, e:'The book says nitrate ions are usually taken in by active transport.'}
+  ]},
+/* ---------- 6 ---------- */
+{ code:'B5.02', title:'The leaf: built for photosynthesis',
+  html:
+  real('<p>Hold a leaf up to a window. Light shines <b>straight through</b> it. That thinness is not an accident: it lets light reach the cells deep inside.</p>')+
+  '<p>Photosynthesis happens inside <b>chloroplasts</b>, and in a typical plant most chloroplasts are in the cells of the <b>leaves</b>. So most leaves are well <b>adapted</b> for photosynthesis to happen quickly and efficiently.</p>'+
+  '<h2>Parts of a leaf (diagram in words)</h2>'+
+  '<ul><li><b>Lamina</b>: the broad, flat part of the leaf.</li><li><b>Leaf stalk</b>: joins the lamina to the rest of the plant.</li><li><b>Midrib</b>: the main vein running down the middle.</li><li><b>Veins</b>: branch out across the lamina. In a dicot leaf they form a <b>network</b> that carries water to all parts of the leaf.</li><li><b>Vascular bundles</b>: collections of parallel tubes inside the stalk. They form the veins, and carry substances to and from the leaf.</li></ul>'+
+  F_LEAFPARTS+
+  '<h2>How the leaf’s shape helps</h2>'+
+  '<div class="tablewrap"><table><tr><th>Feature</th><th>How it helps photosynthesis</th></tr>'+
+  '<tr><td><b>Large surface area</b></td><td>Lots of sunlight falls on the leaf. It also increases the rate at which <b>carbon dioxide diffuses in</b> from the air.</td></tr>'+
+  '<tr><td><b>Thin</b></td><td>Sunlight can pass right through, so <b>many cells inside</b> can photosynthesise. Carbon dioxide reaches all the cells <b>quickly by diffusion</b>.</td></tr>'+
+  '<tr><td><b>Veins (xylem vessels)</b></td><td>Bring <b>water</b> from the soil to the leaf.</td></tr>'+
+  '<tr><td><b>Chlorophyll on membranes</b> in chloroplasts</td><td>Spread out so a lot of sunlight can reach it.</td></tr></table></div>'+
+  key('Why carbon dioxide is a problem','<p>Only <b>0.04%</b> of the air is carbon dioxide. That is very little, so a leaf must be built to let carbon dioxide in <b>really easily</b>.</p>')+
+  '<p><b>Xylem</b> (say “zi-lem”) vessels run in the vascular bundles and bring water from the soil.</p>'+
+  worked('how little carbon dioxide?','<p>A cupboard contains <b>50 000 cm³</b> of air. What volume of this is carbon dioxide?</p><ol><li>0.04% means 0.04 out of every 100.</li><li>0.04 ÷ 100 × 50 000 = <b>20 cm³</b>.</li></ol><p>Only 20 cm³ in the whole cupboard. That is why leaves need a large surface and lots of openings.</p>')+
+  tip('<p>When you are asked about an <b>adaptation</b>, always give the <b>feature + how it helps</b>. Not just “the leaf is thin”, but “the leaf is thin, so carbon dioxide reaches all the cells quickly by diffusion.”</p>')+
+  deep('<ul><li>The book says <b>most, but not all</b>, leaves have a large surface area and are thin, so don’t say “all leaves”.</li><li>Diffusion is faster over a short distance, which is why thinness matters for carbon dioxide.</li><li>The veins also hold <b>phloem</b>, which carries sucrose away from the leaf (Lesson 4).</li></ul>'),
+  quiz:[
+   {q:'What is the broad, flat part of a leaf called?', o:['Midrib','Lamina','Leaf stalk','Stoma'], a:1, e:'The lamina is the broad, flat part.'},
+   {q:'How does a large surface area help a leaf?', o:['It lets the leaf store more water','More sunlight falls on it and carbon dioxide diffuses in faster','It makes the leaf heavier so it does not blow away','It stops oxygen leaving'], a:1, e:'More light is captured, and carbon dioxide can diffuse in at a faster rate.'},
+   {q:'What percentage of the air is carbon dioxide?', o:['0.04%','0.4%','4%','21%'], a:0, e:'Only 0.04% of the air is carbon dioxide.'},
+   {q:'Water is brought into the leaf in…', o:['phloem tubes','stomata','xylem vessels','air spaces'], a:2, e:'Xylem vessels in the vascular bundles carry water from the soil.'}
+  ]},
+/* ---------- 7 ---------- */
+{ code:'B5.02', title:'Inside a leaf: the tissues',
+  html:
+  real('<p>Turn a leaf over. The underside is covered in tiny openings called <b>stomata</b>, far too small to see without a microscope. Each one can be opened and closed by a pair of cells, like a pair of lips.</p>')+
+  '<p>A leaf is thin, but it is made of <b>several layers of cells</b>. You can see them in a <b>transverse section (TS)</b> under a microscope. Each tissue has its own job.</p>'+
+  '<h2>The leaf, top to bottom</h2>'+
+  '<div class="leafdia">'+
+  '<div class="l-cut"><span><b>Cuticle</b></span><span>waxy, thin, transparent, waterproof</span></div>'+
+  '<div class="l-ue"><span><b>Upper epidermis</b></span><span>tightly packed, transparent</span></div>'+
+  '<div class="l-pal"><span><b>Palisade mesophyll</b></span><span>tall, narrow, packed with chloroplasts</span></div>'+
+  '<div class="l-spo"><span><b>Spongy mesophyll</b> + air spaces</span><span>round cells, lots of air spaces</span></div>'+
+  '<div class="l-vb"><span><b>Vascular bundle</b> (in the mesophyll)</span><span>xylem (water) + phloem (sucrose)</span></div>'+
+  '<div class="l-le"><span><b>Lower epidermis</b> with <b>guard cells</b> and <b>stomata</b></span><span>openings for gases</span></div>'+
+  '</div>'+
+  '<div class="tablewrap"><table><tr><th>Tissue / structure</th><th>What it is like</th><th>Its job</th></tr>'+
+  '<tr><td><b>Cuticle</b></td><td>A waxy substance forming a thin, transparent, waterproof covering</td><td>Lets light through; waterproof</td></tr>'+
+  '<tr><td><b>Upper epidermis</b></td><td>Cells packed tightly together; transparent</td><td>Reduces water vapour escaping; lets light through to the palisade</td></tr>'+
+  '<tr><td><b>Palisade mesophyll</b></td><td>Tall, narrow cells with <b>very large numbers of chloroplasts</b>; close to the top of the leaf</td><td><b>Main site of photosynthesis</b>; gets plenty of sunlight</td></tr>'+
+  '<tr><td><b>Spongy mesophyll</b></td><td>Cells that also photosynthesise, with many <b>air spaces</b> between them</td><td>Air spaces let carbon dioxide and oxygen diffuse between the air and the cells; water vapour moves out</td></tr>'+
+  '<tr><td><b>Xylem</b> and <b>phloem</b> (vascular bundle)</td><td>Tubes in the veins</td><td>Xylem brings water; phloem carries sucrose</td></tr>'+
+  '<tr><td><b>Lower epidermis</b></td><td>Usually <b>no cuticle</b></td><td>Contains the stomata</td></tr>'+
+  '<tr><td><b>Guard cells</b></td><td>A pair surrounds each stoma; can change shape</td><td><b>Open and close the stomata</b></td></tr>'+
+  '<tr><td><b>Stoma</b> (plural <b>stomata</b>)</td><td>Openings in the lower epidermis</td><td>Carbon dioxide and oxygen diffuse in and out; water vapour diffuses out</td></tr></table></div>'+
+  F_LEAFTS+
+  '<h2>How the raw materials reach a palisade cell</h2>'+
+  '<ul><li>☀️ <b>Light</b> passes through the transparent cuticle and upper epidermis.</li><li>🌬️ <b>Carbon dioxide</b> diffuses through the <b>stomata</b> from the atmosphere, then through the <b>air spaces</b>, then into the cells.</li><li>💧 <b>Water</b> travels from the roots in <b>xylem vessels</b>, then to the chloroplasts by <b>osmosis</b>.</li></ul>'+
+  worked('the journey of a carbon dioxide molecule','<p>Describe how carbon dioxide gets from the air to a chloroplast in a palisade cell.</p><ol><li>It <b>diffuses</b> in through an open <b>stoma</b> in the lower epidermis.</li><li>It diffuses through the <b>air spaces</b> in the spongy mesophyll.</li><li>It diffuses into a <b>palisade mesophyll cell</b> and reaches a <b>chloroplast</b>.</li></ol>')+
+  tip('<p>To remember the layers from the top, try: <b>“Clever Unicorns Paint Spotty Leopards Green”</b>: <b>C</b>uticle, <b>U</b>pper epidermis, <b>P</b>alisade, <b>S</b>pongy, <b>L</b>ower epidermis, <b>G</b>uard cells. Then draw the leaf and label it from memory.</p>')+
+  deep('<ul><li><b>Mesophyll</b> comes from Greek: <i>meso</i> = middle, <i>phyll</i> = leaf. It is the “middle of the leaf”.</li><li>The lower epidermis usually has no cuticle because the underside of the leaf does not often get sunlight on it, so it does not get as hot and does not lose as much water vapour.</li><li>Upper epidermis cells have <b>no chloroplasts</b>. They are see-through so light gets to the palisade layer. Guard cells <b>do</b> have chloroplasts.</li><li>The palisade cells are near the top because that is where the most light is.</li></ul>'),
+  quiz:[
+   {q:'Which tissue is the main site of photosynthesis?', o:['Upper epidermis','Palisade mesophyll','Lower epidermis','Cuticle'], a:1, e:'Palisade cells have very large numbers of chloroplasts and get plenty of light.'},
+   {q:'What do the air spaces in the spongy mesophyll allow?', o:['Light to be reflected','Carbon dioxide and oxygen to diffuse between the air and the cells','Water to be stored','Sucrose to be transported'], a:1, e:'The air spaces let gases diffuse between the air and the cells inside the leaf.'},
+   {q:'Which cells open and close the stomata?', o:['Palisade cells','Xylem vessels','Guard cells','Epidermis cells'], a:2, e:'A pair of guard cells surrounds each stoma and changes shape to open or close it.'},
+   {q:'What is the cuticle?', o:['A thin, transparent, waterproof waxy covering','A layer of tall cells','A tube that carries water','An opening in the leaf'], a:0, e:'The cuticle is a waxy substance forming a thin, transparent, waterproof covering.'},
+   {q:'How does water get from the xylem to the chloroplasts?', o:['Through the stomata','By osmosis','In the phloem','Through the air spaces as a gas'], a:1, e:'The book shows water travelling from the xylem to the chloroplasts by osmosis.'}
+  ]},
+/* ---------- 8 ---------- */
+{ code:'B5.03', title:'Factors and testing a leaf for starch',
+  html:
+  real('<p>Drop iodine solution on a slice of bread or potato and it turns <b>blue-black</b>. Scientists use the same colour change to find out whether a leaf has been photosynthesising.</p>')+
+  '<h2>What affects the rate of photosynthesis?</h2>'+
+  '<ul><li>The supply of the raw materials: <b>carbon dioxide</b> and <b>water</b>.</li><li>The quantity of <b>sunlight</b>, which provides energy for the reactions.</li><li>The <b>temperature</b>, because this affects the activity of <b>enzymes</b>.</li><li>The quantity of <b>chlorophyll</b> in the leaf.</li></ul>'+
+  '<h2>Testing a leaf for starch</h2>'+
+  '<p>Leaves turn some of their glucose into starch. So if we find <b>starch</b> in a leaf, it tells us the leaf <b>has been photosynthesising</b>.</p>'+
+  '<div class="tablewrap"><table><tr><th>Step</th><th>What you do</th><th>Why</th></tr>'+
+  '<tr><td>1</td><td>Drop a green leaf into <b>boiling water</b> for about 30 seconds.</td><td><b>Breaks down the cell membranes</b>, so iodine can get in to the starch.</td></tr>'+
+  '<tr><td>2</td><td><b>Turn off the flame.</b></td><td>Alcohol is flammable.</td></tr>'+
+  '<tr><td>3</td><td>Put some <b>alcohol</b> in a boiling tube and stand it in the hot water.</td><td>The hot water warms the alcohol safely, with no flame.</td></tr>'+
+  '<tr><td>4</td><td>Use forceps to put the leaf in the alcohol until all the chlorophyll has come out.</td><td>Chlorophyll is <b>soluble in alcohol</b>. Removing the green makes the colour change easy to see.</td></tr>'+
+  '<tr><td>5</td><td>The leaf is now brittle. Dip it in <b>hot water</b> again.</td><td>To <b>soften</b> it.</td></tr>'+
+  '<tr><td>6</td><td>Spread it on a <b>white tile</b> and cover it with <b>iodine solution</b>.</td><td><b>Blue-black</b> shows that the leaf contains <b>starch</b>.</td></tr></table></div>'+
+  F_STARCH+
+  key('Safety','<ul><li>Alcohol is <b>flammable</b> (burns easily).</li><li>Do not collect the alcohol until you have <b>turned off your burner</b>.</li><li>If alcohol catches fire, put a <b>damp cloth</b> over it immediately.</li></ul>')+
+  worked('reading the result','<p>After the iodine is added, one leaf turns blue-black all over.</p><ol><li>Blue-black means <b>starch is present</b>.</li><li>Starch is made from glucose, and glucose is made by photosynthesis.</li><li>So the leaf <b>has been photosynthesising</b>.</li></ol><p>If a leaf does not turn blue-black, it stays the brown colour of the iodine: <b>no starch</b>.</p>')+
+  tip('<p>Learn the method as <b>step → reason</b> pairs: <b>Boil</b> → break membranes. <b>Alcohol</b> → remove chlorophyll. <b>Hot water</b> → soften. <b>Iodine</b> → shows starch. Say them aloud like a chant.</p>')+
+  deep('<ul><li>Cell membranes are <b>partially permeable</b>. They will not let starch or iodine molecules through, which is why they have to be broken down by boiling.</li><li>A green leaf would hide the blue-black colour, which is why the chlorophyll is removed first.</li><li>Temperature matters because photosynthesis uses <b>enzymes</b> (Chapter B4).</li></ul>'),
+  quiz:[
+   {q:'Why is the leaf put in boiling water first?', o:['To remove the chlorophyll','To break down the cell membranes','To add starch to it','To make it brittle'], a:1, e:'Boiling breaks down the cell membranes so iodine can reach the starch.'},
+   {q:'Why is the leaf put into alcohol?', o:['To soften it','To kill it','To remove the chlorophyll, which is soluble in alcohol','To make the starch blue-black'], a:2, e:'Chlorophyll dissolves in alcohol, so the leaf loses its green colour.'},
+   {q:'Why must the burner be turned off before you collect the alcohol?', o:['Alcohol is flammable','Alcohol boils at 30 °C','The leaf would melt','Iodine reacts with flames'], a:0, e:'Alcohol burns easily, so no flame should be near it.'},
+   {q:'What does a blue-black colour show after adding iodine?', o:['Glucose is present','Chlorophyll is present','Starch is present','No starch is present'], a:2, e:'Iodine turns blue-black with starch.'}
+  ]},
+/* ---------- 9 ---------- */
+{ code:'B5.03', title:'Is chlorophyll, light or carbon dioxide needed?',
+  html:
+  real('<p>A gardener puts a dark pot over a patch of grass for a few weeks. When it is lifted, the grass underneath is pale and yellow. No light, no photosynthesis.</p>')+
+  '<h2>First: destarch the plant</h2>'+
+  key('Destarching','<p>Putting a potted plant in a <b>dark cupboard for two days</b> makes it <b>use up all its starch stores</b>, and with no light it cannot make more. This is called <b>destarching</b>.</p><p>It means any starch found at the end <b>must have been made during the experiment</b>.</p>')+
+  '<h2>Three experiments, all using the starch test</h2>'+
+  '<div class="tablewrap"><table><tr><th>Factor</th><th>How it is removed</th><th>Control</th><th>Result</th></tr>'+
+  '<tr><td><b>Chlorophyll</b></td><td>Use a <b>variegated leaf</b> (green areas and white areas). The white areas have no chlorophyll.</td><td>The <b>green parts</b></td><td>Only the green parts turn blue-black.</td></tr>'+
+  '<tr><td><b>Light</b></td><td>Clip <b>black paper</b> (you can cut a shape such as your initials in it) onto a leaf of a destarched plant. Leave the leaf <b>on the plant</b> in plenty of light until the next day.</td><td>The <b>uncovered part</b> of the leaf</td><td>The covered part has no starch. The uncovered part turns blue-black.</td></tr>'+
+  '<tr><td><b>Carbon dioxide</b></td><td>Put a leaf of a destarched plant into a flask with <b>potassium hydroxide solution</b>, which <b>absorbs carbon dioxide</b>. Seal with bungs smeared with <b>petroleum jelly</b> (airtight). Leave in light for at least one day.</td><td>A second leaf in a flask with <b>distilled water</b></td><td>The potassium hydroxide leaf has no starch. The distilled water leaf has starch.</td></tr></table></div>'+
+  '<p>For the variegated leaf, record your results with a <b>labelled drawing</b>: draw it before (do not colour it; label green and white parts) and after adding iodine.</p>'+
+  F_THREE+
+  '<h2>Controls</h2>'+
+  key('Control','<p>A <b>control</b> is the part of an experiment you compare your results with. It is the same in every way, <b>except</b> it has the factor you are investigating.</p>')+
+  '<p>In the light experiment, the <b>uncovered part of the leaf</b> was the control. If you had covered the <b>whole</b> leaf and found no starch, you could not be sure it was because of the lack of light. Maybe the whole plant just wasn’t photosynthesising. Comparing with the uncovered part solves this.</p>'+
+  worked('why distilled water, not an empty flask?','<ol><li>The only thing that should be different between the two flasks is the <b>carbon dioxide</b>.</li><li>Potassium hydroxide is a liquid, so the other flask also gets a liquid (distilled water). The conditions inside both flasks are then as similar as possible.</li><li>So any difference in starch must be because of the carbon dioxide.</li></ol>')+
+  tip('<p>For every experiment, ask yourself three questions: <b>What is removed? What is the control? What result proves it?</b> Write the three answers on a flashcard for each experiment.</p>')+
+  deep('<ul><li>The leaf in the light experiment stays <b>attached to the plant</b> so that it keeps getting water through the xylem and carries on living normally.</li><li>Petroleum jelly makes an <b>airtight seal</b> so no fresh air (with carbon dioxide) gets into the flask.</li><li>Flasks must be supported so they do not pull on the leaves.</li></ul>'),
+  quiz:[
+   {q:'Why is a plant destarched before these experiments?', o:['So it grows faster','So any starch found must have been made during the experiment','So its leaves turn white','So iodine works better'], a:1, e:'Destarching removes old starch, so any starch found is new.'},
+   {q:'A variegated leaf is tested for starch. What is the result?', o:['The whole leaf turns blue-black','Only the white parts turn blue-black','Only the green parts turn blue-black','No part turns blue-black'], a:2, e:'Only parts with chlorophyll can photosynthesise and make starch.'},
+   {q:'What does potassium hydroxide solution do in the carbon dioxide experiment?', o:['Provides water','Absorbs carbon dioxide','Releases oxygen','Removes chlorophyll'], a:1, e:'Potassium hydroxide absorbs carbon dioxide from the air in the flask.'},
+   {q:'In the black paper experiment, what is the control?', o:['The covered part of the leaf','The black paper','The uncovered part of the leaf','The dark cupboard'], a:2, e:'The uncovered part had light, so it is compared with the covered part.'}
+  ]},
+/* ---------- 10 ---------- */
+{ code:'B5.03', title:'Measuring the rate: light, temperature and carbon dioxide',
+  html:
+  real('<p>Look closely at pond weed on a sunny day and you will see <b>streams of tiny bubbles</b>. That is oxygen from photosynthesis. Growers of peppers and tomatoes use huge <b>glasshouses</b> to control <b>temperature, light and carbon dioxide</b>, so their plants photosynthesise quickly and give a big crop.</p>')+
+  '<p>To measure a <b>rate</b>, we measure how much oxygen is given off in <b>unit time</b>: a definite length of time, such as one minute. An <b>aquatic plant</b> (one that lives in water) makes this easy, because we can <b>see the bubbles of oxygen</b>.</p>'+
+  '<h2>Investigating light intensity</h2>'+
+  '<p><b>Apparatus (described):</b> a lamp on the left, a metre rule along the bench, a <b>transparent heat shield</b>, then a beaker of water with a cut piece of aquatic plant. Bubbles rise from the cut stem.</p>'+
+  '<ol><li>Cut a piece of aquatic plant about <b>7 to 9 cm</b> long. Attach a <b>paperclip</b> to the top so the cut end floats upwards.</li><li>Put the lamp as close as possible to the beaker. <b>Measure the distance.</b></li><li>Count the bubbles from the cut end in <b>one minute</b>. Repeat two more times.</li><li>Move the lamp a little further away, measure, and count again.</li><li>Get bubble counts for <b>at least five distances</b>.</li><li>Plot a <b>line graph</b>: distance on the <i>x</i>-axis, mean number of bubbles on the <i>y</i>-axis. Join points with ruled straight lines.</li></ol>'+
+  key('Light intensity','<p><b>Light intensity decreases as the distance of the lamp from the beaker increases.</b> Lamps make heat as well as light, so a <b>heat shield</b> keeps the temperature from changing. Safety: <b>keep water away from the lamp</b>.</p>')+
+  F_BUBBLES+
+  worked('calculating a mean','<div class="tablewrap"><table><tr><th>Distance / cm</th><th>1st try</th><th>2nd try</th><th>3rd try</th><th>Mean</th></tr><tr><td>10</td><td>31</td><td>28</td><td>34</td><td>?</td></tr></table></div><ol><li>Add the three counts: 31 + 28 + 34 = 93.</li><li>Divide by the number of tries: 93 ÷ 3 = <b>31 bubbles per minute</b>.</li></ol>')+
+  '<h2>Investigating temperature or carbon dioxide</h2>'+
+  '<p>Use the same apparatus, but change a different <b>independent variable</b>: temperature (using water-baths, or ice and hot water, and a thermometer) or carbon dioxide concentration. Aim for <b>at least five values</b>. Plan it first:</p>'+
+  '<ul><li>the <b>independent variable</b> and how you will change it</li><li>the values you will use</li><li>the variables you will <b>keep constant</b>, and how</li><li>the variable you will <b>measure</b> (the dependent variable), and how</li><li>possible safety risks, and how to reduce them</li><li>an outline results chart, ready to fill in</li></ul>'+
+  '<h2>Drawing a great line graph</h2>'+
+  F_RATE+
+  '<ul><li>Both axes <b>fully labelled, with units</b>.</li><li>Scales go up in <b>even steps</b>.</li><li>Scales use <b>at least half</b> of the graph paper.</li><li>Points plotted as <b>small, neat crosses</b> in exactly the right place.</li><li>Lines drawn with a <b>ruler</b>, exactly meeting the centres of the crosses.</li></ul>'+
+  tip('<p>Learn the three variable words: <b>independent</b> = what <b>I</b> change; <b>dependent</b> = what I measure (it <b>depends</b> on the change); <b>controlled</b> = what I keep the same.</p>')+
+  deep('<ul><li><b>Collecting the gas</b> and measuring its <b>volume</b> is better than counting bubbles, because bubbles can be different sizes.</li><li>More light gives chlorophyll more energy to transfer, so photosynthesis speeds up and more oxygen bubbles appear.</li><li>Temperature affects the rate because photosynthesis uses <b>enzymes</b>.</li><li>In a glasshouse, adding carbon dioxide costs money, so growers choose a concentration that gives a good return.</li></ul>'),
+  quiz:[
+   {q:'Why is an aquatic plant used to measure the rate of photosynthesis?', o:['It photosynthesises without light','You can see and count the bubbles of oxygen it gives off','It does not need carbon dioxide','It has no chlorophyll'], a:1, e:'Oxygen bubbles are released into the water, so they are easy to see and count.'},
+   {q:'The lamp is moved further from the beaker. What happens?', o:['Light intensity increases and more bubbles appear','Light intensity decreases and fewer bubbles appear','Nothing changes','The water gets hotter'], a:1, e:'Light intensity decreases with distance, so photosynthesis slows down.'},
+   {q:'What is the transparent heat shield for?', o:['To stop the lamp’s heat changing the temperature of the water','To make the light brighter','To stop bubbles escaping','To hold the plant down'], a:0, e:'Lamps produce heat. The shield stops temperature changing, so only light intensity changes.'},
+   {q:'Which would be an improvement on counting bubbles?', o:['Using a smaller piece of plant','Counting for 10 seconds','Collecting the gas and measuring its volume','Turning off the lamp'], a:2, e:'Bubbles can be different sizes; measuring volume is more accurate.'},
+   {q:'In the light intensity experiment, what is the independent variable?', o:['The number of bubbles','The distance of the lamp from the beaker','The type of plant','The time'], a:1, e:'You change the lamp distance (and so light intensity). The bubble count is the dependent variable.'}
+  ]}
+];
+
+var INTRO_QUIZ = [
+  {q:'What are the products of photosynthesis?', o:['Carbon dioxide and water','Glucose and oxygen','Starch and water','Oxygen and carbon dioxide'], a:1, e:'Photosynthesis makes glucose and oxygen.'},
+  {q:'In the word “chlorophyll”, what does “phyll” mean?', o:['Light','Green','Leaf','Making'], a:2, e:'From Greek: “chloros” = pale green, “phyllon” = leaf.'},
+  {q:'Which of these is needed for photosynthesis but is NOT a substance that reacts?', o:['Carbon dioxide','Water','Sunlight','Both carbon dioxide and water'], a:2, e:'Sunlight supplies energy. It is a condition, not a reactant.'}
+];
+
+/* =========================================================
+   Question bank / ids
+   ========================================================= */
+var QB = {}; var QB_ORDER = [];
+function reg(prefix, arr, lesson){ arr.forEach(function(it,i){ var id = prefix+'-'+i; it.id=id; it.lesson=lesson; QB[id]=it; QB_ORDER.push(id); }); }
+reg('intro', INTRO_QUIZ, 0);
+LESSONS.forEach(function(l,i){ reg('L'+(i+1), l.quiz, i+1); });
+
+/* =========================================================
+   PRACTICE QUESTIONS (own-words labels and answers)
+   ========================================================= */
+var PQ_IN = [
+ {n:'B5.01', l:'Explain why animals depend on plants for their energy.', a:'<p>Animals <b>cannot make organic substances</b> (such as carbohydrates) themselves, so they must eat them. Plants make carbohydrates by <b>photosynthesis</b>, using <b>energy from sunlight</b> captured by chlorophyll. Animals either eat plants, or eat animals that ate plants, so the energy in all their food <b>came from plants</b> in the first place.</p>', r:[1,3]},
+ {n:'B5.02', l:'Explain how chlorophyll helps photosynthesis happen.', a:'<p>Chlorophyll is a green pigment in chloroplasts. It <b>captures energy from sunlight</b> and <b>transfers</b> it to <b>water and carbon dioxide</b> molecules. This energy makes them <b>react</b> to form glucose (and oxygen).</p>', r:[3]},
+ {n:'B5.03', l:'Work out how many glucose molecules 12 CO₂ and 12 H₂O can make.', a:'<p>From the balanced equation, <b>6 CO₂ + 6 H₂O</b> make <b>1 glucose</b>.</p><p>12 ÷ 6 = <b>2 glucose molecules</b>.</p>', r:[2]},
+ {n:'B5.04', l:'Link the differences between starch and cellulose to their jobs in a plant.', a:'<p><b>Starch</b> is easily broken down to glucose by amylase, so it is a good <b>energy store</b>: the plant can get glucose back quickly when it needs it.</p><p><b>Cellulose</b> is hard to break down, so it is good for <b>cell walls</b>, which must stay strong and last; they should not get broken down for energy.</p>', r:[4]},
+ {n:'B5.05', l:'Name the glucose-chain substance that animals store.', a:'<p><b>Glycogen.</b> (You met this in Chapter B3. Animals store glycogen, not starch.)</p>', r:[4]},
+ {n:'B5.06', l:'Explain why some parts of a plant need sucrose delivered.', a:'<p>Only parts with <b>chlorophyll</b> (usually leaves) can photosynthesise and make glucose. Parts such as <b>roots, flowers and stems</b> cannot make their own, but they still need sugar for <b>respiration</b> (energy) and for <b>growth</b>. So sucrose is carried to them in the <b>phloem</b>, and changed back to glucose there.</p>', r:[4]},
+ {n:'B5.07', l:'Complete the nitrate / magnesium table.', a:'<p>Nitrate column, element: <b>nitrogen</b>. Why needed: to make <b>amino acids</b>, and then proteins.</p><p>Magnesium column, why needed: <b>to make chlorophyll</b>.</p>', r:[5]},
+ {n:'B5.08', l:'Explain why the glucose a plant spends on nectar is worth it.', a:'<p>Nectar <b>attracts</b> insects, bats or birds, which feed on it. While they visit, they <b>carry pollen grains</b> (with the male gametes) from one flower to another. This <b>pollinates</b> the flowers so the plant can <b>reproduce</b>. Without the reward, animals would not visit.</p>', r:[4]},
+ {n:'B5.09', l:'Identify structures A–D on the tea-leaf photomicrograph.', a:'<ul><li><b>A</b>: upper epidermis (with the cuticle on its surface)</li><li><b>B</b>: palisade mesophyll</li><li><b>C</b>: spongy mesophyll (notice the air spaces)</li><li><b>D</b>: lower epidermis</li></ul>', r:[7]},
+ {n:'B5.10', l:'Explain how a palisade mesophyll cell is adapted for its job.', a:'<ul><li>It contains <b>very large numbers of chloroplasts</b>, so it can absorb lots of light energy for photosynthesis.</li><li>Palisade cells are <b>tall and narrow</b> and sit <b>close to the top of the leaf</b>, so they get <b>plenty of sunlight</b>.</li><li>The transparent epidermis above lets the light through easily.</li></ul>', r:[7]}
+];
+var PQ_END = [
+ {n:'Q1', l:'Pick the raw materials for photosynthesis (multiple choice).', m:1, a:'<p><b>D: water and carbon dioxide.</b></p><p>These are the reactants. Glucose and oxygen are products, so any option with them is wrong.</p>', r:[1]},
+ {n:'Q2', l:'Pick the ion needed to make amino acids from glucose (multiple choice).', m:1, a:'<p><b>D: nitrate.</b></p><p>Amino acids contain nitrogen, which plants take in as nitrate ions. Magnesium is for chlorophyll.</p>', r:[5]},
+ {n:'Q3a i', f:F_LEAFTS, l:'Name tissue C on the 3-D leaf drawing.', m:1, a:'<p><b>Palisade mesophyll.</b> (It is the layer of tall, narrow cells just under the upper epidermis.)</p>', r:[7]},
+ {n:'Q3a ii', l:'Outline how tissue C is adapted for its job.', m:2, a:'<ul><li>The cells contain <b>very many chloroplasts</b>, to absorb lots of light for photosynthesis. ✔</li><li>They are <b>close to the top of the leaf</b> (tall, narrow, packed together) so they get <b>plenty of sunlight</b> through the transparent epidermis. ✔</li></ul>', r:[7]},
+ {n:'Q3b', l:'Give the letters of two cells or tissues without chloroplasts.', m:2, a:'<p><b>B</b> (upper epidermis) and <b>E</b> (vascular bundle: xylem and phloem).</p><p>Most cells of <b>I</b> (lower epidermis) also have none, but its guard cells do, so B and E are the safest choices. (A is the cuticle, which is not made of cells.)</p>', r:[7]},
+ {n:'Q3c', l:'Describe what cell H does.', m:2, a:'<p>H is a <b>guard cell</b>. A pair of guard cells surrounds each <b>stoma</b> (G). They <b>change shape to open and close the stoma</b> ✔, which controls the <b>diffusion of carbon dioxide and oxygen</b> in and out of the leaf (and water vapour out) ✔.</p>', r:[7]},
+ {n:'Q3d', l:'Use the letters to describe how water reaches a chloroplast.', m:2, a:'<p>Water arrives in the <b>xylem</b> in the vascular bundle, <b>E</b> ✔. It then moves out of the xylem and from cell to cell <b>by osmosis</b>, through the spongy mesophyll <b>D</b>, into the palisade cells <b>C</b>, where the chloroplasts are ✔.</p>', r:[7,6]},
+ {n:'Q4a', l:'Explain why palisade cells have so many chloroplasts.', m:2, a:'<p>The palisade layer is the <b>main site of photosynthesis</b> and is <b>near the top of the leaf</b>, where there is most light ✔. More chloroplasts means <b>more chlorophyll to capture light energy</b>, so more photosynthesis can happen ✔.</p>', r:[7]},
+ {n:'Q4b', l:'Decide which bar could be an upper epidermis cell, with a reason.', m:2, a:'<p><b>Cell A</b> ✔. It has <b>no chloroplasts</b>. Upper epidermis cells have no chloroplasts and are <b>transparent</b>, so light passes straight through to the palisade cells below ✔.</p>', r:[7]},
+ {n:'Q4c', l:'Suggest which bar could be a guard cell.', m:1, a:'<p><b>Cell B</b> (about 15 chloroplasts). Guard cells have some chloroplasts, but fewer than spongy mesophyll cells (C, about 70).</p>', r:[7]},
+ {n:'Q4d', l:'Describe what chlorophyll does in photosynthesis.', m:2, a:'<p>Chlorophyll <b>captures (absorbs) energy from sunlight</b> ✔ and <b>transfers</b> it to <b>carbon dioxide and water</b> molecules, so they react to make glucose: light energy becomes energy in carbohydrates ✔.</p>', r:[3]},
+ {n:'Q5a', l:'Describe how plants make carbohydrates.', m:4, a:'<p>Any four of these points:</p><ul><li>Plants make carbohydrates (glucose) by <b>photosynthesis</b>, in the <b>chloroplasts</b>, mainly in palisade cells.</li><li><b>Carbon dioxide</b> diffuses in from the air through the <b>stomata</b> and air spaces.</li><li><b>Water</b> comes from the soil, up the <b>xylem</b>, and into the cells by osmosis.</li><li><b>Chlorophyll captures energy from sunlight</b> and transfers it to the carbon dioxide and water, which react.</li><li>They make <b>glucose and oxygen</b>: carbon dioxide + water → glucose + oxygen (6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂).</li><li>The reaction is helped by <b>enzymes</b>.</li></ul>', r:[1,3,7]},
+ {n:'Q5b', l:'Outline two later uses of the carbohydrates made.', m:4, a:'<p>Two uses, each with detail (2 marks each). For example:</p><ul><li><b>Starch for storage</b>: glucose is turned into starch, which is insoluble so it doesn’t affect osmosis, and can be broken back down to glucose when needed.</li><li><b>Sucrose for transport</b>: glucose is changed to sucrose and carried in the phloem to parts that can’t photosynthesise.</li></ul><p>Other good choices: <b>respiration</b> to release energy (e.g. for active transport); <b>cellulose</b> for cell walls; <b>nectar</b> to attract pollinators; <b>amino acids/proteins</b> (with nitrate) for growth.</p>', r:[4,5]},
+ {n:'Q6a', l:'Name the independent and dependent variables.', m:2, a:'<p><b>Independent:</b> the concentration of sodium hydrogencarbonate solution (i.e. the carbon dioxide concentration) ✔.</p><p><b>Dependent:</b> the distance moved by the meniscus in 30 minutes ✔.</p>', r:[10]},
+ {n:'Q6b', l:'Explain why the syringes were put in bright sunshine.', m:2, a:'<p>Light is needed to provide the <b>energy for photosynthesis</b>, so the plants make enough oxygen to measure ✔. Putting them all in bright light means <b>light is the same for every syringe</b> and is plentiful, so only the carbon dioxide concentration affects the rate ✔.</p>', r:[10,8]},
+ {n:'Q6c', f:F_PQ6, l:'Plot the results as a line graph.', m:5, a:'<p>Marks are for:</p><ul><li><b>x-axis</b>: percentage concentration of sodium hydrogencarbonate solution (0 to 0.4).</li><li><b>y-axis</b>: distance moved by meniscus / mm (0 to 18 or 20).</li><li>Both axes <b>labelled with units</b>; <b>even scales</b> using at least half the paper.</li><li>All five points <b>plotted accurately</b> as small crosses: (0, 5), (0.1, 8), (0.2, 12), (0.3, 14), (0.4, 17).</li><li>Points joined with <b>ruled straight lines</b>.</li></ul><svg viewBox="0 0 320 210" width="100%" style="max-width:380px" role="img" aria-label="Sketch of the graph"><g font-size="10" fill="#333"><line x1="40" y1="180" x2="300" y2="180" stroke="#333"/><line x1="40" y1="180" x2="40" y2="10" stroke="#333"/><text x="170" y="205" text-anchor="middle">% sodium hydrogencarbonate</text><text x="12" y="100" transform="rotate(-90 12 100)" text-anchor="middle">distance / mm</text><text x="40" y="193" text-anchor="middle">0</text><text x="100" y="193" text-anchor="middle">0.1</text><text x="160" y="193" text-anchor="middle">0.2</text><text x="220" y="193" text-anchor="middle">0.3</text><text x="280" y="193" text-anchor="middle">0.4</text><text x="33" y="183" text-anchor="end">0</text><text x="33" y="133" text-anchor="end">5</text><text x="33" y="83" text-anchor="end">10</text><text x="33" y="33" text-anchor="end">15</text></g><polyline fill="none" stroke="#2f8f4e" stroke-width="2" points="40,130 100,100 160,60 220,40 280,10"/><g stroke="#1d2a22" stroke-width="1.6"><path d="M36 126l8 8M44 126l-8 8M96 96l8 8M104 96l-8 8M156 56l8 8M164 56l-8 8M216 36l8 8M224 36l-8 8M276 6l8 8M284 6l-8 8"/></g></svg>', r:[10]},
+ {n:'Q6d', l:'Explain what the results show.', m:2, a:'<p>As the concentration of sodium hydrogencarbonate increases, the <b>distance moved by the meniscus increases</b> (from 5 mm to 17 mm) ✔. More sodium hydrogencarbonate gives <b>more carbon dioxide</b>, a raw material, so the rate of photosynthesis is faster and <b>more oxygen</b> is made, which pushes the liquid further down the tube ✔.</p>', r:[10,1]},
+ {n:'Q6e i', l:'Suggest two possible sources of error.', m:2, a:'<p>Any two, for example:</p><ul><li>The pieces of plant may be <b>different sizes</b> or from different plants.</li><li>The <b>light may change</b> (clouds, or shadows falling on some syringes, as in the photo).</li><li>The <b>temperature</b> may not be the same for every syringe, or may change in the sun.</li><li>Only <b>one reading</b> was taken for each concentration.</li></ul>', r:[10]},
+ {n:'Q6e ii', l:'Suggest how to reduce those errors.', m:2, a:'<p>Match your answers to e i, for example:</p><ul><li>Use pieces of plant of the <b>same length/mass</b>, from the same plant.</li><li>Use a <b>lamp at a fixed distance</b> indoors instead of sunshine.</li><li>Stand the syringes in a <b>water-bath</b> to keep the temperature constant.</li><li><b>Repeat</b> each concentration three times and calculate a mean.</li></ul>', r:[10]}
+];
+
+/* =========================================================
+   CHECKLIST (reworded)
+   ========================================================= */
+var CHECK = [
+ {t:'I can say the word equation for photosynthesis.', r:[1]},
+ {t:'I can write the balanced chemical equation for photosynthesis.', r:[2]},
+ {t:'I can explain how chlorophyll transfers energy from light into energy in carbohydrates.', r:[3]},
+ {t:'I can describe how a plant uses the carbohydrates it makes: starch, cellulose, sucrose and nectar.', r:[4]},
+ {t:'I can explain why plants need nitrate ions and magnesium ions.', r:[5]},
+ {t:'I can name the cell types and layers in a leaf.', r:[7]},
+ {t:'I can explain how the features of a leaf help it photosynthesise.', r:[6,7]},
+ {t:'I can describe experiments that show chlorophyll, light and carbon dioxide are needed for photosynthesis.', r:[8,9]},
+ {t:'I can explain what a control is in an experiment.', r:[9]},
+ {t:'I can describe how to investigate the effect of light intensity and temperature on the rate of photosynthesis in a water plant.', r:[10]}
+];
+
+/* =========================================================
+   FINAL REVIEW
+   ========================================================= */
+var FINAL = [
+ { s:'A', title:'A. Multiple choice', ins:'Click the best answer. 1 mark each.', items:[
+   {id:'A1', t:'mcq', q:'A water plant is photosynthesising in a pond. Which gas forms the bubbles?', o:['Carbon dioxide','Oxygen','Nitrogen','Hydrogen'], a:1, e:'Oxygen is a product of photosynthesis and is released into the water.'},
+   {id:'A2', t:'mcq', q:'Which cells in a leaf contain the MOST chloroplasts?', o:['Spongy mesophyll cells','Guard cells','Palisade mesophyll cells','Upper epidermis cells'], a:2, e:'Palisade cells have very large numbers of chloroplasts.'},
+   {id:'A3', t:'mcq', q:'Where are stomata found?', o:['In the upper epidermis','In the lower epidermis','In the palisade layer','In the midrib'], a:1, e:'Stomata are openings in the lower epidermis.'},
+   {id:'A4', t:'mcq', q:'Which substance is made of glucose molecules linked in STRAIGHT chains?', o:['Starch','Sucrose','Cellulose','Nectar'], a:2, e:'Cellulose chains stay straight; starch chains coil into spirals.'},
+   {id:'A5', t:'mcq', q:'Why does the lower epidermis usually have no cuticle?', o:['It needs to absorb light','The underside gets little sunlight, so it does not get as hot or lose as much water vapour','It is made of dead cells','Guard cells would be blocked by wax'], a:1, e:'The book explains this by the underside not getting much sunlight.'},
+   {id:'A6', t:'mcq', q:'A plant is kept in a dark cupboard for two days, then a leaf is tested for starch. What is seen?', o:['Blue-black all over','Blue-black only at the edges','No blue-black: the leaf has no starch','Green colour'], a:2, e:'The plant has been destarched, so there is no starch.'},
+   {id:'A7', t:'mcq', q:'Why do the white parts of a variegated leaf contain no starch?', o:['They have no chlorophyll, so they cannot capture light energy','They get no water','They have no stomata','They store glucose instead'], a:0, e:'No chlorophyll means no photosynthesis there, so no glucose to make starch.'},
+   {id:'A8', t:'mcq', q:'Why does temperature affect the rate of photosynthesis?', o:['It changes the colour of chlorophyll','It affects the activity of enzymes','It changes the amount of light','It changes the number of stomata'], a:1, e:'Photosynthesis depends on enzymes, and temperature affects their activity.'}
+ ]},
+ { s:'B', title:'B. Equations and processes', ins:'Type the missing words, or choose from the drop-down boxes. 1 mark each (every part must be right).', items:[
+   {id:'B1', t:'blanks', q:'Complete the word equation.', parts:['carbon dioxide + ',' ⟶ ',' + oxygen'], ans:[['water','h2o'],['glucose','c6h12o6']], show:'carbon dioxide + water ⟶ glucose + oxygen'},
+   {id:'B2', t:'blanks', q:'Complete the balanced equation by typing the missing numbers.', parts:['',' CO₂ + 6H₂O ⟶ C₆H₁₂O₆ + ',' O₂'], ans:[['6'],['6']], show:'6CO₂ + 6H₂O ⟶ C₆H₁₂O₆ + 6O₂'},
+   {id:'B3', t:'order', q:'Put the steps for testing a leaf for starch in order (1 = first).', items:['Spread the leaf on a white tile and add iodine solution','Put the leaf in boiling water for about 30 seconds','Put the leaf in alcohol in a boiling tube standing in hot water','Turn off the burner','Dip the brittle leaf in hot water to soften it'], correct:[5,1,3,2,4]},
+   {id:'B4', t:'order', q:'Put the journey of carbon dioxide into a leaf in order (1 = first).', items:['Diffuses into a palisade mesophyll cell','Air outside the leaf','Diffuses through the air spaces in the spongy mesophyll','Reaches a chloroplast','Diffuses in through a stoma'], correct:[4,1,3,5,2]},
+   {id:'B5', t:'match', q:'Match each structure to its function.', left:['Cuticle','Guard cells','Xylem','Phloem','Palisade mesophyll'], right:['Waxy, waterproof, transparent covering','Open and close the stomata','Brings water to the leaf','Carries sucrose to other parts of the plant','Main site of photosynthesis'], correct:[0,1,2,3,4]},
+   {id:'B6', t:'match', q:'Match each substance made from glucose to its use.', left:['Starch','Sucrose','Cellulose','Nectar'], right:['Energy store','Transport around the plant','Building cell walls','Attracting pollinators'], correct:[0,1,2,3]}
+ ]},
+ { s:'C', title:'C. Calculations and data', ins:'Type a number only. Answers within 2% are accepted. 1 mark each.', items:[
+   {id:'C1', t:'num', q:'How many glucose molecules can be made from 18 CO₂ molecules and 18 H₂O molecules?', ans:3, unit:'glucose molecules', w:'6 CO₂ + 6 H₂O make 1 glucose. 18 ÷ 6 = <b>3</b>.'},
+   {id:'C2', t:'num', q:'A leaf makes 4 glucose molecules. How many oxygen molecules does it release?', ans:24, unit:'oxygen molecules', w:'Each glucose comes with 6 O₂. 4 × 6 = <b>24</b>.'},
+   {id:'C3', t:'num', q:'A student counts bubbles in one minute three times: 24, 27 and 21. What is the mean?', ans:24, unit:'bubbles per minute', w:'(24 + 27 + 21) ÷ 3 = 72 ÷ 3 = <b>24</b>.'},
+   {id:'C4', t:'num', q:'A plant gives off 90 bubbles in 3 minutes. What is the rate in bubbles per minute?', ans:30, unit:'bubbles per minute', w:'Rate = amount ÷ time = 90 ÷ 3 = <b>30 bubbles per minute</b>.'},
+   {id:'C5', t:'num', q:'Air is 0.04% carbon dioxide. What volume of carbon dioxide is in 25 000 cm³ of air?', ans:10, unit:'cm³', w:'0.04 ÷ 100 × 25 000 = <b>10 cm³</b>.'},
+   {id:'C6', t:'num', q:'Use the table below. What is the percentage DECREASE in bubbles per minute when the lamp is moved from 10 cm to 30 cm?', table:true, ans:62.5, unit:'%', w:'Decrease = 40 − 15 = 25. Percentage decrease = 25 ÷ 40 × 100 = <b>62.5%</b>.'},
+   {id:'C7', t:'num', q:'Use the table. How many more bubbles per minute are given off at 20 cm than at 40 cm?', table:true, ans:17, unit:'bubbles per minute', w:'26 − 9 = <b>17</b>.'},
+   {id:'C8', t:'num', q:'In a syringe experiment, the meniscus moved 18 mm in 30 minutes. What is the mean rate in mm per minute?', ans:0.6, unit:'mm per minute', w:'18 ÷ 30 = <b>0.6 mm per minute</b>.'}
+ ]},
+ { s:'D', title:'D. Short answers', ins:'Type one word or term. Spelling must be close to the textbook’s. 1 mark each.', items:[
+   {id:'D1', t:'word', q:'The green pigment that captures energy from sunlight.', acc:['chlorophyll','chlorophyl','chlorophyll pigment'], show:'chlorophyll'},
+   {id:'D2', t:'word', q:'The openings in the lower epidermis that let gases in and out.', acc:['stomata','stoma','stomas','stomates','stomate'], show:'stomata (one is a stoma)'},
+   {id:'D3', t:'word', q:'The sugar that plants transport in their phloem.', acc:['sucrose'], show:'sucrose'},
+   {id:'D4', t:'word', q:'The insoluble carbohydrate a plant uses as an energy store.', acc:['starch'], show:'starch'},
+   {id:'D5', t:'word', q:'The ion a plant takes in to get nitrogen for amino acids.', acc:['nitrate','nitrates','nitrate ion','nitrate ions','no3','no3-'], show:'nitrate (ions)'},
+   {id:'D6', t:'word', q:'Leaving a plant in the dark so it uses up its starch is called…', acc:['destarching','de-starching','destarch','de-starch','destarched','de starching'], show:'destarching'},
+   {id:'D7', t:'word', q:'The vessels that bring water into a leaf.', acc:['xylem','xylem vessels','xylem vessel','xylem tubes','xylem tissue'], show:'xylem (vessels)'}
+ ]},
+ { s:'E', title:'E. Explain in one or two sentences', ins:'Write your answer, then click “Show model answer” and mark yourself honestly. 1 mark each.', items:[
+   {id:'E1', t:'explain', q:'Explain why starch is a good substance for a plant to store.', model:'Starch is insoluble, so it does not affect the concentration of the cell’s solutions or cause water to move by osmosis, but it can be quickly broken down to glucose when needed.', pts:['insoluble / does not affect osmosis or reactions','easily broken back down to glucose']},
+   {id:'E2', t:'explain', q:'Explain why a leaf is boiled at the start of the starch test.', model:'Boiling breaks down the cell membranes, which are partially permeable, so that iodine can get into the cells and reach the starch.', pts:['breaks down cell membranes','so iodine can reach the starch']},
+   {id:'E3', t:'explain', q:'Explain why the spongy mesophyll has many air spaces.', model:'The air spaces let carbon dioxide diffuse from the stomata to the cells, and let oxygen diffuse out, so the cells can photosynthesise.', pts:['gases diffuse through them','carbon dioxide reaches the cells (oxygen leaves)']},
+   {id:'E4', t:'explain', q:'Explain why a plant grown without magnesium ions has yellow leaves.', model:'Magnesium is needed to make chlorophyll, so without it the plant cannot make enough chlorophyll and the leaves are yellow instead of green.', pts:['magnesium is needed to make chlorophyll','less chlorophyll → yellow']},
+   {id:'E5', t:'explain', q:'Explain why a heat shield is placed between the lamp and the beaker.', model:'Lamps give off heat as well as light; the shield stops the water temperature changing, so only light intensity affects the rate of photosynthesis.', pts:['lamp produces heat','temperature kept the same so only light changes']},
+   {id:'E6', t:'explain', q:'In the black paper experiment, explain why only part of the leaf is covered.', model:'The uncovered part is a control: it can be compared with the covered part, so we can be sure that any lack of starch is caused by the lack of light.', pts:['uncovered part is the control','to compare, so the result is due to light only']}
+ ]}
+];
+var FIN_ITEMS = []; FINAL.forEach(function(sec){ sec.items.forEach(function(it){ it.sec=sec.s; FIN_ITEMS.push(it); }); });
+var LIGHT_TABLE = '<div class="tablewrap"><table><tr><th>Distance of lamp / cm</th><td>10</td><td>20</td><td>30</td><td>40</td><td>50</td></tr><tr><th>Mean bubbles per minute</th><td>40</td><td>26</td><td>15</td><td>9</td><td>6</td></tr></table></div>';
+
+
+/* ================= B5: chapter settings ================= */
+var CH = { pq:'68–72' };
+var GRAPHS_C = '<p class="hint">Table for C6 and C7: results from a light intensity experiment.</p>'+LIGHT_TABLE;
+var BOOK = {
+ 1:[['B5.03',56,'a forest as a giant carbohydrate factory, using sunlight, carbon dioxide and water']],
+ 2:[['B5.01',55,'how to cut up and label egg cartons to model the equation'],['B5.02',55,'modelling a water molecule']],
+ 3:[['B5.03',56,'chlorophyll in the leaves capturing energy from sunlight']],
+ 4:[['B5.04',56,'starch grains in potato cells, stained blue-black with iodine'],['B5.05',57,'a flower whose nectar attracts pollinators']],
+ 5:[['B5.06',58,'orange tree leaves turning yellow from a lack of magnesium']],
+ 6:[['B5.07',59,'the structure of a leaf and its network of veins']],
+ 7:[['B5.08',59,'how carbon dioxide and water travel to a palisade cell'],['B5.09',60,'a transverse section through a leaf'],['B5.10',60,'a photomicrograph of part of a tea leaf']],
+ 8:[['B5.11',61,'boiling water for the starch test']],
+ 9:[['B5.12',62,'a variegated leaf'],['B5.13',62,'black paper cut out and fixed to a leaf'],['B5.14',64,'potassium hydroxide removing carbon dioxide from around a leaf']],
+ 10:[['B5.15',65,'apparatus for measuring the rate of photosynthesis of an aquatic plant']]
+};
+var PQ_PAGE = {1:68,2:69,3:69,4:70,5:70,6:71};
+
+var SUMMARY = {
+ intro:'Everything to remember from the chapter on one page. Use “Hide the equations” to test yourself: cover, recall, then click to check.',
+ formulas:[
+  {n:'Photosynthesis (word equation)', eq:'carbon dioxide + water → glucose + oxygen', re:'needs light energy, captured by chlorophyll', u:'reactants: carbon dioxide, water · products: glucose, oxygen', r:[1]},
+  {n:'Photosynthesis (balanced equation)', eq:'6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂', re:'“six, six, one, six”', u:'6 C, 12 H and 18 O atoms on each side', r:[2]},
+  {n:'Rate of photosynthesis', eq:'rate = number of bubbles ÷ time', re:'for example, bubbles per minute', u:'measured with an aquatic plant', r:[10]},
+  {n:'Mean of repeat results', eq:'mean = total ÷ number of results', re:'', u:'same unit as the results', r:[10]}
+ ],
+ groups:[
+  {h:'🌿 What glucose is used for', items:[
+   {t:'Respiration: releases energy for the cell’s activities.', r:[4]},
+   {t:'Starch: an insoluble store, quickly broken back down to glucose.', r:[4]},
+   {t:'Sucrose: carried in the phloem to other parts of the plant.', r:[4]},
+   {t:'Cellulose: builds cell walls.', r:[4]},
+   {t:'Amino acids → proteins (needs nitrate ions).', r:[4,5]},
+   {t:'Nectar: attracts insects and other pollinators.', r:[4]}
+  ]},
+  {h:'🧪 Mineral ions', items:[
+   {t:'Nitrate ions: needed to make amino acids and proteins. Lacking → weak growth.', r:[5]},
+   {t:'Magnesium ions: needed to make chlorophyll. Lacking → yellow leaves (yellow between the veins).', r:[5]}
+  ]},
+  {h:'🍃 How a leaf is adapted', items:[
+   {t:'Large surface area to absorb light; thin, so carbon dioxide diffuses in a short distance.', r:[6]},
+   {t:'Veins (xylem) bring water; phloem carries sucrose away.', r:[6,7]},
+   {t:'Stomata (opened and closed by guard cells) let carbon dioxide in and oxygen out.', r:[7]},
+   {t:'Palisade mesophyll cells: very many chloroplasts, the main site of photosynthesis.', r:[7]},
+   {t:'Spongy mesophyll: air spaces let gases diffuse through the leaf.', r:[7]}
+  ]},
+  {h:'🔬 Testing a leaf for starch (step → reason)', items:[
+   {t:'Boil in water → kills the cells and breaks down membranes.', r:[8]},
+   {t:'Warm in alcohol, standing in hot water, flame turned off → removes chlorophyll.', r:[8]},
+   {t:'Dip in hot water → softens the brittle leaf.', r:[8]},
+   {t:'Add iodine solution → blue-black where there is starch, brown where there is none.', r:[8]}
+  ]},
+  {h:'🧫 Experiments and controls', items:[
+   {t:'Destarch the plant first: two days in a dark cupboard uses up its starch.', r:[9]},
+   {t:'Chlorophyll needed: variegated leaf; only green parts make starch.', r:[9]},
+   {t:'Light needed: black paper on part of a leaf; the covered part has no starch.', r:[9]},
+   {t:'Carbon dioxide needed: potassium hydroxide absorbs it; control flask has water.', r:[9]},
+   {t:'A control is the same set-up with one factor not changed, to compare results with.', r:[9]},
+   {t:'Rate experiment: change light (lamp distance), temperature or carbon dioxide; count bubbles; keep everything else constant.', r:[10]}
+  ]}
+ ],
+ words:[
+  {w:'Nutrition', d:'Taking in materials for energy, growth and development.', r:[1]},
+  {w:'Photosynthesis', d:'Plants making carbohydrates from carbon dioxide and water, using light energy.', r:[1]},
+  {w:'Chlorophyll', d:'Green pigment that captures energy from sunlight and transfers it.', r:[3]},
+  {w:'Chloroplast', d:'Part of a plant cell that contains chlorophyll; where photosynthesis happens.', r:[3,7]},
+  {w:'Glucose', d:'The sugar made in photosynthesis.', r:[1,4]},
+  {w:'Starch', d:'Insoluble store made from many glucose molecules.', r:[4]},
+  {w:'Sucrose', d:'Sugar carried around the plant in the phloem.', r:[4]},
+  {w:'Cellulose', d:'Made from glucose; builds plant cell walls.', r:[4]},
+  {w:'Nectar', d:'Sugary liquid that attracts pollinators.', r:[4]},
+  {w:'Nitrate ions', d:'Mineral ions needed to make amino acids and proteins.', r:[5]},
+  {w:'Magnesium ions', d:'Mineral ions needed to make chlorophyll.', r:[5]},
+  {w:'Lamina', d:'The broad, flat part (blade) of a leaf.', r:[6]},
+  {w:'Midrib, veins', d:'Vascular bundles carrying water in and sugars out.', r:[6]},
+  {w:'Xylem', d:'Vessels that carry water to the leaf.', r:[6,7]},
+  {w:'Phloem', d:'Tubes that carry sucrose away from the leaf.', r:[6,7]},
+  {w:'Cuticle', d:'Waxy layer on the upper surface of a leaf.', r:[7]},
+  {w:'Epidermis', d:'The thin outer layer of cells, upper and lower.', r:[7]},
+  {w:'Palisade mesophyll', d:'Tall cells packed with chloroplasts; main site of photosynthesis.', r:[7]},
+  {w:'Spongy mesophyll', d:'Rounded cells with air spaces between them.', r:[7]},
+  {w:'Stoma (stomata)', d:'Pore in the lower epidermis for gases to move in and out.', r:[7]},
+  {w:'Guard cells', d:'Pair of cells that open and close a stoma.', r:[7]},
+  {w:'Destarching', d:'Keeping a plant in the dark so it uses up its starch.', r:[9]},
+  {w:'Variegated leaf', d:'A leaf with green and white parts.', r:[9]},
+  {w:'Control', d:'A set-up kept the same except for the factor tested, to compare with.', r:[9]},
+  {w:'Independent variable', d:'The factor you change.', r:[10]},
+  {w:'Dependent variable', d:'The factor you measure.', r:[10]}
+ ]
+};
+
+var SHOP = [
+ {i:'A clear glass and a few pieces of pondweed (aquarium shop) or a fresh spinach leaf', w:'Lessons 1, 10', s:'Aquarium shop; vegetable market'},
+ {i:'Baking soda (sodium bicarbonate)', w:'Lesson 10', s:'At home or a grocery shop'},
+ {i:'Tincture of iodine (povidone-iodine, the brown antiseptic)', w:'Lessons 4, 8', s:'Chemist (pharmacy)'},
+ {i:'A potato, rice, a piece of bread, a slice of apple', w:'Lesson 4', s:'At home'},
+ {i:'Coloured clay or play dough and toothpicks', w:'Lesson 2', s:'Stationery or craft shop'},
+ {i:'A magnifying glass and a few different leaves', w:'Lessons 6, 7', s:'Stationery shop; garden or park'},
+ {i:'Black chart paper, paper clips', w:'Lesson 9', s:'Stationery shop'},
+ {i:'A small potted plant (tulsi, money plant or any green plant)', w:'Lessons 3, 5, 9', s:'Nursery or at home'},
+ {i:'A desk lamp and a ruler', w:'Lesson 10', s:'At home'}
+];
+var HOME = [
+ {l:1, t:'Watch a leaf make oxygen', time:'1 hour (mostly waiting)',
+  need:['A glass of water','A fresh spinach or tulsi leaf, or a sprig of pondweed','Sunny windowsill'],
+  steps:['Fill the glass with water and push the leaf or pondweed under the water.','Put it in bright sunlight for an hour.','Look closely with a magnifying glass at the surface of the leaf.','Put a second glass with a leaf in a dark cupboard. Compare after an hour.'],
+  see:'Tiny bubbles form on the leaf in the sunlight, but few or none in the dark.',
+  idea:'The bubbles contain oxygen, a product of photosynthesis, which needs light (Lesson 1).',
+  safe:'Safe. Wash your hands after handling plants.'},
+ {l:2, t:'Build the equation with clay atoms', time:'30 min',
+  need:['Three colours of clay or play dough (black = carbon, white = hydrogen, red = oxygen)','Toothpicks'],
+  steps:['Make 6 carbon dioxide molecules (O–C–O) and 6 water molecules (H–O–H).','Count the atoms of each colour you used.','Take them apart and rebuild them into 1 glucose molecule (6 C, 12 H, 6 O, joined any way) and 6 oxygen molecules (O–O).','Are any balls left over or missing?'],
+  see:'Every ball gets used: 6 black, 12 white and 18 red on both sides.',
+  idea:'Atoms are rearranged, never made or lost; that is why the equation balances (Lesson 2).',
+  safe:'Safe. Keep clay away from food.'},
+ {l:3, t:'Separate the colours in a leaf', time:'45 min',
+  need:['A spinach leaf','A strip of kitchen paper or white blotting paper','A coin','A little nail-polish remover (acetone) or rubbing alcohol, with an adult','A glass'],
+  steps:['Lay the leaf on the paper strip 2 cm from the bottom. Roll the edge of a coin hard over it to leave a green line.','With an adult, pour 1 cm of the solvent into the glass.','Hang the strip so the bottom just dips into the liquid (the green line must stay above it).','Wait 20–30 minutes and watch the colours move up.'],
+  see:'The green line spreads into bands: dark green (chlorophyll) and yellow-orange (other pigments).',
+  idea:'Leaves contain the green pigment chlorophyll, which captures light energy (Lesson 3).',
+  safe:'An adult should handle the solvent. Use it in a well-aired room, away from any flame, and don’t breathe it in.'},
+ {l:4, t:'Which foods contain starch?', time:'20 min',
+  need:['Tincture of iodine (from a chemist)','A white plate','Slices of potato, cooked rice, bread, apple, cucumber','A dropper or a toothpick'],
+  steps:['Put a small piece of each food on the plate.','Predict which ones contain starch.','Put one drop of iodine on each.','Wait one minute and look at the colour.'],
+  see:'Potato, rice and bread turn blue-black (starch). Cucumber stays brown (little or no starch).',
+  idea:'Plants store glucose as insoluble starch; iodine turns blue-black with starch (Lesson 4).',
+  safe:'Iodine stains and must not be eaten: throw the tested food away and wash the plate. Wash your hands.'},
+ {l:5, t:'Spot a hungry plant', time:'15 min (and a walk)',
+  need:['A notebook','Phone camera (optional)'],
+  steps:['Look at plants in your home, school or a park.','Find leaves that are yellow between the veins, or plants that are small and weak compared with others of the same kind.','Sketch or photograph one, and note which mineral ion you think is missing and why.','Look at a fertiliser packet at home or in a shop: which ions does it list (look for N and Mg)?'],
+  see:'Older leaves yellow between the veins suggest magnesium; small, weak plants suggest nitrate.',
+  idea:'Nitrate ions are needed for proteins; magnesium ions for chlorophyll (Lesson 5).',
+  safe:'Don’t touch or taste fertiliser; read the packet only.'},
+ {l:6, t:'Leaf detective', time:'20 min',
+  need:['5 different leaves (for example mango, tulsi, money plant, grass, neem)','Magnifying glass, ruler, paper'],
+  steps:['For each leaf, find the leaf stalk, the lamina (blade), the midrib and the veins.','Measure its length, width and thickness (use a stack of 10 leaves for thickness).','Hold one up to the light and sketch the network of veins.','Write one sentence on how its shape helps photosynthesis.'],
+  see:'Most leaves are broad and very thin, with a branching network of veins (grass has parallel veins).',
+  idea:'A large surface area and a thin lamina help a leaf absorb light and carbon dioxide (Lesson 6).',
+  safe:'Some plants can irritate skin; wash your hands afterwards.'},
+ {l:7, t:'See the stomata with nail polish', time:'30 min',
+  need:['A leaf (money plant or any soft leaf)','Clear nail polish','Clear sticky tape','A glass slide or a clear plastic sheet','A magnifying glass (or a phone camera zoomed in)'],
+  steps:['Paint a small patch of clear nail polish on the underside of the leaf and let it dry.','Press sticky tape onto the dry patch and peel it off carefully: it takes an impression of the surface.','Stick the tape onto the slide or plastic sheet.','Look closely through a magnifying glass or a zoomed-in phone camera.'],
+  see:'With strong magnification you can see the outlines of cells and tiny pores (stomata) between pairs of guard cells; a simple magnifier shows the pattern of cells.',
+  idea:'Stomata in the lower epidermis let carbon dioxide in and oxygen out (Lesson 7).',
+  safe:'Use nail polish in a well-aired room.'},
+ {l:8, t:'Starch test in your kitchen (no alcohol step)', time:'20 min',
+  need:['Two leaves of the same plant: one picked in the afternoon after sun, one picked from a plant kept in a dark cupboard for 2 days','A cup of hot (not boiling) water','Tincture of iodine, a white plate'],
+  steps:['Ask an adult to pour hot water into a cup. Soak both leaves for 2 minutes to soften them.','Put them on the plate and drop iodine onto each.','Compare the colours after a few minutes. Green colour may hide the result; thin, pale leaves work best.','Explain why the school method also uses alcohol.'],
+  see:'The leaf from the sunny plant shows darker blue-black patches; the dark-kept leaf stays brown.',
+  idea:'Leaves store starch made in photosynthesis; the iodine test detects it (Lesson 8). Removing chlorophyll with alcohol makes the colour easy to see, but alcohol is flammable, so that step is for the school lab.',
+  safe:'An adult handles the hot water. Never heat alcohol at home. Iodine stains; wash your hands.'},
+ {l:9, t:'Leaf stencil with black paper', time:'3 days (5 min a day)',
+  need:['A potted plant (destarched: 2 days in a dark cupboard)','Black paper and paper clips','Iodine, as in Lesson 8'],
+  steps:['Cut a simple shape (a star or your initial) out of a small piece of black paper.','Clip it over part of one leaf while it is still on the plant.','Put the plant in bright light for a day.','Pick the leaf, soften it in hot water and test with iodine as in Lesson 8. Which part shows starch?'],
+  see:'The uncovered part goes darker blue-black; the covered part stays brown, showing your shape.',
+  idea:'Light is needed for photosynthesis; destarching first proves the starch is new (Lesson 9).',
+  safe:'Same as Lesson 8.'},
+ {l:10, t:'Count the bubbles: does light make a difference?', time:'45 min',
+  need:['Pondweed (aquarium shop) in a glass of water with a pinch of baking soda (adds carbon dioxide)','A desk lamp (LED, so the water does not heat up)','Ruler, phone stopwatch, graph paper'],
+  steps:['Put the glass 10 cm from the lamp in a darkened room and wait 3 minutes for the bubbling to settle.','Count the bubbles rising from the cut stem in one minute. Repeat twice and find the mean.','Move the lamp to 20, 30, 40 and 50 cm and repeat.','Plot a line graph: distance of lamp (along) against mean bubbles per minute (up).'],
+  see:'The closer the lamp, the more bubbles per minute.',
+  idea:'Light intensity affects the rate of photosynthesis; the distance is the independent variable and the number of bubbles is the dependent variable (Lesson 10).',
+  safe:'Keep water well away from the lamp and its plug; dry your hands before touching the lamp.'}
+];
+var HOME_SAFETY = '<ul><li><b>Never heat alcohol, nail-polish remover or any solvent</b> at home: they catch fire easily. The alcohol step of the starch test is for the school lab only.</li><li>Iodine stains and is not to be eaten: throw away any tested food and wash your hands.</li><li>An adult should handle hot water and any solvent.</li><li>Keep water away from lamps and plugs.</li></ul>';
+function pageStart(){
+  return '<span class="tag">Chapter B5 · pages 53–72</span><h1>How to use this page</h1>'+
+  '<p>Welcome! This page teaches you the whole <b>Plant nutrition</b> chapter in <b>10 short lessons</b>. Work through the tabs from left to right.</p>'+
+  '<h2>In each lesson</h2><ol><li><b>Read</b> the explanation. Key words are in <b>bold</b>.</li><li>Go through the <b>worked example</b> slowly.</li><li>Do the <b>quick quiz</b> at the bottom. When you get one wrong, <b>read the explanation</b>. That’s where the learning happens!</li></ol>'+
+  '<h2>The boxes you’ll see</h2>'+
+  '<div class="box real"><span class="bh">🌍 In real life</span>Where the idea shows up in everyday life.</div>'+
+  '<div class="box key"><span class="bh">🔑 Key box</span>Definitions, equations and rules to learn word for word.</div>'+
+  '<div class="box worked"><span class="bh">✏️ Worked example</span>A problem solved step by step.</div>'+
+  '<div class="box tip"><span class="bh">💡 Tip</span>How to dodge the most common mistake, or a good way to learn.</div>'+
+  '<div class="box book"><span class="bh">📖 Look in your book</span>Which figures in your textbook to look at for each lesson, with their page numbers.</div>'+
+  '<details class="deep"><summary>📘 Deeper notes</summary><p>Click to open. Extra detail and the “why” behind the rules, for when you want to go further.</p></details>'+
+  '<h2>The tabs at the end</h2><ul><li><b>Try at home</b>: one safe experiment for each lesson, using cheap, easy-to-find things, with a shopping list and safety rules.</li><li><b>Summary</b>: the equations, key facts and every key word on one page, with a “hide” button to test yourself.</li><li><b>Practice Qs</b>: answer the book’s questions on paper first, then reveal a worked answer.</li><li><b>Checklist</b>: rate how confident you feel about each skill.</li><li><b>Final review</b>: a 35-mark quiz on the whole chapter, all new questions.</li><li><b>Review my mistakes</b>: every lesson-quiz question you got wrong, ready to try again.</li></ul>'+
+  '<p>Your answers are saved in this browser, so you can stop and come back later.</p>'+
+  tip('<p>The single most useful thing in this chapter is the <b>word equation</b>. If you can explain where each part of it comes from and goes to, everything else (leaves, chlorophyll, experiments) fits around it.</p>')+
+  key('Must-remember facts', '<ul><li>'+EQ_WORD+'</li><li>'+EQ_BAL+'</li><li><b>Chlorophyll</b>: green pigment in chloroplasts; captures energy from sunlight and transfers it to carbon dioxide and water.</li><li><b>Glucose is used for</b>: respiration (energy), starch (storage), sucrose (transport in phloem), cellulose (cell walls), nectar (pollinators), amino acids → proteins.</li><li><b>Nitrate ions</b> → amino acids → proteins. <b>Magnesium ions</b> → chlorophyll.</li><li><b>Leaf layers</b> (top to bottom): cuticle, upper epidermis, palisade mesophyll, spongy mesophyll (air spaces, vascular bundle), lower epidermis with guard cells and stomata.</li><li><b>Starch test</b>: boil → alcohol → soften → iodine. Blue-black = starch.</li><li><b>Control</b>: the comparison, the same in every way except the factor being investigated.</li></ul>')+
+  '<div style="margin-top:18px"><button class="btn red" id="resetAll">Reset all answers</button> <span class="hint" id="resetMsg"></span></div>';
+}
+function pageIntro(){
+  return '<span class="tag">Introduction</span><h1>What is plant nutrition, and why should I care?</h1>'+
+  real('<p>Think about your last meal. Rice, bread, pasta, fruit, vegetables… even the chicken ate grain. <b>Every bite</b> can be traced back to a green leaf that caught sunlight. And every breath you take contains oxygen that plants released. Plants don’t eat food: <b>they make it</b>, out of air, water and light.</p>')+
+  '<h2>The word</h2>'+
+  '<ul><li><b>Photosynthesis</b> comes from Greek: <i>phōs / phōtos</i> = light, <i>synthesis</i> = putting together. The book says it means <b>“making with light”</b>.</li><li><b>Chlorophyll</b>: <i>chlōros</i> = pale green, <i>phyllon</i> = leaf. Literally “leaf green”.</li><li><b>Nutrition</b> means taking in useful substances.</li></ul>'+
+  key('The big question this chapter answers','<p class="center"><b>How do plants make their own food from carbon dioxide, water and light, and what do they do with it?</b></p>')+
+  '<h2>Roadmap</h2>'+
+  '<div class="road"><div class="st"><b>Lessons 1–2</b>The recipe: the equations</div><div class="ar">→</div><div class="st"><b>Lesson 3</b>The cook: chlorophyll</div><div class="ar">→</div><div class="st"><b>Lessons 4–5</b>Using the food: glucose and minerals</div><div class="ar">→</div><div class="st"><b>Lessons 6–7</b>The kitchen: the leaf</div><div class="ar">→</div><div class="st"><b>Lessons 8–10</b>Proving it: experiments</div></div>'+
+  '<p class="hint">Like learning to cook a dish: first the recipe, then who does the cooking, then what the dish is used for, then the kitchen it’s made in, and finally tasting it to check it worked.</p>'+
+  '<h2>Where it’s used in real life</h2>'+
+  '<div class="tablewrap"><table><tr><th>Area</th><th>Example</th><th>Lesson</th></tr>'+
+  '<tr><td>🍞 Food</td><td>All food chains start with plants capturing sunlight</td><td>'+L(3,'Lesson 3')+'</td></tr>'+
+  '<tr><td>🥔 Cooking</td><td>Potatoes, rice and wheat are full of stored starch</td><td>'+L(4,'Lesson 4')+'</td></tr>'+
+  '<tr><td>🍯 Food from insects</td><td>Bees make honey from nectar, a sugar made from glucose</td><td>'+L(4,'Lesson 4')+'</td></tr>'+
+  '<tr><td>👕 Clothes</td><td>Cotton fibres are made of cellulose</td><td>'+L(4,'Lesson 4')+'</td></tr>'+
+  '<tr><td>🌿 Gardening</td><td>Fertilisers supply nitrate; yellow leaves can mean too little magnesium</td><td>'+L(5,'Lesson 5')+'</td></tr>'+
+  '<tr><td>🫑 Farming</td><td>Glasshouses control light, temperature and carbon dioxide for big crops</td><td>'+L(10,'Lesson 10')+'</td></tr>'+
+  '<tr><td>🐠 Home</td><td>Aquarium and pond plants release bubbles of oxygen in the light</td><td>'+L(10,'Lesson 10')+'</td></tr></table></div>'+
+  '<h2>Three memory hooks</h2>'+
+  '<ol><li><b>“Six, six, one, six.”</b> The numbers in the balanced equation: 6CO₂ + 6H₂O → 1 C₆H₁₂O₆ + 6O₂.</li><li><b>A tree is made of air.</b> Most of a tree’s wood was built from carbon dioxide pulled out of the air, not from soil.</li><li><b>“Clever Unicorns Paint Spotty Leopards Green.”</b> The leaf layers from top to bottom: Cuticle, Upper epidermis, Palisade, Spongy, Lower epidermis, Guard cells.</li></ol>'+
+  tip('<p>Before each lesson, try to say the word equation from memory. By Lesson 10 you won’t even have to think about it.</p>')+
+  deep('<p><b>The big ideas the chapter rests on</b></p><ul><li><b>Energy transfer</b>: light energy → chemical energy in glucose.</li><li><b>Atoms are rearranged</b>, never created or destroyed: the equation balances.</li><li><b>Structure fits function</b>: the leaf’s shape and layers are built for photosynthesis.</li><li><b>Fair experiments need controls</b>.</li></ul><p><b>The chain of reasoning:</b> plants need carbohydrates → they make them by photosynthesis → this needs light, chlorophyll, carbon dioxide and water → the leaf is adapted to bring these together → the glucose is turned into other useful substances (with help from mineral ions) → we can prove what’s needed using the starch test and measure the rate with water plants.</p><p><b>What this chapter covers</b> (from the book’s checklist): word and balanced equations; the role of chlorophyll; uses of starch, cellulose, sucrose and nectar; nitrate and magnesium ions; leaf cell types and adaptations; experiments on chlorophyll, light and carbon dioxide; controls; how light and temperature affect the rate.</p><p><b>What it doesn’t cover:</b> respiration in detail (Chapter B9), how xylem and phloem transport works (Chapter B7), or the chemistry of what happens inside a chloroplast step by step.</p><p><b>Common pitfalls:</b> putting oxygen as a raw material; saying chlorophyll “makes energy”; confusing starch (storage) with sucrose (transport); forgetting that a control is needed.</p>')+
+  quizHTML(INTRO_QUIZ,'Quick quiz');
+}
+
+
+function bookBox(n){
+  var b=BOOK[n]; if(!b||!b.length) return '';
+  return '<div class="box book"><span class="bh">📖 Look in your book</span><p>Open your textbook next to this lesson and look at:</p><ul>'+b.map(function(x){ return x[0] ? '<li><b>Figure '+x[0]+'</b> (page '+x[1]+'): '+x[2]+'</li>' : '<li><b>Pages '+x[1]+'</b>: '+x[2]+'</li>'; }).join('')+'</ul></div>';
+}
+
+/* =========================================================
+   PAGES / NAV
+   ========================================================= */
+/* ===== Past paper questions for this chapter ===== */
+function pagePastPapers(){
+  var L=(typeof PPQ!=='undefined'&&PPQ)?PPQ:[];
+  var h='<span class="tag">Past papers</span><h1>Past paper questions on this chapter</h1>';
+  if(!L.length) return h+'<p>None of the past papers added so far have questions on this chapter. More exam series will appear here as they are added.</p>';
+  h+='<p>These are real Cambridge 0653 questions on this chapter. Open the question paper named (e.g. <i>0653_s26_qp_41.pdf</i> for May/June 2026, <i>0653_m26_qp_42.pdf</i> for February/March 2026), find the question, try it on paper, then tap it here to see the answer. Tip: <b>right-click</b> a blue “📄 Open … question paper” link and choose <b>“Open link in split view”</b> to dock the paper beside this page in Chrome.</p>'+
+    '<div class="box tip"><span class="bh">💡 Tip</span>The full papers, a grade calculator and flashcards are on the past-paper pages: <a href="0653_m26_Past_papers_mark_and_learn.html" target="_blank" rel="noopener">February/March 2026</a> and <a href="0653_s26_Past_papers_mark_and_learn.html" target="_blank" rel="noopener">May/June 2026</a>.</div>';
+  var groups={}, order=[], last='';
+  L.forEach(function(x){ var g=x.ser+' · Paper '+x.ref.split('/')[1][0]+(x.k==='mcq'?' (multiple choice)':''); if(!groups[g]){groups[g]=[];order.push(g);} groups[g].push(x); });
+  order.forEach(function(g){
+    h+='<h2>'+g+'</h2>';
+    var codes={}; groups[g].forEach(function(x){ codes[x.qp]=x.ref.split(' ')[0]; });
+    h+='<p>'+Object.keys(codes).map(function(u){ return '<a href="https://docs.google.com/viewer?url='+encodeURIComponent(u)+'" target="_blank" rel="noopener" style="display:inline-block;margin:2px 6px 2px 0;padding:6px 12px;border-radius:10px;background:#e3f2fd;color:#0d47a1;font-weight:700;text-decoration:none">📄 Open '+codes[u]+' question paper</a>'; }).join('')+'</p>';
+    groups[g].forEach(function(x){
+      h+='<details class="ppq" style="border:1px solid #dfe6e1;border-radius:12px;padding:10px 12px;margin:8px 0;background:#fff"><summary style="cursor:pointer"><b>'+x.ref+'</b> · '+x.t+(x.m?' <span class="hint">['+x.m+' mark'+(x.m>1?'s':'')+']</span>':'')+'</summary>'+
+        '<div style="margin-top:8px;background:#e8f4ec;border-radius:10px;padding:8px 12px">'+x.a+'</div>'+(x.x?'<details style="margin-top:8px;border:1px solid #c5cae9;border-radius:10px;padding:8px 12px;background:#f5f6ff"><summary style="cursor:pointer;font-weight:700;color:#283593">📘 Why? (explanation)</summary><div style="margin-top:6px">'+x.x+'</div></details>':'')+(x.tip?'<div class="box tip" style="margin-top:8px"><span class="bh">💡 Tip</span>'+x.tip+'</div>':'')+'</details>';
+    });
+  });
+  return h+'<p class="hint">'+L.length+' question'+(L.length>1?'s':'')+' so far. Answers are summarised in plain words from Cambridge’s published mark schemes.</p>';
+}
+function ppqOpen(ev,a){ try{ var sw=screen.availWidth||1200, sh=screen.availHeight||800, w=Math.floor(sw/2); var win=window.open(a.href,'qp','popup=yes,left='+(sw-w)+',top=0,width='+w+',height='+sh); if(win){ ev.preventDefault(); try{win.focus();}catch(e){} } }catch(e){} }
+
+var PPQ=[{"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_21.pdf", "ref": "0653/21 Q4", "k": "mcq", "t": "Photosynthesis: starch test", "a": "Answer <b>B<\/b>. Only the green part has chlorophyll, so only it photosynthesises and makes starch. Iodine turns blue-black there; the white part stays brown (iodine’s own colour)."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_22.pdf", "ref": "0653/22 Q4", "k": "mcq", "t": "Photosynthesis and respiration (indicator)", "a": "Answer <b>B<\/b>. In the dark the plant <b>only respires<\/b>, so CO₂ builds up and the indicator turns yellow. In the light it still respires but <b>photosynthesises faster<\/b>, so CO₂ is used up and it turns purple."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_23.pdf", "ref": "0653/23 Q5", "k": "mcq", "t": "Leaf structure", "a": "Answer <b>C<\/b>. Each stoma has a <b>pair of guard cells<\/b>, so two stomata have four guard cells. Count carefully in the diagram."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_41.pdf", "ref": "0653/41 Q2(c)(i)", "k": "w", "t": "Water loss and photosynthesis: Balanced equation for photosynthesis", "m": 2, "a": "<b>6CO₂ + 6H₂O<\/b> ✔ → <b>C₆H₁₂O₆ + 6O₂<\/b> ✔", "tip": "Write formulae neatly: CO₂ not Co2, H₂O not H20.", "x": "Carbon dioxide + water → glucose + oxygen, with light energy absorbed by chlorophyll. Count atoms on both sides: 6 C, 12 H, 18 O."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_41.pdf", "ref": "0653/41 Q2(c)(ii)", "k": "w", "t": "Water loss and photosynthesis: Cells adapted for photosynthesis", "m": 1, "a": "<b>Palisade<\/b> mesophyll cells.", "tip": "", "x": "Palisade mesophyll cells sit just under the upper surface where light is strongest, are tall and tightly packed, and contain the most chloroplasts."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_42.pdf", "ref": "0653/42 Q2(c)(i)", "k": "w", "t": "Enzymes and photosynthesis: Rate at 0.5% CO₂", "m": 2, "a": "22 ÷ 3 = 7.33 ✔ → <b>7<\/b> bubbles per minute ✔", "tip": "The question asks for the nearest whole number.", "x": "Rate = number of bubbles ÷ time = 22 ÷ 3 = 7.33, which rounds to 7 bubbles per minute. Always follow the rounding instruction in the question."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_42.pdf", "ref": "0653/42 Q2(c)(ii)", "k": "w", "t": "Enzymes and photosynthesis: Effect of CO₂ concentration", "m": 1, "a": "The <b>higher<\/b> the CO₂ concentration, the <b>greater<\/b> the rate of photosynthesis.", "tip": "“It increases” alone is not enough: say what increases what.", "x": "Carbon dioxide is a raw material for photosynthesis, so more CO₂ means faster photosynthesis (until another factor, like light, limits it). Write it as a comparison: higher → greater."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_43.pdf", "ref": "0653/43 Q3(b)(ii)", "k": "w", "t": "Nutrients, enzymes and food webs: Energy transfer sentences", "m": 4, "a": "Energy comes from the <b>Sun<\/b> ✔, is absorbed by <b>chlorophyll<\/b> ✔, stored as <b>chemical<\/b> energy ✔, then passed to the <b>inchworm<\/b> ✔", "tip": "", "x": "Food chains start with light energy from the Sun, absorbed by chlorophyll and stored as chemical energy in glucose. Herbivores (here the inchworm) get it by eating the plant."}, {"ser": "February/March 2026", "url": "0653_m26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_m26_qp_42.pdf", "ref": "0653/42 Q2(b)(i)", "k": "w", "t": "Grass flowers, photosynthesis and conservation: Equation for photosynthesis", "m": 2, "a": "<b>6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂<\/b> ✔✔", "tip": "", "x": "Plants take in carbon dioxide and water and, using light energy absorbed by chlorophyll, make glucose and release oxygen. Balance it by counting atoms: 6 C, 12 H and 18 O on each side. The second mark is only for correct balancing, so practise writing it from memory."}];
+var PAGES = [{id:'start',label:'Start'},{id:'intro',label:'Intro'}];
+LESSONS.forEach(function(l,i){ PAGES.push({id:'lesson-'+(i+1), label:String(i+1)}); });
+PAGES.push({id:'home',label:'Try at home'},{id:'summary',label:'Summary'},{id:'practice',label:'Practice Qs'},{id:'checklist',label:'Checklist'},{id:'final',label:'Final review'},{id:'mistakes',label:'Review my mistakes'},{id:'pastpapers',label:'📝 Past paper Qs'});
+var cur = 'start';
+
+function renderTabs(){
+  var h=''; PAGES.forEach(function(p){
+    var done=false;
+    if(p.id.indexOf('lesson-')===0){ var n=+p.id.split('-')[1]; done = LESSONS[n-1].quiz.every(function(q){return S.q[q.id]!==undefined;}); }
+    if(p.id==='intro') done = INTRO_QUIZ.every(function(q){return S.q[q.id]!==undefined;});
+    h+='<button data-p="'+p.id+'" class="'+(p.id===cur?'on ':'')+(done?'done':'')+'" title="'+(p.id.indexOf('lesson-')===0?'Lesson '+p.label+': '+esc(LESSONS[+p.label-1].title):esc(p.label))+'">'+esc(p.label)+'</button>';
+  });
+  var t=document.getElementById('tabs'); t.innerHTML=h;
+  t.querySelectorAll('button').forEach(function(b){ b.onclick=function(){ go(b.getAttribute('data-p')); }; });
+  var on=t.querySelector('.on'); if(on && on.scrollIntoView){ try{ on.scrollIntoView({block:'nearest',inline:'center'}); }catch(e){} }
+}
+function go(id){ if(location.hash!=='#'+id){ location.hash=id; } else { show(id); } }
+function show(id){
+  if(!PAGES.some(function(p){return p.id===id;})) id='start';
+  cur=id; renderTabs();
+  var m=document.getElementById('main');
+  var html;
+  if(id==='start') html=pageStart();
+  else if(id==='intro') html=pageIntro();
+  else if(id.indexOf('lesson-')===0) html=pageLesson(+id.split('-')[1]);
+  else if(id==='home') html=pageHome();
+  else if(id==='summary') html=pageSummary();
+  else if(id==='practice') html=pagePractice();
+  else if(id==='checklist') html=pageChecklist();
+  else if(id==='final') html=pageFinal();
+  else if(id==='pastpapers') html=pagePastPapers();
+  else html=pageMistakes();
+  m.innerHTML='<div class="card">'+html+prevNext(id)+'</div>';
+  wire(id);
+  window.scrollTo(0,0);
+  if(id==='home' && pendingExp){ var t=document.getElementById('exp-'+pendingExp); pendingExp=0; if(t){ try{ t.scrollIntoView({block:'start',behavior:'instant'}); }catch(e){} } }
+  updateProgress();
+}
+var pendingExp=0;
+function prevNext(id){
+  var i=PAGES.findIndex(function(p){return p.id===id;});
+  var pv=PAGES[i-1], nx=PAGES[i+1];
+  function lab(p){ return p.id.indexOf('lesson-')===0 ? 'Lesson '+p.label : p.label; }
+  return '<div class="pn">'+(pv?'<button class="btn ghost" data-go="'+pv.id+'">← '+esc(lab(pv))+'</button>':'<span></span>')+(nx?'<button class="btn" data-go="'+nx.id+'">'+esc(lab(nx))+' →</button>':'<span></span>')+'</div>';
+}
+window.addEventListener('hashchange',function(){ show(location.hash.replace('#','')||'start'); });
+
+/* =========================================================
+   PROGRESS
+   ========================================================= */
+function updateProgress(){
+  var total=QB_ORDER.length+FIN_ITEMS.length, ans=0, ok=0;
+  QB_ORDER.forEach(function(id){ if(S.q[id]!==undefined){ ans++; if(S.q[id]===QB[id].a) ok++; } });
+  FIN_ITEMS.forEach(function(it){ var r=S.f[it.id]; if(r&&r.done){ ans++; if(r.ok) ok++; } });
+  document.getElementById('pAns').style.width=(ans/total*100)+'%';
+  document.getElementById('pOk').style.width=(ok/total*100)+'%';
+  document.getElementById('pLbl').textContent=ans+' of '+total+' questions answered · '+ok+' correct';
+}
+
+/* =========================================================
+   QUIZ RENDERING (lesson + intro)
+   ========================================================= */
+function quizHTML(items, title){
+  var h='<div class="quiz"><h2>🧠 '+(title||'Quick quiz')+'</h2><p class="hint">Click an answer. Read the explanation, especially when you get one wrong.</p>';
+  items.forEach(function(it,i){ h+='<div class="q" id="q-'+it.id+'">'+qInner(it,i)+'</div>'; });
+  h+='<div id="sc-'+items[0].id.split('-')[0]+'"></div></div>';
+  return h;
+}
+function qInner(it,i){
+  var ch=S.q[it.id], answered = ch!==undefined;
+  var h='<div class="qt">'+(i+1)+'. '+tx(it.q)+'</div><div class="opts">';
+  it.o.forEach(function(o,j){
+    var cls='opt'; if(answered){ if(j===it.a) cls+=' right'; else if(j===ch) cls+=' wrong'; }
+    h+='<button class="'+cls+'" data-q="'+it.id+'" data-o="'+j+'"'+(answered?' disabled':'')+'>'+String.fromCharCode(65+j)+'. '+tx(o)+'</button>';
+  });
+  h+='</div>';
+  if(answered){ var r=ch===it.a; h+='<div class="ex '+(r?'ok':'no')+'"><b>'+(r?'✅ Correct!':'❌ Not quite.')+'</b> '+tx(it.e)+'</div>'; }
+  return h;
+}
+function scoreHTML(items){
+  var done=items.filter(function(q){return S.q[q.id]!==undefined;}).length;
+  if(done<items.length) return '';
+  var ok=items.filter(function(q){return S.q[q.id]===q.a;}).length, n=items.length, miss=n-ok, msg;
+  if(miss===0) msg='🌟 Perfect! You got all '+n+'.';
+  else if(ok/n>=0.6) msg='👍 Good, '+ok+' out of '+n+'. Check the '+(miss===1?'one':'ones')+' you missed.';
+  else msg='🔁 '+ok+' out of '+n+'. Re-read the lesson, then try the questions again in “Review my mistakes”.';
+  return '<div class="score">'+msg+'</div>';
+}
+function wireQuiz(items){
+  var box=document.getElementById('sc-'+items[0].id.split('-')[0]);
+  function refreshScore(){ if(box) box.innerHTML=scoreHTML(items); }
+  items.forEach(function(it,i){
+    var el=document.getElementById('q-'+it.id);
+    el.querySelectorAll('.opt').forEach(function(b){ b.onclick=function(){
+      if(S.q[it.id]!==undefined) return;
+      var j=+b.getAttribute('data-o'); S.q[it.id]=j;
+      if(j!==it.a) S.mist[it.id]=1;
+      save(); el.innerHTML=qInner(it,i); refreshScore(); updateProgress(); renderTabs();
+    };});
+  });
+  refreshScore();
+}
+
+/* =========================================================
+   PAGES
+   ========================================================= */
+/* pageStart() and pageIntro() come from the chapter file */
+function pageLesson(n){
+  var l=LESSONS[n-1];
+  var ex=HOME.filter(function(x){return x.l===n;})[0];
+  var hb=ex?'<div class="box home"><span class="bh">🏠 Try it at home</span><p><b>'+esc(ex.t)+'</b> ('+esc(ex.time)+'). '+(S.h[n]?'✅ You have done this one. ':'')+'<a class="lk" href="#home" data-exp="'+n+'">See the experiment →</a></p></div>':'';
+  return '<span class="tag">Lesson '+n+' of '+LESSONS.length+' · '+l.code+'</span><h1>'+esc(l.title)+'</h1>'+l.html+bookBox(n)+hb+quizHTML(l.quiz,'Quick quiz');
+}
+function pageHome(){
+  var done=HOME.filter(function(x){return S.h[x.l];}).length;
+  var h='<span class="tag">Hands-on</span><h1>Try at home: experiments for every lesson</h1>'+
+  '<p>Seeing physics happen with your own hands makes it stick. Each experiment matches one lesson and uses cheap things that are easy to find. Read the lesson first, <b>predict</b> what will happen, then try it.</p>'+
+  '<div class="score">🏠 Done '+done+' of '+HOME.length+' experiments</div>'+
+  '<div class="box warn"><span class="bh">⚠️ Safety first: read before you start</span>'+HOME_SAFETY+'</div>'+
+  '<h2>🛒 Shopping list</h2><p class="hint">Everything is low-cost and easy to find. The same few items are used again and again.</p>'+
+  '<div class="tablewrap"><table><tr><th>Item</th><th>Used in</th><th>Where to get it</th></tr>'+SHOP.map(function(s){return '<tr><td>'+s.i+'</td><td>'+s.w+'</td><td>'+s.s+'</td></tr>';}).join('')+'</table></div>'+
+  tip('<p>Keep a small notebook: for each experiment write your <b>prediction</b>, what you <b>saw</b>, and one sentence using the lesson’s key words. Photos or a short video help too.</p>');
+  HOME.forEach(function(x){
+    h+='<div class="exp" id="exp-'+x.l+'"><span class="tag">Lesson '+x.l+' · '+esc(x.time)+'</span> '+L(x.l,'Lesson '+x.l)+
+    '<h2>'+esc(x.t)+'</h2>'+
+    '<h3>🧰 What you need</h3><ul>'+x.need.map(function(n){return '<li>'+n+'</li>';}).join('')+'</ul>'+
+    '<h3>👣 Steps</h3><ol>'+x.steps.map(function(n){return '<li>'+n+'</li>';}).join('')+'</ol>'+
+    '<div class="box real"><span class="bh">👀 What you should see</span><p>'+x.see+'</p></div>'+
+    '<div class="box key"><span class="bh">🔑 The idea behind it</span><p>'+x.idea+'</p></div>'+
+    '<p class="safe"><b>⚠️ Safety:</b> '+x.safe+'</p>'+
+    '<button class="btn small '+(S.h[x.l]?'':'ghost')+'" data-hd="'+x.l+'">'+(S.h[x.l]?'✅ Done it (tap to undo)':'Mark as done ✓')+'</button></div>';
+  });
+  return h;
+}
+function revLinks(r){ return r.map(function(n){ return L(n,'Revise this: lesson '+n); }).join(' &nbsp; '); }
+function sumLinks(r){ return (r||[]).map(function(n){ return L(n,'L'+n); }).join(' '); }
+function pageSummary(){
+  var h='<span class="tag">Whole chapter</span><h1>Summary: formulas and things to remember</h1><p>'+SUMMARY.intro+'</p>';
+  if(SUMMARY.formulas.length){
+    h+='<h2>🧮 Equations</h2><div class="sumtools"><button class="btn small ghost" id="sumHide">Hide the equations</button><span class="hint" id="sumHint"></span></div>';
+    h+='<div class="tablewrap"><table class="sumf" id="sumF"><tr><th>Quantity</th><th>Equation</th><th>Symbols and units</th><th>Lesson</th></tr>';
+    SUMMARY.formulas.forEach(function(f){ h+='<tr><td>'+f.n+'</td><td class="sq">'+f.eq+(f.re?'<span class="re">'+f.re+'</span>':'')+'</td><td>'+f.u+'</td><td>'+sumLinks(f.r)+'</td></tr>'; });
+    h+='</table></div>';
+  }
+  SUMMARY.groups.forEach(function(g){
+    h+='<div class="box key sumg"><span class="bh">'+g.h+'</span><ul>'+g.items.map(function(it){ return '<li>'+it.t+' '+sumLinks(it.r)+'</li>'; }).join('')+'</ul></div>';
+  });
+  if(SUMMARY.words.length){
+    h+='<h2>📖 Key words</h2><div class="tablewrap"><table><tr><th>Word</th><th>Meaning</th><th>Lesson</th></tr>';
+    SUMMARY.words.forEach(function(w){ h+='<tr><td><b>'+w.w+'</b></td><td>'+w.d+'</td><td>'+sumLinks(w.r)+'</td></tr>'; });
+    h+='</table></div>';
+  }
+  h+=tip('<p>Cover-recall-check: click <b>Hide the equations</b>, say each equation and its units aloud, then click it to check. Then cover the rules boxes with your hand and act out each hand rule. Do this before the Final review.</p>');
+  return h;
+}
+function pagePractice(){
+  var h='<span class="tag">Practice questions</span><h1>Worked answers to the book’s questions</h1>'+
+  '<p><b>Answer each question in your book on paper first.</b> The 📖 tag shows the page it is on. Then click <b>Show answer</b> and compare. If you missed something, follow the “Revise this” link.</p>'+
+  tip('<p>The number in square brackets, like <b>[2]</b>, tells you how many marks a question is worth. That’s roughly how many separate points you need to make. A [4] question needs four clear facts, not one long sentence.</p>');
+  if(PQ_IN.length){ h+='<h2>Questions inside the chapter</h2>'; PQ_IN.forEach(function(p,i){ h+=pqHTML(p,'in'+i); }); }
+  h+='<h2>Practice questions at the end of the chapter (pages '+CH.pq+')</h2>';
+  PQ_END.forEach(function(p,i){ h+=pqHTML(p,'end'+i); });
+  return h;
+}
+function pqHTML(p,k){
+  var qn=parseInt(String(p.n).replace(/^Q/,''),10), pg=PQ_PAGE[qn];
+  return '<div class="pq" id="pq-'+k+'"><div class="pl">'+esc(p.n)+': '+esc(p.l)+(p.m?' <span class="muted">['+p.m+']</span>':'')+(pg?' <span class="pgtag">📖 book p. '+pg+'</span>':'')+'</div><div style="margin-top:6px"><button class="btn small ghost" data-pq="'+k+'">Show answer</button></div><div class="ans">'+(p.f||'')+p.a+'<p style="margin-top:8px">'+revLinks(p.r)+'</p></div></div>';
+}
+function pageChecklist(){
+  var h='<span class="tag">Self-evaluation</span><h1>Checklist: how confident am I?</h1><p>Be honest. For each skill, pick a button. Anything not yet <b>Confident</b> shows a link to the lesson to revise.</p><div id="ckSum" class="score"></div>';
+  CHECK.forEach(function(c,i){ h+='<div class="ck" id="ck-'+i+'">'+ckInner(c,i)+'</div>'; });
+  return h;
+}
+function ckInner(c,i){
+  var v=S.c[i];
+  var h='<div>'+esc(c.t)+' <span class="hint">('+c.r.map(function(n){return 'Lesson '+n;}).join(', ')+')</span></div><div class="cb">'+
+  '<button class="c0'+(v===0?' on':'')+'" data-ck="'+i+'" data-v="0">Needs more work</button>'+
+  '<button class="c1'+(v===1?' on':'')+'" data-ck="'+i+'" data-v="1">Almost there</button>'+
+  '<button class="c2'+(v===2?' on':'')+'" data-ck="'+i+'" data-v="2">Confident</button></div>';
+  if(v!==2) h+='<div class="rv">'+c.r.map(function(n){ return L(n,'Revise lesson '+n); }).join(' &nbsp; ')+'</div>';
+  return h;
+}
+function ckSummary(){ var n=CHECK.filter(function(c,i){return S.c[i]===2;}).length; return '✅ Confident in '+n+' of '+CHECK.length+' skills'+(n===CHECK.length?'. Brilliant! Try the Final review.':''); }
+
+/* ---------- Final review ---------- */
+function tx(s){ return (typeof RAWQ!=='undefined'&&RAWQ)?String(s):esc(s); }
+function norm(s){ return String(s||'').toLowerCase().replace(/[₀-₉]/g,function(d){return String('₀₁₂₃₄₅₆₇₈₉'.indexOf(d));}).replace(/[.,!;:]+$/,'').replace(/\s+/g,' ').trim(); }
+function numParse(s){ var t=String(s||'').replace(/,/g,'').replace(/\s/g,'').replace(/[^0-9.\-]/g,''); if(t===''||t==='-'||t==='.') return NaN; return parseFloat(t); }
+function pageFinal(){
+  var h='<span class="tag">Whole chapter</span><h1>Final review</h1><p>'+FIN_ITEMS.length+' marks, all new questions. Take your time and use what you learned in the lessons.</p><div class="fscore" id="fScore"></div>';
+  FINAL.forEach(function(sec){
+    h+='<div class="sec"><h2>'+tx(sec.title)+'</h2><p>'+tx(sec.ins)+'</p></div>';
+    if(sec.s==='C' && typeof GRAPHS_C!=='undefined') h+=GRAPHS_C;
+    sec.items.forEach(function(it,i){ h+='<div class="fq" id="f-'+it.id+'">'+fInner(it)+'</div>'; });
+  });
+  h+='<div id="fDone"></div>';
+  return h;
+}
+function fInner(it){
+  var r=S.f[it.id]||{}, done=!!r.done, dis=done?' disabled':'';
+  var h='<span class="mk">[1]</span><div class="qt">'+it.id+'. '+tx(it.q)+'</div>';
+  if(it.t==='mcq'){
+    h+='<div class="opts">'; it.o.forEach(function(o,j){ var c='opt'; if(done){ if(j===it.a)c+=' right'; else if(j===r.v)c+=' wrong'; } h+='<button class="'+c+'" data-fo="'+j+'"'+dis+'>'+String.fromCharCode(65+j)+'. '+tx(o)+'</button>'; }); h+='</div>';
+    if(done) h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ Correct.':'❌ Not this time.')+'</b> '+tx(it.e)+'</div>';
+  } else if(it.t==='blanks'){
+    var v=r.v||[]; h+='<div class="eqline">';
+    it.parts.forEach(function(p,j){ h+='<span>'+tx(p)+'</span>'; if(j<it.ans.length) h+='<input type="text" style="width:'+(it.w||(it.id==='B2'?70:130))+'px" data-bl="'+j+'" value="'+esc(v[j]||'')+'"'+dis+' aria-label="blank '+(j+1)+'">'; });
+    h+='</div>';
+    if(!done) h+='<div class="row"><button class="btn small" data-chk="1">Check</button></div>';
+    else h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ Correct.':'❌ Not quite.')+'</b> '+(r.ok?'':'Correct answer: <b>'+tx(it.show)+'</b>')+'</div>';
+  } else if(it.t==='order'){
+    var vv=r.v||[];
+    it.items.forEach(function(s,j){
+      h+='<div class="row"><select data-or="'+j+'"'+dis+' aria-label="position"><option value="">–</option>';
+      for(var k=1;k<=it.items.length;k++) h+='<option'+(String(vv[j])===String(k)?' selected':'')+'>'+k+'</option>';
+      h+='</select><span>'+tx(s)+'</span>'+(done&&!r.ok?' <span class="ok-t">→ '+it.correct[j]+'</span>':'')+'</div>';
+    });
+    if(!done) h+='<div class="row"><button class="btn small" data-chk="1">Check</button></div>';
+    else h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ All in the right order.':'❌ Not quite.')+'</b> '+(r.ok?'':'The correct position is shown in green after each step.')+'</div>';
+  } else if(it.t==='match'){
+    var mv=r.v||[];
+    it.left.forEach(function(s,j){
+      h+='<div class="row"><b style="min-width:150px">'+tx(s)+'</b><select data-mt="'+j+'"'+dis+'><option value="">choose…</option>';
+      var order=it.right.map(function(x,k){return k;}); order.sort(function(a,b){ return it.right[a].localeCompare(it.right[b]); });
+      order.forEach(function(k){ h+='<option value="'+k+'"'+(String(mv[j])===String(k)?' selected':'')+'>'+tx(it.right[k])+'</option>'; });
+      h+='</select>'+(done&&!r.ok&&String(mv[j])!==String(it.correct[j])?' <span class="ok-t">→ '+tx(it.right[it.correct[j]])+'</span>':'')+'</div>';
+    });
+    if(!done) h+='<div class="row"><button class="btn small" data-chk="1">Check</button></div>';
+    else h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ All matched.':'❌ Not quite.')+'</b> '+(r.ok?'':'Correct matches are shown in green.')+'</div>';
+  } else if(it.t==='num'){
+    h+='<div class="row"><input type="text" inputmode="decimal" data-num="1" value="'+esc(r.v||'')+'"'+dis+' aria-label="answer"> <span class="muted">'+esc(it.unit)+'</span>'+(!done?' <button class="btn small" data-chk="1">Check</button>':'')+'</div>';
+    if(done) h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ Correct.':'❌ Not quite. The answer is '+it.ans+'.')+'</b> Working: '+it.w+'</div>';
+  } else if(it.t==='word'){
+    h+='<div class="row"><input type="text" class="wide" data-wd="1" value="'+esc(r.v||'')+'"'+dis+' aria-label="answer">'+(!done?' <button class="btn small" data-chk="1">Check</button>':'')+'</div>';
+    if(done) h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ Correct.':'❌ Not quite.')+'</b> Answer: <b>'+tx(it.show)+'</b></div>';
+  } else if(it.t==='explain'){
+    h+='<textarea data-tx="1"'+(r.shown?' disabled':'')+' aria-label="your answer">'+esc(r.v||'')+'</textarea>';
+    if(!r.shown) h+='<div class="row"><button class="btn small" data-show="1">Show model answer</button></div>';
+    else {
+      h+='<div class="res mod"><b>Model answer:</b> '+tx(it.model)+'<br><b>Key points needed for the mark:</b><ul>'+it.pts.map(function(p){return '<li>'+tx(p)+'</li>';}).join('')+'</ul>';
+      if(!done) h+='Did your answer include these points? <button class="btn small" data-self="1">✓ Yes, 1 mark</button> <button class="btn small red" data-self="0">✗ Not yet</button>';
+      else h+=(r.ok?'<span class="ok-t">✓ You gave yourself the mark.</span>':'<span class="no-t">✗ No mark this time. Compare your answer with the key points.</span>');
+      h+='</div>';
+    }
+  }
+  return h;
+}
+function finalScoreText(){
+  var ans=0, ok=0; FIN_ITEMS.forEach(function(it){ var r=S.f[it.id]; if(r&&r.done){ans++; if(r.ok)ok++;} });
+  return {ans:ans, ok:ok, txt:'Score: '+ok+' / '+FIN_ITEMS.length+' · answered '+ans+' of '+FIN_ITEMS.length};
+}
+function finalDoneHTML(){
+  var f=finalScoreText(); if(f.ans<FIN_ITEMS.length) return '';
+  var h='<div class="score" style="background:var(--leaf-l)"><div class="center big">🎉</div><p class="center">You finished the Final review with <b>'+f.ok+' out of '+FIN_ITEMS.length+'</b>.</p><table><tr><th>Section</th><th>Marks</th></tr>';
+  FINAL.forEach(function(sec){ var o=sec.items.filter(function(it){return S.f[it.id]&&S.f[it.id].ok;}).length; h+='<tr><td>'+esc(sec.title)+'</td><td>'+o+' / '+sec.items.length+'</td></tr>'; });
+  var pc=f.ok/FIN_ITEMS.length, msg = pc>=0.85?'Outstanding! You really know this chapter.':pc>=0.65?'Great work! Look back at the sections where you dropped marks.':pc>=0.4?'Good effort. Revisit the lessons linked to the questions you missed, then try again.':'Keep going: work back through the lessons and quizzes, then come back and try again. You will improve.';
+  h+='</table><p class="center"><b>'+msg+'</b></p><p class="center"><button class="btn" id="fRestart">Start the final review again</button></p></div>';
+  return h;
+}
+function checkFinal(it, el){
+  var r=S.f[it.id]||{};
+  if(it.t==='blanks'){
+    var v=[].map.call(el.querySelectorAll('[data-bl]'),function(x){return x.value;});
+    if(v.some(function(x){return !x.trim();})) return flash(el,'Fill in every box first.');
+    r.v=v; r.ok=it.ans.every(function(acc,j){ return acc.indexOf(norm(v[j]))>=0; });
+  } else if(it.t==='order'){
+    var o=[].map.call(el.querySelectorAll('[data-or]'),function(x){return x.value;});
+    if(o.some(function(x){return !x;})) return flash(el,'Give every step a number first.');
+    r.v=o; r.ok=o.every(function(x,j){ return +x===it.correct[j]; });
+  } else if(it.t==='match'){
+    var m=[].map.call(el.querySelectorAll('[data-mt]'),function(x){return x.value;});
+    if(m.some(function(x){return x==='';})) return flash(el,'Choose a match for every row first.');
+    r.v=m; r.ok=m.every(function(x,j){ return +x===it.correct[j]; });
+  } else if(it.t==='num'){
+    var s=el.querySelector('[data-num]').value, n=numParse(s);
+    if(isNaN(n)) return flash(el,'Type a number.');
+    r.v=s; r.ok = it.ans===0 ? n===0 : Math.abs(n-it.ans) <= Math.abs(it.ans)*0.02 + 1e-9;
+  } else if(it.t==='word'){
+    var w=el.querySelector('[data-wd]').value; if(!w.trim()) return flash(el,'Type an answer first.');
+    r.v=w;
+    if(it.ion){ var nI=String(w).replace(/\s+/g,'').replace(/\((aq|l|s|g)\)/gi,'').replace(/→|=+>|=/g,'->').replace(/[−–]/g,'-').replace(/⁺/g,'+').replace(/⁻/g,'-').replace(/₂/g,'2'); r.ok=it.acc.indexOf(nI)>=0; }
+    else if(it.cs||it.contains){ var nC=String(w).replace(/\s+/g,'').replace(/[₀-₉]/g,function(c){return '0123456789'[c.charCodeAt(0)-8320];}); r.ok = it.contains ? nC.toLowerCase().indexOf(it.acc[0])>=0 : it.acc.some(function(a){ return it.cs ? nC===a : nC.toLowerCase()===a.toLowerCase(); }); }
+    else r.ok = it.acc.indexOf(norm(w))>=0;
+  }
+  r.done=true; S.f[it.id]=r; save(); el.innerHTML=fInner(it); wireF(it); finalRefresh();
+}
+function flash(el,msg){ var d=el.querySelector('.res.no.tmp'); if(!d){ d=document.createElement('div'); d.className='res no tmp'; el.appendChild(d);} d.textContent=msg; }
+function finalRefresh(){
+  var s=document.getElementById('fScore'); if(s){ s.textContent=finalScoreText().txt; var hd=document.querySelector('header'); if(hd) s.style.top=(hd.offsetHeight+6)+'px'; }
+  var d=document.getElementById('fDone'); if(d){ d.innerHTML=finalDoneHTML(); var b=document.getElementById('fRestart'); if(b) b.onclick=function(){ S.f={}; save(); show('final'); }; }
+  updateProgress();
+}
+function wireF(it){
+  var el=document.getElementById('f-'+it.id);
+  el.querySelectorAll('[data-fo]').forEach(function(b){ b.onclick=function(){ if(S.f[it.id]&&S.f[it.id].done) return; var j=+b.getAttribute('data-fo'); S.f[it.id]={v:j, ok:j===it.a, done:true}; save(); el.innerHTML=fInner(it); wireF(it); finalRefresh(); }; });
+  var c=el.querySelector('[data-chk]'); if(c) c.onclick=function(){ checkFinal(it,el); };
+  el.querySelectorAll('input[type=text]').forEach(function(inp){ inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ var b=el.querySelector('[data-chk]'); if(b) b.click(); } }); });
+  var sh=el.querySelector('[data-show]'); if(sh) sh.onclick=function(){ var r=S.f[it.id]||{}; r.v=el.querySelector('[data-tx]').value; r.shown=true; S.f[it.id]=r; save(); el.innerHTML=fInner(it); wireF(it); };
+  el.querySelectorAll('[data-self]').forEach(function(b){ b.onclick=function(){ var r=S.f[it.id]||{}; r.ok=b.getAttribute('data-self')==='1'; r.done=true; S.f[it.id]=r; save(); el.innerHTML=fInner(it); wireF(it); finalRefresh(); }; });
+  var tx=el.querySelector('[data-tx]'); if(tx && !tx.disabled) tx.addEventListener('input',function(){ var r=S.f[it.id]||{}; r.v=tx.value; S.f[it.id]=r; save(); });
+}
+
+/* ---------- Mistakes ---------- */
+function pageMistakes(){
+  var ids=QB_ORDER.filter(function(id){return S.mist[id];});
+  var h='<span class="tag">Review</span><h1>Review my mistakes</h1>';
+  if(!ids.length){
+    var any=Object.keys(S.q).length;
+    return h+'<div class="score center"><div class="big">🌟</div>'+(any?'No mistakes to review. Every question you got wrong has been cleared. Well done!':'Nothing here yet. Questions you get wrong in the lesson quizzes will appear here so you can try them again.')+'</div>';
+  }
+  h+='<p>Here are the lesson-quiz questions you got wrong. Try each one again. A correct answer clears it from the list.</p><div id="mList">';
+  ids.forEach(function(id){ h+='<div class="q" id="m-'+id+'">'+mInner(QB[id])+'</div>'; });
+  return h+'</div>';
+}
+function mInner(it, picked){
+  var where = it.lesson===0 ? 'Intro' : 'Lesson '+it.lesson;
+  var h='<div class="hint">'+where+' · '+(it.lesson?L(it.lesson,'Revise lesson '+it.lesson):'<a class="lk" href="#intro">Revise the intro →</a>')+'</div><div class="qt">'+tx(it.q)+'</div><div class="opts">';
+  it.o.forEach(function(o,j){ var c='opt'; if(picked!==undefined){ if(j===picked) c+= (j===it.a?' right':' wrong'); } h+='<button class="'+c+'" data-m="'+j+'"'+(picked!==undefined?' disabled':'')+'>'+String.fromCharCode(65+j)+'. '+tx(o)+'</button>'; });
+  h+='</div>';
+  if(picked!==undefined){
+    if(picked===it.a) h+='<div class="ex ok"><b>✅ Cleared!</b> '+tx(it.e)+'</div>';
+    else h+='<div class="ex no"><b>❌ Not yet.</b> Have another look at the lesson, then try again.</div><div style="margin-top:8px"><button class="btn small" data-again="1">Try again</button></div>';
+  }
+  return h;
+}
+function wireMistakes(){
+  QB_ORDER.filter(function(id){return S.mist[id];}).forEach(function(id){
+    var it=QB[id], el=document.getElementById('m-'+id);
+    function bind(){
+      el.querySelectorAll('[data-m]').forEach(function(b){ b.onclick=function(){
+        var j=+b.getAttribute('data-m');
+        if(j===it.a){ delete S.mist[id]; save(); }
+        el.innerHTML=mInner(it,j); bind();
+      };});
+      var a=el.querySelector('[data-again]'); if(a) a.onclick=function(){ el.innerHTML=mInner(it); bind(); };
+    }
+    bind();
+  });
+}
+
+/* =========================================================
+   WIRING
+   ========================================================= */
+function wire(id){
+  document.querySelectorAll('[data-exp]').forEach(function(a){ a.addEventListener('click',function(){ pendingExp=+a.getAttribute('data-exp'); if(cur==='home'){ var t=document.getElementById('exp-'+pendingExp); pendingExp=0; if(t) t.scrollIntoView({behavior:'instant'}); } }); });
+  if(id==='home') document.querySelectorAll('[data-hd]').forEach(function(b){ b.onclick=function(){ var n=+b.getAttribute('data-hd'); if(S.h[n]) delete S.h[n]; else S.h[n]=1; save(); var y=window.scrollY; show('home'); window.scrollTo(0,y); }; });
+  document.querySelectorAll('[data-go]').forEach(function(b){ b.onclick=function(){ go(b.getAttribute('data-go')); }; });
+  if(id==='start'){
+    var b=document.getElementById('resetAll'), armed=false;
+    b.onclick=function(){
+      if(!armed){ armed=true; b.textContent='Tap again to confirm reset'; document.getElementById('resetMsg').textContent='This clears every quiz answer, checklist rating, final review answer and Try at home tick.'; return; }
+      S={q:{},mist:{},c:{},f:{},h:{}}; save(); armed=false; b.textContent='Reset all answers'; document.getElementById('resetMsg').textContent='✔ All answers cleared.'; updateProgress(); renderTabs();
+    };
+  }
+  if(id==='intro') wireQuiz(INTRO_QUIZ);
+  if(id.indexOf('lesson-')===0) wireQuiz(LESSONS[+id.split('-')[1]-1].quiz);
+  if(typeof CH.wire==='function') CH.wire(id);
+  if(id==='summary'){
+    var sb=document.getElementById('sumHide'), tb=document.getElementById('sumF');
+    if(sb&&tb){
+      sb.onclick=function(){ var on=tb.classList.toggle('hideq'); tb.querySelectorAll('.sq').forEach(function(c){ c.classList.remove('show'); }); sb.textContent=on?'Show all equations':'Hide the equations'; document.getElementById('sumHint').textContent=on?'Click an equation to reveal it.':''; };
+      tb.querySelectorAll('.sq').forEach(function(c){ c.onclick=function(){ if(tb.classList.contains('hideq')) c.classList.toggle('show'); }; });
+    }
+  }
+  if(id==='practice') document.querySelectorAll('[data-pq]').forEach(function(b){ b.onclick=function(){ var p=document.getElementById('pq-'+b.getAttribute('data-pq')); var o=p.classList.toggle('open'); b.textContent=o?'Hide answer':'Show answer'; }; });
+  if(id==='checklist'){
+    document.getElementById('ckSum').textContent=ckSummary();
+    function bindCk(){ document.querySelectorAll('[data-ck]').forEach(function(b){ b.onclick=function(){ var i=+b.getAttribute('data-ck'); S.c[i]=+b.getAttribute('data-v'); save(); document.getElementById('ck-'+i).innerHTML=ckInner(CHECK[i],i); document.getElementById('ckSum').textContent=ckSummary(); bindCk(); }; }); }
+    bindCk();
+  }
+  if(id==='final'){ FIN_ITEMS.forEach(wireF); finalRefresh(); }
+  if(id==='mistakes') wireMistakes();
+}
+
+show((location.hash||'#start').replace('#',''));
+</script>
+</body>
+</html>
