@@ -1272,6 +1272,7 @@ function ppqOpen(ev,a){ try{ var sw=screen.availWidth||1200, sh=screen.availHeig
 var PPQ=[];
 
 /* CALC-START */
+function calcG(){ return JSON.stringify(CALC).indexOf('N/kg')>=0?' g = 9.8 N/kg.':''; }
 /* ===== Calculations tab ===== */
 var CALC_KEY='calc:'+document.title, CALC_ST={};
 try{ CALC_ST=JSON.parse(localStorage.getItem(CALC_KEY)||'{}')||{}; }catch(e){ CALC_ST={}; }
@@ -1354,7 +1355,7 @@ function calcPaperHTML(list,withMs){
   var h='<style>'+css+'</style><div class="pp"><div class="xp-blk"><div class="xp-bar"><span>Combined Science (0653-style practice)</span><span>Grade 9</span></div><h1>'+title+'</h1><div>Calculation practice paper</div>'+
   '<div class="xp-boxes"><div>CANDIDATE NAME</div><div>CLASS / SECTION</div><div>DATE</div><div>SCHOOL</div></div>'+
   '<p><b>Estimated time: '+calcMins(t)+' minutes</b> (about 1 minute per mark, plus time to check)</p>'+
-  '<div class="xp-ins"><b class="xp-h">Instructions</b><ul><li>Answer <b>all</b> questions. Use a black or dark blue pen.</li><li>Write your answer to each question in the space provided.</li><li>Show all your working. Marks are given for working even if the final answer is wrong.</li><li>Give units with your answers. You may use a calculator. g = 9.8 N/kg.</li></ul><b class="xp-h">Information</b><ul><li>The total mark for this paper is <b>'+t+'</b>.</li><li>The number of marks for each question or part question is shown in brackets [ ].</li></ul></div>'+
+  '<div class="xp-ins"><b class="xp-h">Instructions</b><ul><li>Answer <b>all</b> questions. Use a black or dark blue pen.</li><li>Write your answer to each question in the space provided.</li><li>Show all your working. Marks are given for working even if the final answer is wrong.</li><li>Give units with your answers. You may use a calculator.'+calcG()+'</li></ul><b class="xp-h">Information</b><ul><li>The total mark for this paper is <b>'+t+'</b>.</li><li>The number of marks for each question or part question is shown in brackets [ ].</li></ul></div>'+
   '<p class="xp-disc">Practice paper in the style of Cambridge IGCSE Combined Science. Not an official Cambridge paper.</p></div>';
   list.forEach(function(i,n){ var q=CALC[i];
     h+='<div class="xp-q"><div class="xp-blk" data-keep="1"><span class="xp-qn">'+(n+1)+'</span><div class="xp-stem">'+q.s+'</div></div>';
@@ -1438,8 +1439,8 @@ function calcCopyContent(list,withMs){
   var H='<h2 style="font-family:Arial">'+title+' · Calculation practice paper</h2>'+
     '<p style="font-family:Arial">Name: ______________________ &nbsp; Class: __________ &nbsp; Date: __________</p>'+
     '<p style="font-family:Arial"><b>Estimated time: '+calcMins(t)+' minutes</b> · <b>Total: '+t+' marks</b></p>'+
-    '<p style="font-family:Arial"><b>INSTRUCTIONS</b><br>Answer all questions. Show all your working: marks are given for working even if the final answer is wrong. Give units with your answers. You may use a calculator. g = 9.8 N/kg. The marks for each part are shown in brackets [ ].</p>';
-  var T=title+' · Calculation practice paper\nName: ____________  Class: ______  Date: ______\nEstimated time: '+calcMins(t)+' minutes · Total: '+t+' marks\n\nINSTRUCTIONS: Answer all questions. Show all your working. Give units with your answers. You may use a calculator. g = 9.8 N/kg. Marks for each part are in brackets [ ].\n';
+    '<p style="font-family:Arial"><b>INSTRUCTIONS</b><br>Answer all questions. Show all your working: marks are given for working even if the final answer is wrong. Give units with your answers. You may use a calculator.'+calcG()+' The marks for each part are shown in brackets [ ].</p>';
+  var T=title+' · Calculation practice paper\nName: ____________  Class: ______  Date: ______\nEstimated time: '+calcMins(t)+' minutes · Total: '+t+' marks\n\nINSTRUCTIONS: Answer all questions. Show all your working. Give units with your answers. You may use a calculator.'+calcG()+' Marks for each part are in brackets [ ].\n';
   list.forEach(function(i,n){ var q=CALC[i];
     H+='<p style="font-family:Arial;margin-top:18px"><b>'+(n+1)+'.</b> '+q.s+'</p>'; T+='\n'+(n+1)+'. '+calcPlain(q.s)+'\n';
     q.parts.forEach(function(p,j){ var lab=q.parts.length>1?'('+String.fromCharCode(97+j)+') ':'';
