@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>/* GitHub Pages: downloads without Claude */
+if(typeof window.claude==='undefined'){window.claude={use:function(n){return Promise.resolve(n==='downloads'?{save:function(o){return new Promise(function(res){var u=URL.createObjectURL(o.data instanceof Blob?o.data:new Blob([o.data]));var a=document.createElement('a');a.href=u;a.download=o.filename||'file';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},4000);res();});}}:null);}};}
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C5 Chemical energetics · Learn &amp; Quiz</title>
+<meta name="claude:search" content="An interactive study page for an IGCSE chemistry chapter on chemical energetics: exothermic and endothermic changes, energy level diagrams, enthalpy change and activation energy. The learner reads short illustrated lessons, answers quick quizzes, tries safe home experiments and finishes with a whole-chapter review. Friendly cards with tabs across the top and a progress bar; a revision guide and quiz workbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{
+  --leaf:#2f8f4e; --leaf-d:#1f6b38; --leaf-l:#e6f4ea; --sun:#f5b301; --sun-l:#fff6d9;
+  --sky:#2a7ab8; --sky-l:#e5f1fa; --rose:#c94a4a; --rose-l:#fbe9e9; --amber:#d48a00; --amber-l:#fff1d6;
+  --ink:#1d2a22; --muted:#5d6b62; --line:#d8e2db; --bg:#f6faf7; --card:#fff; --purple:#6b4fa0; --purple-l:#f0ebf8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Nunito,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:17px;line-height:1.6}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.top{max-width:960px;margin:0 auto;padding:10px 14px 6px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:18px;color:var(--leaf-d);white-space:nowrap}
+.brand span{color:var(--sun)}
+.prog{flex:1;min-width:200px}
+.prog .bar{height:10px;background:#e9efe9;border-radius:99px;overflow:hidden;position:relative}
+.prog .fill{position:absolute;left:0;top:0;bottom:0;background:#9fd3ae;border-radius:99px;transition:width .3s}
+.prog .fill2{position:absolute;left:0;top:0;bottom:0;background:var(--leaf);border-radius:99px;transition:width .3s}
+.prog .lbl{font-size:13px;color:var(--muted);margin-top:2px}
+nav.tabs{max-width:960px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:4px 14px 10px;scrollbar-width:thin}
+nav.tabs button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:14px;font-weight:700;padding:6px 12px;border-radius:99px;cursor:pointer}
+nav.tabs button:hover{border-color:var(--leaf)}
+nav.tabs button.on{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+nav.tabs button.done{box-shadow:inset 0 -3px 0 #9fd3ae}
+main{max-width:860px;margin:0 auto;padding:18px 14px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px;box-shadow:0 2px 10px rgba(0,0,0,.03)}
+.tag{display:inline-block;background:var(--leaf-l);color:var(--leaf-d);font-weight:800;font-size:13px;padding:3px 10px;border-radius:99px;letter-spacing:.2px}
+h1{font-size:28px;line-height:1.25;margin:8px 0 14px}
+h2{font-size:21px;margin:26px 0 8px;color:var(--leaf-d)}
+h3{font-size:18px;margin:18px 0 6px}
+p{margin:8px 0}
+ul,ol{margin:6px 0 10px;padding-left:24px}
+li{margin:3px 0}
+.box{border-radius:14px;padding:12px 16px;margin:14px 0;border:1px solid}
+.box > :first-child{margin-top:0}.box > :last-child{margin-bottom:0}
+.box .bh{font-weight:800;display:block;margin-bottom:4px}
+.real{background:var(--sky-l);border-color:#bcd9ef}
+.real .bh{color:var(--sky)}
+.key{background:var(--sun-l);border-color:#f1d77d}
+.key .bh{color:#8a6400}
+.tip{background:var(--leaf-l);border-color:#b9dfc4}
+.tip .bh{color:var(--leaf-d)}
+.worked{background:var(--purple-l);border-color:#d5c9ea}
+.worked .bh{color:var(--purple)}
+.eq{font-size:18px;text-align:center;padding:8px 4px;font-weight:700;line-height:1.3}
+details.deep{border:1px dashed #9db8a6;border-radius:14px;padding:10px 16px;margin:16px 0;background:#fbfdfb}
+details.deep summary{cursor:pointer;font-weight:800;color:var(--leaf-d)}
+details.deep[open] summary{margin-bottom:6px}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15.5px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef5f0}
+.tablewrap{overflow-x:auto}
+.quiz{margin-top:26px;border-top:2px solid var(--line);padding-top:8px}
+.q{margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fcfdfc}
+.q .qt{font-weight:700;margin-bottom:8px}
+.opts{display:grid;gap:7px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:16px;background:#fff;border:2px solid var(--line);border-radius:11px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+.opt:hover:not([disabled]){border-color:var(--leaf)}
+.opt[disabled]{cursor:default}
+.opt.right{background:#e3f5e8;border-color:var(--leaf);font-weight:700}
+.opt.wrong{background:var(--rose-l);border-color:var(--rose)}
+.ex{margin-top:9px;padding:9px 12px;border-radius:10px;font-size:15.5px}
+.ex.ok{background:#e3f5e8}.ex.no{background:var(--rose-l)}
+.score{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--sun-l);font-weight:800;font-size:17px}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
+.btn{font:inherit;font-weight:800;font-size:15px;border:none;border-radius:11px;padding:10px 16px;cursor:pointer;background:var(--leaf);color:#fff}
+.btn:hover{background:var(--leaf-d)}
+.btn.ghost{background:#fff;color:var(--leaf-d);border:2px solid var(--leaf)}
+.btn.small{padding:6px 11px;font-size:14px}
+.btn.red{background:var(--rose)}
+.btn[disabled]{opacity:.5;cursor:default}
+a.lk,button.lk{color:var(--sky);font-weight:700;text-decoration:none;cursor:pointer;background:none;border:none;font:inherit;font-weight:700;padding:0}
+a.lk:hover,button.lk:hover{text-decoration:underline}
+.road{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:12px 0}
+.road .st{flex:1 1 120px;background:var(--leaf-l);border:1px solid #b9dfc4;border-radius:12px;padding:8px 10px;font-size:14.5px}
+.road .st b{display:block;color:var(--leaf-d);font-size:13px}
+.road .ar{align-self:center;font-size:22px;color:var(--leaf);font-weight:800}
+.home{background:#fff3e8;border-color:#f3cfa8}.home .bh{color:#a85a12}
+.warn{background:var(--rose-l);border-color:#efc2c2}.warn .bh{color:var(--rose)}
+.exp{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:18px 0;background:#fcfdfc;scroll-margin-top:110px}
+.exp h2{margin-top:10px}.exp h3{font-size:16.5px;color:var(--leaf-d)}
+.safe{background:#fff8ef;border-left:4px solid var(--amber);padding:8px 12px;border-radius:8px;font-size:15.5px}
+.pq{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:#fcfdfc}
+.pq .pl{font-weight:700}
+.pq .ans{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:#f2f8f3;border-left:4px solid var(--leaf)}
+.pq.open .ans{display:block}
+.ck{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;background:#fff}
+.ck .cb{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ck .cb button{font:inherit;font-size:13.5px;font-weight:700;border-radius:9px;padding:6px 9px;cursor:pointer;border:2px solid}
+.c0{border-color:var(--rose)!important;color:var(--rose);background:#fff}.c0.on{background:var(--rose);color:#fff}
+.c1{border-color:var(--amber)!important;color:var(--amber);background:#fff}.c1.on{background:var(--amber);color:#fff}
+.c2{border-color:var(--leaf)!important;color:var(--leaf);background:#fff}.c2.on{background:var(--leaf);color:#fff}
+.ck .rv{grid-column:1/-1;font-size:14.5px}
+@media (max-width:620px){.brand{white-space:normal;font-size:16px}.ck{grid-template-columns:1fr}.ck .cb{justify-content:flex-start}h1{font-size:24px}.card{padding:16px 14px}}
+.sec{margin:26px 0 8px;padding:10px 14px;border-radius:12px;background:var(--leaf-l)}
+.sec h2{margin:0}
+.sec p{margin:4px 0 0;font-size:15px;color:var(--muted)}
+.fq{margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.fq .qt{font-weight:700;margin-bottom:8px}
+.fq input[type=text],.fq textarea,.fq select{font:inherit;font-size:16px;border:2px solid var(--line);border-radius:9px;padding:6px 9px;background:#fff;color:var(--ink)}
+.fq input[type=text]{width:160px}
+.fq input.wide{width:260px;max-width:100%}
+.fq textarea{width:100%;min-height:70px}
+.fq select{max-width:100%}
+.fq .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.fq .res{margin-top:9px;padding:9px 12px;border-radius:10px;font-size:15.5px}
+.fq .res.ok{background:#e3f5e8}.fq .res.no{background:var(--rose-l)}.fq .res.mod{background:var(--sun-l)}
+.mk{float:right;font-size:13px;font-weight:800;color:var(--muted)}
+.fscore{position:sticky;top:96px;z-index:5;background:var(--sun-l);border:1px solid #f1d77d;border-radius:12px;padding:8px 14px;font-weight:800;margin-bottom:10px}
+.ok-t{color:var(--leaf-d);font-weight:800}.no-t{color:var(--rose);font-weight:800}
+.eqline{font-size:17px;font-weight:700;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.muted{color:var(--muted)}
+.center{text-align:center}
+.big{font-size:40px}
+.hint{font-size:14px;color:var(--muted)}
+.sumf td:nth-child(2){font-weight:700}
+.sumf .re{display:block;font-weight:600;color:var(--muted);font-size:14.5px;margin-top:2px}
+.sumf.hideq .sq{filter:blur(6px);cursor:pointer;user-select:none}
+.sumf.hideq .sq.show{filter:none}
+.sumg ul{margin:4px 0 0}.sumg li{margin:5px 0}
+.sumg .lk{font-size:13.5px;white-space:nowrap}
+.sumtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 4px}
+.book{background:#f3effa;border-color:#d5c9ea}.book .bh{color:var(--purple)}.book ul{margin-bottom:0}
+.pgtag{display:inline-block;font-size:12.5px;font-weight:700;color:var(--purple);background:#f3effa;border-radius:99px;padding:1px 8px;margin-left:4px}
+.figrow{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:10px 0}.figrow figure{flex:1 1 220px;margin:0;text-align:center;max-width:340px}.figrow figcaption{font-size:14px;font-weight:700;color:var(--muted);margin-top:-4px}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.15}
+.frac span:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+.frac span:last-child{padding:0 4px}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand">🔥 C5 Chemical energetics <span>·</span> Learn &amp; Quiz</div>
+    <div class="prog">
+      <div class="bar"><div class="fill" id="pAns"></div><div class="fill2" id="pOk"></div></div>
+      <div class="lbl" id="pLbl">0 answered · 0 correct</div>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+</header>
+<main id="main"></main>
+<footer style="max-width:860px;margin:0 auto;padding:0 14px 40px;font-size:13px;line-height:1.5;color:#5d6b62;text-align:center">Personal study notes written to accompany the Cambridge IGCSE™ Combined and Co-ordinated Sciences coursebook. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment. Explanations, quizzes and diagrams are original; textbook figures and questions are referred to by number, not reproduced. Use alongside your own copy of the textbook.</footer>
+
+<script>
+/* =========================================================
+   Storage (safe)
+   ========================================================= */
+var KEY = 'c5-energetics-v1';
+var S = {q:{}, mist:{}, c:{}, f:{}, h:{}};
+function load(){ try{ var t = localStorage.getItem(KEY); if(t){ var o = JSON.parse(t); S.q=o.q||{}; S.mist=o.mist||{}; S.c=o.c||{}; S.f=o.f||{}; S.h=o.h||{}; } }catch(e){} }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+load();
+
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+/* Helpers for content */
+function real(t){ return '<div class="box real"><span class="bh">🌍 In real life</span>'+t+'</div>'; }
+function key(h,t){ return '<div class="box key"><span class="bh">🔑 '+h+'</span>'+t+'</div>'; }
+function tip(t){ return '<div class="box tip"><span class="bh">💡 Tip</span>'+t+'</div>'; }
+function worked(h,t){ return '<div class="box worked"><span class="bh">✏️ Worked example: '+h+'</span>'+t+'</div>'; }
+function deep(t){ return '<details class="deep"><summary>📘 Deeper notes</summary>'+t+'</details>'; }
+function L(n,txt){ return '<a class="lk" href="#lesson-'+n+'">'+(txt||('lesson '+n))+' →</a>'; }
+function fm(word, sym){ return '<div class="eq">'+word+(sym?'<br><span style="font-weight:600;color:var(--muted)">'+sym+'</span>':'')+'</div>'; }
+function units(t){ return '<p class="center hint" style="margin-top:0">'+t+'</p>'; }
+function fr(a,b){ return '<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>'; }
+
+/* =========================================================
+   Inline SVG diagrams
+   ========================================================= */
+var SVGF = 'font-family="Nunito,Arial,sans-serif"';
+function arrowHead(x,y,ang,col,sz){ sz=sz||8; var a=ang*Math.PI/180, c=Math.cos(a), s=Math.sin(a);
+  function P(px,py){ return (x+px*c-py*s).toFixed(1)+','+(y+px*s+py*c).toFixed(1); }
+  return '<polygon points="'+P(sz,0)+' '+P(-sz*0.7,-sz*0.7)+' '+P(-sz*0.7,sz*0.7)+'" fill="'+col+'"/>'; }
+/* Side view: vertical wire with rings like bangles. up=true: current upwards */
+function svgO(w,h,max,label){ return '<svg viewBox="0 0 '+w+' '+h+'" width="100%" style="max-width:'+max+'px;display:block;margin:10px auto" role="img" aria-label="'+label+'"><g '+SVGF+' font-size="13" fill="#333">'; }
+var SVGC='</g></svg>';
+function Tx(x,y,t,o){ o=o||{}; return '<text x="'+x+'" y="'+y+'"'+(o.a?' text-anchor="'+o.a+'"':'')+(o.w?' font-weight="'+o.w+'"':'')+(o.f?' fill="'+o.f+'"':'')+(o.s?' font-size="'+o.s+'"':'')+'>'+t+'</text>'; }
+function arw(x1,y1,x2,y2,col,w,dash){ w=w||2.4; var a=Math.atan2(y2-y1,x2-x1), sz=w*3.2, d=a*180/Math.PI;
+  var ex=x2-Math.cos(a)*sz*0.9, ey=y2-Math.sin(a)*sz*0.9;
+  return '<line x1="'+x1+'" y1="'+y1+'" x2="'+ex.toFixed(1)+'" y2="'+ey.toFixed(1)+'" stroke="'+col+'" stroke-width="'+w+'"'+(dash?' stroke-dasharray="5 4"':'')+'/>'+arrowHead(x2-Math.cos(a)*sz,y2-Math.sin(a)*sz,d,col,sz); }
+function dotC(x,y,r,col){ return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#fff" stroke="'+col+'" stroke-width="2.4"/><circle cx="'+x+'" cy="'+y+'" r="'+(r/3.2)+'" fill="'+col+'"/>'; }
+function crossC(x,y,r,col){ var k=r*0.55; return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#fff" stroke="'+col+'" stroke-width="2.4"/><path d="M '+(x-k)+' '+(y-k)+' L '+(x+k)+' '+(y+k)+' M '+(x+k)+' '+(y-k)+' L '+(x-k)+' '+(y+k)+'" stroke="'+col+'" stroke-width="2.4"/>'; }
+function pole(x,y,w,h,lab){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6" fill="'+(lab==='N'?'#c94a4a':'#2a7ab8')+'"/>'+Tx(x+w/2,y+h/2+9,lab,{a:'middle',w:800,f:'#fff',s:26}); }
+function figrow(items){ return '<div class="figrow">'+items.map(function(it){ return '<figure>'+it[0]+'<figcaption>'+it[1]+'</figcaption></figure>'; }).join('')+'</div>'; }
+var CR='#c94a4a', CG='#2f8f4e', CB='#2a7ab8', CP='#6b4fa0', CW='#b8732f';
+
+/* =========================================================
+   Chemistry diagram helpers (own drawings)
+   ========================================================= */
+var CO='#e07b39', CY='#d4a017', CK='#555';
+/* Energy level / reaction pathway diagram.
+   o: {exo:true|false, hump:bool, r:'reactants label', p:'products label', ea:bool, dh:bool, dhLab:'ΔH…', eaLab:'Eₐ', y:'Energy / kJ',
+       cat:bool (second, lower hump dashed), w:max px, heat:bool (show "heat given out/taken in" text by arrow), title } */
+function eProfile(o){
+  o=o||{}; var exo=o.exo!==false, W=440, H=270;
+  var yr=exo?80:170, yp=exo?170:80, ypk=o.hump?(Math.min(yr,yp)-(o.cat?60:50)):0, ypc=o.hump?(Math.min(yr,yp)-28):0;
+  var s=svgO(W,H,o.w||440,o.aria||((exo?'Exothermic':'Endothermic')+' energy level diagram'));
+  s+='<line x1="62" y1="226" x2="62" y2="14" stroke="#333" stroke-width="2"/>'+arrowHead(62,16,-90,'#333',7);
+  s+='<line x1="62" y1="226" x2="428" y2="226" stroke="#333" stroke-width="2"/>'+arrowHead(426,226,0,'#333',7);
+  s+='<text transform="translate(26,'+(o.y&&o.y.length>12?150:140)+') rotate(-90)" font-size="13" font-weight="700">'+(o.y||'Energy / kJ')+'</text>';
+  s+=Tx(245,256,'Progress of reaction',{a:'middle',w:700});
+  if(o.hump){
+    var x1=150,xp=225,x2=300;
+    s+='<line x1="74" y1="'+yr+'" x2="'+x1+'" y2="'+yr+'" stroke="'+CB+'" stroke-width="4"/>';
+    s+='<path d="M '+x1+' '+yr+' C '+(x1+35)+' '+yr+', '+(xp-30)+' '+ypk+', '+xp+' '+ypk+' S '+(x2-35)+' '+yp+', '+x2+' '+yp+'" fill="none" stroke="#777" stroke-width="3"/>';
+    if(o.cat) s+='<path d="M '+x1+' '+yr+' C '+(x1+35)+' '+yr+', '+(xp-30)+' '+ypc+', '+xp+' '+ypc+' S '+(x2-35)+' '+yp+', '+x2+' '+yp+'" fill="none" stroke="'+CG+'" stroke-width="3" stroke-dasharray="7 5"/>';
+    s+='<line x1="'+x2+'" y1="'+yp+'" x2="400" y2="'+yp+'" stroke="'+CR+'" stroke-width="4"/>';
+  } else {
+    s+='<line x1="74" y1="'+yr+'" x2="200" y2="'+yr+'" stroke="'+CB+'" stroke-width="4"/>';
+    s+='<line x1="250" y1="'+yp+'" x2="400" y2="'+yp+'" stroke="'+CR+'" stroke-width="4"/>';
+  }
+  if(o.hump){ s+=Tx(76,yr+19,o.r||'reactants',{w:700,f:CB}); s+=Tx(400,yp+19,o.p||'products',{w:700,f:CR,a:'end'}); }
+  else { s+=Tx(80,yr-10,o.r||'reactants',{w:700,f:CB}); s+=Tx(395,yp-10,o.p||'products',{w:700,f:CR,a:'end'}); }
+  if(o.dh!==false){
+    var xa=o.hump?320:225;
+    if(o.hump) s+='<line x1="'+(o.hump?150:200)+'" y1="'+yr+'" x2="'+(xa+12)+'" y2="'+yr+'" stroke="#999" stroke-width="1.5" stroke-dasharray="4 4"/>';
+    else s+='<line x1="200" y1="'+yr+'" x2="'+(xa+8)+'" y2="'+yr+'" stroke="#999" stroke-width="1.5" stroke-dasharray="4 4"/>';
+    s+=arw(xa,yr,xa,yp,'#222',2.6);
+    var lab=o.dhLab||(exo?'ΔH negative':'ΔH positive'), ly=(yr+yp)/2+5;
+    if(o.hump) s+=Tx(xa+8,ly,lab,{w:800,s:12.5});
+    else s+=Tx(xa+10,ly,lab,{w:800,s:12.5})+(o.heat?Tx(xa+10,ly+17,exo?'(heat given out)':'(heat taken in)',{s:12,f:'#555'}):'');
+  }
+  if(o.hump&&o.ea){
+    var xe=118;
+    s+='<line x1="'+(xe-6)+'" y1="'+ypk+'" x2="'+(225)+'" y2="'+ypk+'" stroke="#999" stroke-width="1.5" stroke-dasharray="4 4"/>';
+    s+=arw(xe,yr,xe,ypk,CP,2.4);
+    s+=Tx(xe-8,(yr+ypk)/2+5,o.eaLab||'Eₐ',{a:'end',w:800,f:CP});
+    if(o.cat){ s+='<line x1="'+(xe+12)+'" y1="'+ypc+'" x2="225" y2="'+ypc+'" stroke="'+CG+'" stroke-width="1.2" stroke-dasharray="3 3"/>'+arw(xe+18,yr,xe+18,ypc,CG,2); }
+  }
+  if(o.cat){ s+='<line x1="290" y1="22" x2="318" y2="22" stroke="#777" stroke-width="3"/>'+Tx(324,26,'without catalyst',{s:12,f:'#555'})+'<line x1="290" y1="42" x2="318" y2="42" stroke="'+CG+'" stroke-width="3" stroke-dasharray="7 5"/>'+Tx(324,46,'with catalyst',{s:12,f:CG,w:700}); }
+  return s+SVGC;
+}
+/* simple x–y graph. o:{w,h,xmax,ymax,xstep,ystep,xl,yl,curves:[{pts:[[x,y]..],col,lab,lx,ly,dash}],grid,extra(fn(X,Y)->svg)} */
+function graphSVG(o){
+  var W=o.W||440,H=o.H||300, L=62,R=W-18,T=18,Bm=H-52;
+  function X(x){ return L+(x/o.xmax)*(R-L); } function Y(y){ return Bm-(y/o.ymax)*(Bm-T); }
+  var s=svgO(W,H,o.w||W,o.aria||'graph');
+  if(o.grid!==false){ for(var gx=0;gx<=o.xmax+1e-9;gx+=o.xstep) s+='<line x1="'+X(gx)+'" y1="'+T+'" x2="'+X(gx)+'" y2="'+Bm+'" stroke="#e5ece7"/>'; for(var gy=0;gy<=o.ymax+1e-9;gy+=o.ystep) s+='<line x1="'+L+'" y1="'+Y(gy)+'" x2="'+R+'" y2="'+Y(gy)+'" stroke="#e5ece7"/>'; }
+  s+='<line x1="'+L+'" y1="'+Bm+'" x2="'+R+'" y2="'+Bm+'" stroke="#333" stroke-width="2"/><line x1="'+L+'" y1="'+Bm+'" x2="'+L+'" y2="'+T+'" stroke="#333" stroke-width="2"/>';
+  if(o.ticks!==false){ for(var tx=0;tx<=o.xmax+1e-9;tx+=o.xstep) s+=Tx(X(tx),Bm+16,+tx.toFixed(3),{a:'middle',s:11.5}); for(var ty=0;ty<=o.ymax+1e-9;ty+=o.ystep) s+=Tx(L-6,Y(ty)+4,+ty.toFixed(3),{a:'end',s:11.5}); }
+  s+=Tx((L+R)/2,H-10,o.xl||'Time / s',{a:'middle',w:700});
+  s+='<text transform="translate(16,'+((T+Bm)/2)+') rotate(-90)" text-anchor="middle" font-size="13" font-weight="700">'+(o.yl||'')+'</text>';
+  (o.curves||[]).forEach(function(c){
+    s+='<polyline fill="none" stroke="'+c.col+'" stroke-width="'+(c.wd||3)+'"'+(c.dash?' stroke-dasharray="7 5"':'')+' points="'+c.pts.map(function(p){return X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1);}).join(' ')+'"/>';
+    if(c.dots) c.pts.forEach(function(p){ s+='<circle cx="'+X(p[0]).toFixed(1)+'" cy="'+Y(p[1]).toFixed(1)+'" r="3.5" fill="'+c.col+'"/>'; });
+    if(c.lab) s+=Tx(X(c.lx),Y(c.ly),c.lab,{w:800,f:c.col,s:12.5,a:c.la||'start'});
+  });
+  if(o.extra) s+=o.extra(X,Y);
+  return s+SVGC;
+}
+function sampleFn(f,x0,x1,n){ var a=[]; for(var i=0;i<=n;i++){ var x=x0+(x1-x0)*i/n; a.push([x,f(x)]); } return a; }
+/* atoms */
+var ATOM_COL={H:'#ffffff',O:'#e05252',C:'#444444',N:'#4a74c9',Cl:'#5cb85c',Mg:'#b0b0b0',Cu:'#c77a3a',Zn:'#9fb3c8',Fe:'#a0522d'};
+function atom(x,y,el,r){ r=r||13; var f=ATOM_COL[el]||'#ccc', tc=(el==='C')?'#fff':'#222'; return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="#333" stroke-width="1.6"/>'+Tx(x,y+4.5,el,{a:'middle',w:800,s:r>11?12:10,f:tc}); }
+function bond(x1,y1,x2,y2,dbl){ if(!dbl) return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#333" stroke-width="3"/>';
+  var dx=y2-y1, dy=x1-x2, L=Math.sqrt(dx*dx+dy*dy)||1; dx=dx/L*3.2; dy=dy/L*3.2;
+  return '<line x1="'+(x1+dx)+'" y1="'+(y1+dy)+'" x2="'+(x2+dx)+'" y2="'+(y2+dy)+'" stroke="#333" stroke-width="2.4"/><line x1="'+(x1-dx)+'" y1="'+(y1-dy)+'" x2="'+(x2-dx)+'" y2="'+(y2-dy)+'" stroke="#333" stroke-width="2.4"/>'; }
+function mCH4(x,y){ return bond(x,y,x,y-26)+bond(x,y,x,y+26)+bond(x,y,x-26,y)+bond(x,y,x+26,y)+atom(x,y-26,'H',10)+atom(x,y+26,'H',10)+atom(x-26,y,'H',10)+atom(x+26,y,'H',10)+atom(x,y,'C'); }
+function mO2(x,y){ return bond(x-12,y,x+12,y,true)+atom(x-13,y,'O')+atom(x+13,y,'O'); }
+function mCO2(x,y){ return bond(x-26,y,x,y,true)+bond(x,y,x+26,y,true)+atom(x-26,y,'O')+atom(x+26,y,'O')+atom(x,y,'C'); }
+function mH2O(x,y){ return bond(x,y,x-18,y+16)+bond(x,y,x+18,y+16)+atom(x-18,y+16,'H',10)+atom(x+18,y+16,'H',10)+atom(x,y,'O'); }
+function mH2(x,y){ return bond(x-10,y,x+10,y)+atom(x-11,y,'H',10)+atom(x+11,y,'H',10); }
+/* test-tube with thermometer and heat arrows */
+function tubeFig(exo){
+  var s=svgO(250,230,250,exo?'Exothermic: heat flows out of the test-tube and the thermometer reading rises':'Endothermic: heat flows into the test-tube from the surroundings and the thermometer reading falls');
+  s+='<path d="M 100 40 L 100 170 Q 100 200 125 200 Q 150 200 150 170 L 150 40" fill="'+(exo?'#fde3d3':'#dbeaf7')+'" stroke="#333" stroke-width="2.4"/>';
+  s+='<rect x="119" y="20" width="12" height="150" rx="6" fill="#fff" stroke="#555" stroke-width="1.6"/><circle cx="125" cy="172" r="9" fill="'+CR+'" stroke="#555" stroke-width="1.6"/>';
+  s+='<rect x="122" y="'+(exo?60:120)+'" width="6" height="'+(exo?112:52)+'" fill="'+CR+'"/>';
+  var c=exo?CR:CB;
+  [[95,90,55,70],[95,140,50,150],[155,90,195,70],[155,140,200,150]].forEach(function(a){ s+= exo?arw(a[0],a[1],a[2],a[3],c,2.6):arw(a[2],a[3],a[0],a[1],c,2.6); });
+  s+=Tx(125,224,exo?'heat EXits → reading goes UP':'heat ENters → reading goes DOWN',{a:'middle',w:800,f:c,s:12.5});
+  return s+SVGC;
+}
+/* roadmap helper */
+function road(steps){ return '<div class="road">'+steps.map(function(st,i){ return (i?'<div class="ar">→</div>':'')+'<div class="st"><b>'+st[0]+'</b>'+st[1]+'</div>'; }).join('')+'</div>'; }
+
+/* =========================================================
+   C5 diagrams
+   ========================================================= */
+var SVG_TUBES = figrow([[tubeFig(true),'<b>Exothermic</b>: heat EXits the reaction into the surroundings (test-tube, air, thermometer), so the thermometer reading <b>rises</b>.'],[tubeFig(false),'<b>Endothermic</b>: heat ENters the reaction from the surroundings, so the thermometer reading <b>falls</b>.']]);
+
+var SVG_STATES = (function(){
+  var s=svgO(460,190,460,'Changes of state: melting and boiling take in heat; condensing and freezing give out heat.');
+  function box(x,lab,col){ return '<rect x="'+x+'" y="70" width="100" height="50" rx="10" fill="'+col+'" stroke="#333" stroke-width="1.6"/>'+Tx(x+50,101,lab,{a:'middle',w:800}); }
+  s+=box(20,'solid','#dbeaf7')+box(180,'liquid','#e3f2e8')+box(340,'gas','#fde3d3');
+  s+=arw(122,82,178,82,CB,2.4)+arw(282,82,338,82,CB,2.4)+arw(178,108,122,108,CR,2.4)+arw(338,108,282,108,CR,2.4);
+  s+=Tx(150,60,'melting',{a:'middle',f:CB,w:700,s:12})+Tx(310,60,'boiling',{a:'middle',f:CB,w:700,s:12});
+  s+=Tx(150,136,'freezing',{a:'middle',f:CR,w:700,s:12})+Tx(310,136,'condensing',{a:'middle',f:CR,w:700,s:12});
+  s+=Tx(230,26,'→ these TAKE IN heat (endothermic)',{a:'middle',f:CB,w:800,s:13});
+  s+=Tx(230,170,'← these GIVE OUT heat (exothermic)',{a:'middle',f:CR,w:800,s:13});
+  return s+SVGC;
+})();
+
+var SVG_CUP = (function(){
+  var s=svgO(350,230,350,'A polystyrene cup with a lid and a thermometer, used to measure the temperature change of a reaction.');
+  s+='<path d="M 90 80 L 110 205 L 190 205 L 210 80 Z" fill="#fafafa" stroke="#333" stroke-width="2.4"/>';
+  s+='<path d="M 104 150 L 112 203 L 188 203 L 196 150 Z" fill="#dbeaf7"/>';
+  s+='<rect x="84" y="70" width="132" height="12" rx="4" fill="#ccc" stroke="#333" stroke-width="1.6"/>';
+  s+='<rect x="144" y="20" width="12" height="175" rx="6" fill="#fff" stroke="#555" stroke-width="1.6"/><circle cx="150" cy="190" r="8" fill="'+CR+'"/><rect x="147" y="110" width="6" height="80" fill="'+CR+'"/>';
+  s+='<line x1="216" y1="76" x2="245" y2="60" stroke="#333"/>'+Tx(248,58,'lid',{w:700});
+  s+='<line x1="158" y1="40" x2="245" y2="30" stroke="#333"/>'+Tx(248,30,'thermometer',{w:700,a:'start',s:12});
+  s+='<line x1="205" y1="120" x2="245" y2="120" stroke="#333"/>'+Tx(248,116,'polystyrene',{w:700,s:12})+Tx(248,131,'cup',{w:700,s:12});
+  s+='<line x1="120" y1="180" x2="60" y2="200" stroke="#333"/>'+Tx(8,216,'reaction mixture',{w:700,s:12});
+  return s+SVGC;
+})();
+
+function stepFig(n){
+  var s=svgO(440,270,440,'Drawing an energy level diagram for magnesium burning: step '+n);
+  s+='<line x1="62" y1="226" x2="62" y2="14" stroke="#333" stroke-width="2"/>'+arrowHead(62,16,-90,'#333',7);
+  s+='<line x1="62" y1="226" x2="428" y2="226" stroke="#333" stroke-width="2"/>'+arrowHead(426,226,0,'#333',7);
+  s+='<text transform="translate(26,140) rotate(-90)" font-size="13" font-weight="700">Energy / kJ</text>'+Tx(245,256,'Progress of reaction',{a:'middle',w:700});
+  if(n>=2) s+='<line x1="74" y1="70" x2="200" y2="70" stroke="'+CB+'" stroke-width="4"/>'+Tx(80,60,'2Mg + O₂',{w:800,f:CB});
+  if(n>=3) s+='<line x1="200" y1="70" x2="233" y2="70" stroke="#999" stroke-width="1.5" stroke-dasharray="4 4"/>'+arw(225,70,225,180,'#222',2.6);
+  if(n>=4) s+='<line x1="250" y1="180" x2="400" y2="180" stroke="'+CR+'" stroke-width="4"/>'+Tx(395,170,'2MgO',{w:800,f:CR,a:'end'});
+  if(n>=5) s+=Tx(235,130,'ΔH negative',{w:800,s:12.5})+Tx(235,147,'(heat and light given out)',{s:12,f:'#555'});
+  return s+SVGC;
+}
+var STEP_TXT=['','<b>Step 1</b>: Draw and label the axes: <b>Energy / kJ</b> going up, <b>Progress of reaction</b> going across.','<b>Step 2</b>: Draw a short horizontal line on the left for the <b>reactants</b> and write their formulae on it: 2Mg + O₂.','<b>Step 3</b>: Exothermic, so draw an arrow pointing <b>down</b> from the reactants line (energy given out).','<b>Step 4</b>: Draw the <b>products</b> line at the end of the arrow, on the right, and label it: 2MgO.','<b>Step 5</b>: Label the arrow with the energy change: <b>ΔH is negative</b>.'];
+
+var SVG_BONDS = figrow([
+  [svgO(170,120,170,'Reactants: one methane molecule and two oxygen molecules')+mCH4(55,60)+mO2(130,35)+mO2(130,85)+SVGC,'<b>1. Reactants</b>: CH₄ + 2O₂'],
+  [svgO(170,120,170,'All the bonds broken: separate atoms')+atom(85,60,'C')+atom(30,25,'H',10)+atom(30,95,'H',10)+atom(140,25,'H',10)+atom(140,95,'H',10)+atom(60,20,'O')+atom(110,20,'O')+atom(60,100,'O')+atom(110,100,'O')+SVGC,'<b>2. Bonds broken</b>: separate atoms. Breaking bonds <b>takes in</b> energy (endothermic).'],
+  [svgO(170,120,170,'Products: one carbon dioxide molecule and two water molecules')+mCO2(85,30)+mH2O(45,75)+mH2O(125,75)+SVGC,'<b>3. New bonds made</b>: CO₂ + 2H₂O. Making bonds <b>gives out</b> energy (exothermic).']
+]);
+
+function barsFig(exo){
+  var a=exo?90:150, b=exo?150:90;
+  var s=svgO(300,215,300,exo?'Exothermic: more energy given out making bonds than taken in breaking bonds':'Endothermic: more energy taken in breaking bonds than given out making bonds');
+  s+='<rect x="40" y="'+(185-a)+'" width="70" height="'+a+'" fill="'+CB+'" rx="4"/><rect x="170" y="'+(185-b)+'" width="70" height="'+b+'" fill="'+CR+'" rx="4"/>';
+  s+=Tx(75,203,'energy IN',{a:'middle',w:800,s:12,f:CB})+Tx(205,203,'energy OUT',{a:'middle',w:800,s:12,f:CR});
+  s+=Tx(75,(185-a)-8,'breaking bonds',{a:'middle',s:12})+Tx(205,(185-b)-8,'making bonds',{a:'middle',s:12});
+  return s+SVGC;
+}
+var SVG_BARS = figrow([[barsFig(true),'<b>Exothermic</b>: making the new bonds gives out <b>more</b> energy than breaking the old ones took in.'],[barsFig(false),'<b>Endothermic</b>: breaking the old bonds takes in <b>more</b> energy than making the new ones gives out.']]);
+
+/* Roller coaster for activation energy */
+var SVG_COASTER = (function(){
+  var s=svgO(440,200,440,'A trolley must be pushed up the first hump before it can roll down the other side, like the activation energy.');
+  s+='<path d="M 20 120 L 120 120 C 160 120, 180 40, 220 40 S 280 160, 320 160 L 420 160" fill="none" stroke="#777" stroke-width="4"/>';
+  s+='<rect x="96" y="102" width="30" height="16" rx="4" fill="'+CO+'"/><circle cx="103" cy="121" r="4" fill="#333"/><circle cx="119" cy="121" r="4" fill="#333"/>';
+  s+=arw(60,100,92,100,CP,2.4)+Tx(30,92,'push',{w:800,f:CP,s:12});
+  s+=Tx(220,28,'top of the hump',{a:'middle',s:12,f:'#555'});
+  s+=Tx(170,150,'needs energy',{a:'middle',f:CP,w:700,s:12})+Tx(170,165,'to get started',{a:'middle',f:CP,w:700,s:12});
+  s+=Tx(300,110,'rolls down,',{f:CR,w:700,s:12})+Tx(300,125,'gives energy out',{f:CR,w:700,s:12});
+  return s+SVGC;
+})();
+
+/* =========================================================
+   LESSONS
+   ========================================================= */
+var LESSONS = [
+/* ---------- 1 ---------- */
+{ code:'C5.01', title:'Exothermic and endothermic changes',
+  html:
+  real('<p>Squeeze an instant <b>cold pack</b> from a first-aid kit and it goes icy in seconds. Light a <b>gas stove</b> and the flame warms your hands. Both are chemical changes, but one <b>takes in</b> heat and the other <b>gives it out</b>. This chapter is about where that energy comes from and where it goes.</p>')+
+  '<p>Energy is transferred during a chemical reaction because <b>chemical bonds change</b>: old bonds break and new ones form. We usually notice this as a <b>heat change</b> (the mixture feels warmer or cooler), but sometimes as <b>light</b> or even <b>sound</b>.</p>'+
+  key('Two key words',
+   '<p><b>Exothermic</b>: a process that <b>gives out</b> thermal energy (heat) to the surroundings. The temperature of the surroundings <b>goes up</b>.</p>'+
+   '<p><b>Endothermic</b>: a process that <b>takes in</b> thermal energy from the surroundings. The temperature of the surroundings <b>goes down</b>.</p>')+
+  '<h2>What are “the surroundings”?</h2>'+
+  '<p>The reacting chemicals are called <b>the system</b>. Everything around them is <b>the surroundings</b>, including:</p>'+
+  '<ul><li>the water or solution the reaction happens in</li><li>the test-tube itself</li><li>the air around the test-tube</li><li>the <b>thermometer</b>.</li></ul>'+
+  '<p>That last one matters. A thermometer reading goes up because <b>heat has moved into the thermometer</b>. So a rising reading tells you heat came <b>out of</b> the reaction.</p>'+
+  SVG_TUBES+
+  key('Memory hook','<p class="center"><b>EX</b>othermic: heat <b>EX</b>its &nbsp;·&nbsp; <b>EN</b>dothermic: heat <b>EN</b>ters</p>')+
+  '<h2>Examples from the book and from home</h2>'+
+  '<div class="tablewrap"><table><tr><th>Exothermic (gives out heat)</th><th>Endothermic (takes in heat)</th></tr>'+
+  '<tr><td>Combustion (burning), e.g. LPG in a gas stove, a diya’s oil</td><td><b>Photosynthesis</b>: plants take in energy from sunlight</td></tr>'+
+  '<tr><td>Zinc added to copper(II) sulfate solution</td><td>Baking soda (sodium hydrogencarbonate) with an acid, like vinegar or lemon juice</td></tr>'+
+  '<tr><td>Iron rusting (very slowly)</td><td>Nitrogen + oxygen → nitrogen monoxide (in hot engines)</td></tr>'+
+  '<tr><td>Neutralisation of an acid by an alkali</td><td>Thermal decomposition, e.g. heating calcium carbonate</td></tr></table></div>'+
+  tip('<p>Don’t write “an exothermic reaction is hot”. Write that it <b>transfers thermal energy to the surroundings</b>, so the <b>temperature of the surroundings increases</b>. Good answers use the words <b>transfer</b>, <b>surroundings</b> and <b>temperature</b>.</p>')+
+  deep('<ul><li>Most reactions you meet are exothermic. Endothermic reactions are less common but very important (photosynthesis feeds almost all life).</li><li>Heat always flows from hot to cold. In an endothermic reaction the mixture first cools below room temperature, then heat flows in from the warmer surroundings.</li><li>The same idea works for <b>physical changes</b> too, which is the next lesson.</li></ul>'),
+  quiz:[
+   {q:'Which statement describes an exothermic reaction?', o:['It transfers thermal energy to the surroundings','It takes in thermal energy from the surroundings','The surroundings get colder','It needs sunlight to work'], a:0, e:'Exothermic: heat EXits the reaction into the surroundings, so they get warmer.'},
+   {q:'When a powder dissolves in water, the thermometer reading drops from 25 °C to 19 °C. The change is…', o:['exothermic, because heat is given out','neither, because nothing new forms','endothermic, because heat is taken in from the surroundings','exothermic, because the temperature changed'], a:2, e:'The surroundings (water and thermometer) got colder, so heat was taken in: endothermic.'},
+   {q:'Which of these is NOT part of the surroundings of a reaction in a test-tube?', o:['The air around the test-tube','The thermometer','The test-tube','The reacting particles themselves'], a:3, e:'The reacting particles are the system. Everything else, including the thermometer, is the surroundings.'},
+   {q:'Photosynthesis is an example of…', o:['an exothermic reaction','an endothermic reaction','a physical change','a reaction with no energy change'], a:1, e:'Plants take in energy from sunlight to make carbohydrates, so photosynthesis is endothermic.'}
+  ]},
+/* ---------- 2 ---------- */
+{ code:'C5.01', title:'Heat changes in physical changes, and measuring them',
+  html:
+  real('<p>After a swim, you shiver on the poolside even on a hot Bangalore afternoon. Water <b>evaporating</b> from your skin takes in heat from your body. A clay <b>matka</b> keeps drinking water cool the same way: a little water seeps through and evaporates from the outside.</p>')+
+  '<p>Energy changes don’t only happen in chemical reactions. <b>Physical changes</b>, such as changes of state and dissolving, can be exothermic or endothermic too.</p>'+
+  '<h2>Changes of state</h2>'+
+  SVG_STATES+
+  '<ul><li>To <b>melt</b> or <b>boil</b>, particles need energy to move further apart, so these changes <b>take in</b> heat (endothermic).</li><li>The reverse changes, <b>condensing</b> and <b>freezing</b>, <b>give out</b> the same heat (exothermic). Steam condensing on your hand scalds because it gives out a lot of heat.</li></ul>'+
+  key('How a refrigerator keeps food cold','<p>A fridge pumps a liquid <b>coolant</b> round a loop of pipes.</p><ol><li>Inside the fridge, the coolant <b>evaporates</b>. This is endothermic, so it <b>takes in heat</b> from the food and air inside.</li><li>A pump squeezes the vapour, and in the pipes at the back it <b>condenses</b>. This is exothermic, so it <b>gives out heat</b> into the room.</li></ol><p>Feel the back of a fridge: it is warm. That is the heat taken out of your food. Air conditioners work the same way.</p>')+
+  '<h2>Measuring a temperature change</h2>'+
+  '<p>In the lab, we mix the reactants in an insulated cup and read a thermometer before and after.</p>'+
+  SVG_CUP+
+  '<ul><li><b>Polystyrene</b> (thermocol) is a good <b>insulator</b>, so less heat escapes or enters through the cup walls.</li><li>A <b>lid</b> stops heat escaping from the top.</li><li><b>Stir</b> so the whole mixture is at the same temperature.</li><li>Record the <b>starting</b> temperature and the <b>highest</b> (or lowest) temperature reached.</li></ul>'+
+  key('Temperature change','<div class="eq">temperature change = final temperature − starting temperature</div><p class="center hint" style="margin-top:0">Positive (rise) → exothermic. Negative (fall) → endothermic.</p>')+
+  worked('is it exo- or endothermic?','<p>A student adds a spatula of a white solid to water at <b>24.0 °C</b>. The lowest temperature reached is <b>18.5 °C</b>.</p><p><b>Step 1</b> Temperature change = 18.5 − 24.0 = <b>−5.5 °C</b> (a fall of 5.5 °C).</p><p><b>Step 2</b> The surroundings (the water and thermometer) got colder, so heat was taken in.</p><p><b>Step 3</b> Dissolving this solid is <b>endothermic</b>. It is a <b>physical</b> change: no new substance forms, and evaporating the water would give the solid back.</p>')+
+  tip('<p>Physical or chemical? Ask: “Is a <b>new substance</b> made?” Condensing steam: no (physical). Burning hydrogen to make water: yes (chemical). Both are exothermic: the energy change alone doesn’t tell you which type it is.</p>')+
+  deep('<ul><li>In the book’s practice question, one row says salt solution → salt and water. To get salt back, the water must <b>evaporate</b>, which takes in heat. So check carefully what each row of such a table is asking (see the Practice Qs tab).</li><li>Older fridge coolants called <b>CFCs</b> damaged the ozone layer, so they have been phased out and replaced.</li><li>Ice skates glide partly because friction melts a thin film of water under the blade. (The book also mentions pressure, but scientists now think friction matters more.)</li></ul>'),
+  quiz:[
+   {q:'Which change of state gives out heat?', o:['Melting','Boiling','Evaporating','Condensing'], a:3, e:'Condensing (gas → liquid) is exothermic. Melting, boiling and evaporating take heat in.'},
+   {q:'Why does a fridge feel warm at the back?', o:['The coolant evaporates there','The coolant condenses there and gives out heat','The motor is broken','Cold air sinks to the back'], a:1, e:'The coolant condenses in the pipes at the back, which gives out the heat taken from inside the fridge.'},
+   {q:'Why is a polystyrene cup used to measure temperature changes?', o:['It is a good thermal insulator, so less heat is lost or gained','It reacts with the chemicals','It conducts heat well','It is transparent'], a:0, e:'Polystyrene insulates, so the temperature change measured is closer to the true value.'},
+   {q:'The temperature of a reaction mixture goes from 22 °C to 31 °C. What is the temperature change, and what type of reaction is it?', o:['−9 °C, endothermic','+53 °C, exothermic','+9 °C, exothermic','+9 °C, endothermic'], a:2, e:'31 − 22 = +9 °C. A rise in temperature means heat was given out: exothermic.'}
+  ]},
+/* ---------- 3 ---------- */
+{ code:'C5.01', title:'Energy level diagrams',
+  html:
+  real('<p>Think of a <b>staircase in your school</b>. Walking down from the second floor to the ground floor, you lose height. An exothermic reaction is like walking down: the products end up <b>lower</b> in energy than the reactants, and the energy lost goes into the surroundings.</p>')+
+  '<p>An <b>energy level diagram</b> (also called a <b>reaction pathway diagram</b>) shows the energy of the reactants and products.</p>'+
+  key('What an energy level diagram shows','<ul><li><b>Energy</b> of the reactants and products on the <b>vertical axis</b> (y-axis).</li><li><b>Progress of reaction</b> on the <b>horizontal axis</b> (x-axis): reactants on the <b>left</b>, products on the <b>right</b>.</li><li>The <b>energy change</b> as an <b>arrow</b> from the reactants to the products: pointing <b>down</b> or <b>up</b>.</li></ul>')+
+  '<h2>Exothermic: methane burning</h2>'+
+  '<p>Methane is the main gas in natural gas (piped gas in some Indian cities). When it burns:</p>'+
+  '<div class="eq">methane + oxygen → carbon dioxide + water<br><span style="font-weight:600;color:var(--muted)">CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(g)</span></div>'+
+  eProfile({exo:true,r:'CH₄(g) + 2O₂(g)',p:'CO₂(g) + 2H₂O(g)',dhLab:'heat given out',aria:'Exothermic energy level diagram for methane burning: reactants higher, products lower, arrow down'})+
+  '<ul><li>Reactants are <b>higher</b> than products.</li><li>The arrow points <b>down</b>: energy is <b>given out</b> (released).</li></ul>'+
+  '<h2>Endothermic: nitrogen and oxygen</h2>'+
+  '<p>In a hot vehicle engine, nitrogen and oxygen from the air react:</p>'+
+  '<div class="eq">nitrogen + oxygen → nitrogen monoxide<br><span style="font-weight:600;color:var(--muted)">N₂(g) + O₂(g) → 2NO(g)</span></div>'+
+  eProfile({exo:false,r:'N₂(g) + O₂(g)',p:'2NO(g)',dhLab:'heat taken in',aria:'Endothermic energy level diagram for nitrogen and oxygen: products higher, arrow up'})+
+  '<ul><li>Reactants are <b>lower</b> than products.</li><li>The arrow points <b>up</b>: energy is <b>absorbed</b> (taken in).</li></ul>'+
+  '<div class="tablewrap"><table><tr><th></th><th>Exothermic</th><th>Endothermic</th></tr><tr><td>Higher level</td><td>Reactants</td><td>Products</td></tr><tr><td>Arrow</td><td>Down ↓</td><td>Up ↑</td></tr><tr><td>Surroundings</td><td>Get warmer</td><td>Get cooler</td></tr></table></div>'+
+  tip('<p>Look at where the <b>products</b> are. Products <b>down</b> = energy given out = <b>exothermic</b>. Products <b>up</b> = energy taken in = <b>endothermic</b>. Say “products down, heat out” aloud.</p>')+
+  deep('<ul><li>The diagram only compares energies; the exact heights don’t matter unless numbers are given.</li><li>Writing state symbols (g), (l), (s), (aq) matters: water as a gas, H₂O(g), has more energy than liquid water, H₂O(l).</li><li>Nitrogen monoxide from engines reacts further in air to make other nitrogen oxides, which cause acid rain and smog.</li></ul>'),
+  quiz:[
+   {q:'On an energy level diagram, what goes on the horizontal axis?', o:['Temperature','Progress of reaction','Energy','Time in minutes'], a:1, e:'Progress of reaction (the reaction pathway) goes across; energy goes up.'},
+   {q:'In an energy level diagram, the products are drawn lower than the reactants. The reaction is…', o:['endothermic','exothermic','a physical change','impossible to tell'], a:1, e:'Products lower than reactants means energy was given out: exothermic.'},
+   {q:'Which way does the arrow point for an endothermic reaction?', o:['Downwards','Sideways','Upwards','There is no arrow'], a:2, e:'Energy is taken in, so the products are higher and the arrow points up.'},
+   {q:'Where are the reactants drawn on an energy level diagram?', o:['On the left','On the right','Along the bottom','Along the vertical axis'], a:0, e:'Reactants on the left, products on the right, following the progress of the reaction.'}
+  ]},
+/* ---------- 4 ---------- */
+{ code:'C5.01 · Worked example C5.01', title:'Drawing an energy level diagram step by step',
+  html:
+  real('<p>Watch a Diwali sparkler: the bright white light comes from <b>magnesium</b> (or aluminium) powder burning. It gives out heat <b>and</b> light, so the reaction is clearly exothermic.</p>')+
+  '<p>Questions often say “<b>Draw an energy level diagram</b> for this reaction.” Use the same steps every time.</p>'+
+  key('The method','<ol><li>Write the <b>word equation</b>.</li><li>Write the <b>balanced symbol equation</b>.</li><li>Decide: energy <b>released</b> (exothermic) or <b>absorbed</b> (endothermic)?</li><li>Draw and label the <b>axes</b>.</li><li>Draw the <b>reactants line</b> on the left and label it.</li><li>Draw the <b>arrow</b>: down for exothermic, up for endothermic.</li><li>Draw and label the <b>products line</b> at the end of the arrow.</li></ol>')+
+  worked('magnesium burning in oxygen','<p><b>1</b> magnesium + oxygen → magnesium oxide</p><p><b>2</b> Mg + O₂ → MgO, then balance: <b>2Mg + O₂ → 2MgO</b></p><p><b>3</b> Heat and light are given out, so it is <b>exothermic</b>.</p><p><b>4–7</b> Use the buttons to build the diagram one step at a time.</p>'+
+   '<div id="l4fig">'+stepFig(1)+'</div><p class="center" id="l4txt">'+STEP_TXT[1]+'</p>'+
+   '<p class="center"><button class="btn small ghost" id="l4prev">← Back</button> <button class="btn small" id="l4next">Next step →</button></p>')+
+  '<h2>Now an endothermic one</h2>'+
+  '<p>Calcium carbonate only breaks down when it is heated strongly: CaCO₃ → CaO + CO₂. Energy is <b>taken in</b>, so the arrow goes <b>up</b> and the products line sits <b>higher</b>.</p>'+
+  eProfile({exo:false,r:'CaCO₃',p:'CaO + CO₂',heat:true,aria:'Endothermic diagram for the decomposition of calcium carbonate'})+
+  tip('<p>The five labels a good diagram needs: <b>both axes</b>, the <b>reactants</b>, the <b>products</b>, and the <b>arrow</b> going the right way with its label. Use a ruler for the level lines and the arrow.</p>')+
+  deep('<ul><li>Write the formulae on the lines, not just the words “reactants” and “products”, whenever the equation is given.</li><li>If the question says energy is needed to <b>start</b> the reaction, add a hump (activation energy, Lesson 7).</li><li>Balancing doesn’t change which way the arrow goes, but it tells you how much of each substance the energy change refers to.</li></ul>'),
+  quiz:[
+   {q:'What is the balanced equation for magnesium burning in oxygen?', o:['Mg + O → MgO','Mg + O₂ → MgO₂','2Mg + O₂ → 2MgO','Mg₂ + O₂ → 2MgO'], a:2, e:'Oxygen is O₂ and magnesium oxide is MgO, so 2Mg + O₂ → 2MgO.'},
+   {q:'A reaction gives out heat and light. On your diagram, the arrow should point…', o:['up','down','left','right'], a:1, e:'Energy released → exothermic → arrow down from reactants to products.'},
+   {q:'What is the FIRST thing to draw on the graph paper?', o:['The axes, with their labels','The products line','The arrow','The hump'], a:0, e:'Always start with labelled axes: energy up, progress of reaction across.'},
+   {q:'Heating copper carbonate breaks it down; it only happens while heat is supplied. Where is the products line?', o:['Lower than the reactants line','At the same level','Below the x-axis','Higher than the reactants line'], a:3, e:'Energy is taken in (endothermic), so the products are higher than the reactants.'}
+  ]},
+/* ---------- 5 ---------- */
+{ code:'C5.01', title:'Enthalpy change, ΔH',
+  html:
+  real('<p>Why is natural gas (mostly methane) such a good fuel for cooking? Burning it releases a <b>large</b> amount of energy for each mole that burns. Chemists measure this with a quantity called the <b>enthalpy change</b>.</p>')+
+  key('Definitions','<p>The thermal energy (heat) content of a system is its <b>enthalpy, H</b>.</p><p>The transfer of thermal energy during a reaction is the <b>enthalpy change, ΔH</b>. The symbol <b>Δ</b> (Greek letter delta) means “change in”.</p>')+
+  '<h2>The sign of ΔH</h2>'+
+  '<div class="tablewrap"><table><tr><th>Reaction</th><th>What happens to the system</th><th>Sign of ΔH</th></tr>'+
+  '<tr><td><b>Exothermic</b></td><td>Heat leaves the system, so its enthalpy <b>decreases</b></td><td><b>ΔH is negative</b> (−)</td></tr>'+
+  '<tr><td><b>Endothermic</b></td><td>Heat enters the system, so its enthalpy <b>increases</b></td><td><b>ΔH is positive</b> (+)</td></tr></table></div>'+
+  '<p>This fits the arrow on the diagram: an arrow going <b>down</b> is a <b>decrease</b> (negative); an arrow going <b>up</b> is an <b>increase</b> (positive).</p>'+
+  figrow([[eProfile({exo:true,r:'reactants',p:'products',dhLab:'ΔH = −',w:300,aria:'Exothermic: ΔH negative'}),'Exothermic: arrow down, <b>ΔH negative</b>'],[eProfile({exo:false,r:'reactants',p:'products',dhLab:'ΔH = +',w:300,aria:'Endothermic: ΔH positive'}),'Endothermic: arrow up, <b>ΔH positive</b>']])+
+  '<h2>Units</h2>'+
+  key('Units of energy','<p>Energy is measured in <b>kilojoules (kJ)</b>. <b>1 kJ = 1000 J</b>.</p><p>ΔH is usually given <b>per mole</b> of a reactant or product, in <b>kJ/mol</b>.</p>')+
+  '<p>The book gives the enthalpy change for burning methane as:</p>'+
+  '<div class="eq">CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(g) &nbsp;&nbsp; ΔH = −728 kJ/mol</div>'+
+  '<p>The <b>minus</b> sign tells you it is exothermic; the <b>large number</b> tells you a lot of heat is released, which is why methane is a useful fuel.</p>'+
+  eProfile({exo:true,r:'CH₄(g) + 2O₂(g)',p:'CO₂(g) + 2H₂O(g)',dhLab:'ΔH = −728 kJ/mol',y:'Energy / kJ',aria:'Methane burning with ΔH labelled'})+
+  worked('reading ΔH','<p>A reaction has <b>ΔH = +58 kJ/mol</b>. Is it exothermic or endothermic, and which way does the arrow point?</p><p><b>Step 1</b> The sign is <b>positive</b>, so the system gains energy.</p><p><b>Step 2</b> Gaining energy from the surroundings = <b>endothermic</b>; the surroundings cool down.</p><p><b>Step 3</b> On the diagram the products are higher, so the arrow points <b>up</b>.</p>')+
+  worked('changing units','<p>Burning a small amount of fuel releases <b>2.4 kJ</b>. How many joules is this?</p><p>1 kJ = 1000 J, so 2.4 kJ = 2.4 × 1000 = <b>2400 J</b>.</p>')+
+  tip('<p>The sign is from the <b>reaction’s</b> point of view, not yours. The reaction <b>loses</b> heat in an exothermic change, so ΔH is <b>negative</b>, even though the beaker feels hot. “<b>Exo = minus, Endo = plus</b>.”</p>')+
+  deep('<ul><li>Data books usually give methane’s value as about −890 kJ/mol (for liquid water as the product). Use the value your question gives you.</li><li>ΔH is drawn as <b>one straight arrow</b> from the reactants line to the products line.</li><li>Doubling the amount reacting doubles the heat released, which is why ΔH is quoted <b>per mole</b>.</li></ul>'),
+  quiz:[
+   {q:'What does the symbol Δ mean?', o:['Change in','Heat','Energy per mole','Temperature'], a:0, e:'Δ (delta) means “change in”, so ΔH is the change in enthalpy.'},
+   {q:'A reaction has ΔH = −120 kJ/mol. It is…', o:['endothermic','exothermic','neither','a change of state'], a:1, e:'A negative ΔH means the system lost heat: exothermic.'},
+   {q:'For an endothermic reaction, the enthalpy of the system…', o:['decreases and ΔH is negative','stays the same','increases and ΔH is negative','increases and ΔH is positive'], a:3, e:'Heat is taken in, so the system’s enthalpy increases; ΔH is positive.'},
+   {q:'How many joules are in 3.5 kJ?', o:['35 J','350 J','3500 J','0.0035 J'], a:2, e:'1 kJ = 1000 J, so 3.5 × 1000 = 3500 J.'}
+  ]},
+/* ---------- 6 ---------- */
+{ code:'C5.01', title:'Bond breaking and bond making',
+  html:
+  real('<p>Pull apart two strong <b>fridge magnets</b>: you have to put in effort. Let them snap together: they click and you hear and feel the energy released. Chemical bonds behave a bit like this.</p>')+
+  '<p>Bonds are <b>forces of attraction</b> between atoms or ions. During any reaction, some bonds in the reactants are <b>broken</b>, then new bonds are <b>made</b> to form the products.</p>'+
+  key('The rule','<p><b>Bond breaking</b> takes in energy: it is <b>endothermic</b>. (Energy is needed to pull the atoms apart.)</p><p><b>Bond making</b> gives out energy: it is <b>exothermic</b>.</p>')+
+  '<h2>Methane burning, step by step</h2>'+
+  SVG_BONDS+
+  '<p>All the C–H bonds in methane and the O=O bonds in oxygen must break. Then new C=O bonds (in carbon dioxide) and O–H bonds (in water) form.</p>'+
+  '<h2>So is the whole reaction exo- or endothermic?</h2>'+
+  '<p>Some bonds are <b>stronger</b> than others. A stronger bond has a higher <b>bond energy</b>: it takes <b>more</b> energy to break, and gives out <b>more</b> energy when it forms. Compare the two totals:</p>'+
+  SVG_BARS+
+  '<ul><li>More energy <b>given out</b> making bonds than taken in breaking them → <b>exothermic</b> overall (methane burning).</li><li>More energy <b>taken in</b> breaking bonds than given out making them → <b>endothermic</b> overall.</li></ul>'+
+  key('Memory aid: MEXOBENDO','<p class="center"><b>M</b>aking bonds = <b>EXO</b>thermic &nbsp;·&nbsp; <b>B</b>reaking bonds = <b>ENDO</b>thermic</p>')+
+  worked('explaining an endothermic reaction','<p>Explain, in terms of bonds, why the reaction N₂ + O₂ → 2NO is endothermic.</p><p><b>Step 1</b> Bonds in N₂ and O₂ are broken: this <b>takes in</b> energy.</p><p><b>Step 2</b> Bonds in NO are made: this <b>gives out</b> energy.</p><p><b>Step 3</b> The reaction is endothermic, so <b>more energy is taken in breaking bonds than is given out making bonds</b>.</p>')+
+  tip('<p>A very common mistake is to say “breaking bonds releases energy”. It doesn’t! Think of the magnets: pulling apart needs effort. Write MEXOBENDO in the margin of any energy question.</p>')+
+  deep('<ul><li>Noble gases (Group VIII) are the exception: their atoms don’t form bonds, so they don’t take part in these changes.</li><li>The <b>overall</b> energy change, ΔH, is the difference between the energy in (breaking) and the energy out (making).</li><li>Fuels are useful because the bonds in their products (CO₂ and H₂O) are very strong, so a lot of energy is given out when they form.</li></ul>'),
+  quiz:[
+   {q:'Bond breaking is…', o:['exothermic, because energy is released','neither exo- nor endothermic','only found in physical changes','endothermic, because energy is needed to pull atoms apart'], a:3, e:'Breaking a bond takes energy in: endothermic.'},
+   {q:'Which memory aid matches bond making and breaking?', o:['OIL RIG','MEXOBENDO','FLIP','SPROUT'], a:1, e:'MEXOBENDO: Making bonds EXOthermic, Breaking bonds ENDOthermic.'},
+   {q:'In an exothermic reaction…', o:['more energy is given out making bonds than is taken in breaking bonds','more energy is taken in breaking bonds than is given out making bonds','no bonds are broken','the products have more energy than the reactants'], a:0, e:'Overall heat is released, so the energy out (making) is bigger than the energy in (breaking).'},
+   {q:'A stronger bond…', o:['needs less energy to break','gives out less energy when it forms','needs more energy to break and gives out more when it forms','never breaks in a reaction'], a:2, e:'Stronger bond = higher bond energy: more energy to break, more released when made.'}
+  ]},
+/* ---------- 7 ---------- */
+{ code:'C5.01', title:'Activation energy',
+  html:
+  real('<p>A matchstick sitting in its box doesn’t burst into flame, even though burning it is very exothermic. You have to <b>strike</b> it first. That small push of energy to get started is the <b>activation energy</b>.</p>')+
+  '<p>Most reactions are exothermic, but only a few start on their own at room temperature (for example sodium or potassium dropped into water). Usually some energy is needed first, from a <b>spark</b>, a <b>flame</b> or <b>sunlight</b>.</p>'+
+  key('Definition','<p>The <b>activation energy (Eₐ)</b> is the <b>minimum energy</b> that colliding particles must have for a reaction to happen.</p>')+
+  '<h2>Why is it needed?</h2>'+
+  '<p>Before any new bonds can form, <b>some bonds in the reactants must break</b>, and breaking bonds takes in energy. Once the reaction has started in an exothermic reaction, the energy released by the new bonds forming breaks more bonds, so the reaction keeps itself going (a gas stove keeps burning after the spark).</p>'+
+  SVG_COASTER+
+  '<h2>Showing activation energy on the diagram</h2>'+
+  '<p>Add a <b>hump</b> between the reactants and products. Eₐ is the height from the <b>reactants</b> up to the <b>top of the hump</b>. ΔH is still from reactants to products.</p>'+
+  '<div id="l7fig">'+eProfile({exo:true,hump:true,ea:true,r:'reactants',p:'products',dhLab:'ΔH (−)',y:'Enthalpy / kJ'})+'</div>'+
+  '<p class="center"><button class="btn small ghost" id="l7flip">🔁 Switch exothermic ↔ endothermic</button></p>'+
+  '<p class="hint center" id="l7cap">Exothermic: the products end up lower. Eₐ is measured from the reactants, not from the products.</p>'+
+  worked('labelling a pathway diagram','<p>Hydrogen burns in oxygen to make water: 2H₂ + O₂ → 2H₂O. It needs a spark to start, and gives out a lot of heat. Sketch and label its diagram.</p><p><b>Step 1</b> Axes: Enthalpy / kJ, Progress of reaction.</p><p><b>Step 2</b> Exothermic, so products lower; needs a spark, so draw a hump.</p><p><b>Step 3</b> Arrow from 2H₂ + O₂ up to the peak: <b>Eₐ</b>. Arrow from 2H₂ + O₂ down to 2H₂O: <b>ΔH negative</b>.</p>'+eProfile({exo:true,hump:true,ea:true,r:'2H₂ + O₂',p:'2H₂O',dhLab:'ΔH',y:'Enthalpy / kJ',aria:'Hydrogen burning: exothermic with activation energy'}))+
+  tip('<p>Both arrows start from the <b>reactants</b> line. Eₐ goes <b>up to the peak</b>; ΔH goes <b>to the products</b>. Draw a faint dashed line across from the reactants so you measure from the right place.</p>')+
+  deep('<ul><li><b>Every</b> reaction has an activation energy, even if it is small, because some bonds must start breaking before new ones form.</li><li>A reaction with a small Eₐ starts easily at room temperature; a large Eₐ needs heating or a spark.</li><li>In Chapter C6 you will see how a <b>catalyst</b> gives the reaction a route with a lower activation energy, so it goes faster.</li></ul>'),
+  quiz:[
+   {q:'What is activation energy?', o:['The energy given out by a reaction','The minimum energy colliding particles need for a reaction to happen','The energy of the products','The total energy of the reactants'], a:1, e:'Eₐ is the minimum energy that colliding particles must have to react.'},
+   {q:'Why do reactions need an activation energy?', o:['Some bonds must break before new bonds can form','The products are always higher in energy','Reactions only happen in the dark','Bond making needs energy'], a:0, e:'Bond breaking takes energy in, and some bonds must break first.'},
+   {q:'On a reaction pathway diagram, the activation energy is measured from…', o:['the products to the peak','the reactants to the products','the x-axis to the reactants','the reactants to the top of the hump'], a:3, e:'Eₐ starts at the reactants line and goes up to the top of the hump.'},
+   {q:'Where does the activation energy come from when you light a gas stove?', o:['The cold air','The cooking pot','The spark or match','The water in the food'], a:2, e:'The spark supplies the activation energy; then the heat released keeps the gas burning.'}
+  ]}
+];
+
+var INTRO_QUIZ = [
+  {q:'“Thermo-” in exothermic and endothermic comes from the Greek word for…', o:['light','heat','change','gas'], a:1, e:'Thermos = heat. Exo- = out, endo- = in.'},
+  {q:'Which of these gives out heat?', o:['An instant cold pack','Ice melting','Petrol burning in a scooter engine','Photosynthesis'], a:2, e:'Combustion is exothermic. The others take heat in.'},
+  {q:'What does an energy level diagram show?', o:['The energy of the reactants and products, and the energy change','The speed of a reaction','The mass of the products','The colour of the products'], a:0, e:'It compares the energy of reactants and products and shows the energy change with an arrow.'}
+];
+
+/* lesson-specific wiring */
+var L4STEP=1, L7EXO=true;
+function EXTRA_WIRE(id){
+  if(id==='lesson-4'){
+    var f=document.getElementById('l4fig'), t=document.getElementById('l4txt'), nx=document.getElementById('l4next'), pv=document.getElementById('l4prev');
+    function draw(){ f.innerHTML=stepFig(L4STEP); t.innerHTML=STEP_TXT[L4STEP]; nx.disabled=L4STEP>=5; pv.disabled=L4STEP<=1; }
+    if(f&&nx&&pv){ nx.onclick=function(){ if(L4STEP<5){L4STEP++;draw();} }; pv.onclick=function(){ if(L4STEP>1){L4STEP--;draw();} }; draw(); }
+  }
+  if(id==='lesson-7'){
+    var b=document.getElementById('l7flip');
+    if(b) b.onclick=function(){ L7EXO=!L7EXO; document.getElementById('l7fig').innerHTML=eProfile({exo:L7EXO,hump:true,ea:true,r:'reactants',p:'products',dhLab:L7EXO?'ΔH (−)':'ΔH (+)',y:'Enthalpy / kJ'}); document.getElementById('l7cap').textContent=L7EXO?'Exothermic: the products end up lower. Eₐ is measured from the reactants, not from the products.':'Endothermic: the products end up higher, and ΔH points up. Eₐ is still measured from the reactants to the top of the hump.'; };
+  }
+}
+
+/* =========================================================
+   Question bank / ids
+   ========================================================= */
+var QB = {}; var QB_ORDER = [];
+function reg(prefix, arr, lesson){ arr.forEach(function(it,i){ var id = prefix+'-'+i; it.id=id; it.lesson=lesson; QB[id]=it; QB_ORDER.push(id); }); }
+reg('intro', INTRO_QUIZ, 0);
+LESSONS.forEach(function(l,i){ reg('L'+(i+1), l.quiz, i+1); });
+
+/* =========================================================
+   PRACTICE QUESTIONS (own-words labels and answers)
+   ========================================================= */
+var PQ_IN = [
+ {n:'C5.01', pg:347, l:'Name the type of reaction that takes in heat from its surroundings.', a:'<p>An <b>endothermic</b> reaction.</p>', r:[1]},
+ {n:'C5.02a', pg:347, f:eProfile({exo:true,r:'Zn + CuSO₄',p:'ZnSO₄ + Cu',dhLab:'ΔH negative',w:360,aria:'Sketch: zinc and copper sulfate, exothermic'}), l:'Draw an energy level diagram for zinc reacting with copper(II) sulfate (exothermic).', a:'<p>Axes labelled (energy up, progress of reaction across). <b>Zn(s) + CuSO₄(aq)</b> on a line on the left, <b>ZnSO₄(aq) + Cu(s)</b> on a <b>lower</b> line on the right, with an arrow pointing <b>down</b> from reactants to products.</p>', r:[3,4]},
+ {n:'C5.02b', pg:347, l:'Label the enthalpy change and say whether it is positive or negative.', a:'<p>Label the downward arrow <b>ΔH</b>. It is <b>negative</b>, because the reaction is exothermic: heat leaves the system.</p>', r:[5]},
+ {n:'C5.03', pg:347, l:'What features of an energy level diagram show an endothermic reaction?', a:'<ul><li>The <b>products</b> are <b>higher</b> in energy than the reactants.</li><li>The arrow from reactants to products points <b>upwards</b> (energy taken in), so <b>ΔH is positive</b>.</li></ul>', r:[3,5]},
+ {n:'C5.04', pg:349, l:'Is bond breaking endothermic or exothermic?', a:'<p><b>Endothermic</b>: energy is needed to pull the atoms apart (MEXOBENDO).</p>', r:[6]},
+ {n:'C5.05', pg:349, f:eProfile({exo:true,hump:true,ea:true,r:'2H₂O₂',p:'2H₂O + O₂',dhLab:'ΔH (−)',y:'Enthalpy / kJ',w:380,aria:'Sketch: hydrogen peroxide decomposing, with a small hump'}), l:'Draw an energy level diagram for hydrogen peroxide decomposing (a little energy is needed to start it).', a:'<p>The decomposition of hydrogen peroxide gives out heat, so draw it <b>exothermic</b>: <b>2H₂O₂</b> on the left, <b>2H₂O + O₂</b> on a <b>lower</b> line on the right.</p><p>Because a small amount of energy is needed to start it, draw a <b>small hump</b> between them and label the rise from the reactants to the top as <b>Eₐ</b> (activation energy). Label the overall drop <b>ΔH</b> (negative).</p>', r:[4,7]},
+ {n:'C5.06', pg:349, l:'Explain why every reaction must have an activation energy.', a:'<p>In every reaction, <b>some bonds in the reactants must be broken before new bonds can form</b>. Breaking bonds <b>takes in energy</b>, so some energy must always be supplied to start the reaction, even if it is only a small amount.</p>', r:[6,7]}
+];
+var PQ_END = [
+ {n:'Q1', l:'Pick the statement that best describes an endothermic reaction (multiple choice).', m:1, a:'<p><b>B: the reaction absorbs thermal energy.</b></p><p>A, C and D all describe heat being given out (exothermic).</p>', r:[1]},
+ {n:'Q2', l:'Complete the table of temperature changes and physical/chemical changes for five processes.', m:5, a:'<div class="tablewrap"><table><tr><th>Process</th><th>Temperature change</th><th>Chemical or physical</th></tr><tr><td>water vapour → water</td><td><b>increase</b> (condensing gives out heat)</td><td>physical</td></tr><tr><td>salt solution → salt and water</td><td>increase (given)</td><td><b>physical</b> (no new substance)</td></tr><tr><td>magnesium + hydrochloric acid</td><td><b>increase</b> (exothermic)</td><td>chemical</td></tr><tr><td>burning hydrogen to form water</td><td>increase</td><td><b>chemical</b></td></tr><tr><td>iron rusting</td><td>increase</td><td><b>chemical</b></td></tr></table></div><p>One mark for each blank. Separating salt from water is <b>physical</b> because the salt and water are the same substances as before.</p><p class="hint">⚠️ The book prints “increase” for the salt solution row. Getting salt back means evaporating the water, which <b>takes in</b> heat, so this entry is confusing. Just fill in the blank “physical”.</p>', r:[1,2]},
+ {n:'Q3a', l:'Suggest an observation for sodium hydrogencarbonate reacting with hydrochloric acid.', m:1, a:'<p><b>Fizzing / bubbles</b> of gas (carbon dioxide is given off). The solid also disappears.</p>', r:[1]},
+ {n:'Q3b', l:'State how you would know when the reaction had finished.', m:1, a:'<p>The <b>fizzing stops</b> (no more bubbles), or the temperature stops changing.</p>', r:[2]},
+ {n:'Q3c', l:'Is the reaction exothermic or endothermic? Explain, using the temperatures.', m:2, a:'<p><b>Endothermic</b> ✔. The temperature <b>fell</b> (from 21 °C to 16 °C), so <b>heat was taken in from the surroundings</b> ✔.</p>', r:[1,2]},
+ {n:'Q3d', f:eProfile({exo:true,r:'reactants',p:'products',dhLab:'energy given out',w:340,aria:'Sketch: reactants higher than products'}), l:'From the energy level diagram, is the second reaction endothermic or exothermic? Explain using ideas about energy.', m:2, a:'<p><b>Exothermic</b> ✔. The <b>products have less energy than the reactants</b>, so energy is <b>given out to the surroundings</b> ✔ (the arrow points down; ΔH is negative).</p>', r:[3,5]},
+ {n:'Q4', f:eProfile({exo:true,hump:true,ea:true,r:'N₂ + 3H₂',p:'2NH₃',dhLab:'ΔH',eaLab:'Eₐ',y:'Enthalpy / kJ',w:380,aria:'Sketch: ammonia formation with activation energy and enthalpy change labelled'}), l:'Label the overall enthalpy change ΔH and the activation energy Eₐ on the ammonia pathway diagram.', m:2, a:'<ul><li><b>Eₐ</b>: an arrow from the <b>reactants line</b> (N₂ + 3H₂) <b>up to the top of the hump</b> ✔</li><li><b>ΔH</b>: an arrow from the <b>reactants line down to the products line</b> (2NH₃) ✔</li></ul><p>Both arrows start at the reactants level.</p>', r:[5,7]}
+];
+var PQ_PAGE = {1:351,2:351,3:351,4:352};
+var PQ_PAGES = 'pages 351–352';
+
+/* =========================================================
+   CHECKLIST (reworded)
+   ========================================================= */
+var CHECK = [
+ {t:'I can explain that some chemical reactions and physical changes give out heat (exothermic) and others take it in (endothermic).', r:[1,2]},
+ {t:'I can say that an exothermic reaction transfers thermal energy to the surroundings, so their temperature goes up.', r:[1]},
+ {t:'I can say that an endothermic reaction takes in thermal energy from the surroundings, so their temperature goes down.', r:[1]},
+ {t:'I can state that breaking bonds is endothermic and making bonds is exothermic.', r:[6]},
+ {t:'I can define activation energy.', r:[7]},
+ {t:'I can draw and read energy level diagrams for exothermic and endothermic reactions, including the activation energy.', r:[3,4,7]},
+ {t:'I can draw and read energy level diagrams showing both the activation energy and the enthalpy change, ΔH, with the right sign.', r:[4,5,7]}
+];
+
+/* =========================================================
+   FINAL REVIEW
+   ========================================================= */
+var FINAL = [
+ { s:'A', title:'A. Multiple choice', ins:'Click the best answer. 1 mark each.', items:[
+   {id:'A1', t:'mcq', q:'Which change is endothermic?', o:['Water freezing into ice','Steam condensing','Wax melting','Charcoal burning'], a:2, e:'Melting takes heat in. Freezing, condensing and burning give heat out.'},
+   {id:'A2', t:'mcq', q:'A reaction makes a thermometer reading rise. This is because…', o:['heat moved from the reaction into the thermometer','cold moved out of the thermometer','the thermometer reacted','heat moved from the thermometer into the reaction'], a:0, e:'The thermometer is part of the surroundings; heat flowing into it makes the reading rise.'},
+   {id:'A3', t:'mcq', q:'In an energy level diagram for an exothermic reaction…', o:['the products are higher than the reactants','the reactants are higher than the products','the arrow points up','there is never a hump'], a:1, e:'Exothermic: reactants higher, products lower, arrow down.'},
+   {id:'A4', t:'mcq', q:'Which value of ΔH is for an endothermic reaction?', o:['−890 kJ/mol','−57 kJ/mol','−2 kJ/mol','+178 kJ/mol'], a:3, e:'Endothermic = positive ΔH.'},
+   {id:'A5', t:'mcq', q:'Which statement about bonds is correct?', o:['Making bonds gives out energy','Breaking bonds gives out energy','Making bonds takes in energy','Bonds never change in a reaction'], a:0, e:'MEXOBENDO: Making bonds EXOthermic.'},
+   {id:'A6', t:'mcq', q:'Why does a fuel need a spark or flame to start burning?', o:['To supply the activation energy','To make the products lower in energy','To make the reaction endothermic','To stop the reaction'], a:0, e:'The spark gives the colliding particles at least the activation energy; then the reaction keeps itself going.'},
+   {id:'A7', t:'mcq', q:'Which is the unit of enthalpy change per mole?', o:['°C','J/s','kJ/mol','g/mol'], a:2, e:'ΔH is quoted in kilojoules per mole, kJ/mol.'},
+   {id:'A8', t:'mcq', q:'In a reaction, breaking the old bonds takes in 1800 kJ and making the new bonds gives out 1500 kJ. The reaction is…', o:['exothermic','endothermic','neither','impossible'], a:1, e:'More energy is taken in (1800) than given out (1500), so overall heat is taken in: endothermic.'}
+ ]},
+ { s:'B', title:'B. Equations, diagrams and processes', ins:'Type the missing words, or choose from the drop-down boxes. 1 mark each (every part must be right).', items:[
+   {id:'B1', t:'blanks', q:'Complete the memory aid MEXOBENDO.', parts:['Making bonds = ',' · Breaking bonds = ',''], ans:[['exothermic','exo','exothermal'],['endothermic','endo','endothermal']], show:'Making bonds = EXOthermic · Breaking bonds = ENDOthermic'},
+   {id:'B2', t:'blanks', q:'Complete the word equation for methane burning.', parts:['methane + ',' → carbon dioxide + ',''], ans:[['oxygen','o2','o₂'],['water','water vapour','steam','h2o','h₂o']], show:'methane + oxygen → carbon dioxide + water'},
+   {id:'B3', t:'order', q:'Put the steps for drawing an energy level diagram in order (1 = first).', items:['Draw the products line at the end of the arrow','Draw and label the axes','Decide if the reaction is exo- or endothermic','Draw the reactants line on the left','Draw the arrow up or down from the reactants'], correct:[5,2,1,3,4]},
+   {id:'B4', t:'match', q:'Match each feature of a reaction pathway diagram to what it shows.', left:['Arrow from reactants to the top of the hump','Arrow from reactants to products','Products line above reactants line','Products line below reactants line','Horizontal axis'], right:['Activation energy','Enthalpy change, ΔH','Endothermic reaction','Exothermic reaction','Progress of reaction'], correct:[0,1,2,3,4]},
+   {id:'B5', t:'match', q:'Match each change to its type.', left:['Condensing steam','Photosynthesis','Burning LPG','Melting ice','Breaking the O=O bond'], right:['Exothermic, physical','Endothermic, chemical','Exothermic, chemical','Endothermic, physical','Endothermic (bond breaking)'], correct:[0,1,2,3,4]}
+ ]},
+ { s:'C', title:'C. Data and numbers', ins:'Type a number only (use a minus sign for a fall). Answers within 2% are accepted. 1 mark each.', items:[
+   {id:'C1', t:'num', q:'Acid at 19.0 °C is mixed with an alkali. The highest temperature reached is 27.5 °C. What is the temperature change?', ans:8.5, unit:'°C', w:'27.5 − 19.0 = <b>+8.5 °C</b>. A rise, so the reaction is exothermic.'},
+   {id:'C2', t:'num', q:'A salt dissolves in water at 23.0 °C and the lowest temperature reached is 17.5 °C. Give the temperature change, with its sign.', ans:-5.5, unit:'°C', w:'17.5 − 23.0 = <b>−5.5 °C</b>. A fall, so dissolving this salt is endothermic.'},
+   {id:'C3', t:'num', q:'How many joules are in 4.2 kJ?', ans:4200, unit:'J', w:'4.2 × 1000 = <b>4200 J</b>.'},
+   {id:'C4', t:'num', q:'A reaction gives out 6500 J of heat. How many kJ is this?', ans:6.5, unit:'kJ', w:'6500 ÷ 1000 = <b>6.5 kJ</b>.'},
+   {id:'C5', t:'num', q:'On a diagram, the reactants are at 100 kJ, the top of the hump at 160 kJ and the products at 40 kJ. What is the activation energy?', ans:60, unit:'kJ', w:'Eₐ = peak − reactants = 160 − 100 = <b>60 kJ</b>.'},
+   {id:'C6', t:'num', q:'For the same diagram (reactants 100 kJ, products 40 kJ), what is ΔH? Include the sign.', ans:-60, unit:'kJ', w:'ΔH = products − reactants = 40 − 100 = <b>−60 kJ</b>. Negative: exothermic.'}
+ ]},
+ { s:'D', title:'D. Short answers', ins:'Type one word or term. Spelling must be close to the textbook’s. 1 mark each.', items:[
+   {id:'D1', t:'word', q:'The word for a reaction that gives out heat to the surroundings.', acc:['exothermic','exothermal','exothermic reaction'], show:'exothermic'},
+   {id:'D2', t:'word', q:'The word for a reaction that takes in heat from the surroundings.', acc:['endothermic','endothermal','endothermic reaction'], show:'endothermic'},
+   {id:'D3', t:'word', q:'The heat content of a system (one word).', acc:['enthalpy','enthalpie','enthalphy'], show:'enthalpy'},
+   {id:'D4', t:'word', q:'The minimum energy colliding particles need to react (two words).', acc:['activation energy','energy of activation','activation','ea'], show:'activation energy'},
+   {id:'D5', t:'word', q:'The everyday name for thermal energy.', acc:['heat','heat energy'], show:'heat'},
+   {id:'D6', t:'word', q:'The material used for the cup in temperature-change experiments, because it insulates.', acc:['polystyrene','thermocol','expanded polystyrene','styrofoam','polystyrene cup'], show:'polystyrene'},
+   {id:'D7', t:'word', q:'The process plants use to make carbohydrates from carbon dioxide and water, taking in energy from sunlight.', acc:['photosynthesis','photosynthesys','photosythesis'], show:'photosynthesis'}
+ ]},
+ { s:'E', title:'E. Explain in one or two sentences', ins:'Write your answer, then click “Show model answer” and mark yourself honestly. 1 mark each.', items:[
+   {id:'E1', t:'explain', q:'Explain why the temperature of the surroundings rises during an exothermic reaction.', model:'The reaction transfers thermal energy (heat) to the surroundings, so the particles of the surroundings gain energy and their temperature goes up.', pts:['thermal energy is transferred from the reaction to the surroundings']},
+   {id:'E2', t:'explain', q:'Explain, in terms of bonds, why burning methane is exothermic.', model:'More energy is given out making the new bonds in carbon dioxide and water than is taken in breaking the bonds in methane and oxygen.', pts:['energy given out making bonds is greater than energy taken in breaking bonds']},
+   {id:'E3', t:'explain', q:'Explain why a sealed packet of cooking gas does not burn until a spark is made.', model:'Some bonds must break before the reaction can start; the spark supplies the activation energy that the colliding particles need.', pts:['the spark supplies the activation energy','needed to start breaking bonds']},
+   {id:'E4', t:'explain', q:'Explain why ΔH is negative for an exothermic reaction.', model:'Heat leaves the system, so the enthalpy of the system decreases; a decrease is shown by a negative change.', pts:['heat leaves the system','so the enthalpy of the system decreases (negative change)']},
+   {id:'E5', t:'explain', q:'Explain how a fridge uses evaporation to keep food cold.', model:'The coolant evaporates inside the fridge, which is endothermic, so it takes in heat from the food and air inside; the heat is given out at the back when the coolant condenses.', pts:['evaporation of the coolant takes in heat from inside the fridge','heat given out at the back when it condenses']},
+   {id:'E6', t:'explain', q:'Explain why sweat cooling on your skin is a physical change, even though energy is involved.', model:'Water only changes state from liquid to gas; no new substance is formed, so it is a physical change (the evaporation takes in heat from the skin).', pts:['no new substance forms (only a change of state)']}
+ ]}
+];
+var FIN_ITEMS = []; FINAL.forEach(function(sec){ sec.items.forEach(function(it){ it.sec=sec.s; FIN_ITEMS.push(it); }); });
+var GRAPHS_C = '<p class="hint">Temperature change = final − starting temperature. On a diagram, Eₐ = peak − reactants and ΔH = products − reactants. Use a minus sign for a fall or a decrease.</p>';
+
+/* =========================================================
+   SUMMARY (all formulas and things to remember)
+   ========================================================= */
+var SUMMARY = {
+ intro:'Everything to remember from the chapter on one page. Use “Hide the equations” to test yourself: cover, recall, then click to check.',
+ formulas:[
+  {n:'Methane burning (exothermic)', eq:'methane + oxygen → carbon dioxide + water', re:'CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(g) &nbsp;·&nbsp; ΔH = −728 kJ/mol (book value)', u:'ΔH negative: heat given out', r:[3,5]},
+  {n:'Nitrogen + oxygen (endothermic)', eq:'nitrogen + oxygen → nitrogen monoxide', re:'N₂(g) + O₂(g) → 2NO(g)', u:'ΔH positive: heat taken in', r:[3]},
+  {n:'Magnesium burning (exothermic)', eq:'magnesium + oxygen → magnesium oxide', re:'2Mg + O₂ → 2MgO', u:'gives out heat and light', r:[4]},
+  {n:'Temperature change', eq:'temperature change = final temperature − starting temperature', re:'rise (+) → exothermic &nbsp;·&nbsp; fall (−) → endothermic', u:'°C', r:[2]},
+  {n:'Energy units', eq:'1 kJ = 1000 J', re:'kJ → J: × 1000 &nbsp;·&nbsp; J → kJ: ÷ 1000', u:'ΔH in kJ/mol (per mole)', r:[5]},
+  {n:'Reading a pathway diagram', eq:'ΔH = energy of products − energy of reactants', re:'Eₐ = energy at the peak − energy of reactants', u:'kJ or kJ/mol', r:[5,7]}
+ ],
+ groups:[
+  {h:'🔥 Exothermic vs endothermic', items:[
+   {t:'<b>Exothermic</b>: transfers thermal energy <b>to</b> the surroundings; their temperature <b>rises</b>; ΔH <b>negative</b>; products <b>lower</b>; arrow <b>down</b>. “Heat EXits.”', r:[1,3,5]},
+   {t:'<b>Endothermic</b>: takes in thermal energy <b>from</b> the surroundings; their temperature <b>falls</b>; ΔH <b>positive</b>; products <b>higher</b>; arrow <b>up</b>. “Heat ENters.”', r:[1,3,5]},
+   {t:'The surroundings include the solution, the test-tube, the air and the <b>thermometer</b>.', r:[1]}
+  ]},
+  {h:'📈 Energy level (reaction pathway) diagrams', items:[
+   {t:'Energy (or enthalpy) / kJ on the y-axis; progress of reaction on the x-axis; reactants left, products right.', r:[3]},
+   {t:'Steps: word equation → balanced equation → exo or endo? → axes → reactants line → arrow → products line → labels.', r:[4]},
+   {t:'Eₐ: from the <b>reactants</b> up to the <b>top of the hump</b>. ΔH: from the <b>reactants</b> to the <b>products</b>.', r:[7]}
+  ]},
+  {h:'🔗 Bonds and energy', items:[
+   {t:'<b>MEXOBENDO</b>: Making bonds EXOthermic, Breaking bonds ENDOthermic.', r:[6]},
+   {t:'Exothermic overall: energy out (making) &gt; energy in (breaking). Endothermic overall: energy in &gt; energy out.', r:[6]},
+   {t:'Activation energy is needed because some bonds must break before new ones can form.', r:[7]}
+  ]},
+  {h:'🧪 Practical technique', items:[
+   {t:'Use a <b>polystyrene cup</b> with a <b>lid</b> (insulation), <b>stir</b>, record the start and the highest/lowest temperature.', r:[2]},
+   {t:'Changes of state: melting and boiling take in heat; freezing and condensing give it out (physical changes).', r:[2]}
+  ]}
+ ],
+ words:[
+  {w:'Exothermic', d:'Gives out thermal energy to the surroundings, so their temperature rises.', r:[1]},
+  {w:'Endothermic', d:'Takes in thermal energy from the surroundings, so their temperature falls.', r:[1]},
+  {w:'Surroundings', d:'Everything around the reacting chemicals: the solution, container, air and thermometer.', r:[1]},
+  {w:'System', d:'The reacting substances themselves.', r:[1,5]},
+  {w:'Thermal energy', d:'Heat energy.', r:[1]},
+  {w:'Coolant', d:'The liquid in a fridge or air conditioner that evaporates and condenses to move heat.', r:[2]},
+  {w:'Energy level diagram (reaction pathway diagram)', d:'A diagram comparing the energy of reactants and products, with an arrow for the energy change.', r:[3,4]},
+  {w:'Enthalpy, H', d:'The thermal energy (heat) content of a system.', r:[5]},
+  {w:'Enthalpy change, ΔH', d:'The heat transferred during a reaction; negative for exothermic, positive for endothermic.', r:[5]},
+  {w:'Kilojoule (kJ)', d:'1000 joules; the unit for energy changes in reactions.', r:[5]},
+  {w:'Bond energy', d:'The energy needed to break a bond (and given out when it forms).', r:[6]},
+  {w:'Activation energy, Eₐ', d:'The minimum energy that colliding particles must have for a reaction to happen.', r:[7]}
+ ]
+};
+
+/* =========================================================
+   TRY AT HOME (one safe experiment per lesson)
+   ========================================================= */
+var SHOP = [
+ {i:'Digital kitchen thermometer with a metal probe (reads to 0.1 °C)', w:'Lessons 1–5', s:'Amazon or a kitchenware shop'},
+ {i:'Baking soda (sodium bicarbonate) and white vinegar', w:'Lessons 1, 5', s:'Grocery shop'},
+ {i:'Thermocol (polystyrene) cups or disposable cups, and a teaspoon/measuring spoons', w:'Lessons 1, 3–5', s:'Grocery or party-supply shop'},
+ {i:'Unsoaped steel wool (scrubber pad)', w:'Lesson 3', s:'Grocery or hardware shop'},
+ {i:'Hydrogen peroxide solution 3% (sold as an antiseptic) and a sachet of dry yeast', w:'Lesson 4', s:'Chemist (medical shop); grocery or bakery-supply shop'},
+ {i:'Plasticine or clay in 3 colours, and toothpicks', w:'Lesson 6', s:'Stationery shop'},
+ {i:'Marbles and a long strip of thin cardboard', w:'Lesson 7', s:'Toy or stationery shop; at home'},
+ {i:'Disposable gloves and safety glasses (or swimming goggles)', w:'Lessons 3–4', s:'Chemist or hardware shop'}
+];
+var HOME = [
+ {l:1, t:'Baking soda + vinegar: does it warm up or cool down?', time:'15 min',
+  need:['Digital thermometer','Thermocol or plastic cup','50 mL white vinegar','2 teaspoons of baking soda'],
+  steps:['Pour the vinegar into the cup and wait a minute. Record the starting temperature.','<b>Predict</b>: will this reaction be exothermic or endothermic?','Add the baking soda and stir gently with the thermometer probe (it fizzes up, so use a big cup).','Record the lowest temperature reached.','Work out the temperature change = lowest − starting temperature.'],
+  see:'Lots of fizzing, and the temperature <b>falls</b> by a few degrees. Touch the outside of the cup: it feels cool.',
+  idea:'The reaction takes in thermal energy from the surroundings (the liquid, cup and thermometer), so it is <b>endothermic</b>. The fizz is carbon dioxide, a new substance, so it is a chemical change.',
+  safe:'Do it over a sink or tray. Vinegar stings eyes: don’t rub your eyes, and rinse with water if it splashes.'},
+ {l:2, t:'Evaporation cooling, like a fridge or a matka', time:'15 min',
+  need:['Digital thermometer','A small piece of cotton wool or tissue','Water at room temperature','A table fan or a piece of card to fan with'],
+  steps:['Record the air temperature with the thermometer probe.','Wrap wet cotton wool (soaked in room-temperature water) round the tip of the probe.','<b>Predict</b> what will happen to the reading as the water evaporates.','Fan the probe for 3 minutes, recording the temperature every 30 seconds.','Repeat with dry cotton wool to make it a fair comparison.'],
+  see:'The wet probe’s reading <b>drops</b> by a few degrees; the dry one hardly changes.',
+  idea:'Evaporation is a <b>physical change</b> that is <b>endothermic</b>: the water takes in heat from the probe as it turns to vapour. A fridge’s coolant does the same inside the cabinet.',
+  safe:'Keep water away from the fan’s plug and switch. Use only room-temperature water.'},
+ {l:3, t:'Steel wool rusting: a slow exothermic reaction', time:'15 min',
+  need:['A small pad of unsoaped steel wool','White vinegar','Digital thermometer','A cup and a small plastic bag or jar','Gloves'],
+  steps:['Wearing gloves, soak the steel wool in vinegar for 1 minute (this removes its protective coating), then squeeze it out.','Put the steel wool in the jar or bag and push the thermometer probe into the middle of it.','Record the starting temperature, then the temperature every minute for 5 minutes.','Sketch an <b>energy level diagram</b> for the reaction using your result.'],
+  see:'The temperature <b>rises</b> by several degrees as the iron starts to rust. You may see the steel wool turn orange-brown.',
+  idea:'Rusting (iron reacting with oxygen and water) is <b>exothermic</b>, so the products are lower in energy than the reactants and the arrow on your diagram points down. Hand warmers use this reaction.',
+  safe:'Wear gloves: steel wool splinters. Throw it away in the dry waste when finished.'},
+ {l:4, t:'Yeast + hydrogen peroxide: draw your own diagram', time:'15 min',
+  need:['3% hydrogen peroxide (about 30 mL)','Half a teaspoon of dry yeast','Thermocol cup','Digital thermometer','Gloves and safety glasses'],
+  steps:['Wearing gloves and glasses, pour the hydrogen peroxide into the cup. Record its temperature.','Add the yeast and stir with the probe. The yeast speeds up the breakdown of hydrogen peroxide.','Record the highest temperature reached.','Write the word equation: hydrogen peroxide → water + oxygen.','Draw the energy level diagram using the 7 steps from the lesson, with axes, labelled lines and the arrow.'],
+  see:'Lots of foam (oxygen bubbles) and the temperature <b>rises</b> by several degrees.',
+  idea:'Hydrogen peroxide breaking down is <b>exothermic</b>, so your diagram has the products (water + oxygen) <b>below</b> the reactants and a downward arrow. This is the same reaction as book question C5.05.',
+  safe:'Use only 3% hydrogen peroxide, never stronger. Gloves and glasses on; if it touches skin or eyes, rinse with lots of water. An adult should be present. Pour the foam down the sink with plenty of water.'},
+ {l:5, t:'Fair test: does more baking soda give a bigger temperature change?', time:'25 min',
+  need:['Digital thermometer','3 identical cups','White vinegar (50 mL for each test)','Baking soda','Measuring spoons'],
+  steps:['Change one thing only: the amount of baking soda (1, 2 and 3 level teaspoons). Keep the vinegar volume the same each time.','For each amount: record the starting temperature, add the soda, stir, and record the lowest temperature.','Repeat each one twice more and work out the <b>mean</b> temperature change.','Write each result with its sign, for example −2.5 °C.'],
+  see:'More baking soda gives a <b>bigger fall</b> in temperature, until the vinegar runs out.',
+  idea:'More substance reacting means more heat taken in. That is why ΔH is quoted <b>per mole</b>: it compares reactions fairly. A negative temperature change here matches a <b>positive ΔH</b> (endothermic).',
+  safe:'Use a big cup or tray, as it fizzes over. Don’t taste anything.'},
+ {l:6, t:'Model bond breaking and bond making with clay', time:'20 min',
+  need:['Plasticine or clay in 3 colours (black = carbon, white = hydrogen, red = oxygen)','Toothpicks for bonds'],
+  steps:['Build one methane molecule (C with 4 H) and two oxygen molecules (O=O, two toothpicks for a double bond).','Count the bonds. Now <b>break</b> every bond and lay the atoms out separately. Say “breaking: energy IN” for each one.','Use the same atoms to <b>make</b> one carbon dioxide (O=C=O) and two water molecules (H–O–H). Say “making: energy OUT” for each.','Count the bonds broken and the bonds made.'],
+  see:'You break 4 C–H and 2 O=O bonds, then make 2 C=O and 4 O–H bonds. No atoms are lost or gained.',
+  idea:'MEXOBENDO. Burning methane is exothermic because the bonds made (in CO₂ and H₂O) are strong enough to give out more energy than it took to break the old ones.',
+  safe:'Toothpicks are sharp: keep them away from your eyes and small children.'},
+ {l:7, t:'Marble roller coaster: activation energy', time:'20 min',
+  need:['A long strip of thin cardboard (about 1 m)','Books to make hills','A marble','Tape'],
+  steps:['Tape the card over a stack of books so it makes a <b>start shelf</b>, a <b>hump</b>, and a <b>lower</b> end (like an exothermic diagram).','Place the marble on the start shelf. Does it roll over on its own?','Give it gentle pushes, getting a bit stronger, until it just gets over the hump.','Lower the hump (fewer books) and try again.'],
+  see:'The marble needs a <b>push</b> to get over the hump. Once over, it rolls down to the lower end by itself. With a lower hump, a smaller push is enough.',
+  idea:'The push is the <b>activation energy</b>. The rolling down is like the energy given out in an exothermic reaction. A lower hump is what a catalyst gives a reaction (you will meet this in C6).',
+  safe:'Pick up the marbles afterwards so nobody slips on them.'}
+];
+var HOME_SAFETY = '<ul><li>Use <b>only</b> the kitchen-safe materials listed. <b>Never</b> mix other cleaning products or chemicals.</li><li>Hydrogen peroxide must be the <b>3% antiseptic</b> kind. Wear gloves and safety glasses, and have an adult present.</li><li>No flames, no heating on the stove, and no sealed containers (fizzing gas can make them burst).</li><li>Don’t taste or drink anything you use. Keep it away from younger children and pets.</li><li>Wash your hands and clean up with plenty of water afterwards.</li></ul>';
+
+/* =========================================================
+   LOOK IN YOUR BOOK (figure numbers and printed page numbers from the e-reader)
+   ========================================================= */
+var BOOK = {
+ 1:[['C5.03',345,'a photo of green leaves, where photosynthesis takes in energy'],['C5.04',345,'two test-tubes: heat leaving an exothermic reaction and entering an endothermic one']],
+ 2:[['C5.01',344,'a skier, linked to changes of state'],['C5.02',344,'the coolant loop inside a refrigerator']],
+ 3:[['C5.05',346,'the energy level diagram for methane burning'],['C5.06',346,'the energy level diagram for nitrogen and oxygen']],
+ 4:[['Worked example C5.01',346,'the step-by-step drawing for magnesium burning (continues on page 347)']],
+ 5:[['C5.07',347,'methane burning with ΔH = −728 kJ/mol labelled']],
+ 6:[['C5.08',348,'bonds broken and then made when methane burns'],['C5.09',348,'the MEXOBENDO memory aid']],
+ 7:[['C5.10',349,'exothermic and endothermic diagrams with the activation energy hump'],['C5.11',349,'hydrogen and oxygen: bonds broken (up) and bonds made (down)']]
+};
+
+function bookBox(n){
+  var b=BOOK[n]; if(!b||!b.length) return '';
+  return '<div class="box book"><span class="bh">📖 Look in your book</span><p>Open your textbook next to this lesson and look at:</p><ul>'+b.map(function(x){ return '<li><b>'+(/^[A-Z]\d/.test(x[0])?'Figure ':'')+x[0]+'</b> (page '+x[1]+'): '+x[2]+'</li>'; }).join('')+'</ul></div>';
+}
+
+/* =========================================================
+   PAGES / NAV
+   ========================================================= */
+/* ===== Past paper questions for this chapter ===== */
+function pagePastPapers(){
+  var L=(typeof PPQ!=='undefined'&&PPQ)?PPQ:[];
+  var h='<span class="tag">Past papers</span><h1>Past paper questions on this chapter</h1>';
+  if(!L.length) return h+'<p>None of the past papers added so far have questions on this chapter. More exam series will appear here as they are added.</p>';
+  h+='<p>These are real Cambridge 0653 questions on this chapter. Open the question paper named (e.g. <i>0653_s26_qp_41.pdf</i> for May/June 2026, <i>0653_m26_qp_42.pdf</i> for February/March 2026), find the question, try it on paper, then tap it here to see the answer. Tip: <b>right-click</b> a blue “📄 Open … question paper” link and choose <b>“Open link in split view”</b> to dock the paper beside this page in Chrome.</p>'+
+    '<div class="box tip"><span class="bh">💡 Tip</span>The full papers, a grade calculator and flashcards are on the past-paper pages: <a href="0653_m26_Past_papers_mark_and_learn.html" target="_blank" rel="noopener">February/March 2026</a> and <a href="0653_s26_Past_papers_mark_and_learn.html" target="_blank" rel="noopener">May/June 2026</a>.</div>';
+  var groups={}, order=[], last='';
+  L.forEach(function(x){ var g=x.ser+' · Paper '+x.ref.split('/')[1][0]+(x.k==='mcq'?' (multiple choice)':''); if(!groups[g]){groups[g]=[];order.push(g);} groups[g].push(x); });
+  order.forEach(function(g){
+    h+='<h2>'+g+'</h2>';
+    var codes={}; groups[g].forEach(function(x){ codes[x.qp]=x.ref.split(' ')[0]; });
+    h+='<p>'+Object.keys(codes).map(function(u){ return '<a href="https://docs.google.com/viewer?url='+encodeURIComponent(u)+'" target="_blank" rel="noopener" style="display:inline-block;margin:2px 6px 2px 0;padding:6px 12px;border-radius:10px;background:#e3f2fd;color:#0d47a1;font-weight:700;text-decoration:none">📄 Open '+codes[u]+' question paper</a>'; }).join('')+'</p>';
+    groups[g].forEach(function(x){
+      h+='<details class="ppq" style="border:1px solid #dfe6e1;border-radius:12px;padding:10px 12px;margin:8px 0;background:#fff"><summary style="cursor:pointer"><b>'+x.ref+'</b> · '+x.t+(x.m?' <span class="hint">['+x.m+' mark'+(x.m>1?'s':'')+']</span>':'')+'</summary>'+
+        '<div style="margin-top:8px;background:#e8f4ec;border-radius:10px;padding:8px 12px">'+x.a+'</div>'+(x.x?'<details style="margin-top:8px;border:1px solid #c5cae9;border-radius:10px;padding:8px 12px;background:#f5f6ff"><summary style="cursor:pointer;font-weight:700;color:#283593">📘 Why? (explanation)</summary><div style="margin-top:6px">'+x.x+'</div></details>':'')+(x.tip?'<div class="box tip" style="margin-top:8px"><span class="bh">💡 Tip</span>'+x.tip+'</div>':'')+'</details>';
+    });
+  });
+  return h+'<p class="hint">'+L.length+' question'+(L.length>1?'s':'')+' so far. Answers are summarised in plain words from Cambridge’s published mark schemes.</p>';
+}
+function ppqOpen(ev,a){ try{ var sw=screen.availWidth||1200, sh=screen.availHeight||800, w=Math.floor(sw/2); var win=window.open(a.href,'qp','popup=yes,left='+(sw-w)+',top=0,width='+w+',height='+sh); if(win){ ev.preventDefault(); try{win.focus();}catch(e){} } }catch(e){} }
+
+var PPQ=[{"ser": "February/March 2026", "url": "0653_m26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_m26_qp_22.pdf", "ref": "0653/22 Q17", "k": "mcq", "t": "Energetics", "a": "Answer <b>D</b>. Bond <b>making releases</b> energy (exothermic). Bond breaking takes in energy, and in an exothermic reaction the surroundings get warmer, so only statement 2 is right.", "tip": ""}, {"ser": "February/March 2026", "url": "0653_m26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_m26_qp_42.pdf", "ref": "0653/42 Q4(b)(i)", "k": "w", "t": "Electrolysis and energy: Endothermic pathway diagram", "m": 3, "a": "Products labelled and <b>higher</b> than reactants, with a hump ✔; <b>Eₐ</b> labelled correctly ✔; overall energy change shown with an <b>upward</b> arrow ✔", "tip": "Exam diagrams lose marks for missing labels: label reactants, products, Eₐ and ΔH every time.", "x": "Endothermic: energy is taken in, so the products are HIGHER than the reactants. Draw the hump, label Eₐ from reactants to the peak, and show the overall change with an upward arrow."}, {"ser": "February/March 2026", "url": "0653_m26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_m26_qp_42.pdf", "ref": "0653/42 Q4(b)(ii)", "k": "w", "t": "Electrolysis and energy: Define activation energy", "m": 2, "a": "The <b>minimum energy</b> colliding particles must have ✔ <b>for a reaction to happen</b> ✔", "tip": "", "x": "Activation energy is the minimum energy that colliding particles must have for a reaction to happen. Learn this definition word for word."}, {"ser": "February/March 2026", "url": "0653_m26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_m26_qp_42.pdf", "ref": "0653/42 Q4(b)(iii)", "k": "w", "t": "Electrolysis and energy: Bond breaking vs making in an endothermic reaction", "m": 1, "a": "<b>More energy is taken in breaking bonds</b> than is released making bonds.", "tip": "Use MEXOBENDO: Making bonds EXOthermic, Breaking bonds ENDOthermic.", "x": "Breaking bonds takes energy in; making bonds gives energy out. In an endothermic reaction, more is taken in breaking bonds than is given out making new ones."}, {"ser": "February/March 2026", "url": "0653_m26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_m26_qp_52.pdf", "ref": "0653/52 Q2(a)(iv)", "k": "w", "t": "Dissolving solid G (lab): Why a polystyrene cup?", "m": 1, "a": "A better <b>insulator</b>: less thermal energy lost.", "tip": "", "x": "Polystyrene is a good thermal insulator, so less heat escapes to the surroundings and the temperature rise is more accurate. The temperature went UP as G dissolved, so dissolving G is exothermic: it gives out thermal energy."}, {"ser": "February/March 2026", "url": "0653_m26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_m26_qp_62.pdf", "ref": "0653/62 Q2(a)(ii)", "k": "w", "t": "Dissolving solid G: Temperature increase", "m": 1, "a": "<b>11.5 °C</b>", "tip": "", "x": "Temperature increase = highest temperature − starting temperature = 30.5 − 19.0 = 11.5 °C. A rise in temperature means the dissolving gave out heat (exothermic)."}, {"ser": "February/March 2026", "url": "0653_m26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_m26_qp_62.pdf", "ref": "0653/62 Q2(a)(iii)", "k": "w", "t": "Dissolving solid G (temperature): Why a polystyrene cup?", "m": 1, "a": "Polystyrene is an <b>insulator</b>: less thermal energy lost to the surroundings.", "tip": "", "x": "Polystyrene is a thermal insulator, so less heat escapes and the measured rise is closer to the true value."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_21.pdf", "ref": "0653/21 Q18", "k": "mcq", "t": "Energy changes", "a": "Answer <b>A</b>. Breaking a bond <b>takes in</b> energy, so Cl₂ → 2Cl is <b>endothermic</b>. Endothermic = energy taken in from the surroundings.", "tip": ""}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_22.pdf", "ref": "0653/22 Q17", "k": "mcq", "t": "Endothermic reactions", "a": "Answer <b>A</b>. Endothermic: energy is taken in, so products have <b>more</b> energy than reactants and the surroundings get <b>colder</b>.", "tip": ""}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_23.pdf", "ref": "0653/23 Q17", "k": "mcq", "t": "Energy profiles", "a": "Answer <b>A</b>. Products higher than reactants = energy taken in = <b>endothermic</b>. The hump X is the <b>activation energy</b>, measured up from the reactants (Y).", "tip": ""}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_41.pdf", "ref": "0653/41 Q5(d)", "k": "w", "t": "Calcium oxide and hydrochloric acid: Exothermic reaction pathway diagram", "m": 3, "a": "<ul><li>Reactants <b>higher</b> than products, both labelled, with a hump ✔</li><li><b>Activation energy</b>: arrow from reactants up to the top of the hump ✔</li><li>Energy change Y: <b>one downward arrow</b> from reactants to products ✔</li></ul>", "tip": "Draw ONE straight arrow for ΔH, from the reactants line to the products line.", "x": "Exothermic means energy is given out, so the products sit lower than the reactants. The hump is the activation energy (from reactants up to the peak). The energy change is one arrow from reactants down to products."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_42.pdf", "ref": "0653/42 Q5(c)(i)", "k": "w", "t": "Methanol: Why a flame is needed to start it burning", "m": 2, "a": "To supply the <b>activation energy</b>: the <b>minimum</b> energy ✔ that <b>colliding particles</b> need to react ✔", "tip": "", "x": "Reactions only happen when colliding particles have at least the activation energy. The flame supplies this at the start; after that, the energy released by burning keeps it going."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_63.pdf", "ref": "0653/63 Q2(a)(ii)", "k": "w", "t": "Neutralisation: temperature rise with sodium hydroxide: Temperature increases", "m": 1, "a": "<b>9.5</b> and <b>19.0</b> °C", "tip": "", "x": "The temperature went up when sodium hydroxide reacted with the acid, so neutralisation is exothermic. Increase = final temperature − starting temperature."}, {"ser": "May/June 2026", "url": "0653_s26_Past_papers_mark_and_learn.html", "qp": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0653_s26_qp_63.pdf", "ref": "0653/63 Q2(d)", "k": "w", "t": "Neutralisation: temperature rise with sodium hydroxide: Two improvements", "m": 2, "a": "Any two: <b>lid / insulate</b> the beaker (or use a plastic cup); <b>stir</b>; make sure the alkali is at the <b>same starting temperature</b> as the acid.", "tip": "", "x": "Heat escapes from the reaction mixture to the air, which makes the measured rise too small. A lid or insulation cuts this loss; stirring spreads the heat evenly so the thermometer reads the true temperature."}];
+var PAGES = [{id:'start',label:'Start'},{id:'intro',label:'Intro'}];
+LESSONS.forEach(function(l,i){ PAGES.push({id:'lesson-'+(i+1), label:String(i+1)}); });
+PAGES.push({id:'home',label:'Try at home'},{id:'summary',label:'Summary'},{id:'practice',label:'Practice Qs'},{id:'checklist',label:'Checklist'},{id:'final',label:'Final review'},{id:'mistakes',label:'Review my mistakes'},{id:'pastpapers',label:'📝 Past paper Qs'});
+var cur = 'start';
+
+function renderTabs(){
+  var h=''; PAGES.forEach(function(p){
+    var done=false;
+    if(p.id.indexOf('lesson-')===0){ var n=+p.id.split('-')[1]; done = LESSONS[n-1].quiz.every(function(q){return S.q[q.id]!==undefined;}); }
+    if(p.id==='intro') done = INTRO_QUIZ.every(function(q){return S.q[q.id]!==undefined;});
+    h+='<button data-p="'+p.id+'" class="'+(p.id===cur?'on ':'')+(done?'done':'')+'" title="'+(p.id.indexOf('lesson-')===0?'Lesson '+p.label+': '+esc(LESSONS[+p.label-1].title):esc(p.label))+'">'+esc(p.label)+'</button>';
+  });
+  var t=document.getElementById('tabs'); t.innerHTML=h;
+  t.querySelectorAll('button').forEach(function(b){ b.onclick=function(){ go(b.getAttribute('data-p')); }; });
+  var on=t.querySelector('.on'); if(on && on.scrollIntoView){ try{ on.scrollIntoView({block:'nearest',inline:'center'}); }catch(e){} }
+}
+function go(id){ if(location.hash!=='#'+id){ location.hash=id; } else { show(id); } }
+function show(id){
+  if(!PAGES.some(function(p){return p.id===id;})) id='start';
+  cur=id; renderTabs();
+  var m=document.getElementById('main');
+  var html;
+  if(id==='start') html=pageStart();
+  else if(id==='intro') html=pageIntro();
+  else if(id.indexOf('lesson-')===0) html=pageLesson(+id.split('-')[1]);
+  else if(id==='home') html=pageHome();
+  else if(id==='summary') html=pageSummary();
+  else if(id==='practice') html=pagePractice();
+  else if(id==='checklist') html=pageChecklist();
+  else if(id==='final') html=pageFinal();
+  else if(id==='calc') html=pageCalc();
+  else if(id==='pastpapers') html=pagePastPapers();
+  else html=pageMistakes();
+  m.innerHTML='<div class="card">'+html+prevNext(id)+'</div>';
+  wire(id);
+  window.scrollTo(0,0);
+  if(id==='home' && pendingExp){ var t=document.getElementById('exp-'+pendingExp); pendingExp=0; if(t){ try{ t.scrollIntoView({block:'start',behavior:'instant'}); }catch(e){} } }
+  updateProgress();
+}
+var pendingExp=0;
+function prevNext(id){
+  var i=PAGES.findIndex(function(p){return p.id===id;});
+  var pv=PAGES[i-1], nx=PAGES[i+1];
+  function lab(p){ return p.id.indexOf('lesson-')===0 ? 'Lesson '+p.label : p.label; }
+  return '<div class="pn">'+(pv?'<button class="btn ghost" data-go="'+pv.id+'">← '+esc(lab(pv))+'</button>':'<span></span>')+(nx?'<button class="btn" data-go="'+nx.id+'">'+esc(lab(nx))+' →</button>':'<span></span>')+'</div>';
+}
+window.addEventListener('hashchange',function(){ show(location.hash.replace('#','')||'start'); });
+
+/* =========================================================
+   PROGRESS
+   ========================================================= */
+function updateProgress(){
+  var total=QB_ORDER.length+FIN_ITEMS.length, ans=0, ok=0;
+  QB_ORDER.forEach(function(id){ if(S.q[id]!==undefined){ ans++; if(S.q[id]===QB[id].a) ok++; } });
+  FIN_ITEMS.forEach(function(it){ var r=S.f[it.id]; if(r&&r.done){ ans++; if(r.ok) ok++; } });
+  document.getElementById('pAns').style.width=(ans/total*100)+'%';
+  document.getElementById('pOk').style.width=(ok/total*100)+'%';
+  document.getElementById('pLbl').textContent=ans+' of '+total+' questions answered · '+ok+' correct';
+}
+
+/* =========================================================
+   QUIZ RENDERING (lesson + intro)
+   ========================================================= */
+function quizHTML(items, title){
+  var h='<div class="quiz"><h2>🧠 '+(title||'Quick quiz')+'</h2><p class="hint">Click an answer. Read the explanation, especially when you get one wrong.</p>';
+  items.forEach(function(it,i){ h+='<div class="q" id="q-'+it.id+'">'+qInner(it,i)+'</div>'; });
+  h+='<div id="sc-'+items[0].id.split('-')[0]+'"></div></div>';
+  return h;
+}
+function qInner(it,i){
+  var ch=S.q[it.id], answered = ch!==undefined;
+  var h='<div class="qt">'+(i+1)+'. '+esc(it.q)+'</div><div class="opts">';
+  it.o.forEach(function(o,j){
+    var cls='opt'; if(answered){ if(j===it.a) cls+=' right'; else if(j===ch) cls+=' wrong'; }
+    h+='<button class="'+cls+'" data-q="'+it.id+'" data-o="'+j+'"'+(answered?' disabled':'')+'>'+String.fromCharCode(65+j)+'. '+esc(o)+'</button>';
+  });
+  h+='</div>';
+  if(answered){ var r=ch===it.a; h+='<div class="ex '+(r?'ok':'no')+'"><b>'+(r?'✅ Correct!':'❌ Not quite.')+'</b> '+esc(it.e)+'</div>'; }
+  return h;
+}
+function scoreHTML(items){
+  var done=items.filter(function(q){return S.q[q.id]!==undefined;}).length;
+  if(done<items.length) return '';
+  var ok=items.filter(function(q){return S.q[q.id]===q.a;}).length, n=items.length, miss=n-ok, msg;
+  if(miss===0) msg='🌟 Perfect! You got all '+n+'.';
+  else if(ok/n>=0.6) msg='👍 Good, '+ok+' out of '+n+'. Check the '+(miss===1?'one':'ones')+' you missed.';
+  else msg='🔁 '+ok+' out of '+n+'. Re-read the lesson, then try the questions again in “Review my mistakes”.';
+  return '<div class="score">'+msg+'</div>';
+}
+function wireQuiz(items){
+  var box=document.getElementById('sc-'+items[0].id.split('-')[0]);
+  function refreshScore(){ if(box) box.innerHTML=scoreHTML(items); }
+  items.forEach(function(it,i){
+    var el=document.getElementById('q-'+it.id);
+    el.querySelectorAll('.opt').forEach(function(b){ b.onclick=function(){
+      if(S.q[it.id]!==undefined) return;
+      var j=+b.getAttribute('data-o'); S.q[it.id]=j;
+      if(j!==it.a) S.mist[it.id]=1;
+      save(); el.innerHTML=qInner(it,i); refreshScore(); updateProgress(); renderTabs();
+    };});
+  });
+  refreshScore();
+}
+
+/* =========================================================
+   PAGES
+   ========================================================= */
+function pageStart(){
+  return '<span class="tag">Chapter C5 · pages 343–352</span><h1>How to use this page</h1>'+
+  '<p>Welcome! This page teaches you the whole <b>Chemical energetics</b> chapter in <b>'+LESSONS.length+' short lessons</b>: exothermic and endothermic changes, energy level diagrams, the enthalpy change ΔH, bond breaking and making, and activation energy. Work through the tabs from left to right.</p>'+
+  '<h2>In each lesson</h2><ol><li><b>Read</b> the explanation. Key words are in <b>bold</b>.</li><li>Go through each <b>worked example</b> slowly, with a pencil. Try to cover the answer and do it yourself first.</li><li>Do the <b>quick quiz</b> at the bottom. When you get one wrong, <b>read the explanation</b>. That’s where the learning happens!</li></ol>'+
+  '<h2>The boxes you’ll see</h2>'+
+  '<div class="box real"><span class="bh">🌍 In real life</span>Where the idea shows up in everyday life.</div>'+
+  '<div class="box key"><span class="bh">🔑 Key box</span>Definitions, rules and equations to learn.</div>'+
+  '<div class="box worked"><span class="bh">✏️ Worked example</span>A problem solved step by step.</div>'+
+  '<div class="box tip"><span class="bh">💡 Tip</span>How to dodge the most common mistake, or a good way to learn.</div>'+
+  '<details class="deep"><summary>📘 Deeper notes</summary><p>Click to open. Extra detail and the “why” behind the rules, for when you want to go further.</p></details>'+
+  '<div class="box book"><span class="bh">📖 Look in your book</span>Which figures in your textbook go with the lesson, with their page numbers.</div>'+
+  '<h2>The tabs at the end</h2><ul><li><b>Try at home</b>: one safe experiment for each lesson, using cheap kitchen things, with a shopping list and safety rules.</li><li><b>Summary</b>: every equation, rule and key word on one page, with a “hide” button to test yourself.</li><li><b>Practice Qs</b>: the short questions inside the chapter and the end-of-chapter questions. Answer on paper first, then reveal a worked answer.</li><li><b>Checklist</b>: rate how confident you feel about each skill.</li><li><b>Final review</b>: a '+FIN_ITEMS.length+'-mark quiz on the whole chapter, all new questions.</li><li><b>Review my mistakes</b>: every lesson-quiz question you got wrong, ready to try again.</li><li><b>📝 Past paper Qs</b>: real Cambridge 0653 questions on this chapter, with answers in plain words.</li></ul>'+
+  '<p>Your answers are saved in this browser, so you can stop and come back later.</p>'+
+  tip('<p>Almost every question in this chapter comes back to one picture: the <b>energy level diagram</b>. Each time you meet a reaction, sketch its diagram in the margin: reactants, products, which way the arrow goes, and the hump if it needs a push to start. Say “<b>products down, heat out</b>” as you draw.</p>')+
+  key('Must-remember facts (full list in the Summary tab)', '<div class="tablewrap"><table><tr><th>Idea</th><th>Exothermic</th><th>Endothermic</th></tr>'+
+   '<tr><td>Heat</td><td>Given out to the surroundings (EXits)</td><td>Taken in from the surroundings (ENters)</td></tr>'+
+   '<tr><td>Temperature of surroundings</td><td>Rises</td><td>Falls</td></tr>'+
+   '<tr><td>Energy level diagram</td><td>Products lower, arrow down</td><td>Products higher, arrow up</td></tr>'+
+   '<tr><td>ΔH</td><td>Negative (−)</td><td>Positive (+)</td></tr></table></div>'+
+   '<ul><li><b>MEXOBENDO</b>: Making bonds EXOthermic, Breaking bonds ENDOthermic.</li><li><b>Activation energy, Eₐ</b>: the minimum energy colliding particles need to react; measured from the reactants to the top of the hump.</li><li>1 kJ = 1000 J; ΔH is given in kJ/mol.</li></ul>')+
+  '<div style="margin-top:18px"><button class="btn red" id="resetAll">Reset all answers</button> <span class="hint" id="resetMsg"></span></div>';
+}
+function pageIntro(){
+  return '<span class="tag">Introduction</span><h1>What is chemical energetics, and why should I care?</h1>'+
+  real('<p>On a festival morning the kitchen is full of energy changes. The <b>gas stove</b> roars as LPG burns and gives out heat. The <b>ice</b> for the nimbu paani melts as it takes heat in from the drink. Later, a <b>sparkler</b> fizzes with white light. Why do some changes warm things up and others cool them down? Why does the gas need a spark before it will burn? This chapter answers both.</p>')+
+  '<h2>The words</h2>'+
+  '<ul><li><b>Energetics</b> comes from the Greek <i>energeia</i> = activity, work. Chemical energetics is the study of energy changes in reactions.</li><li><b>Exothermic</b>: Greek <i>exo</i> = outside + <i>thermos</i> = heat. Heat goes <b>out</b>.</li><li><b>Endothermic</b>: Greek <i>endon</i> = within + <i>thermos</i>. Heat goes <b>in</b>.</li><li><b>Enthalpy</b>: Greek <i>enthalpein</i> = to warm within. It is the heat content of a system.</li></ul>'+
+  key('The big question this chapter answers','<p class="center"><b>Where does the energy in a chemical reaction come from, and where does it go?</b></p>')+
+  '<h2>Roadmap</h2>'+
+  road([['Lessons 1–2','Heat out or heat in? Exothermic and endothermic'],['Lessons 3–4','Show it on an energy level diagram'],['Lesson 5','Put a number and a sign on it: ΔH'],['Lessons 6–7','Why: bonds breaking and making, and the starting push (Eₐ)']])+
+  '<p class="hint">Like learning to make a perfect dosa: first notice what happens (the batter sizzles), then draw the recipe card, then measure the amounts, and finally understand why the hot tawa is needed to get it started.</p>'+
+  '<h2>Where it’s used in real life</h2>'+
+  '<div class="tablewrap"><table><tr><th>Area</th><th>Example</th><th>Lesson</th></tr>'+
+  '<tr><td>🍳 Cooking</td><td>LPG and natural gas release lots of heat when they burn</td><td>'+L(5,'Lesson 5')+'</td></tr>'+
+  '<tr><td>🏏 Sport</td><td>Instant cold packs for a cricket injury use an endothermic change</td><td>'+L(1,'Lesson 1')+'</td></tr>'+
+  '<tr><td>🧊 The home</td><td>Fridges and air conditioners move heat using evaporation and condensation</td><td>'+L(2,'Lesson 2')+'</td></tr>'+
+  '<tr><td>🌿 Farming</td><td>Crops capture energy from sunlight by photosynthesis (endothermic)</td><td>'+L(1,'Lesson 1')+'</td></tr>'+
+  '<tr><td>🎆 Festivals</td><td>Sparklers burn magnesium or aluminium, giving out heat and light</td><td>'+L(4,'Lesson 4')+'</td></tr>'+
+  '<tr><td>🛵 Transport</td><td>Petrol needs a spark plug to supply the activation energy</td><td>'+L(7,'Lesson 7')+'</td></tr>'+
+  '<tr><td>🌍 Environment</td><td>Hot engines make nitrogen oxides (an endothermic reaction) that cause smog</td><td>'+L(3,'Lesson 3')+'</td></tr></table></div>'+
+  '<h2>Three memory hooks</h2>'+
+  '<ol><li><b>EXits and ENters.</b> EXothermic: heat EXits. ENdothermic: heat ENters.</li><li><b>MEXOBENDO.</b> Making bonds EXOthermic, Breaking bonds ENDOthermic. Like magnets: pulling apart takes effort; snapping together gives energy out.</li><li><b>The hill and the slope.</b> Every reaction is a walk over a hill: first up to the top (activation energy), then down to the products. Downhill overall = exothermic; uphill overall = endothermic. See the two diagrams below.</li></ol>'+
+  figrow([[eProfile({exo:true,hump:true,ea:true,r:'reactants',p:'products',dhLab:'ΔH (−)',w:300,y:'Energy / kJ',aria:'Exothermic: downhill overall'}),'<b>Exothermic</b>: over the hill, then downhill overall'],[eProfile({exo:false,hump:true,ea:true,r:'reactants',p:'products',dhLab:'ΔH (+)',w:300,y:'Energy / kJ',aria:'Endothermic: uphill overall'}),'<b>Endothermic</b>: over the hill, but uphill overall']])+
+  tip('<p>Make a flashcard with an exothermic diagram on one side and an endothermic one on the other. Label everything: axes, reactants, products, Eₐ and ΔH with its sign. Redraw it from memory until you can do it in under a minute.</p>')+
+  deep('<p><b>The big ideas the chapter rests on</b></p><ul><li><b>Energy is conserved.</b> Heat given out by a reaction goes into the surroundings; heat taken in comes from them.</li><li><b>Bonds hold chemical energy.</b> Breaking them takes energy in; making them gives energy out.</li><li><b>Reactions need a start.</b> Some bonds must break first, so there is always an activation energy.</li></ul><p><b>The chain of reasoning:</b> bonds break (energy in) and form (energy out) → the difference is the overall energy change → shown as products lower (exothermic, ΔH −) or higher (endothermic, ΔH +) → a hump shows the activation energy needed to start.</p><p><b>What this chapter covers</b> (from the book’s checklist): exothermic and endothermic reactions and physical changes; temperature changes of the surroundings; energy level diagrams; ΔH and its sign; bond breaking and making; activation energy.</p><p><b>What it doesn’t cover</b>: calculating ΔH from bond energies, or calculating heat from temperature changes (mass × specific heat × temperature change). Rates of reaction and catalysts come in Chapter C6.</p><p><b>Common pitfalls</b>: saying bond breaking releases energy; giving ΔH the wrong sign; measuring Eₐ from the products; forgetting to label the axes.</p>')+
+  quizHTML(INTRO_QUIZ,'Quick quiz');
+}
+
+function pageLesson(n){
+  var l=LESSONS[n-1];
+  var ex=HOME.filter(function(x){return x.l===n;})[0];
+  var hb=ex?'<div class="box home"><span class="bh">🏠 Try it at home</span><p><b>'+esc(ex.t)+'</b> ('+esc(ex.time)+'). '+(S.h[n]?'✅ You have done this one. ':'')+'<a class="lk" href="#home" data-exp="'+n+'">See the experiment →</a></p></div>':'';
+  return '<span class="tag">Lesson '+n+' of '+LESSONS.length+' · '+l.code+'</span><h1>'+esc(l.title)+'</h1>'+l.html+bookBox(n)+hb+quizHTML(l.quiz,'Quick quiz');
+}
+function pageHome(){
+  var done=HOME.filter(function(x){return S.h[x.l];}).length;
+  var h='<span class="tag">Hands-on</span><h1>Try at home: experiments for every lesson</h1>'+
+  '<p>Seeing chemistry happen with your own hands makes it stick. Each experiment matches one lesson and uses cheap things that are easy to find. Read the lesson first, <b>predict</b> what will happen, then try it.</p>'+
+  '<div class="score">🏠 Done '+done+' of '+HOME.length+' experiments</div>'+
+  '<div class="box warn"><span class="bh">⚠️ Safety first: read before you start</span>'+HOME_SAFETY+'</div>'+
+  '<h2>🛒 Shopping list</h2><p class="hint">Everything is low-cost and easy to find. The same few items are used again and again.</p>'+
+  '<div class="tablewrap"><table><tr><th>Item</th><th>Used in</th><th>Where to get it</th></tr>'+SHOP.map(function(s){return '<tr><td>'+s.i+'</td><td>'+s.w+'</td><td>'+s.s+'</td></tr>';}).join('')+'</table></div>'+
+  tip('<p>Keep a small notebook: for each experiment write your <b>prediction</b>, what you <b>saw</b>, and one sentence using the lesson’s key words. Photos or a short video help too.</p>');
+  HOME.forEach(function(x){
+    h+='<div class="exp" id="exp-'+x.l+'"><span class="tag">Lesson '+x.l+' · '+esc(x.time)+'</span> '+L(x.l,'Lesson '+x.l)+
+    '<h2>'+esc(x.t)+'</h2>'+
+    '<h3>🧰 What you need</h3><ul>'+x.need.map(function(n){return '<li>'+n+'</li>';}).join('')+'</ul>'+
+    '<h3>👣 Steps</h3><ol>'+x.steps.map(function(n){return '<li>'+n+'</li>';}).join('')+'</ol>'+
+    '<div class="box real"><span class="bh">👀 What you should see</span><p>'+x.see+'</p></div>'+
+    '<div class="box key"><span class="bh">🔑 The idea behind it</span><p>'+x.idea+'</p></div>'+
+    '<p class="safe"><b>⚠️ Safety:</b> '+x.safe+'</p>'+
+    '<button class="btn small '+(S.h[x.l]?'':'ghost')+'" data-hd="'+x.l+'">'+(S.h[x.l]?'✅ Done it (tap to undo)':'Mark as done ✓')+'</button></div>';
+  });
+  return h;
+}
+function revLinks(r){ return r.map(function(n){ return L(n,'Revise this: lesson '+n); }).join(' &nbsp; '); }
+function sumLinks(r){ return (r||[]).map(function(n){ return L(n,'L'+n); }).join(' '); }
+function pageSummary(){
+  var h='<span class="tag">Whole chapter</span><h1>Summary: formulas and things to remember</h1><p>'+SUMMARY.intro+'</p>';
+  if(SUMMARY.formulas.length){
+    h+='<h2>🧮 Equations</h2><div class="sumtools"><button class="btn small ghost" id="sumHide">Hide the equations</button><span class="hint" id="sumHint"></span></div>';
+    h+='<div class="tablewrap"><table class="sumf" id="sumF"><tr><th>Quantity</th><th>Equation</th><th>Symbols and units</th><th>Lesson</th></tr>';
+    SUMMARY.formulas.forEach(function(f){ h+='<tr><td>'+f.n+'</td><td class="sq">'+f.eq+(f.re?'<span class="re">'+f.re+'</span>':'')+'</td><td>'+f.u+'</td><td>'+sumLinks(f.r)+'</td></tr>'; });
+    h+='</table></div>';
+  }
+  SUMMARY.groups.forEach(function(g){
+    h+='<div class="box key sumg"><span class="bh">'+g.h+'</span><ul>'+g.items.map(function(it){ return '<li>'+it.t+' '+sumLinks(it.r)+'</li>'; }).join('')+'</ul></div>';
+  });
+  if(SUMMARY.words.length){
+    h+='<h2>📖 Key words</h2><div class="tablewrap"><table><tr><th>Word</th><th>Meaning</th><th>Lesson</th></tr>';
+    SUMMARY.words.forEach(function(w){ h+='<tr><td><b>'+w.w+'</b></td><td>'+w.d+'</td><td>'+sumLinks(w.r)+'</td></tr>'; });
+    h+='</table></div>';
+  }
+  h+=tip('<p>Cover-recall-check: click <b>Hide the equations</b>, say each equation and its units aloud, then click it to check. Then cover each rules box with your hand and say the rules aloud, with an example for each. Do this before the Final review.</p>');
+  return h;
+}
+function pagePractice(){
+  var h='<span class="tag">Practice questions</span><h1>Worked answers to the book’s questions</h1>'+
+  '<p><b>Answer each question in your book on paper first.</b> The 📖 tag shows the page it is on. Then click <b>Show answer</b> and compare. If you missed something, follow the “Revise this” link.</p>'+
+  tip('<p>The number in square brackets, like <b>[2]</b>, tells you how many marks a question is worth. That’s roughly how many separate points you need to make. A [4] question needs four clear facts, not one long sentence.</p>');
+  if(PQ_IN.length){ h+='<h2>Questions inside the chapter</h2><p class="hint">These are the short questions in the boxes inside the chapter.</p>'; PQ_IN.forEach(function(p,i){ h+=pqHTML(p,'in'+i); }); }
+  h+='<h2>Practice questions at the end of the chapter ('+PQ_PAGES+')</h2>';
+  PQ_END.forEach(function(p,i){ h+=pqHTML(p,'end'+i); });
+  return h;
+}
+function pqHTML(p,k){
+  var qn=parseInt(String(p.n).replace(/^Q/,''),10), pg=p.pg||PQ_PAGE[qn];
+  return '<div class="pq" id="pq-'+k+'"><div class="pl">'+esc(p.n)+': '+esc(p.l)+(p.m?' <span class="muted">['+p.m+']</span>':'')+(pg?' <span class="pgtag">📖 book p. '+pg+'</span>':'')+'</div><div style="margin-top:6px"><button class="btn small ghost" data-pq="'+k+'">Show answer</button></div><div class="ans">'+(p.f||'')+p.a+'<p style="margin-top:8px">'+revLinks(p.r)+'</p></div></div>';
+}
+function pageChecklist(){
+  var h='<span class="tag">Self-evaluation</span><h1>Checklist: how confident am I?</h1><p>Be honest. For each skill, pick a button. Anything not yet <b>Confident</b> shows a link to the lesson to revise.</p><div id="ckSum" class="score"></div>';
+  CHECK.forEach(function(c,i){ h+='<div class="ck" id="ck-'+i+'">'+ckInner(c,i)+'</div>'; });
+  return h;
+}
+function ckInner(c,i){
+  var v=S.c[i];
+  var h='<div>'+esc(c.t)+' <span class="hint">('+c.r.map(function(n){return 'Lesson '+n;}).join(', ')+')</span></div><div class="cb">'+
+  '<button class="c0'+(v===0?' on':'')+'" data-ck="'+i+'" data-v="0">Needs more work</button>'+
+  '<button class="c1'+(v===1?' on':'')+'" data-ck="'+i+'" data-v="1">Almost there</button>'+
+  '<button class="c2'+(v===2?' on':'')+'" data-ck="'+i+'" data-v="2">Confident</button></div>';
+  if(v!==2) h+='<div class="rv">'+c.r.map(function(n){ return L(n,'Revise lesson '+n); }).join(' &nbsp; ')+'</div>';
+  return h;
+}
+function ckSummary(){ var n=CHECK.filter(function(c,i){return S.c[i]===2;}).length; return '✅ Confident in '+n+' of '+CHECK.length+' skills'+(n===CHECK.length?'. Brilliant! Try the Final review.':''); }
+
+/* ---------- Final review ---------- */
+function norm(s){ return String(s||'').toLowerCase().replace(/[₀-₉]/g,function(d){return String('₀₁₂₃₄₅₆₇₈₉'.indexOf(d));}).replace(/[.,!;:]+$/,'').replace(/\s+/g,' ').trim(); }
+function numParse(s){ var t=String(s||'').replace(/,/g,'').replace(/\s/g,'').replace(/[^0-9.\-]/g,''); if(t===''||t==='-'||t==='.') return NaN; return parseFloat(t); }
+function pageFinal(){
+  var h='<span class="tag">Whole chapter</span><h1>Final review</h1><p>'+FIN_ITEMS.length+' marks, all new questions. Take your time and use what you learned in the lessons.</p><div class="fscore" id="fScore"></div>';
+  FINAL.forEach(function(sec){
+    h+='<div class="sec"><h2>'+esc(sec.title)+'</h2><p>'+esc(sec.ins)+'</p></div>';
+    if(sec.s==='C') h+=GRAPHS_C;
+    sec.items.forEach(function(it,i){ h+='<div class="fq" id="f-'+it.id+'">'+fInner(it)+'</div>'; });
+  });
+  h+='<div id="fDone"></div>';
+  return h;
+}
+function fInner(it){
+  var r=S.f[it.id]||{}, done=!!r.done, dis=done?' disabled':'';
+  var h='<span class="mk">[1]</span><div class="qt">'+it.id+'. '+esc(it.q)+'</div>';
+  if(it.t==='mcq'){
+    h+='<div class="opts">'; it.o.forEach(function(o,j){ var c='opt'; if(done){ if(j===it.a)c+=' right'; else if(j===r.v)c+=' wrong'; } h+='<button class="'+c+'" data-fo="'+j+'"'+dis+'>'+String.fromCharCode(65+j)+'. '+esc(o)+'</button>'; }); h+='</div>';
+    if(done) h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ Correct.':'❌ Not this time.')+'</b> '+esc(it.e)+'</div>';
+  } else if(it.t==='blanks'){
+    var v=r.v||[]; h+='<div class="eqline">';
+    it.parts.forEach(function(p,j){ h+='<span>'+esc(p)+'</span>'; if(j<it.ans.length) h+='<input type="text" style="width:'+(it.w||130)+'px" data-bl="'+j+'" value="'+esc(v[j]||'')+'"'+dis+' aria-label="blank '+(j+1)+'">'; });
+    h+='</div>';
+    if(!done) h+='<div class="row"><button class="btn small" data-chk="1">Check</button></div>';
+    else h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ Correct.':'❌ Not quite.')+'</b> '+(r.ok?'':'Correct answer: <b>'+esc(it.show)+'</b>')+'</div>';
+  } else if(it.t==='order'){
+    var vv=r.v||[];
+    it.items.forEach(function(s,j){
+      h+='<div class="row"><select data-or="'+j+'"'+dis+' aria-label="position"><option value="">–</option>';
+      for(var k=1;k<=it.items.length;k++) h+='<option'+(String(vv[j])===String(k)?' selected':'')+'>'+k+'</option>';
+      h+='</select><span>'+esc(s)+'</span>'+(done&&!r.ok?' <span class="ok-t">→ '+it.correct[j]+'</span>':'')+'</div>';
+    });
+    if(!done) h+='<div class="row"><button class="btn small" data-chk="1">Check</button></div>';
+    else h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ All in the right order.':'❌ Not quite.')+'</b> '+(r.ok?'':'The correct position is shown in green after each step.')+'</div>';
+  } else if(it.t==='match'){
+    var mv=r.v||[];
+    it.left.forEach(function(s,j){
+      h+='<div class="row"><b style="min-width:150px">'+esc(s)+'</b><select data-mt="'+j+'"'+dis+'><option value="">choose…</option>';
+      var order=it.right.map(function(x,k){return k;}); order.sort(function(a,b){ return it.right[a].localeCompare(it.right[b]); });
+      order.forEach(function(k){ h+='<option value="'+k+'"'+(String(mv[j])===String(k)?' selected':'')+'>'+esc(it.right[k])+'</option>'; });
+      h+='</select>'+(done&&!r.ok&&String(mv[j])!==String(it.correct[j])?' <span class="ok-t">→ '+esc(it.right[it.correct[j]])+'</span>':'')+'</div>';
+    });
+    if(!done) h+='<div class="row"><button class="btn small" data-chk="1">Check</button></div>';
+    else h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ All matched.':'❌ Not quite.')+'</b> '+(r.ok?'':'Correct matches are shown in green.')+'</div>';
+  } else if(it.t==='num'){
+    h+='<div class="row"><input type="text" inputmode="decimal" data-num="1" value="'+esc(r.v||'')+'"'+dis+' aria-label="answer"> <span class="muted">'+esc(it.unit)+'</span>'+(!done?' <button class="btn small" data-chk="1">Check</button>':'')+'</div>';
+    if(done) h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ Correct.':'❌ Not quite. The answer is '+it.ans+'.')+'</b> Working: '+it.w+'</div>';
+  } else if(it.t==='word'){
+    h+='<div class="row"><input type="text" class="wide" data-wd="1" value="'+esc(r.v||'')+'"'+dis+' aria-label="answer">'+(!done?' <button class="btn small" data-chk="1">Check</button>':'')+'</div>';
+    if(done) h+='<div class="res '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✅ Correct.':'❌ Not quite.')+'</b> Answer: <b>'+esc(it.show)+'</b></div>';
+  } else if(it.t==='explain'){
+    h+='<textarea data-tx="1"'+(r.shown?' disabled':'')+' aria-label="your answer">'+esc(r.v||'')+'</textarea>';
+    if(!r.shown) h+='<div class="row"><button class="btn small" data-show="1">Show model answer</button></div>';
+    else {
+      h+='<div class="res mod"><b>Model answer:</b> '+esc(it.model)+'<br><b>Key points needed for the mark:</b><ul>'+it.pts.map(function(p){return '<li>'+esc(p)+'</li>';}).join('')+'</ul>';
+      if(!done) h+='Did your answer include these points? <button class="btn small" data-self="1">✓ Yes, 1 mark</button> <button class="btn small red" data-self="0">✗ Not yet</button>';
+      else h+=(r.ok?'<span class="ok-t">✓ You gave yourself the mark.</span>':'<span class="no-t">✗ No mark this time. Compare your answer with the key points.</span>');
+      h+='</div>';
+    }
+  }
+  return h;
+}
+function finalScoreText(){
+  var ans=0, ok=0; FIN_ITEMS.forEach(function(it){ var r=S.f[it.id]; if(r&&r.done){ans++; if(r.ok)ok++;} });
+  return {ans:ans, ok:ok, txt:'Score: '+ok+' / '+FIN_ITEMS.length+' · answered '+ans+' of '+FIN_ITEMS.length};
+}
+function finalDoneHTML(){
+  var f=finalScoreText(); if(f.ans<FIN_ITEMS.length) return '';
+  var h='<div class="score" style="background:var(--leaf-l)"><div class="center big">🎉</div><p class="center">You finished the Final review with <b>'+f.ok+' out of '+FIN_ITEMS.length+'</b>.</p><table><tr><th>Section</th><th>Marks</th></tr>';
+  FINAL.forEach(function(sec){ var o=sec.items.filter(function(it){return S.f[it.id]&&S.f[it.id].ok;}).length; h+='<tr><td>'+esc(sec.title)+'</td><td>'+o+' / '+sec.items.length+'</td></tr>'; });
+  var pc=f.ok/FIN_ITEMS.length, msg = pc>=0.85?'Outstanding! You really know this chapter.':pc>=0.65?'Great work! Look back at the sections where you dropped marks.':pc>=0.4?'Good effort. Revisit the lessons linked to the questions you missed, then try again.':'Keep going: work back through the lessons and quizzes, then come back and try again. You will improve.';
+  h+='</table><p class="center"><b>'+msg+'</b></p><p class="center"><button class="btn" id="fRestart">Start the final review again</button></p></div>';
+  return h;
+}
+function checkFinal(it, el){
+  var r=S.f[it.id]||{};
+  if(it.t==='blanks'){
+    var v=[].map.call(el.querySelectorAll('[data-bl]'),function(x){return x.value;});
+    if(v.some(function(x){return !x.trim();})) return flash(el,'Fill in every box first.');
+    r.v=v; r.ok=it.ans.every(function(acc,j){ return acc.indexOf(norm(v[j]))>=0; });
+  } else if(it.t==='order'){
+    var o=[].map.call(el.querySelectorAll('[data-or]'),function(x){return x.value;});
+    if(o.some(function(x){return !x;})) return flash(el,'Give every step a number first.');
+    r.v=o; r.ok=o.every(function(x,j){ return +x===it.correct[j]; });
+  } else if(it.t==='match'){
+    var m=[].map.call(el.querySelectorAll('[data-mt]'),function(x){return x.value;});
+    if(m.some(function(x){return x==='';})) return flash(el,'Choose a match for every row first.');
+    r.v=m; r.ok=m.every(function(x,j){ return +x===it.correct[j]; });
+  } else if(it.t==='num'){
+    var s=el.querySelector('[data-num]').value, n=numParse(s);
+    if(isNaN(n)) return flash(el,'Type a number.');
+    r.v=s; r.ok = it.ans===0 ? n===0 : Math.abs(n-it.ans) <= Math.abs(it.ans)*0.02 + 1e-9;
+  } else if(it.t==='word'){
+    var w=el.querySelector('[data-wd]').value; if(!w.trim()) return flash(el,'Type an answer first.');
+    r.v=w; r.ok = it.acc.indexOf(norm(w))>=0;
+  }
+  r.done=true; S.f[it.id]=r; save(); el.innerHTML=fInner(it); wireF(it); finalRefresh();
+}
+function flash(el,msg){ var d=el.querySelector('.res.no.tmp'); if(!d){ d=document.createElement('div'); d.className='res no tmp'; el.appendChild(d);} d.textContent=msg; }
+function finalRefresh(){
+  var s=document.getElementById('fScore'); if(s){ s.textContent=finalScoreText().txt; var hd=document.querySelector('header'); if(hd) s.style.top=(hd.offsetHeight+6)+'px'; }
+  var d=document.getElementById('fDone'); if(d){ d.innerHTML=finalDoneHTML(); var b=document.getElementById('fRestart'); if(b) b.onclick=function(){ S.f={}; save(); show('final'); }; }
+  updateProgress();
+}
+function wireF(it){
+  var el=document.getElementById('f-'+it.id);
+  el.querySelectorAll('[data-fo]').forEach(function(b){ b.onclick=function(){ if(S.f[it.id]&&S.f[it.id].done) return; var j=+b.getAttribute('data-fo'); S.f[it.id]={v:j, ok:j===it.a, done:true}; save(); el.innerHTML=fInner(it); wireF(it); finalRefresh(); }; });
+  var c=el.querySelector('[data-chk]'); if(c) c.onclick=function(){ checkFinal(it,el); };
+  el.querySelectorAll('input[type=text]').forEach(function(inp){ inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ var b=el.querySelector('[data-chk]'); if(b) b.click(); } }); });
+  var sh=el.querySelector('[data-show]'); if(sh) sh.onclick=function(){ var r=S.f[it.id]||{}; r.v=el.querySelector('[data-tx]').value; r.shown=true; S.f[it.id]=r; save(); el.innerHTML=fInner(it); wireF(it); };
+  el.querySelectorAll('[data-self]').forEach(function(b){ b.onclick=function(){ var r=S.f[it.id]||{}; r.ok=b.getAttribute('data-self')==='1'; r.done=true; S.f[it.id]=r; save(); el.innerHTML=fInner(it); wireF(it); finalRefresh(); }; });
+  var tx=el.querySelector('[data-tx]'); if(tx && !tx.disabled) tx.addEventListener('input',function(){ var r=S.f[it.id]||{}; r.v=tx.value; S.f[it.id]=r; save(); });
+}
+
+/* ---------- Mistakes ---------- */
+function pageMistakes(){
+  var ids=QB_ORDER.filter(function(id){return S.mist[id];});
+  var h='<span class="tag">Review</span><h1>Review my mistakes</h1>';
+  if(!ids.length){
+    var any=Object.keys(S.q).length;
+    return h+'<div class="score center"><div class="big">🌟</div>'+(any?'No mistakes to review. Every question you got wrong has been cleared. Well done!':'Nothing here yet. Questions you get wrong in the lesson quizzes will appear here so you can try them again.')+'</div>';
+  }
+  h+='<p>Here are the lesson-quiz questions you got wrong. Try each one again. A correct answer clears it from the list.</p><div id="mList">';
+  ids.forEach(function(id){ h+='<div class="q" id="m-'+id+'">'+mInner(QB[id])+'</div>'; });
+  return h+'</div>';
+}
+function mInner(it, picked){
+  var where = it.lesson===0 ? 'Intro' : 'Lesson '+it.lesson;
+  var h='<div class="hint">'+where+' · '+(it.lesson?L(it.lesson,'Revise lesson '+it.lesson):'<a class="lk" href="#intro">Revise the intro →</a>')+'</div><div class="qt">'+esc(it.q)+'</div><div class="opts">';
+  it.o.forEach(function(o,j){ var c='opt'; if(picked!==undefined){ if(j===picked) c+= (j===it.a?' right':' wrong'); } h+='<button class="'+c+'" data-m="'+j+'"'+(picked!==undefined?' disabled':'')+'>'+String.fromCharCode(65+j)+'. '+esc(o)+'</button>'; });
+  h+='</div>';
+  if(picked!==undefined){
+    if(picked===it.a) h+='<div class="ex ok"><b>✅ Cleared!</b> '+esc(it.e)+'</div>';
+    else h+='<div class="ex no"><b>❌ Not yet.</b> Have another look at the lesson, then try again.</div><div style="margin-top:8px"><button class="btn small" data-again="1">Try again</button></div>';
+  }
+  return h;
+}
+function wireMistakes(){
+  QB_ORDER.filter(function(id){return S.mist[id];}).forEach(function(id){
+    var it=QB[id], el=document.getElementById('m-'+id);
+    function bind(){
+      el.querySelectorAll('[data-m]').forEach(function(b){ b.onclick=function(){
+        var j=+b.getAttribute('data-m');
+        if(j===it.a){ delete S.mist[id]; save(); }
+        el.innerHTML=mInner(it,j); bind();
+      };});
+      var a=el.querySelector('[data-again]'); if(a) a.onclick=function(){ el.innerHTML=mInner(it); bind(); };
+    }
+    bind();
+  });
+}
+
+/* =========================================================
+   WIRING
+   ========================================================= */
+function wire(id){
+  document.querySelectorAll('[data-exp]').forEach(function(a){ a.addEventListener('click',function(){ pendingExp=+a.getAttribute('data-exp'); if(cur==='home'){ var t=document.getElementById('exp-'+pendingExp); pendingExp=0; if(t) t.scrollIntoView({behavior:'instant'}); } }); });
+  if(id==='home') document.querySelectorAll('[data-hd]').forEach(function(b){ b.onclick=function(){ var n=+b.getAttribute('data-hd'); if(S.h[n]) delete S.h[n]; else S.h[n]=1; save(); var y=window.scrollY; show('home'); window.scrollTo(0,y); }; });
+  document.querySelectorAll('[data-go]').forEach(function(b){ b.onclick=function(){ go(b.getAttribute('data-go')); }; });
+  if(id==='start'){
+    var b=document.getElementById('resetAll'), armed=false;
+    b.onclick=function(){
+      if(!armed){ armed=true; b.textContent='Tap again to confirm reset'; document.getElementById('resetMsg').textContent='This clears every quiz answer, checklist rating, final review answer and Try at home tick.'; return; }
+      S={q:{},mist:{},c:{},f:{},h:{}}; save(); armed=false; b.textContent='Reset all answers'; document.getElementById('resetMsg').textContent='✔ All answers cleared.'; updateProgress(); renderTabs();
+    };
+  }
+  if(id==='intro') wireQuiz(INTRO_QUIZ);
+  if(id.indexOf('lesson-')===0) wireQuiz(LESSONS[+id.split('-')[1]-1].quiz);
+  if(typeof EXTRA_WIRE==='function') EXTRA_WIRE(id);
+  if(id==='summary'){
+    var sb=document.getElementById('sumHide'), tb=document.getElementById('sumF');
+    if(sb&&tb){
+      sb.onclick=function(){ var on=tb.classList.toggle('hideq'); tb.querySelectorAll('.sq').forEach(function(c){ c.classList.remove('show'); }); sb.textContent=on?'Show all equations':'Hide the equations'; document.getElementById('sumHint').textContent=on?'Click an equation to reveal it.':''; };
+      tb.querySelectorAll('.sq').forEach(function(c){ c.onclick=function(){ if(tb.classList.contains('hideq')) c.classList.toggle('show'); }; });
+    }
+  }
+  if(id==='practice') document.querySelectorAll('[data-pq]').forEach(function(b){ b.onclick=function(){ var p=document.getElementById('pq-'+b.getAttribute('data-pq')); var o=p.classList.toggle('open'); b.textContent=o?'Hide answer':'Show answer'; }; });
+  if(id==='checklist'){
+    document.getElementById('ckSum').textContent=ckSummary();
+    function bindCk(){ document.querySelectorAll('[data-ck]').forEach(function(b){ b.onclick=function(){ var i=+b.getAttribute('data-ck'); S.c[i]=+b.getAttribute('data-v'); save(); document.getElementById('ck-'+i).innerHTML=ckInner(CHECK[i],i); document.getElementById('ckSum').textContent=ckSummary(); bindCk(); }; }); }
+    bindCk();
+  }
+  if(id==='final'){ FIN_ITEMS.forEach(wireF); finalRefresh(); }
+  if(id==='mistakes') wireMistakes();
+}
+
+show((location.hash||'#start').replace('#',''));
+</script>
+</body>
+</html>
